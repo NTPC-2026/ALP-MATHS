@@ -1,580 +1,321 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CBT Mock Player & Cloud Tracker</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --bar: #1e293b;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #7c3aed;
-      --accent-hover: #6d28d9;
-      --green: #10b981;
-      --red: #ef4444;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); overflow: hidden; }
-    .app { display: flex; flex-direction: column; height: 100%; }
-
-    /* Top Bar */
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 12px; background: var(--bar); border-bottom: 1px solid var(--border);
-      flex-wrap: wrap; z-index: 10;
-    }
-    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .badge { background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; }
-    .title { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
-    .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
-    .timer {
-      font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 700;
-      background: #0f172a; border: 1px solid var(--border); padding: 5px 9px; border-radius: 8px; cursor: pointer;
-    }
-    .btn {
-      border: 1px solid var(--border); background: #0f172a; color: var(--text);
-      padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s;
-    }
-    .btn:hover { border-color: #64748b; }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-synced { background: rgba(16, 185, 129, 0.15); border-color: var(--green); color: #6ee7b7; }
-    .btn-danger { background: rgba(239, 68, 68, 0.15); border-color: var(--red); color: #fca5a5; }
-
-    /* Main Frame */
-    .stage { flex: 1; position: relative; background: #fff; }
-    iframe { width: 100%; height: 100%; border: none; display: block; }
-    .empty-state {
-      height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: var(--bg); color: var(--text); padding: 24px; text-align: center; gap: 14px;
-    }
-    .quick-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 520px; }
-    .quick-links a {
-      text-decoration: none; background: var(--card); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
-    }
-    .quick-links a:hover { border-color: var(--accent); background: #2e1065; }
-
-    /* Modals */
-    .overlay {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); display: none;
-      align-items: center; justify-content: center; padding: 14px; z-index: 50;
-    }
-    .overlay.open { display: flex; }
-    .modal {
-      width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto;
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
-    }
-    .modal-wide { max-width: 860px; }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .modal-head h2 { font-size: 16px; }
-    .close-btn { background: none; border: none; color: var(--muted); font-size: 22px; cursor: pointer; line-height: 1; }
-
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
-    .field label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .field input, .field select, .field textarea {
-      width: 100%; background: #0f172a; color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 10px; font-size: 13px; font-family: inherit;
-    }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
-    .check-row { display: flex; align-items: center; gap: 8px; margin: 6px 0 12px; font-size: 13px; }
-    .check-row input { width: 16px; height: 16px; accent-color: var(--accent); }
-
-    .stats-preview {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-      background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 12px;
-      text-align: center;
-    }
-    .stat-box span { display: block; font-size: 11px; color: var(--muted); }
-    .stat-box strong { font-size: 15px; color: #fff; }
-
-    .msg { font-size: 12px; margin-top: 8px; min-height: 18px; }
-    .msg.ok { color: #6ee7b7; }
-    .msg.err { color: #fca5a5; }
-
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-    th { background: #0f172a; color: var(--muted); font-weight: 700; }
-    tr:last-child td { border-bottom: none; }
-
-    @media (max-width: 600px) {
-      .grid, .grid-3, .stats-preview { grid-template-columns: repeat(2, 1fr); }
-      .title { max-width: 120px; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CBT Mock Player</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;overflow:hidden}
+  .app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#1e293b;border-bottom:1px solid #334155;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:8px;min-width:0}
+  .badge{background:#7c3aed;color:#fff;font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px}
+  .title{font-size:14px;font-weight:700;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .tmr,.btn{background:#0f172a;color:#f8fafc;border:1px solid #334155;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
+  .btn-p{background:#7c3aed;border-color:#7c3aed;color:#fff}
+  .btn-ok{background:#064e3b;border-color:#10b981;color:#6ee7b7}
+  .btn-del{background:#450a0a;border-color:#ef4444;color:#fca5a5;padding:3px 7px}
+  .stage{flex:1;min-height:0;position:relative;background:#fff}
+  iframe{width:100%;height:100%;border:0;display:block}
+  .empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0f172a;padding:20px;text-align:center}
+  .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:500px}
+  .links a{color:#fff;text-decoration:none;background:#1e293b;border:1px solid #334155;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600}
+  .ov{position:fixed;inset:0;background:rgba(2,6,23,.8);display:none;align-items:center;justify-content:center;padding:12px;z-index:50}
+  .ov.open{display:flex}
+  .mod{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px}
+  .mod.wide{max-width:840px}
+  .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .x{background:none;border:0;color:#94a3b8;font-size:22px;cursor:pointer}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .f{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+  .f label{font-size:11px;color:#94a3b8;font-weight:600}
+  .f input,.f select{width:100%;background:#0f172a;color:#fff;border:1px solid #334155;border-radius:7px;padding:7px 9px;font-size:13px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px;margin-bottom:10px;text-align:center}
+  .stats span{display:block;font-size:10px;color:#94a3b8}
+  .stats strong{font-size:14px}
+  .msg{font-size:12px;margin-top:8px;min-height:16px}
+  .ok{color:#6ee7b7}.err{color:#fca5a5}
+  .tw{overflow-x:auto;border:1px solid #334155;border-radius:8px}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{padding:7px 9px;border-bottom:1px solid #334155;text-align:left;white-space:nowrap}
+  th{background:#0f172a;color:#94a3b8}
+</style>
 </head>
 <body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <span class="badge">CBT</span>
-        <span class="title" id="testTitle">Mock Test</span>
-      </div>
-      <div class="controls">
-        <span class="timer" id="timerDisplay" title="Tap to Pause / Resume">⏱ 00:00</span>
-        <button class="btn btn-primary" id="openLogBtn">📝 Log Score</button>
-        <button class="btn" id="openHistoryBtn">📊 Tracker</button>
-        <button class="btn" id="openCloudBtn">☁️ Connect Cloud</button>
-        <button class="btn" id="fsBtn" title="Fullscreen">⛶</button>
-      </div>
-    </header>
-
-    <main class="stage" id="stage"></main>
-  </div>
-
-  <!-- Connect Cloud Modal -->
-  <div class="overlay" id="cloudModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h2>☁️ Connect Cloud (Google Sheets)</h2>
-        <button class="close-btn" data-close="cloudModal">&times;</button>
-      </div>
-      <div class="field">
-        <label>Google Apps Script Web App URL</label>
-        <input type="url" id="cloudUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
-      </div>
-      <div class="field">
-        <label>Secret PIN</label>
-        <input type="password" id="cloudPinInput" placeholder="Enter PIN (e.g. 2026)" inputmode="numeric" />
-      </div>
-      <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button class="btn" data-close="cloudModal">Cancel</button>
-        <button class="btn btn-primary" id="saveSyncBtn">Save &amp; Sync</button>
-      </div>
-      <div class="msg" id="cloudMsg"></div>
+<div class="app">
+  <header class="bar">
+    <div class="brand">
+      <span class="badge">CBT</span>
+      <span class="title" id="testTitle">Mock Test</span>
     </div>
-  </div>
-
-  <!-- Log Score Modal -->
-  <div class="overlay" id="logModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h2>📝 Log Mock Attempt</h2>
-        <button class="close-btn" data-close="logModal">&times;</button>
-      </div>
-
-      <div class="grid">
-        <div class="field">
-          <label>Chapter / Test Name</label>
-          <input type="text" id="fChapter" />
-        </div>
-        <div class="field">
-          <label>Date</label>
-          <input type="date" id="fDate" />
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <div class="field">
-          <label>Marking Scheme</label>
-          <select id="fScheme">
-            <option value="1,0.3333">RRB (+1 / -1/3)</option>
-            <option value="2,0.5">SSC (+2 / -0.5)</option>
-            <option value="1,0.25">General (+1 / -0.25)</option>
-            <option value="1,0">No Negative (+1 / 0)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Day Label</label>
-          <input type="text" id="fDayLabel" placeholder="Day 1" />
-        </div>
-        <div class="field">
-          <label>Platform</label>
-          <input type="text" id="fPlatform" value="Self CBT" />
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <div class="field">
-          <label>Right</label>
-          <input type="number" id="fRight" min="0" value="0" />
-        </div>
-        <div class="field">
-          <label>Wrong</label>
-          <input type="number" id="fWrong" min="0" value="0" />
-        </div>
-        <div class="field">
-          <label>Unattempted</label>
-          <input type="number" id="fUnattempted" min="0" value="0" />
-        </div>
-      </div>
-
-      <div class="stats-preview">
-        <div class="stat-box"><span>Score</span><strong id="pScore">0 / 0</strong></div>
-        <div class="stat-box"><span>Attempted</span><strong id="pAttempted">0</strong></div>
-        <div class="stat-box"><span>Accuracy</span><strong id="pAccuracy">0%</strong></div>
-        <div class="stat-box"><span>Score %</span><strong id="pScorePct">0%</strong></div>
-      </div>
-
-      <div class="grid">
-        <div class="field">
-          <label>Time Taken (seconds)</label>
-          <input type="number" id="fTimeSec" min="0" value="0" />
-        </div>
-        <div class="field">
-          <label>Notes (weak topics / mistakes)</label>
-          <input type="text" id="fNotes" placeholder="e.g. Revise Articles 32-51" />
-        </div>
-      </div>
-
-      <label class="check-row">
-        <input type="checkbox" id="fAnalysed" />
-        <span>Marked as Analysed</span>
-      </label>
-
-      <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button class="btn" data-close="logModal">Cancel</button>
-        <button class="btn btn-primary" id="saveAttemptBtn">Save Attempt</button>
-      </div>
-      <div class="msg" id="logMsg"></div>
+    <div class="ctrl">
+      <span class="tmr" id="tmr">⏱ 00:00</span>
+      <button class="btn btn-p" id="logBtn">📝 Log Score</button>
+      <button class="btn" id="histBtn">📊 Tracker</button>
+      <button class="btn" id="cloudBtn">☁️ Connect Cloud</button>
+      <button class="btn" id="fsBtn">⛶</button>
     </div>
-  </div>
+  </header>
+  <main class="stage" id="stage"></main>
+</div>
 
-  <!-- History / Tracker Modal -->
-  <div class="overlay" id="historyModal">
-    <div class="modal modal-wide">
-      <div class="modal-head">
-        <h2>📊 My CBT Mock Tracker</h2>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <button class="btn" id="refreshSyncBtn">🔄 Sync Now</button>
-          <button class="close-btn" data-close="historyModal">&times;</button>
-        </div>
-      </div>
-
-      <div class="stats-preview" id="summaryBar">
-        <div class="stat-box"><span>Attempts</span><strong id="sAttempts">0</strong></div>
-        <div class="stat-box"><span>Avg Accuracy</span><strong id="sAvgAcc">0%</strong></div>
-        <div class="stat-box"><span>Avg Score %</span><strong id="sAvgPct">0%</strong></div>
-        <div class="stat-box"><span>Analysed</span><strong id="sAnalysed">0</strong></div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Date</th>
-              <th>Chapter</th>
-              <th>R / W / U</th>
-              <th>Score</th>
-              <th>Acc%</th>
-              <th>Time</th>
-              <th>Analysed</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="historyBody"></tbody>
-        </table>
-      </div>
-      <div class="msg" id="historyMsg"></div>
+<div class="ov" id="cloudMod">
+  <div class="mod">
+    <div class="mh"><h3>☁️ Connect Cloud</h3><button class="x" data-c="cloudMod">&times;</button></div>
+    <div class="f"><label>Web App URL</label><input type="url" id="cUrl" /></div>
+    <div class="f"><label>Secret PIN</label><input type="password" id="cPin" inputmode="numeric" placeholder="2026" /></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" data-c="cloudMod">Cancel</button>
+      <button class="btn btn-p" id="syncBtn">Save &amp; Sync</button>
     </div>
+    <div class="msg" id="cMsg"></div>
   </div>
+</div>
 
-  <script>
-    const CLOUD_URL = "https://script.google.com/macros/s/AKfycbySLe6f8SOc4Zt5wbbSr9H_6dqx9xgF5e2D3wDfSE6ANHJHt8xC7bxnoHpuGEqzJMXy/exec";
+<div class="ov" id="logMod">
+  <div class="mod">
+    <div class="mh"><h3>📝 Log Mock Attempt</h3><button class="x" data-c="logMod">&times;</button></div>
+    <div class="g2">
+      <div class="f"><label>Chapter / Test</label><input id="fChap" /></div>
+      <div class="f"><label>Date</label><input type="date" id="fDate" /></div>
+    </div>
+    <div class="g3">
+      <div class="f"><label>Marking</label>
+        <select id="fSch">
+          <option value="1,0.3333">RRB (+1 / -1/3)</option>
+          <option value="2,0.5">SSC (+2 / -0.5)</option>
+          <option value="1,0.25">General (+1 / -0.25)</option>
+          <option value="1,0">No Neg (+1 / 0)</option>
+        </select>
+      </div>
+      <div class="f"><label>Day Label</label><input id="fDay" /></div>
+      <div class="f"><label>Platform</label><input id="fPlat" value="Self CBT" /></div>
+    </div>
+    <div class="g3">
+      <div class="f"><label>Right</label><input type="number" id="fR" min="0" value="0" /></div>
+      <div class="f"><label>Wrong</label><input type="number" id="fW" min="0" value="0" /></div>
+      <div class="f"><label>Unattempted</label><input type="number" id="fU" min="0" value="0" /></div>
+    </div>
+    <div class="stats">
+      <div><span>Score</span><strong id="pSc">0/0</strong></div>
+      <div><span>Attempted</span><strong id="pAt">0</strong></div>
+      <div><span>Accuracy</span><strong id="pAc">0%</strong></div>
+      <div><span>Score %</span><strong id="pPc">0%</strong></div>
+    </div>
+    <div class="g2">
+      <div class="f"><label>Time (sec)</label><input type="number" id="fSec" min="0" value="0" /></div>
+      <div class="f"><label>Notes</label><input id="fNote" placeholder="Weak topics" /></div>
+    </div>
+    <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin:6px 0 10px">
+      <input type="checkbox" id="fAna" /> Marked as Analysed
+    </label>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" data-c="logMod">Cancel</button>
+      <button class="btn btn-p" id="saveBtn">Save Attempt</button>
+    </div>
+    <div class="msg" id="lMsg"></div>
+  </div>
+</div>
 
-    const KEYS = {
-      url: "cbt_tracker_url",
-      pin: "cbt_tracker_pin",
-      records: "cbt_tracker_records"
+<div class="ov" id="histMod">
+  <div class="mod wide">
+    <div class="mh">
+      <h3>📊 My CBT Mock Tracker</h3>
+      <div style="display:flex;gap:6px"><button class="btn" id="refBtn">🔄 Sync</button><button class="x" data-c="histMod">&times;</button></div>
+    </div>
+    <div class="stats">
+      <div><span>Attempts</span><strong id="sTot">0</strong></div>
+      <div><span>Avg Acc</span><strong id="sAcc">0%</strong></div>
+      <div><span>Avg Score%</span><strong id="sPct">0%</strong></div>
+      <div><span>Analysed</span><strong id="sAna">0/0</strong></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>#</th><th>Date</th><th>Chapter</th><th>R/W/U</th><th>Score</th><th>Acc</th><th>Time</th><th>Ana</th><th>Del</th></tr></thead>
+        <tbody id="hBody"></tbody>
+      </table>
+    </div>
+    <div class="msg" id="hMsg"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CLOUD_URL = "https://script.google.com/macros/s/AKfycbySLe6f8SOc4Zt5wbbSr9H_6dqx9xgF5e2D3wDfSE6ANHJHt8xC7bxnoHpuGEqzJMXy/exec";
+  var K_URL = "cbt_tracker_url", K_PIN = "cbt_tracker_pin", K_REC = "cbt_tracker_records";
+  var $ = function (id) { return document.getElementById(id); };
+  var r2 = function (n) { return Math.round((Number(n) + Number.EPSILON) * 100) / 100; };
+  var fmt = function (s) { s = Math.max(0, Number(s) || 0); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+  var esc = function (s) { return String(s || "").replace(/[&<>"']/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]; }); };
+  var today = function () { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+
+  var records = [];
+  try { records = JSON.parse(localStorage.getItem(K_REC) || "[]"); if (!Array.isArray(records)) records = []; } catch (e) { records = []; }
+  var saveLoc = function () { try { localStorage.setItem(K_REC, JSON.stringify(records)); } catch (e) {} };
+  var getUrl = function () { try { return localStorage.getItem(K_URL) || CLOUD_URL; } catch (e) { return CLOUD_URL; } };
+  var getPin = function () { try { return localStorage.getItem(K_PIN) || ""; } catch (e) { return ""; } };
+
+  // Load test file in iframe
+  var params = new URLSearchParams(window.location.search);
+  var raw = (params.get("test") || "").trim();
+  var safe = /^[a-zA-Z0-9._-]+\.html$/i.test(raw) ? raw : "";
+  var defChap = safe ? safe.replace(/\.html$/i, "").replace(/[-_]+/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }) : "General Mock";
+  $("testTitle").textContent = defChap;
+
+  var stage = $("stage");
+  if (safe) {
+    var fr = document.createElement("iframe");
+    fr.src = safe;
+    fr.allowFullscreen = true;
+    stage.appendChild(fr);
+  } else {
+    var h = '<div class="empty"><h3>Select a CBT Test</h3><div class="links"><a href="?test=index.html">Maths (index)</a>';
+    for (var i = 1; i <= 8; i++) h += '<a href="?test=polity-' + i + '.html">Polity ' + i + '</a>';
+    stage.innerHTML = h + '</div></div>';
+  }
+
+  // Timer
+  var sec = 0, run = true;
+  setInterval(function () { if (run) { sec++; $("tmr").textContent = "⏱ " + fmt(sec); } }, 1000);
+  $("tmr").onclick = function () { run = !run; $("tmr").textContent = (run ? "⏱ " : "⏸ ") + fmt(sec); };
+
+  // Modals & Fullscreen
+  var openM = function (id) { $(id).classList.add("open"); };
+  var closeM = function (id) { $(id).classList.remove("open"); };
+  document.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () { closeM(b.getAttribute("data-c")); }; });
+  $("fsBtn").onclick = function () {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    else if (document.exitFullscreen) document.exitFullscreen();
+  };
+
+  function setBadge(synced) {
+    var b = $("cloudBtn");
+    if (synced && getPin()) { b.className = "btn btn-ok"; b.textContent = "☁️ Synced (" + records.length + ")"; }
+    else if (getPin()) { b.className = "btn"; b.textContent = "☁️ Cloud Saved"; }
+    else { b.className = "btn"; b.textContent = "☁️ Connect Cloud"; }
+  }
+
+  async function syncCloud(url, pin) {
+    var res = await fetch(url + "?pin=" + encodeURIComponent(pin));
+    var data = await res.json();
+    if (!data.ok) throw new Error(data.error || "Sync failed");
+    var rem = Array.isArray(data.records) ? data.records : [];
+    var remIds = {};
+    rem.forEach(function (r) { remIds[String(r.id)] = true; });
+    var unsynced = records.filter(function (r) { return r && r.id && !remIds[String(r.id)]; });
+    if (unsynced.length) {
+      var pr = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ pin: pin, records: unsynced }) });
+      var pd = await pr.json();
+      if (!pd.ok) throw new Error(pd.error || "Upload failed");
+    }
+    var map = {};
+    rem.concat(unsynced).forEach(function (r) { map[String(r.id)] = r; });
+    records = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return (a.attemptNo || 0) - (b.attemptNo || 0); });
+    saveLoc(); setBadge(true); renderHist();
+    return records.length;
+  }
+
+  async function postCloud(payload) {
+    if (!getPin() || !getUrl()) return false;
+    payload.pin = getPin();
+    var r = await fetch(getUrl(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+    var d = await r.json();
+    if (!d.ok) throw new Error(d.error || "Cloud error");
+    setBadge(true);
+    return true;
+  }
+
+  $("cloudBtn").onclick = function () { $("cUrl").value = getUrl(); $("cPin").value = getPin(); $("cMsg").textContent = ""; openM("cloudMod"); };
+  $("syncBtn").onclick = async function () {
+    var u = $("cUrl").value.trim(), p = $("cPin").value.trim(), m = $("cMsg");
+    if (!u || !p) { m.className = "msg err"; m.textContent = "Enter both URL and PIN."; return; }
+    m.className = "msg"; m.textContent = "Connecting...";
+    try {
+      var n = await syncCloud(u, p);
+      localStorage.setItem(K_URL, u); localStorage.setItem(K_PIN, p); setBadge(true);
+      m.className = "msg ok"; m.textContent = "Connected! " + n + " record(s) synced.";
+      setTimeout(function () { closeM("cloudMod"); }, 800);
+    } catch (e) { m.className = "msg err"; m.textContent = "Error: " + e.message; }
+  };
+
+  function calc() {
+    var sp = $("fSch").value.split(","), pos = Number(sp[0]), neg = Number(sp[1]);
+    var R = Math.max(0, Number($("fR").value) || 0), W = Math.max(0, Number($("fW").value) || 0), U = Math.max(0, Number($("fU").value) || 0);
+    var att = R + W, tot = att + U, sc = r2(R * pos - W * neg), tm = r2(tot * pos);
+    var ac = att ? r2((R / att) * 100) : 0, pc = tm ? r2((sc / tm) * 100) : 0;
+    $("pSc").textContent = sc + "/" + tm; $("pAt").textContent = att; $("pAc").textContent = ac + "%"; $("pPc").textContent = pc + "%";
+    return { right: R, wrong: W, attempted: att, unattempted: U, score: sc, totalMarks: tm, accuracy: ac, scorePct: pc };
+  }
+  ["fSch", "fR", "fW", "fU"].forEach(function (id) { $(id).oninput = calc; });
+
+  $("logBtn").onclick = function () {
+    $("fChap").value = defChap; $("fDate").value = today(); $("fDay").value = "Day " + (records.length + 1);
+    $("fSec").value = sec; $("lMsg").textContent = ""; calc(); openM("logMod");
+  };
+  $("saveBtn").onclick = async function () {
+    var c = calc(), chap = $("fChap").value.trim() || defChap, m = $("lMsg");
+    var ca = records.filter(function (x) { return String(x.chapter || "").toLowerCase() === chap.toLowerCase(); }).length + 1;
+    var rec = {
+      id: "cbt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      attemptNo: records.length + 1, chapterAttempt: ca,
+      dayLabel: $("fDay").value.trim() || ("Day " + (records.length + 1)),
+      platform: $("fPlat").value.trim() || "Self CBT", chapter: chap,
+      right: c.right, wrong: c.wrong, attempted: c.attempted, unattempted: c.unattempted,
+      score: c.score, totalMarks: c.totalMarks, accuracy: c.accuracy, scorePct: c.scorePct,
+      analysed: $("fAna").checked, date: $("fDate").value || today(),
+      timeSec: Number($("fSec").value) || 0, notes: $("fNote").value.trim()
     };
-
-    let records = loadLocalRecords();
-    let elapsedSec = 0;
-    let timerRunning = true;
-
-    const params = new URLSearchParams(window.location.search);
-    const rawTest = (params.get("test") || "").trim();
-    const safeTest = /^[a-zA-Z0-9._-]+\.html$/i.test(rawTest) ? rawTest : "";
-    const defaultChapter = safeTest
-      ? safeTest.replace(/\.html$/i, "").replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase())
-      : "General Mock";
-
-    function loadLocalRecords() {
-      try { return JSON.parse(localStorage.getItem(KEYS.records) || "[]"); }
-      catch { return []; }
-    }
-    function saveLocalRecords() {
-      localStorage.setItem(KEYS.records, JSON.stringify(records));
-    }
-    function getCloudUrl() {
-      return localStorage.getItem(KEYS.url) || CLOUD_URL;
-    }
-    function getPin() {
-      return localStorage.getItem(KEYS.pin) || "";
-    }
-    function round2(n) {
-      return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
-    }
-    function todayISO() {
-      const d = new Date();
-      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    }
-    function fmtTime(sec) {
-      const s = Math.max(0, Number(sec) || 0);
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
-    }
-    function esc(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
-    // Load test iframe or quick launcher
-    const stage = document.getElementById("stage");
-    document.getElementById("testTitle").textContent = defaultChapter;
-    if (safeTest) {
-      stage.innerHTML = `<iframe id="testFrame" src="${esc(safeTest)}" allowfullscreen></iframe>`;
+    records.push(rec); saveLoc(); renderHist();
+    if (getPin()) {
+      m.className = "msg"; m.textContent = "Syncing to Google Sheets...";
+      try { await postCloud({ record: rec }); m.className = "msg ok"; m.textContent = "Saved & synced!"; setTimeout(function () { closeM("logMod"); }, 700); }
+      catch (e) { m.className = "msg err"; m.textContent = "Saved locally; cloud error: " + e.message; }
     } else {
-      let links = "";
-      for (let i = 1; i <= 8; i++) {
-        links += `<a href="?test=polity-${i}.html">Polity ${i}</a>`;
-      }
-      stage.innerHTML = `
-        <div class="empty-state">
-          <h2>Select a CBT Test to Start</h2>
-          <p style="color:var(--muted);font-size:13px;">Or open this page with <code>?test=polity-8.html</code></p>
-          <div class="quick-links">${links}</div>
-        </div>`;
+      m.className = "msg ok"; m.textContent = "Saved locally. Connect Cloud to sync.";
+      setTimeout(function () { closeM("logMod"); }, 900);
     }
+  };
 
-    // Live timer
-    const timerDisplay = document.getElementById("timerDisplay");
-    setInterval(() => {
-      if (!timerRunning) return;
-      elapsedSec++;
-      timerDisplay.textContent = "⏱ " + fmtTime(elapsedSec);
-    }, 1000);
-    timerDisplay.addEventListener("click", () => {
-      timerRunning = !timerRunning;
-      timerDisplay.textContent = (timerRunning ? "⏱ " : "⏸ ") + fmtTime(elapsedSec);
-    });
-
-    // Modal helpers
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-    document.querySelectorAll("[data-close]").forEach(btn => {
-      btn.addEventListener("click", () => closeModal(btn.dataset.close));
-    });
-    document.querySelectorAll(".overlay").forEach(ov => {
-      ov.addEventListener("click", e => { if (e.target === ov) ov.classList.remove("open"); });
-    });
-
-    // Fullscreen
-    document.getElementById("fsBtn").addEventListener("click", () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
-    });
-
-    // Cloud button UI
-    function updateCloudBadge(synced) {
-      const btn = document.getElementById("openCloudBtn");
-      if (synced && getPin()) {
-        btn.classList.add("btn-synced");
-        btn.textContent = `☁️ Synced (${records.length})`;
-      } else if (getPin()) {
-        btn.classList.remove("btn-synced");
-        btn.textContent = "☁️ Cloud Saved";
-      } else {
-        btn.classList.remove("btn-synced");
-        btn.textContent = "☁️ Connect Cloud";
-      }
-    }
-
-    // Sync with Google Apps Script
-    async function syncWithCloud(url, pin) {
-      const res = await fetch(`${url}?pin=${encodeURIComponent(pin)}`);
-      const data = await res.json();
-      if (!data.ok) throw new Error(data.error || "Sync failed");
-
-      const remote = Array.isArray(data.records) ? data.records : [];
-      const remoteIds = new Set(remote.map(r => String(r.id)));
-      const unsyncedLocal = records.filter(r => r && r.id && !remoteIds.has(String(r.id)));
-
-      if (unsyncedLocal.length > 0) {
-        const pushRes = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ pin, records: unsyncedLocal })
-        });
-        const pushData = await pushRes.json();
-        if (!pushData.ok) throw new Error(pushData.error || "Upload failed");
-      }
-
-      const mergedMap = new Map();
-      remote.forEach(r => mergedMap.set(String(r.id), r));
-      unsyncedLocal.forEach(r => mergedMap.set(String(r.id), r));
-      records = Array.from(mergedMap.values()).sort((a, b) => (a.attemptNo || 0) - (b.attemptNo || 0));
-      saveLocalRecords();
-      updateCloudBadge(true);
-      renderHistory();
-      return { total: records.length, uploaded: unsyncedLocal.length };
-    }
-
-    async function pushSingleRecord(record) {
-      const pin = getPin();
-      const url = getCloudUrl();
-      if (!pin || !url) return false;
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ pin, record })
-      });
-      const data = await res.json();
-      if (!data.ok) throw new Error(data.error || "Cloud save failed");
-      updateCloudBadge(true);
-      return true;
-    }
-
-    async function deleteCloudRecord(id) {
-      const pin = getPin();
-      const url = getCloudUrl();
-      if (!pin || !url) return false;
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ pin, action: "delete", id })
-      });
-      const data = await res.json();
-      if (!data.ok) throw new Error(data.error || "Cloud delete failed");
-      updateCloudBadge(true);
-      return true;
-    }
-
-    // Open Connect Cloud modal
-    document.getElementById("openCloudBtn").addEventListener("click", () => {
-      document.getElementById("cloudUrlInput").value = getCloudUrl();
-      document.getElementById("cloudPinInput").value = getPin();
-      document.getElementById("cloudMsg").textContent = "";
-      openModal("cloudModal");
-    });
-
-    document.getElementById("saveSyncBtn").addEventListener("click", async () => {
-      const url = document.getElementById("cloudUrlInput").value.trim();
-      const pin = document.getElementById("cloudPinInput").value.trim();
-      const msg = document.getElementById("cloudMsg");
-      if (!url || !pin) {
-        msg.className = "msg err";
-        msg.textContent = "Please enter both your Web App URL and PIN.";
-        return;
-      }
-      msg.className = "msg";
-      msg.textContent = "Connecting to Google Sheets...";
-      try {
-        const result = await syncWithCloud(url, pin);
-        localStorage.setItem(KEYS.url, url);
-        localStorage.setItem(KEYS.pin, pin);
-        updateCloudBadge(true);
-        msg.className = "msg ok";
-        msg.textContent = `Connected! ${result.total} record(s) synced.`;
-        setTimeout(() => closeModal("cloudModal"), 900);
-      } catch (err) {
-        msg.className = "msg err";
-        msg.textContent = "Error: " + err.message;
-      }
-    });
-
-    // Log Score live calculator
-    function updatePreview() {
-      const [pos, neg] = document.getElementById("fScheme").value.split(",").map(Number);
-      const right = Math.max(0, Number(document.getElementById("fRight").value) || 0);
-      const wrong = Math.max(0, Number(document.getElementById("fWrong").value) || 0);
-      const unatt = Math.max(0, Number(document.getElementById("fUnattempted").value) || 0);
-      const attempted = right + wrong;
-      const totalQ = attempted + unatt;
-      const score = round2(right * pos - wrong * neg);
-      const totalMarks = round2(totalQ * pos);
-      const accuracy = attempted > 0 ? round2((right / attempted) * 100) : 0;
-      const scorePct = totalMarks > 0 ? round2((score / totalMarks) * 100) : 0;
-
-      document.getElementById("pScore").textContent = `${score} / ${totalMarks}`;
-      document.getElementById("pAttempted").textContent = attempted;
-      document.getElementById("pAccuracy").textContent = accuracy + "%";
-      document.getElementById("pScorePct").textContent = scorePct + "%";
-      return { right, wrong, attempted, unattempted: unatt, score, totalMarks, accuracy, scorePct };
-    }
-    ["fScheme", "fRight", "fWrong", "fUnattempted"].forEach(id => {
-      document.getElementById(id).addEventListener("input", updatePreview);
-    });
-
-    document.getElementById("openLogBtn").addEventListener("click", () => {
-      document.getElementById("fChapter").value = defaultChapter;
-      document.getElementById("fDate").value = todayISO();
-      document.getElementById("fDayLabel").value = `Day ${records.length + 1}`;
-      document.getElementById("fTimeSec").value = elapsedSec;
-      document.getElementById("logMsg").textContent = "";
-      updatePreview();
-      openModal("logModal");
-    });
-
-    document.getElementById("saveAttemptBtn").addEventListener("click", async () => {
-      const calc = updatePreview();
-      const chapter = document.getElementById("fChapter").value.trim() || defaultChapter;
-      const msg = document.getElementById("logMsg");
-
-      const chapterAttempt = records.filter(r => String(r.chapter || "").toLowerCase() === chapter.toLowerCase()).length + 1;
-      const record = {
-        id: "cbt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        attemptNo: records.length + 1,
-        chapterAttempt,
-        dayLabel: document.getElementById("fDayLabel").value.trim() || `Day ${records.length + 1}`,
-        platform: document.getElementById("fPlatform").value.trim() || "Self CBT",
-        chapter,
-        right: calc.right,
-        wrong: calc.wrong,
-        attempted: calc.attempted,
-        unattempted: calc.unattempted,
-        score: calc.score,
-        totalMarks: calc.totalMarks,
-        accuracy: calc.accuracy,
-        scorePct: calc.scorePct,
-        analysed: document.getElementById("fAnalysed").checked,
-        date: document.getElementById("fDate").value || todayISO(),
-        timeSec: Number(document.getElementById("fTimeSec").value) || 0,
-        notes: document.getElementById("fNotes").value.trim()
+  function renderHist() {
+    var n = records.length, sA = 0, sP = 0, an = 0;
+    records.forEach(function (r) { sA += Number(r.accuracy) || 0; sP += Number(r.scorePct) || 0; if (r.analysed) an++; });
+    $("sTot").textContent = n; $("sAcc").textContent = (n ? r2(sA / n) : 0) + "%";
+    $("sPct").textContent = (n ? r2(sP / n) : 0) + "%"; $("sAna").textContent = an + "/" + n;
+    if (!n) { $("hBody").innerHTML = '<tr><td colspan="9" style="text-align:center;color:#94a3b8;padding:14px">No attempts yet.</td></tr>'; return; }
+    $("hBody").innerHTML = records.slice().reverse().map(function (r) {
+      return '<tr><td>' + esc(r.attemptNo) + '</td><td>' + esc(r.date) + '</td><td title="' + esc(r.notes) + '">' + esc(r.chapter) + '</td><td>' +
+        esc(r.right) + '/' + esc(r.wrong) + '/' + esc(r.unattempted) + '</td><td><b>' + esc(r.score) + '</b>/' + esc(r.totalMarks) + '</td><td>' +
+        esc(r.accuracy) + '%</td><td>' + fmt(r.timeSec) + '</td><td><input type="checkbox" ' + (r.analysed ? 'checked' : '') + ' data-t="' + esc(r.id) + '"/></td><td><button class="btn btn-del" data-d="' + esc(r.id) + '">✕</button></td></tr>';
+    }).join("");
+    $("hBody").querySelectorAll("[data-t]").forEach(function (cb) {
+      cb.onchange = function () {
+        var x = records.find(function (r) { return String(r.id) === cb.getAttribute("data-t"); });
+        if (x) { x.analysed = cb.checked; saveLoc(); renderHist(); postCloud({ record: x }).catch(function () {}); }
       };
-
-      records.push(record);
-      saveLocalRecords();
-      renderHistory();
-
-      if (getPin()) {
-        msg.className = "msg";
-        msg.textContent = "Saving to Google Sheets...";
-        try {
-          await pushSingleRecord(record);
-          msg.className = "msg ok";
-          msg.textContent = "Saved locally and synced to Google Sheets!";
-          setTimeout(() => closeModal("logModal"), 800);
-        } catch (err) {
-          msg.className = "msg err";
-          msg.textContent = "Saved locally, cloud error: " + err.message;
-        }
-      } else {
-        msg.className = "msg ok";
-        msg.textContent = "Saved locally. Tap ☁️ Connect Cloud to sync to Google Sheets.";
-        setTimeout(() => closeModal("logModal"), 1000);
-      }
     });
+    $("hBody").querySelectorAll("[data-d]").forEach(function (bt) {
+      bt.onclick = function () {
+        var id = bt.getAttribute("data-d");
+        records = records.filter(function (r) { return String(r.id) !== id; });
+        saveLoc(); renderHist(); postCloud({ action: "delete", id: id }).catch(function () {});
+      };
+    });
+  }
 
-    // History table
-    function renderHistory() {
-      const tbody = document.getElementById("historyBody");
-      const total = records.length;
-      const avgAcc = total ? round2(records.reduce((s, r) => s + (Number(r.accuracy) || 0), 0) / total) : 0;
-      const avgPct = total ? round2(records.reduce((s, r) => s + (Number(r.scorePct) || 0), 0) / total) : 0;
-      const analysedCount = records.filter(r => r.analysed).length;
+  $("histBtn").onclick = function () { renderHist(); $("hMsg").textContent = ""; openM("histMod"); };
+  $("refBtn").onclick = async function () {
+    if (!getPin()) { closeM("histMod"); openM("cloudMod"); return; }
+    $("hMsg").className = "msg"; $("hMsg").textContent = "Syncing...";
+    try { var n = await syncCloud(getUrl(), getPin()); $("hMsg").className = "msg ok"; $("hMsg").textContent = "Synced " + n + " record(s)."; }
+    catch (e) { $("hMsg").className = "msg err"; $("hMsg").textContent = "Error: " + e.message; }
+  };
 
-      document.getElementById("sAttempts").textContent = total;
-      document.getElementById("sAvgAcc").textContent = avgAcc + "%";
-      document.getElementById("sAvgPct").textContent = avgPct + "%";
-      document.getElementById("sAnalysed
+  setBadge(false);
+  if (getPin()) syncCloud(getUrl(), getPin()).catch(function () {});
+})();
+</script>
+</body>
+</html>
