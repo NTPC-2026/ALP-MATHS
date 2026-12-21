@@ -1,0 +1,3419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB NTPC 2026 — Polity PYQ Test-05 (46 Qs)</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 6px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-locked-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.warn { background: #fef3c7; color: #b45309; }
+  .q-timer-pill.danger {
+    background: #fee2e2;
+    color: #dc2626;
+    animation: pulseDanger 0.8s infinite;
+  }
+  @keyframes pulseDanger {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* 30s Progress Strip */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger { background: var(--red); }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover:not(.locked) {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-item.locked { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .pal-lock {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    font-size: 10px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 0 2px;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .auto-next-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #b45309;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt { background: #dcfce7; border-color: #86efac; }
+  .sol-opt.wrong-opt { background: #fee2e2; border-color: #fca5a5; }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    max-width: 780px;
+  }
+  .sol-box-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .sol-steps { flex: 1; min-width: 240px; font-size: 14.5px; line-height: 1.75; color: #1e293b; }
+  .sol-trick {
+    margin-top: 10px;
+    padding: 9px 12px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #854d0e;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background: #fff;
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .f-pill {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 30px;
+  }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.trk-tbl th {
+    background: #1e293b;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  table.trk-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff;
+    font-weight: 800;
+    color: #1e1b4b;
+    border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 12px;
+    min-width: 150px;
+    background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 16px;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #475569;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB NTPC 2026 — Polity PYQ Test-05</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle 30s chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs"></div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">Emergency Provisions • Q11</span>
+          <span class="q-locked-badge hidden" id="qLockedBadge">🔒 Time Up (Locked)</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill">⏱ <span id="qTimerText">00:30</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div id="qDiagramArea" style="margin-bottom:14px;"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">23</span>:
+              <span class="time-seg" id="totSec">00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">46</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">RRB NTPC 2026 — Polity PYQ Test-05</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">RRB NTPC 2026 — Polity PYQ Test-05 Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 46</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">Emergency Provisions</span>
+            <span class="auto-next-tag hidden" id="solAutoNextBadge">⏱ Auto-Next (30s)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 46</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">Polity Test-05 (46 Qs)</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. TEST METADATA, INLINE SVG VISUAL HELPERS & 46 VERIFIED QUESTIONS (Q11-Q56)
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB NTPC 2026 — Polity PYQ Test-05",
+  posMark: 1,
+  negMark: 1/3,
+  negDisplay: "-0.33",
+  secPerQuestion: 30,
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+function escXml(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function makeFlowSVG(step1, step2, step3, badge) {
+  return `
+  <svg width="232" height="140" viewBox="0 0 232 140" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="232" height="140" rx="8" fill="#ffffff"/>
+    <rect x="44" y="4" width="144" height="15" rx="7.5" fill="#3b28cc"/>
+    <text x="116" y="14.5" text-anchor="middle" font-size="8.6" font-weight="800" fill="#ffffff">${escXml(badge)}</text>
+    <rect x="10" y="24" width="212" height="27" rx="7" fill="#eef2ff" stroke="#3b28cc" stroke-width="1.5"/>
+    <text x="116" y="41" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e1b4b">${escXml(step1)}</text>
+    <line x1="116" y1="51" x2="116" y2="60" stroke="#64748b" stroke-width="1.6"/>
+    <polygon points="112,58 120,58 116,64" fill="#64748b"/>
+    <rect x="10" y="64" width="212" height="27" rx="7" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="116" y="81" text-anchor="middle" font-size="10.2" font-weight="700" fill="#14532d">${escXml(step2)}</text>
+    <line x1="116" y1="91" x2="116" y2="100" stroke="#64748b" stroke-width="1.6"/>
+    <polygon points="112,98 120,98 116,104" fill="#64748b"/>
+    <rect x="10" y="104" width="212" height="27" rx="7" fill="#fefce8" stroke="#d97706" stroke-width="1.6"/>
+    <text x="116" y="121" text-anchor="middle" font-size="10.4" font-weight="800" fill="#78350f">${escXml(step3)}</text>
+  </svg>`;
+}
+
+function makePyramidSVG() {
+  return `
+  <svg width="232" height="140" viewBox="0 0 232 140" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="232" height="140" rx="8" fill="#ffffff"/>
+    <text x="116" y="14" text-anchor="middle" font-size="9.2" font-weight="800" fill="#3b28cc">3-TIER COUNCIL OF MINISTERS</text>
+    <polygon points="116,22 72,56 160,56" fill="#eef2ff" stroke="#3b28cc" stroke-width="1.6"/>
+    <text x="116" y="47" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e1b4b">1. Cabinet</text>
+    <polygon points="72,60 160,60 186,94 46,94" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="116" y="81" text-anchor="middle" font-size="9.8" font-weight="800" fill="#14532d">2. Ministers of State</text>
+    <polygon points="46,98 186,98 214,132 18,132" fill="#fefce8" stroke="#d97706" stroke-width="1.6"/>
+    <text x="116" y="119" text-anchor="middle" font-size="10" font-weight="800" fill="#78350f">3. Deputy Ministers</text>
+  </svg>`;
+}
+
+function makeNestedCabinetSVG() {
+  return `
+  <svg width="232" height="140" viewBox="0 0 232 140" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="232" height="140" rx="8" fill="#ffffff"/>
+    <text x="116" y="14" text-anchor="middle" font-size="9.2" font-weight="800" fill="#3b28cc">CABINET vs COUNCIL OF MINISTERS</text>
+    <rect x="10" y="22" width="212" height="108" rx="12" fill="#eef2ff" stroke="#3b28cc" stroke-width="1.8"/>
+    <text x="116" y="40" text-anchor="middle" font-size="10" font-weight="800" fill="#1e1b4b">Council of Ministers (~60–70)</text>
+    <text x="116" y="53" text-anchor="middle" font-size="8.8" font-weight="600" fill="#475569">All 3 Tiers + PM (Art. 74 &amp; 75)</text>
+    <rect x="30" y="64" width="172" height="54" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="116" y="85" text-anchor="middle" font-size="10.2" font-weight="800" fill="#14532d">Cabinet (~15–30)</text>
+    <text x="116" y="99" text-anchor="middle" font-size="8.8" font-weight="700" fill="#166534">PM + Senior Ministers</text>
+    <text x="116" y="111" text-anchor="middle" font-size="8.2" font-weight="700" fill="#15803d">Only in Art. 352 (44th CAA)</text>
+  </svg>`;
+}
+
+function Q(id, chapter, q_en, q_hi, opts_en, opts_hi, ans, sol_en, sol_hi, trick_en, trick_hi, flow, customSvg = "") {
+  return {
+    id, chapter, source: `Polity Test-05 • Q${id}`,
+    q_en, q_hi, opts_en, opts_hi, ans, sol_en, sol_hi, trick_en, trick_hi, flow, customSvg
+  };
+}
+
+const ALL_QUESTIONS = [
+  Q(11, "Emergency Provisions",
+    'The phrase "internal disturbance" in the Emergency provisions of the Constitution of India was replaced with which term?',
+    'भारतीय संविधान के आपातकालीन प्रावधानों में "आंतरिक अशांति" (internal disturbance) वाक्यांश को किस शब्द से प्रतिस्थापित किया गया?',
+    ["Civil unrest", "Armed rebellion", "National instability", "Internal security threat"],
+    ["नागरिक अशांति", "सशस्त्र विद्रोह (Armed rebellion)", "राष्ट्रीय अस्थिरता", "आंतरिक सुरक्षा खतरा"], 1,
+    "44th CAA (1978) → Art. 352: Internal Disturbance replaced by Armed Rebellion.",
+    "44वाँ संशोधन (1978) → अनुच्छेद 352: 'आंतरिक अशांति' को 'सशस्त्र विद्रोह' से बदला गया।",
+    "Art. 352 Grounds: War, External Aggression, Armed Rebellion. Purpose: Stop 1975-style misuse (Morarji Desai Govt).",
+    "अनु. 352 के 3 आधार: युद्ध, बाह्य आक्रमण, सशस्त्र विद्रोह। उद्देश्य: 1975 जैसे दुरुपयोग को रोकना (मोरारजी देसाई सरकार)।",
+    ["44th CAA (1978)", "Internal Disturbance ✕", "Armed Rebellion ✓"]
+  ),
+  Q(12, "Emergency Provisions",
+    "Which type of Emergency could be implemented due to 'internal disturbance' before the 44th Amendment of the Indian Constitution?",
+    "भारतीय संविधान के 44वें संशोधन से पहले 'आंतरिक अशांति' के कारण किस प्रकार का आपातकाल लागू किया जा सकता था?",
+    ["Financial Emergency", "President's Rule", "National Emergency", "Martial Law"],
+    ["वित्तीय आपातकाल", "राष्ट्रपति शासन", "राष्ट्रीय आपातकाल (National Emergency)", "मार्शल लॉ"], 2,
+    "1950–1978: Art. 352 (National Emergency) could be triggered via Internal Disturbance (used in 1975).",
+    "1950–1978: अनुच्छेद 352 (राष्ट्रीय आपातकाल) को 'आंतरिक अशांति' के आधार पर लागू किया जा सकता था (1975 में प्रयुक्त)।",
+    "3 Emergencies: Art. 352 (National), Art. 356 (President's Rule), Art. 360 (Financial). Declared 3 Times: 1962 (China), 1971 (Pakistan), 1975 (Internal Disturbance).",
+    "3 आपातकाल: अनु. 352 (राष्ट्रीय), अनु. 356 (राष्ट्रपति शासन), अनु. 360 (वित्तीय)। 3 बार लागू: 1962 (चीन), 1971 (पाक), 1975 (आंतरिक अशांति)।",
+    ["1950–1978 Rule", "Internal Disturbance", "National Emergency (352)"]
+  ),
+  Q(13, "Emergency Provisions",
+    "Which Amendment made written Cabinet advice mandatory for Emergency in India?",
+    "किस संविधान संशोधन ने भारत में आपातकाल की घोषणा के लिए मंत्रिमंडल (Cabinet) की लिखित सलाह को अनिवार्य बनाया?",
+    ["26th Amendment", "24th Amendment", "44th Amendment", "42nd Amendment"],
+    ["26वाँ संशोधन", "24वाँ संशोधन", "44वाँ संशोधन", "42वाँ संशोधन"], 2,
+    "44th CAA (1978) → Art. 352(3): Written Cabinet Advice Mandatory (PM alone cannot advise).",
+    "44वाँ संशोधन (1978) → अनुच्छेद 352(3): केंद्रीय मंत्रिमंडल की लिखित सिफारिश अनिवार्य (केवल PM की सलाह पर्याप्त नहीं)।",
+    'Word "Cabinet" appears ONLY ONCE in the Constitution → Art. 352 (inserted by 44th CAA). 1975 Trigger: Proclaimed on PM Indira Gandhi\'s solo advice without Cabinet approval.',
+    'संविधान में "कैबिनेट" शब्द केवल एक बार अनु. 352 में आता है (44वें CAA द्वारा जोड़ा गया)। 1975 में बिना कैबिनेट स्वीकृति के आपातकाल लगा था।',
+    ["44th CAA (1978)", "Art. 352(3)", "Written Cabinet Advice"]
+  ),
+  Q(14, "Emergency Provisions",
+    "A national emergency must be approved by Parliament within",
+    "राष्ट्रीय आपातकाल को संसद द्वारा कितने समय के भीतर अनुमोदित किया जाना आवश्यक है?",
+    ["45 Days", "30 Days", "60 Days", "90 Days"],
+    ["45 दिन", "30 दिन", "60 दिन", "90 दिन"], 1,
+    "Art. 352: Both Houses Approval within 1 Month (30 Days) by Special Majority.",
+    "अनुच्छेद 352: संसद के दोनों सदनों द्वारा विशेष बहुमत से 1 माह (30 दिन) के भीतर अनुमोदन अनिवार्य।",
+    "Approval Clock — Art. 352 (National): 30 Days (Special Majority); Art. 356 (State): 60 Days (Simple Majority); Art. 360 (Financial): 60 Days (Simple Majority). 44th CAA (1978) reduced Art. 352 limit from 2 months to 1 month (30 days).",
+    "अनुमोदन समय: अनु. 352 = 30 दिन (विशेष बहुमत) | अनु. 356 = 60 दिन (साधारण बहुमत) | अनु. 360 = 60 दिन (साधारण बहुमत)। 44वें CAA ने 2 माह से घटाकर 30 दिन किया।",
+    ["Art. 352 Proclaimed", "Special Majority", "Within 30 Days (1 Mo)"]
+  ),
+  Q(15, "President & VP",
+    'The President of India\'s "pocket veto" refers to:',
+    'भारत के राष्ट्रपति के "पॉकेट वीटो" (Pocket Veto) का क्या अर्थ है?',
+    ["vetoing a law secretly", "returning a bill for reconsideration", "refusing to sign the budget", "keeping a bill pending indefinitely"],
+    ["किसी कानून को गुप्त रूप से वीटो करना", "विधेयक को पुनर्विचार के लिए लौटाना", "बजट पर हस्ताक्षर करने से मना करना", "विधेयक को अनिश्चितकाल के लिए लंबित रखना"], 3,
+    "Art. 111 has no constitutional time limit → No Assent, No Reject, No Return → Bill kept pending indefinitely.",
+    "अनुच्छेद 111 में कोई संवैधानिक समय सीमा नहीं है → न स्वीकृति, न अस्वीकृति, न वापसी → विधेयक अनिश्चितकाल के लिए लंबित।",
+    "Used Once: President Giani Zail Singh (1986) on Indian Post Office (Amendment) Bill. Pocket Size: USA has 10-day limit; India has no time limit.",
+    "एक बार प्रयोग: राष्ट्रपति ज्ञानी जैल सिंह (1986) द्वारा भारतीय डाकघर (संशोधन) विधेयक पर। USA में 10 दिन की सीमा है, भारत में कोई सीमा नहीं।",
+    ["Art. 111 (No Limit)", "No Sign / No Return", "Pending Indefinitely"]
+  ),
+  Q(16, "PM, Cabinet & CoM",
+    "Who among the following is the head of the Union Council of Ministers?",
+    "निम्नलिखित में से कौन केंद्रीय मंत्रिपरिषद (Union Council of Ministers) का प्रमुख होता है?",
+    ["Union Home Minister", "President", "Attorney General of India", "Prime Minister"],
+    ["केंद्रीय गृह मंत्री", "राष्ट्रपति", "भारत के महान्यायवादी", "प्रधानमंत्री (Prime Minister)"], 3,
+    "Art. 74(1): Council of Ministers headed by the Prime Minister.",
+    "अनुच्छेद 74(1): राष्ट्रपति की सहायता व सलाह के लिए मंत्रिपरिषद होगी जिसका प्रधान प्रधानमंत्री होगा।",
+    "Executive Split: President = Nominal (De jure) | PM = Real (De facto). Art. 78: PM acts as bridge between President & Council of Ministers.",
+    "कार्यपालिका: राष्ट्रपति = नाममात्र (De jure) | प्रधानमंत्री = वास्तविक (De facto)। अनु. 78: PM राष्ट्रपति व मंत्रिपरिषद के बीच सेतु हैं।",
+    ["Art. 74(1)", "Real Executive (De Facto)", "Head = Prime Minister"]
+  ),
+  Q(17, "President & VP",
+    "Which of the following executive powers is exercised by the President of India?",
+    "भारत के राष्ट्रपति द्वारा निम्नलिखित में से किस कार्यकारी शक्ति का प्रयोग किया जाता है?",
+    ["Appointing the Prime Minister and, on his advice, other Union Ministers", "Appointing judges of High Courts and framing the rules of procedure of the Supreme Court", "Conducting elections to Parliament", "Deciding the tenure of the Governors"],
+    ["प्रधानमंत्री और उनकी सलाह पर अन्य केंद्रीय मंत्रियों की नियुक्ति करना", "उच्च न्यायालय के न्यायाधीशों की नियुक्ति और सर्वोच्च न्यायालय की प्रक्रिया नियम बनाना", "संसद के चुनाव कराना", "राज्यपालों का कार्यकाल तय करना"], 0,
+    "Art. 75(1): President appoints PM, and appoints other Union Ministers on PM's advice.",
+    "अनुच्छेद 75(1): राष्ट्रपति प्रधानमंत्री की नियुक्ति करते हैं तथा PM की सलाह पर अन्य केंद्रीय मंत्रियों की नियुक्ति करते हैं।",
+    "Eliminations: Elections = ECI (Art. 324) | SC Rules = SC (Art. 145) | Governor Term = 5 yrs / Pleasure (Art. 156). Art. 53(1): Union Executive Power vested in President.",
+    "विकल्प जाँच: चुनाव = ECI (अनु. 324) | SC नियम = SC (अनु. 145) | राज्यपाल कार्यकाल = 5 वर्ष/प्रसादपर्यंत (अनु. 156)। अनु. 53(1): संघ की कार्यपालिका शक्ति राष्ट्रपति में निहित।",
+    ["Art. 75(1)", "President Appoints", "PM + Other Ministers"]
+  ),
+  Q(18, "PM, Cabinet & CoM",
+    "Which Article of the Indian constitution provides for Council of Ministers to aid and advise the President in the exercise of his powers?",
+    "भारतीय संविधान का कौन सा अनुच्छेद राष्ट्रपति को उनकी शक्तियों के प्रयोग में सहायता और सलाह देने हेतु मंत्रिपरिषद का प्रावधान करता है?",
+    ["Article 64", "Article 94", "Article 84", "Article 74"],
+    ["अनुच्छेद 64", "अनुच्छेद 94", "अनुच्छेद 84", "अनुच्छेद 74"], 3,
+    "Art. 74(1): Council of Ministers (Head: PM) to Aid & Advise the President.",
+    "अनुच्छेद 74(1): राष्ट्रपति को सहायता व सलाह देने हेतु प्रधानमंत्री के नेतृत्व में मंत्रिपरिषद।",
+    "Binding Rule: 42nd CAA (1976) = Strictly Binding | 44th CAA (1978) = Can return once for reconsideration. Art. 74(2): Courts cannot inquire into advice tendered by Ministers.",
+    "बाध्यकारी नियम: 42वाँ CAA (1976) = पूर्णतः बाध्यकारी | 44वाँ CAA (1978) = 1 बार पुनर्विचार हेतु लौटा सकते हैं। अनु. 74(2): न्यायालय सलाह की जाँच नहीं कर सकते।",
+    ["CoM (Head: PM)", "Aid & Advise President", "Article 74(1)"]
+  ),
+  Q(19, "Emergency Provisions",
+    "What was the main purpose of the Commission of Inquiry, appointed by the Janata Party government in May 1977?",
+    "मई 1977 में जनता पार्टी सरकार द्वारा नियुक्त जाँच आयोग (शाह आयोग) का मुख्य उद्देश्य क्या था?",
+    ["To assess the impact of the Emergency on civil liberties", "To examine allegations of abuse of authority during the Emergency", "To investigate the economic policies of the previous government", "To evaluate the effectiveness of the Janata Party government"],
+    ["नागरिक स्वतंत्रता पर आपातकाल के प्रभाव का आकलन करना", "आपातकाल के दौरान सत्ता के दुरुपयोग के आरोपों की जाँच करना", "पिछली सरकार की आर्थिक नीतियों की जाँच करना", "जनता पार्टी सरकार की प्रभावशीलता का मूल्यांकन करना"], 1,
+    "May 1977 → Shah Commission (Justice J.C. Shah) → Probe excesses & abuse of authority during 1975–77 Emergency.",
+    "मई 1977 → शाह आयोग (न्यायमूर्ति जे.सी. शाह) → 1975–77 के आपातकाल के दौरान ज्यादतियों व सत्ता के दुरुपयोग की जाँच।",
+    "Law Used: Commissions of Inquiry Act, 1952 (Morarji Desai Govt). Output: 3 Reports submitted (Final Report: August 1978).",
+    "प्रयुक्त कानून: जाँच आयोग अधिनियम, 1952 (मोरारजी देसाई सरकार)। कुल 3 रिपोर्टें सौंपी गईं (अंतिम रिपोर्ट: अगस्त 1978)।",
+    ["May 1977 (Janata Govt)", "Shah Commission", "Abuse of Authority"]
+  ),
+  Q(20, "President & VP",
+    "If a new union territory is created, who will appoint its administrator?",
+    "यदि कोई नया केंद्र शासित प्रदेश बनाया जाता है, तो उसका प्रशासक (Administrator) कौन नियुक्त करेगा?",
+    ["The President of India", "The Chief Minister of the nearest state", "The Parliament of India", "The Prime Minister of India"],
+    ["भारत के राष्ट्रपति", "निकटतम राज्य के मुख्यमंत्री", "भारत की संसद", "भारत के प्रधानमंत्री"], 0,
+    "Art. 239(1): Every UT is administered by the President through an appointed Administrator.",
+    "अनुच्छेद 239(1): प्रत्येक केंद्र शासित प्रदेश का प्रशासन राष्ट्रपति द्वारा अपने नियुक्त प्रशासक के माध्यम से किया जाता है।",
+    "Designations: Lt. Governor (Delhi, Puducherry, J&K, Ladakh, A&N) | Administrator (Chandigarh, Lakshadweep, DNH&DD). Art. 239(2): President can appoint adjoining State's Governor as UT Administrator.",
+    "पदनाम: उपराज्यपाल (दिल्ली, पुदुचेरी, J&K, लद्दाख, A&N) | प्रशासक (चंडीगढ़, लक्षद्वीप, DNH&DD)। अनु. 239(2): राष्ट्रपति निकटवर्ती राज्य के राज्यपाल को भी प्रशासक बना सकते हैं।",
+    ["New Union Territory", "Article 239(1)", "President Appoints"]
+  ),
+  Q(21, "Emergency Provisions",
+    "Suspension of enforcement of Fundamental Rights except Articles 20 and 21 occurs under which Article of the Indian Constitution?",
+    "भारतीय संविधान के किस अनुच्छेद के अंतर्गत अनुच्छेद 20 और 21 को छोड़कर अन्य मौलिक अधिकारों के प्रवर्तन का निलंबन होता है?",
+    ["Article 359", "Article 353", "Article 352", "Article 360"],
+    ["अनुच्छेद 359", "अनुच्छेद 353", "अनुच्छेद 352", "अनुच्छेद 360"], 0,
+    "Art. 359: Presidential Order suspends enforcement of Fundamental Rights except Art. 20 & 21.",
+    "अनुच्छेद 359: राष्ट्रपति के आदेश से अनुच्छेद 20 और 21 को छोड़कर अन्य मौलिक अधिकारों का प्रवर्तन निलंबित होता है।",
+    "Art. 358 auto-suspends ONLY Art. 19 (External Emergency only); Art. 359 order suspends other FRs (never Art. 20 & 21). Shield: 44th CAA (1978) protected Art. 20 & 21 permanently.",
+    "अनु. 358 केवल बाह्य आपातकाल में अनु. 19 स्वतः निलंबित करता है; अनु. 359 अन्य FR निलंबित करता है (अनु. 20 व 21 को 44वें CAA ने स्थायी सुरक्षा दी)।",
+    ["Art. 359 Order", "Suspends FR Court", "Art. 20 & 21 Immune"]
+  ),
+  Q(22, "President & VP",
+    "Which of the following is NOT a function of the President?",
+    "निम्नलिखित में से कौन सा राष्ट्रपति का कार्य नहीं है?",
+    ["Granting pardons and remissions", "Presiding over Rajya Sabha sessions", "Promulgating ordinances", "Summoning and proroguing Parliament"],
+    ["क्षमादान और परिहार प्रदान करना", "राज्यसभा के सत्रों की अध्यक्षता करना", "अध्यादेश जारी करना", "संसद को आहूत और सत्रावसान करना"], 1,
+    "Rajya Sabha Chairman = Vice-President (Art. 64 & 89), NOT the President.",
+    "राज्यसभा के पदेन सभापति उपराष्ट्रपति (अनु. 64 व 89) होते हैं, राष्ट्रपति नहीं।",
+    "President's Powers: Pardons (Art. 72), Ordinances (Art. 123), Summon/Prorogue (Art. 85). Joint Sitting (Art. 108): Summoned by President | Presided by Lok Sabha Speaker.",
+    "राष्ट्रपति की शक्तियाँ: क्षमादान (अनु. 72), अध्यादेश (अनु. 123), आहूत/सत्रावसान (अनु. 85)। संयुक्त बैठक (अनु. 108): राष्ट्रपति बुलाते हैं, लोकसभा अध्यक्ष अध्यक्षता करते हैं।",
+    ["Rajya Sabha Chair", "Vice-President (64)", "NOT President ✕"]
+  ),
+  Q(23, "Emergency Provisions",
+    "'Effect of Proclamation of Emergency' is explicitly provided in which of the following provisions of the Constitution of India?",
+    "'आपात की उद्घोषणा का प्रभाव' (Effect of Proclamation of Emergency) भारतीय संविधान के किस अनुच्छेद में स्पष्ट रूप से दिया गया है?",
+    ["Article 350", "Article 353", "Article 256", "Article 252"],
+    ["अनुच्छेद 350", "अनुच्छेद 353", "अनुच्छेद 256", "अनुच्छेद 252"], 1,
+    'Art. 353 = "Effect of Proclamation of Emergency" → Centre directs ANY State + Parliament legislates on State List.',
+    'अनुच्छेद 353 = "आपात की उद्घोषणा का प्रभाव" → केंद्र किसी भी राज्य को निर्देश दे सकता है व संसद राज्य सूची पर कानून बना सकती है।',
+    "Emergency Chain: 352 (Proclamation) → 353 (Effect) → 354 (Revenue) → 355 (Union Duty). Scope: Union directions apply even to states outside the Emergency zone.",
+    "आपातकाल क्रम: 352 (उद्घोषणा) → 353 (प्रभाव) → 354 (राजस्व) → 355 (संघ का कर्तव्य)। केंद्र के निर्देश आपात क्षेत्र के बाहर के राज्यों पर भी लागू होते हैं।",
+    ["352: Proclaim", "353: Effect ✓", "354: Revenue"]
+  ),
+  Q(24, "Emergency Provisions",
+    "Under which Article of the Indian Constitution may the President of India proclaim President's Rule when Constitutional machinery fails in a state?",
+    "किसी राज्य में संवैधानिक तंत्र विफल होने पर भारत के राष्ट्रपति किस अनुच्छेद के अंतर्गत राष्ट्रपति शासन की उद्घोषणा कर सकते हैं?",
+    ["Article 350", "Article 249", "Article 356", "Article 355"],
+    ["अनुच्छेद 350", "अनुच्छेद 249", "अनुच्छेद 356", "अनुच्छेद 355"], 2,
+    "Constitutional Failure in State → Art. 356 → President's Rule (State Emergency).",
+    "राज्य में संवैधानिक तंत्र की विफलता → अनुच्छेद 356 → राष्ट्रपति शासन (राज्य आपातकाल)।",
+    "2 Triggers: Governor's Report (Art. 356) OR Non-compliance with Union Directions (Art. 365). 1st State: Punjab (1951).",
+    "2 आधार: राज्यपाल की रिपोर्ट (अनु. 356) या संघ के निर्देशों का पालन न करना (अनु. 365)। प्रथम राज्य: पंजाब (1951)।",
+    ["State Failure", "Governor Report / 365", "Art. 356 Pres. Rule"]
+  ),
+  Q(25, "Emergency Provisions",
+    "What is the maximum total duration for which President's Rule can continue in a State under Article 356, subject to parliamentary approvals and constitutional conditions?",
+    "संसदीय अनुमोदन और संवैधानिक शर्तों के अधीन, अनुच्छेद 356 के अंतर्गत किसी राज्य में राष्ट्रपति शासन अधिकतम कितनी अवधि तक जारी रह सकता है?",
+    ["Up to three years", "Up to two years", "Up to four years", "Up to one year"],
+    ["तीन वर्ष तक", "दो वर्ष तक", "चार वर्ष तक", "एक वर्ष तक"], 0,
+    "Art. 356: 6 months per renewal → Max Cap = 3 Years.",
+    "अनुच्छेद 356: प्रत्येक 6 माह में नवीनीकरण → अधिकतम अवधि = 3 वर्ष।",
+    "Extension Timeline: 0 (2m approval) → 6m → 1 yr → [Need Art. 352 + ECI Cert] → Max 3 yrs. Beyond 1 Year (44th CAA): Needs National Emergency active + ECI certification that elections are impossible.",
+    "1 वर्ष से आगे (44वाँ CAA): राष्ट्रीय आपातकाल लागू होना + निर्वाचन आयोग का प्रमाणन (चुनाव असंभव) आवश्यक है।",
+    ["2m Approval → 6m", "1 yr + Conditions", "Max Cap = 3 Years"]
+  ),
+  Q(26, "PM, Cabinet & CoM",
+    "In what way does the Union Cabinet differ from other government committees?",
+    "केंद्रीय मंत्रिमंडल (Union Cabinet) अन्य सरकारी समितियों से किस प्रकार भिन्न है?",
+    ["It is elected by the public", "It functions independently of the Prime Minister", "It serves as the supreme decision-making body of the executive branch", "It includes members of the judiciary"],
+    ["यह जनता द्वारा निर्वाचित होता है", "यह प्रधानमंत्री से स्वतंत्र रूप से कार्य करता है", "यह कार्यपालिका शाखा के सर्वोच्च निर्णय-निर्माण निकाय के रूप में कार्य करता है", "इसमें न्यायपालिका के सदस्य शामिल होते हैं"], 2,
+    "Union Cabinet = Core ~15–30 Senior Ministers → Apex Policy & Executive Decision Body.",
+    "केंद्रीय मंत्रिमंडल = ~15–30 वरिष्ठ मंत्रियों का मुख्य समूह → कार्यपालिका का सर्वोच्च नीति व निर्णय-निर्माण निकाय।",
+    "Cabinet Committees: Extra-constitutional (Rules of Business) → Sub-groups under Cabinet. Accountability: Collectively responsible to Lok Sabha (Art. 75(3)).",
+    "कैबिनेट समितियाँ संविधान से बाहर (कार्य संचालन नियम) हैं। सामूहिक उत्तरदायित्व: लोकसभा के प्रति (अनु. 75(3))।",
+    ["~15–30 Senior Mins", "Union Cabinet", "Supreme Exec Body"]
+  ),
+  Q(27, "PM, Cabinet & CoM",
+    "Who among the following was the first Union Finance Minister of Independent India?",
+    "निम्नलिखित में से स्वतंत्र भारत के पहले केंद्रीय वित्त मंत्री कौन थे?",
+    ["Rajkumari Amrit Kaur", "Dr. CH Bhabha", "RK Shanmukham Chetty", "Sardar Baldev Singh"],
+    ["राजकुमारी अमृत कौर", "डॉ. सी.एच. भाभा", "आर.के. षणमुगम चेट्टी", "सरदार बलदेव सिंह"], 2,
+    "1947–48 → R.K. Shanmukham Chetty presented 1st Union Budget (26 Nov 1947).",
+    "1947–48 → आर.के. षणमुगम चेट्टी ने स्वतंत्र भारत का पहला केंद्रीय बजट (26 नवंबर 1947) प्रस्तुत किया।",
+    "1st Cabinet (1947) Key Portfolios: Rajkumari Amrit Kaur (Health), Dr. C.H. Bhabha (Commerce), Sardar Baldev Singh (Defence). 1st Republic Budget (1950): John Mathai.",
+    "1947 मंत्रिमंडल: राजकुमारी अमृत कौर (स्वास्थ्य), सी.एच. भाभा (वाणिज्य), सरदार बलदेव सिंह (रक्षा)। गणतंत्र भारत का पहला बजट (1950): जॉन मथाई।",
+    ["1st Cabinet (1947)", "1st Budget: 26 Nov", "R.K. Shanmukham Chetty"]
+  ),
+  Q(28, "PM, Cabinet & CoM",
+    "Which of the following correctly represents the three-tier structure of the Council of Ministers?",
+    "निम्नलिखित में से कौन मंत्रिपरिषद की त्रि-स्तरीय संरचना को सही रूप से दर्शाता है?",
+    ["Chief Ministers - State Ministers - Deputy Chief Ministers", "Cabinet Ministers - Ministers of State - Deputy Ministers", "Cabinet Ministers - Deputy Ministers - Governors", "Prime Minister - Ministers of State - Cabinet Ministers"],
+    ["मुख्यमंत्री - राज्य मंत्री - उपमुख्यमंत्री", "कैबिनेट मंत्री - राज्य मंत्री - उपमंत्री", "कैबिनेट मंत्री - उपमंत्री - राज्यपाल", "प्रधानमंत्री - राज्य मंत्री - कैबिनेट मंत्री"], 1,
+    "[1] Cabinet Ministers (Top) → [2] Ministers of State (Mid) → [3] Deputy Ministers (Junior).",
+    "[1] कैबिनेट मंत्री (शीर्ष) → [2] राज्य मंत्री (मध्य) → [3] उपमंत्री (कनिष्ठ)।",
+    "Constitutional Status: 3-tier classification is NOT in the Constitution (British convention). MoS Sub-types: Independent Charge | Attached to Cabinet Minister.",
+    "संवैधानिक स्थिति: यह त्रि-स्तरीय वर्गीकरण संविधान में नहीं है (ब्रिटिश परंपरा)। राज्य मंत्री के 2 प्रकार: स्वतंत्र प्रभार और संबद्ध।",
+    ["1. Cabinet", "2. MoS", "3. Deputy"],
+    makePyramidSVG()
+  ),
+  Q(29, "President & VP",
+    "After a Constitution Amendment Bill relating to the Directive Principles of State Policy is passed by the Parliament, what is the next mandatory constitutional step for it to become a law?",
+    "राज्य के नीति निदेशक तत्वों से संबंधित संविधान संशोधन विधेयक संसद द्वारा पारित होने के बाद, कानून बनने के लिए अगला अनिवार्य संवैधानिक चरण क्या है?",
+    ["Approval by the Supreme Court", "Ratification by State Legislatures", "President's Assent", "Notification in the Gazette"],
+    ["सर्वोच्च न्यायालय की स्वीकृति", "राज्य विधानमंडलों का अनुसमर्थन", "राष्ट्रपति की स्वीकृति (President's Assent)", "राजपत्र में अधिसूचना"], 2,
+    "DPSP (Non-Federal) → Parliament (Special Majority) → President's Assent (Art. 368) → Law (No State Ratification).",
+    "DPSP (गैर-संघीय) → संसद (विशेष बहुमत) → राष्ट्रपति की स्वीकृति (अनु. 368) → कानून (राज्यों का अनुसमर्थन आवश्यक नहीं)।",
+    "24th CAA (1971): President MUST give assent to Constitutional Amendment Bills (No Veto / No Return). State Ratification (≥50%): Needed ONLY for Federal Provisions (President Election, 7th Schedule, SC/HC).",
+    "24वाँ CAA (1971): संविधान संशोधन विधेयक पर राष्ट्रपति स्वीकृति देने हेतु बाध्य हैं (वीटो नहीं)। ≥50% राज्यों का अनुसमर्थन केवल संघीय प्रावधानों हेतु।",
+    ["Special Maj. (LS+RS)", "President's Assent", "24th CAA Obligatory"]
+  ),
+  Q(30, "President & VP",
+    'Consider the following pairs:<br><table style="margin:8px 0;border-collapse:collapse;font-size:14px;"><tr><th style="border:1px solid #cbd5e1;padding:5px 10px;background:#f1f5f9;">Article</th><th style="border:1px solid #cbd5e1;padding:5px 10px;background:#f1f5f9;">Provision</th></tr><tr><td style="border:1px solid #cbd5e1;padding:5px 10px;">1. 63</td><td style="border:1px solid #cbd5e1;padding:5px 10px;">The Vice-President of India</td></tr><tr><td style="border:1px solid #cbd5e1;padding:5px 10px;">2. 64</td><td style="border:1px solid #cbd5e1;padding:5px 10px;">The Vice-President to be ex-officio Chairman of the Council of States</td></tr><tr><td style="border:1px solid #cbd5e1;padding:5px 10px;">3. 65</td><td style="border:1px solid #cbd5e1;padding:5px 10px;">The Vice-President to act as President during the absence of the President</td></tr><tr><td style="border:1px solid #cbd5e1;padding:5px 10px;">4. 66</td><td style="border:1px solid #cbd5e1;padding:5px 10px;">Election of Vice-President</td></tr></table>Which of the above pairs is/are correctly matched?',
+    'निम्नलिखित युग्मों पर विचार कीजिए:<br><table style="margin:8px 0;border-collapse:collapse;font-size:14px;"><tr><th style="border:1px solid #cbd5e1;padding:5px 10px;background:#f1f5f9;">अनुच्छेद</th><th style="border:1px solid #cbd5e1;padding:5px 10px;background:#f1f5f9;">प्रावधान</th></tr><tr><td style="border:1px solid #cbd5e1;padding:5px 10px;">1. 63</td><td style="border:1px solid #cbd5e1;padding:5px 10px;">भारत का उपराष्ट्रपति</td></tr><tr><td style="border:1px solid #cbd5e1;padding:5px 10px;">2. 64</td><td style="border:1px solid #cbd5e1;padding:5px 10px;">उपराष्ट्रपति का राज्यसभा का पदेन सभापति होना</td></tr><tr><td style="border:1px solid #cbd5e1;padding:5px 10px;">3. 65</td><td style="border:1px solid #cbd5e1;padding:5px 10px;">राष्ट्रपति की अनुपस्थिति में उपराष्ट्रपति का कार्यवाहक राष्ट्रपति बनना</td></tr><tr><td style="border:1px solid #cbd5e1;padding:5px 10px;">4. 66</td><td style="border:1px solid #cbd5e1;padding:5px 10px;">उपराष्ट्रपति का निर्वाचन</td></tr></table>उपर्युक्त में से कौन सा/से युग्म सही सुमेलित है/हैं?',
+    ["1 and 2 only", "2, 3 and 4 only", "1, 2 and 3 only", "1, 2, 3 and 4"],
+    ["केवल 1 और 2", "केवल 2, 3 और 4", "केवल 1, 2 और 3", "1, 2, 3 और 4"], 3,
+    "Art. 63 (Office) | Art. 64 (RS Chairman) | Art. 65 (Acting President) | Art. 66 (Election) — All 4 pairs are correctly matched.",
+    "अनु. 63 (पद) | अनु. 64 (राज्यसभा सभापति) | अनु. 65 (कार्यवाहक राष्ट्रपति) | अनु. 66 (निर्वाचन) — सभी 4 युग्म सही हैं।",
+    "Next VP Articles: Art. 67 (Term: 5 yrs) | Art. 69 (Oath by President). VP Electoral College (Art. 66): All MPs (Elected + Nominated) of LS & RS (No MLAs).",
+    "अन्य उपराष्ट्रपति अनुच्छेद: अनु. 67 (कार्यकाल: 5 वर्ष) | अनु. 69 (राष्ट्रपति द्वारा शपथ)। निर्वाचक मंडल (अनु. 66): LS व RS के सभी सांसद (विधायक नहीं)।",
+    ["63: Office | 64: RS", "65: Acting Pres.", "66: Election (All 4 ✓)"]
+  ),
+  Q(31, "PM, Cabinet & CoM",
+    "Which of the following statements is true about the role of Cabinet Ministers in India?",
+    "भारत में कैबिनेट मंत्रियों की भूमिका के बारे में निम्नलिखित में से कौन सा कथन सत्य है?",
+    ["They are not involved in policy decisions.", "They only assist other ministers in their duties.", "They head important ministries like Home, Defence, and Finance.", "They do not attend Cabinet meetings."],
+    ["वे नीतिगत निर्णयों में शामिल नहीं होते।", "वे केवल अन्य मंत्रियों के कर्तव्यों में सहायता करते हैं।", "वे गृह, रक्षा और वित्त जैसे महत्वपूर्ण मंत्रालयों का नेतृत्व करते हैं।", "वे कैबिनेट बैठकों में भाग नहीं लेते।"], 2,
+    "Cabinet Ministers = Top Tier → Head Key Ministries (Home, Defence, Finance, External Affairs) + Core Policy + Attend Cabinet Meetings.",
+    "कैबिनेट मंत्री = शीर्ष स्तर → गृह, रक्षा, वित्त, विदेश जैसे प्रमुख मंत्रालयों के प्रमुख + मुख्य नीति निर्माण + कैबिनेट बैठकों में उपस्थिति।",
+    "Attendance: Cabinet = Always | MoS = Only on Invitation | Deputy = Never. Size Cap (91st CAA): Total CoM ≤ 15% of Lok Sabha (incl. PM).",
+    "उपस्थिति: कैबिनेट = हमेशा | राज्य मंत्री = केवल आमंत्रण पर | उपमंत्री = कभी नहीं। 91वाँ CAA: कुल मंत्रिपरिषद ≤ लोकसभा का 15%।",
+    ["Top Tier (Cabinet)", "Home, Defence, Finance", "Policy + Meetings"]
+  ),
+  Q(32, "President & VP",
+    "The impeachment of President due to violation of the Constitution is preferred by",
+    "संविधान के अतिक्रमण के कारण राष्ट्रपति पर महाभियोग (Impeachment) किसके द्वारा चलाया जा सकता है?",
+    ["Only Speaker of Lok Sabha", "Only Lok Sabha", "Only Rajya Sabha", "Either House of the Parliament"],
+    ["केवल लोकसभा अध्यक्ष", "केवल लोकसभा", "केवल राज्यसभा", "संसद के किसी भी सदन द्वारा (Either House)"], 3,
+    "Art. 61(1): Impeachment can be initiated in Lok Sabha OR Rajya Sabha (Either House).",
+    "अनुच्छेद 61(1): महाभियोग लोकसभा या राज्यसभा (संसद के किसी भी सदन) में प्रारंभ किया जा सकता है।",
+    "Impeachment Flow: 1/4th Signatures → 14 Days Notice → Passed by 2/3rd of Total Strength (Both Houses). Participants: All MPs (Elected + Nominated); State MLAs do NOT participate.",
+    "प्रक्रिया: 1/4 हस्ताक्षर → 14 दिन का नोटिस → दोनों सदनों की कुल सदस्य संख्या के 2/3 बहुमत से पारित। केवल सांसद (निर्वाचित + मनोनीत) भाग लेते हैं, विधायक नहीं।",
+    ["Art. 61(1) Charge", "1/4th + 14d Notice", "Either House (2/3rd)"]
+  ),
+  Q(33, "PM, Cabinet & CoM",
+    "Consider the following statements:<br>1. Before the Prime Minister enters upon his office, the President administers to him the oaths of office and secrecy.<br>2. The President can dismiss the Prime Minister at any time in an arbitrary way.<br>3. If the Prime Minister loses the confidence of the Lok Sabha, he must resign or the President can dismiss him.<br>Which of the above statements is/are correct?",
+    "निम्नलिखित कथनों पर विचार कीजिए:<br>1. प्रधानमंत्री के पद ग्रहण करने से पहले राष्ट्रपति उन्हें पद और गोपनीयता की शपथ दिलाते हैं।<br>2. राष्ट्रपति किसी भी समय मनमाने ढंग से प्रधानमंत्री को बर्खास्त कर सकते हैं।<br>3. यदि प्रधानमंत्री लोकसभा का विश्वास खो देते हैं, तो उन्हें त्यागपत्र देना होगा या राष्ट्रपति उन्हें बर्खास्त कर सकते हैं।<br>उपर्युक्त में से कौन सा/से कथन सही है/हैं?",
+    ["1 only", "1 and 2 only", "1 and 3 only", "2 and 3 only"],
+    ["केवल 1", "केवल 1 और 2", "केवल 1 और 3", "केवल 2 और 3"], 2,
+    "Statement 1 ✓ (Art. 75(4)) | Statement 2 ✕ (No arbitrary dismissal with LS majority) | Statement 3 ✓ (Loss of LS confidence → Resign/Dismiss).",
+    "कथन 1 ✓ (अनु. 75(4)) | कथन 2 ✕ (लोकसभा बहुमत होने पर मनमानी बर्खास्तगी नहीं) | कथन 3 ✓ (लोकसभा का विश्वास खोने पर त्यागपत्र/बर्खास्तगी)।",
+    "Oath Format: 3rd Schedule (Office + Secrecy). Art. 75(2) vs 75(3): Pleasure of President (75(2)) is bounded by Lok Sabha Majority (75(3)).",
+    "शपथ प्रारूप: तीसरी अनुसूची (पद + गोपनीयता)। अनु. 75(2) (प्रसादपर्यंत) अनु. 75(3) (लोकसभा बहुमत) से बंधा है।",
+    ["1: Art. 75(4) Oath ✓", "2: Arbitrary ✕", "3: LS Confidence ✓"]
+  ),
+  Q(34, "President & VP",
+    "The Constitution (Ninety-Fifth Amendment) Act of 2009 extended the reservation of seats in the Lok Sabha and State Legislative Assemblies for Scheduled Castes, Scheduled Tribes, and Anglo-Indians for how many years?",
+    "संविधान (95वाँ संशोधन) अधिनियम, 2009 ने लोकसभा और राज्य विधानसभाओं में अनुसूचित जातियों, अनुसूचित जनजातियों तथा एंग्लो-इंडियन के लिए सीटों का आरक्षण कितने वर्षों के लिए बढ़ाया?",
+    ["Twenty Years", "Fifteen Years", "Five Years", "Ten Years"],
+    ["बीस वर्ष", "पंद्रह वर्ष", "पाँच वर्ष", "दस वर्ष"], 3,
+    "95th CAA (2009) → Amended Art. 334 → Extended reservation from 2010 to 2020 (+10 Years).",
+    "95वाँ संशोधन (2009) → अनुच्छेद 334 में संशोधन → आरक्षण 2010 से 2020 (+10 वर्ष) तक बढ़ाया गया।",
+    "104th CAA (2019): Extended SC/ST till 2030 (+10 yrs) & ended Anglo-Indian seats (Art. 331 & 333). Reservation Articles: Art. 330 (SC/ST in LS) | Art. 332 (SC/ST in State Assemblies).",
+    "104वाँ CAA (2019): SC/ST आरक्षण 2030 तक (+10 वर्ष) बढ़ाया व एंग्लो-इंडियन सीटें समाप्त कीं। अनु. 330 (LS) | अनु. 332 (विधानसभा)।",
+    ["95th CAA (2009)", "Amended Art. 334", "+10 Years (2010–20)"]
+  ),
+  Q(35, "President & VP",
+    "Which Article establishes the office of the President?",
+    "कौन सा अनुच्छेद भारत के राष्ट्रपति के पद की स्थापना करता है?",
+    ["Article 75", "Article 53", "Article 74", "Article 52"],
+    ["अनुच्छेद 75", "अनुच्छेद 53", "अनुच्छेद 74", "अनुच्छेद 52"], 3,
+    'Art. 52: "There shall be a President of India."',
+    'अनुच्छेद 52: "भारत का एक राष्ट्रपति होगा।"',
+    "President Cheat-Code: 52 (Office) | 53 (Exec Power) | 54 (Election) | 56 (Term) | 60 (Oath) | 61 (Impeachment). Rank: 1st Citizen of India + Supreme Commander of Armed Forces (Art. 53(2)).",
+    "राष्ट्रपति कोड: 52 (पद) | 53 (कार्यपालिका शक्ति) | 54 (चुनाव) | 56 (कार्यकाल) | 60 (शपथ) | 61 (महाभियोग)। प्रथम नागरिक व तीनों सेनाओं के सर्वोच्च कमांडर।",
+    ["Part V (Union)", "1st Citizen of India", "Article 52 (Office)"]
+  ),
+  Q(36, "President & VP",
+    "Which Article gives the President of India the power to grant pardons and reprieves?",
+    "कौन सा अनुच्छेद भारत के राष्ट्रपति को क्षमादान (pardons) और प्रविलंबन (reprieves) की शक्ति प्रदान करता है?",
+    ["Article 72", "Article 76", "Article 74", "Article 75"],
+    ["अनुच्छेद 72", "अनुच्छेद 76", "अनुच्छेद 74", "अनुच्छेद 75"], 0,
+    "Art. 72 → President's 5 Pardoning Powers: Pardon, Commutation, Remission, Respite, Reprieve.",
+    "अनुच्छेद 72 → राष्ट्रपति की 5 क्षमादान शक्तियाँ: क्षमा (Pardon), लघुकरण, परिहार, विराम, प्रविलंबन।",
+    "President (Art. 72) vs Governor (Art. 161): Death Sentence & Court-Martial → President ✓ | Governor ✕. Other Options: 74 (CoM) | 75 (Ministers) | 76 (Attorney General).",
+    "राष्ट्रपति (अनु. 72) बनाम राज्यपाल (अनु. 161): मृत्युदंड व सैन्य न्यायालय → केवल राष्ट्रपति ✓ | राज्यपाल ✕। 76 = महान्यायवादी।",
+    ["5 Mercy Powers", "Death & Court-Martial", "Article 72"]
+  ),
+  Q(37, "PM, Cabinet & CoM",
+    "Which Article of the Indian Constitution mentions the Council of Ministers to aid and advise the President?",
+    "भारतीय संविधान के किस अनुच्छेद में राष्ट्रपति को सहायता और सलाह देने के लिए मंत्रिपरिषद का उल्लेख है?",
+    ["Article 74", "Article 80", "Article 85", "Article 76"],
+    ["अनुच्छेद 74", "अनुच्छेद 80", "अनुच्छेद 85", "अनुच्छेद 76"], 0,
+    "Art. 74(1) → Council of Ministers to Aid & Advise the President.",
+    "अनुच्छेद 74(1) → राष्ट्रपति को सहायता व सलाह देने हेतु मंत्रिपरिषद।",
+    "State Parallel: Art. 163 (State CoM aids & advises Governor). Other Options: 76 (AGI) | 80 (Rajya Sabha) | 85 (Parliament Sessions).",
+    "राज्य समानांतर: अनु. 163 (राज्यपाल हेतु मंत्रिपरिषद)। अन्य: 76 (महान्यायवादी) | 80 (राज्यसभा) | 85 (संसद सत्र)।",
+    ["Union CoM", "Aid & Advise", "Article 74(1)"]
+  ),
+  Q(38, "President & VP",
+    "Which Article of the Indian Constitution deals with the impeachment procedure of the President?",
+    "भारतीय संविधान का कौन सा अनुच्छेद राष्ट्रपति पर महाभियोग की प्रक्रिया से संबंधित है?",
+    ["Article 61", "Article 66", "Article 52", "Article 54"],
+    ["अनुच्छेद 61", "अनुच्छेद 66", "अनुच्छेद 52", "अनुच्छेद 54"], 0,
+    "Art. 61 → Impeachment Procedure (Sole Ground: Violation of the Constitution).",
+    "अनुच्छेद 61 → महाभियोग की प्रक्रिया (एकमात्र आधार: संविधान का अतिक्रमण)।",
+    "History: 0 Indian Presidents impeached so far. Other Options: 52 (President) | 54 (President Election) | 66 (VP Election).",
+    "इतिहास: भारत में अब तक किसी भी राष्ट्रपति पर महाभियोग नहीं चला। अन्य: 52 (राष्ट्रपति) | 54 (चुनाव) | 66 (उपराष्ट्रपति चुनाव)।",
+    ["Violation of Const.", "Quasi-Judicial", "Article 61"]
+  ),
+  Q(39, "PM, Cabinet & CoM",
+    "Which of the following powers is exercised by the Union Council of Ministers in India?",
+    "भारत में केंद्रीय मंत्रिपरिषद द्वारा निम्नलिखित में से किस शक्ति का प्रयोग किया जाता है?",
+    ["Conducting judicial reviews", "Supervising state legislatures", "Declaring war", "Framing policies and advising the President"],
+    ["न्यायिक समीक्षा करना", "राज्य विधानमंडलों की निगरानी करना", "युद्ध की घोषणा करना", "नीतियाँ बनाना और राष्ट्रपति को सलाह देना"], 3,
+    "Art. 74 → Real Executive → Policy Formulation + Advising President.",
+    "अनुच्छेद 74 → वास्तविक कार्यपालिका → नीति निर्माण और राष्ट्रपति को सलाह देना।",
+    "Who Does What: Judicial Review = Judiciary | War Declaration = President (with Parliament approval). Art. 77: All Union executive actions taken in the name of the President.",
+    "न्यायिक समीक्षा = न्यायपालिका | युद्ध घोषणा = राष्ट्रपति (संसद स्वीकृति)। अनु. 77: संघ के सभी कार्य राष्ट्रपति के नाम से होते हैं।",
+    ["Real Executive", "Art. 74 & 77", "Policy + Advise Pres."]
+  ),
+  Q(40, "PM, Cabinet & CoM",
+    "Which Constitutional Amendment introduced a cap on the size of the State Council of Ministers?",
+    "किस संविधान संशोधन ने राज्य मंत्रिपरिषद के आकार पर सीमा (cap) लगाई?",
+    ["73rd Constitutional Amendment Act, 1992", "91st Constitutional Amendment Act, 2003", "61st Constitutional Amendment Act, 1988", "42nd Constitutional Amendment Act, 1976"],
+    ["73वाँ संविधान संशोधन अधिनियम, 1992", "91वाँ संविधान संशोधन अधिनियम, 2003", "61वाँ संविधान संशोधन अधिनियम, 1988", "42वाँ संविधान संशोधन अधिनियम, 1976"], 1,
+    "91st CAA (2003) → Added Art. 164(1A) & Art. 75(1A) → Max 15% of Assembly/LS strength.",
+    "91वाँ संशोधन (2003) → अनु. 164(1A) व 75(1A) जोड़ा → विधानसभा/लोकसभा का अधिकतम 15%।",
+    "State Limits: Max = 15% | Min = 12 Ministers (incl. CM) | Delhi Exception = 10% (Max 7). Other Options: 73rd (Panchayats) | 61st (Voting age 21→18) | 42nd (Mini-Constitution).",
+    "राज्य सीमा: अधिकतम 15% | न्यूनतम 12 मंत्री (CM सहित) | दिल्ली अपवाद = 10% (अधिकतम 7)। 61वाँ = मतदान आयु 21→18।",
+    ["91st CAA (2003)", "Art. 164(1A)", "Max 15% | Min 12"]
+  ),
+  Q(41, "President & VP",
+    "In which landmark case did the Supreme Court of India impose a three-month deadline for the President to give assent to State Bills reserved under Article 201?",
+    "किस ऐतिहासिक वाद में भारत के सर्वोच्च न्यायालय ने अनुच्छेद 201 के तहत आरक्षित राज्य विधेयकों पर राष्ट्रपति की स्वीकृति के लिए तीन महीने की समय सीमा तय की?",
+    ["Minerva Mills vs. Union of India (1980)", "SR Bommai vs. Union of India (1994)", "State of Tamil Nadu vs. Governor of Tamil Nadu (2023)", "Kesavananda Bharati vs. State of Kerala (1973)"],
+    ["मिनर्वा मिल्स बनाम भारत संघ (1980)", "एस.आर. बोम्मई बनाम भारत संघ (1994)", "तमिलनाडु राज्य बनाम तमिलनाडु के राज्यपाल (2023)", "केशवानंद भारती बनाम केरल राज्य (1973)"], 2,
+    "SC Verdict (WP 2023 / Ruling Apr 2025) → Reserved State Bills (Art. 201) → 3-Month Deadline for President.",
+    "SC निर्णय (याचिका 2023 / फैसला अप्रैल 2025) → आरक्षित राज्य विधेयकों (अनु. 201) पर राष्ट्रपति हेतु 3 माह की समय सीमा।",
+    "Bill Flow: State Assembly → Art. 200 (Governor reserves) → Art. 201 (President decides within 3 months). Other Cases: Kesavananda (1973) = Basic Structure | Minerva Mills (1980) = FR-DPSP Balance | S.R. Bommai (1994) = Art. 356 Review.",
+    "प्रवाह: विधानसभा → अनु. 200 (राज्यपाल आरक्षित करें) → अनु. 201 (राष्ट्रपति 3 माह में निर्णय लें)। अन्य: केशवानंद = मूल ढाँचा | बोम्मई = अनु. 356 समीक्षा।",
+    ["Art. 200 → Art. 201", "TN vs Governor (2023)", "3-Month Deadline"]
+  ),
+  Q(42, "President & VP",
+    "What is the term of office for the President of India?",
+    "भारत के राष्ट्रपति का कार्यकाल कितना होता है?",
+    ["5 years", "Until removed by Parliament", "6 years", "4 years"],
+    ["5 वर्ष", "जब तक संसद द्वारा हटाया न जाए", "6 वर्ष", "4 वर्ष"], 0,
+    "Art. 56(1) → 5 Years from date of entering office.",
+    "अनुच्छेद 56(1) → पद ग्रहण की तारीख से 5 वर्ष।",
+    "Re-election (Art. 57): Unlimited terms in India (USA = Max 2 terms). Resignation: Submitted to Vice-President (Art. 56(1)(a)).",
+    "पुनर्निर्वाचन (अनु. 57): भारत में असीमित बार (USA में अधिकतम 2 बार)। त्यागपत्र: उपराष्ट्रपति को (अनु. 56(1)(a))।",
+    ["Article 56(1)", "Unlimited Re-election", "5 Years Term"]
+  ),
+  Q(43, "President & VP",
+    "Who has the power to give directions to the State Government to ensure compliance with Union laws?",
+    "संघ के कानूनों का अनुपालन सुनिश्चित करने के लिए राज्य सरकार को निर्देश देने की शक्ति किसके पास है?",
+    ["Parliament of India", "Supreme Court of India", "President of India", "Prime Minister of India"],
+    ["भारत की संसद", "भारत का सर्वोच्च न्यायालय", "भारत के राष्ट्रपति", "भारत के प्रधानमंत्री"], 2,
+    "Art. 256 & 257 → Union Executive Power (Art. 53: President) → Directions to States for Union Law Compliance.",
+    "अनुच्छेद 256 व 257 → संघ की कार्यपालिका शक्ति (अनु. 53: राष्ट्रपति) → संघीय कानूनों के अनुपालन हेतु राज्यों को निर्देश।",
+    "Penalty (Art. 365): State disobeys directions → Ground for President's Rule (Art. 356). Art. 257: Covers national/military communication & railway protection.",
+    "दंड (अनु. 365): निर्देश न मानने पर राष्ट्रपति शासन (अनु. 356) का आधार। अनु. 257: राष्ट्रीय/सैन्य संचार व रेलवे सुरक्षा।",
+    ["Art. 256 & 257", "Union Exec (Art. 53)", "President Directs"]
+  ),
+  Q(44, "President & VP",
+    "Which of the following is a discretionary power of the President of India?",
+    "निम्नलिखित में से कौन सी भारत के राष्ट्रपति की विवेकाधीन शक्ति (discretionary power) है?",
+    ["Dissolving the Lok Sabha without advice", "Appointing the Chief Justice of India", "Appointing a Prime Minister when no party has a clear majority", "Giving assent to a Money Bill"],
+    ["बिना सलाह के लोकसभा भंग करना", "भारत के मुख्य न्यायाधीश की नियुक्ति करना", "किसी भी दल को स्पष्ट बहुमत न मिलने पर प्रधानमंत्री की नियुक्ति करना", "धन विधेयक को स्वीकृति देना"], 2,
+    "Hung Lok Sabha (No Clear Majority) → Situational Discretion → President appoints PM + Floor Test.",
+    "त्रिशंकु लोकसभा (स्पष्ट बहुमत नहीं) → परिस्थितिजन्य विवेक → राष्ट्रपति PM नियुक्त करते हैं + विश्वास मत (Floor Test)।",
+    "Discretion Type: Constitutional Discretion ✕ | Situational Discretion ✓ (Hung LS, sudden PM death, minority CoM dissolution). Money Bill (Art. 110): Introduced with President's prior nod → Cannot return for reconsideration.",
+    "संवैधानिक विवेक ✕ | परिस्थितिजन्य विवेक ✓। धन विधेयक (अनु. 110) राष्ट्रपति की पूर्व अनुमति से आता है, अतः पुनर्विचार हेतु नहीं लौटाया जा सकता।",
+    ["Hung Lok Sabha", "Situational Discretion", "Appoint PM + Floor Test"]
+  ),
+  Q(45, "PM, Cabinet & CoM",
+    "Which of the following statements correctly distinguishes between the Cabinet and the Council of Ministers?",
+    "निम्नलिखित में से कौन सा कथन मंत्रिमंडल (Cabinet) और मंत्रिपरिषद (Council of Ministers) के बीच सही अंतर स्पष्ट करता है?",
+    ["The Cabinet is larger and includes all ministers, while the Council is a smaller group", "The Cabinet is not part of the executive, but the Council is part of the executive", "The Cabinet includes senior ministers, while the Council includes all categories of ministers", "The Council of Ministers does not include the Prime Minister"],
+    ["कैबिनेट बड़ा है और इसमें सभी मंत्री शामिल हैं, जबकि मंत्रिपरिषद छोटा समूह है", "कैबिनेट कार्यपालिका का हिस्सा नहीं है, लेकिन मंत्रिपरिषद है", "कैबिनेट में वरिष्ठ मंत्री शामिल होते हैं, जबकि मंत्रिपरिषद में सभी श्रेणियों के मंत्री शामिल होते हैं", "मंत्रिपरिषद में प्रधानमंत्री शामिल नहीं होते"], 2,
+    "Council of Ministers (~60–70: All 3 Tiers + PM) encompasses the Cabinet (~15–30: PM + Senior Ministers).",
+    "मंत्रिपरिषद (~60–70: सभी 3 स्तर + PM) एक बड़ा निकाय है, जिसके भीतर कैबिनेट (~15–30: PM + वरिष्ठ मंत्री) छोटा मुख्य समूह है।",
+    "Constitutional Mention: CoM = Art. 74 & 75 | Cabinet = Only Art. 352 (44th CAA). Cabinet = Real nucleus; meets weekly | CoM = Rarely meets as a whole body.",
+    "संवैधानिक उल्लेख: मंत्रिपरिषद = अनु. 74 व 75 | कैबिनेट = केवल अनु. 352 (44वाँ CAA)। कैबिनेट साप्ताहिक बैठक करता है।",
+    ["CoM (~60–70)", "Cabinet (~15–30)", "Senior vs All Tiers"],
+    makeNestedCabinetSVG()
+  ),
+  Q(46, "PM, Cabinet & CoM",
+    "Which of the following is the correct descending order of ministerial ranks in the Union Council of Ministers, as per Indian practice?",
+    "भारतीय परंपरा के अनुसार, केंद्रीय मंत्रिपरिषद में मंत्रियों के पदों का सही अवरोही क्रम (descending order) क्या है?",
+    ["Cabinet Minister → Deputy Minister → Minister of State", "Minister of State → Cabinet Minister → Deputy Minister", "Deputy Minister → Minister of State → Cabinet Minister", "Cabinet Minister → Minister of State → Deputy Minister"],
+    ["कैबिनेट मंत्री → उपमंत्री → राज्य मंत्री", "राज्य मंत्री → कैबिनेट मंत्री → उपमंत्री", "उपमंत्री → राज्य मंत्री → कैबिनेट मंत्री", "कैबिनेट मंत्री → राज्य मंत्री → उपमंत्री"], 3,
+    "Rank 1: Cabinet Minister → Rank 2: Minister of State (MoS) → Rank 3: Deputy Minister (Descending Order).",
+    "रैंक 1: कैबिनेट मंत्री → रैंक 2: राज्य मंत्री (MoS) → रैंक 3: उपमंत्री (अवरोही क्रम)।",
+    "4th Informal Rank: Parliamentary Secretaries (no department; rarely appointed). Appointment (Art. 75): All tiers appointed by President on PM's advice.",
+    "चौथा अनौपचारिक स्तर: संसदीय सचिव। नियुक्ति (अनु. 75): सभी स्तरों की नियुक्ति PM की सलाह पर राष्ट्रपति द्वारा।",
+    ["1. Cabinet Minister", "2. Minister of State", "3. Deputy Minister"]
+  ),
+  Q(47, "President & VP",
+    "The President of India possesses the power to remove or recall officials such as Governors and Ambassadors. This power is exercised based on the advice of:",
+    "भारत के राष्ट्रपति के पास राज्यपालों और राजदूतों जैसे अधिकारियों को हटाने या वापस बुलाने की शक्ति है। इस शक्ति का प्रयोग किसकी सलाह पर किया जाता है?",
+    ["the Union Council of Ministers", "the State Governments", "the Supreme Court of India", "a resolution passed by the Parliament"],
+    ["केंद्रीय मंत्रिपरिषद (Union Council of Ministers)", "राज्य सरकारें", "भारत का सर्वोच्च न्यायालय", "संसद द्वारा पारित प्रस्ताव"], 0,
+    "Art. 74(1) → President's removal/recall powers (Art. 156 Governors, Ambassadors) exercised on Union CoM Advice.",
+    "अनुच्छेद 74(1) → राज्यपालों (अनु. 156) व राजदूतों को हटाने की शक्ति का प्रयोग केंद्रीय मंत्रिपरिषद की सलाह पर किया जाता है।",
+    "B.P. Singhal Case (2010): Governor removal cannot be arbitrary/whimsical (limited judicial review). No Impeachment: Governor holds office during President's Pleasure (Art. 156(1)).",
+    "बी.पी. सिंघल वाद (2010): राज्यपाल को मनमाने ढंग से नहीं हटाया जा सकता (सीमित न्यायिक समीक्षा)। महाभियोग नहीं, राष्ट्रपति के प्रसादपर्यंत (अनु. 156(1))।",
+    ["Art. 156 & 74(1)", "Remove Gov / Ambass.", "Union CoM Advice"]
+  ),
+  Q(48, "PM, Cabinet & CoM",
+    "Which of the following is NOT one of the factors that the Prime Minister should consider when selecting ministers for the Union Council of Ministers in India?",
+    "भारत में केंद्रीय मंत्रिपरिषद के लिए मंत्रियों का चयन करते समय प्रधानमंत्री को निम्नलिखित में से किस कारक पर विचार नहीं करना चाहिए?",
+    ["Representation of foreign communities", "Individual capacity and capability", "Geographical representation", "Representation of backward classes"],
+    ["विदेशी समुदायों का प्रतिनिधित्व", "व्यक्तिगत क्षमता और योग्यता", "भौगोलिक प्रतिनिधित्व", "पिछड़े वर्गों का प्रतिनिधित्व"], 0,
+    "Union Ministers must be Indian Citizens / MPs → Foreign Communities = Irrelevant ✕.",
+    "केंद्रीय मंत्री भारतीय नागरिक / सांसद होने चाहिए → विदेशी समुदायों का प्रतिनिधित्व अप्रासंगिक है ✕।",
+    "PM's Checklist: Geography ✓ | Social Inclusion (SC/ST/OBC/Women) ✓ | Merit ✓ | Seniority ✓. Art. 75(5): Non-MP Minister must get elected to Parliament within 6 Months.",
+    "PM के मानदंड: भूगोल, सामाजिक समावेश (SC/ST/OBC/महिला), योग्यता, वरिष्ठता। अनु. 75(5): गैर-सांसद मंत्री को 6 माह में संसद सदस्य बनना अनिवार्य।",
+    ["Indian Citizens Only", "Geo + Social + Merit", "Foreign Comm. ✕"]
+  ),
+  Q(49, "PM, Cabinet & CoM",
+    "In the Indian parliamentary system, who has the authority to dissolve the Lok Sabha before its term expires?",
+    "भारतीय संसदीय प्रणाली में, लोकसभा का कार्यकाल समाप्त होने से पहले उसे भंग करने का अधिकार किसके पास है?",
+    ["The Prime Minister advises the President to dissolve it.", "The Council of Ministers passes a resolution.", "The Chief Justice of India orders dissolution.", "The Speaker of Lok Sabha takes the decision."],
+    ["प्रधानमंत्री राष्ट्रपति को इसे भंग करने की सलाह देते हैं।", "मंत्रिपरिषद एक प्रस्ताव पारित करती है।", "भारत के मुख्य न्यायाधीश विघटन का आदेश देते हैं।", "लोकसभा अध्यक्ष निर्णय लेते हैं।"], 0,
+    "Art. 85(2)(b) → PM Advises → President Dissolves Lok Sabha.",
+    "अनुच्छेद 85(2)(b) → प्रधानमंत्री सलाह देते हैं → राष्ट्रपति लोकसभा भंग करते हैं।",
+    "Rajya Sabha: Permanent House (Never Dissolved; 1/3rd retire every 2 yrs). Lok Sabha Term (Art. 83(2)): 5 yrs (extendable 1 yr at a time during National Emergency).",
+    "राज्यसभा स्थायी सदन है (कभी भंग नहीं होती; 1/3 हर 2 वर्ष में सेवानिवृत्त)। लोकसभा कार्यकाल (अनु. 83(2)): 5 वर्ष।",
+    ["Art. 85(2)(b)", "PM Advises", "President Dissolves LS"]
+  ),
+  Q(50, "President & VP",
+    "What specific provision concerning the President of India is outlined in Article 59(3) of the Constitution of India?",
+    "भारत के संविधान के अनुच्छेद 59(3) में भारत के राष्ट्रपति से संबंधित कौन सा विशिष्ट प्रावधान है?",
+    ["Salary and privileges of the President", "Powers of the President", "Election of the President", "Impeachment of the President"],
+    ["राष्ट्रपति का वेतन और विशेषाधिकार", "राष्ट्रपति की शक्तियाँ", "राष्ट्रपति का निर्वाचन", "राष्ट्रपति पर महाभियोग"], 0,
+    "Art. 59(3) → Rent-free Official Residence (Rashtrapati Bhavan) + Emoluments, Allowances & Privileges (decided by Parliament).",
+    "अनुच्छेद 59(3) → बिना किराए का आधिकारिक निवास (राष्ट्रपति भवन) + परिलब्धियाँ, भत्ते व विशेषाधिकार (संसद द्वारा निर्धारित)।",
+    "Art. 59(4): Emoluments cannot be reduced during term. Salary: ₹5 Lakh/month (Charged on Consolidated Fund of India — non-votable).",
+    "अनु. 59(4): कार्यकाल के दौरान वेतन कम नहीं किया जा सकता। वेतन: ₹5 लाख/माह (भारत की संचित निधि पर भारित)।",
+    ["Article 59(3)", "Rashtrapati Bhavan", "Salary (₹5L) & Privileges"]
+  ),
+  Q(51, "PM, Cabinet & CoM",
+    "The Union Council of Ministers in India, as the Chief Executive Organ, implicates which of the following?",
+    "भारत में मुख्य कार्यकारी अंग के रूप में केंद्रीय मंत्रिपरिषद निम्नलिखित में से क्या दर्शाती है?",
+    ["Ministers leave all work operations to be done by civil servants", "Centralisation of power in local bodies", "Each minister is the political head of his/her ministry", "The abolition of the role of the Secretary"],
+    ["मंत्री सभी कार्य संचालन सिविल सेवकों पर छोड़ देते हैं", "स्थानीय निकायों में शक्ति का केंद्रीकरण", "प्रत्येक मंत्री अपने मंत्रालय का राजनीतिक प्रमुख होता है", "सचिव की भूमिका का उन्मूलन"], 2,
+    "Ministry structure: Minister = Political Head (Policy & Accountability) | Secretary = Administrative Head (Execution / IAS).",
+    "मंत्रालय संरचना: मंत्री = राजनीतिक प्रमुख (नीति व जवाबदेही) | सचिव = प्रशासनिक प्रमुख (कार्यान्वयन / IAS)।",
+    "Individual Responsibility (Art. 75(2)): Minister is answerable for his/her ministry. Top Civil Servant: Cabinet Secretary (Ex-officio head of Civil Services Board).",
+    "व्यक्तिगत उत्तरदायित्व (अनु. 75(2)): मंत्री अपने मंत्रालय के प्रति उत्तरदायी हैं। शीर्ष सिविल सेवक: कैबिनेट सचिव।",
+    ["Ministry Structure", "Secretary = Admin", "Minister = Political Head"]
+  ),
+  Q(52, "PM, Cabinet & CoM",
+    "In some cases, the Prime Minister of India assigns an independent charge of a portfolio to a Minister of State. This implies that the Minister of State:",
+    "कुछ मामलों में, भारत के प्रधानमंत्री किसी राज्य मंत्री को किसी विभाग का स्वतंत्र प्रभार (independent charge) सौंपते हैं। इसका अर्थ है कि राज्य मंत्री:",
+    ["is demoted in responsibilities", "loses the title of Minister of State", "serves jointly with a Cabinet Minister to share and perform responsibilities of the assigned portfolio", "functions as if in Cabinet rank with full independent responsibility for that portfolio"],
+    ["की जिम्मेदारियों में पदावनति होती है", "राज्य मंत्री की उपाधि खो देता है", "कैबिनेट मंत्री के साथ संयुक्त रूप से जिम्मेदारियाँ साझा करता है", "उस विभाग के पूर्ण स्वतंत्र उत्तरदायित्व के साथ कैबिनेट स्तर की तरह कार्य करता है"], 3,
+    "MoS (Independent Charge) → No Cabinet Minister above → Full independent portfolio authority (Cabinet-like function).",
+    "राज्य मंत्री (स्वतंत्र प्रभार) → ऊपर कोई कैबिनेट मंत्री नहीं → उस विभाग का पूर्ण स्वतंत्र अधिकार (कैबिनेट स्तर जैसा कार्य)।",
+    "Key Difference: Not a regular Cabinet member (invited to Cabinet meetings only when their ministry is discussed). MoS (Attached): Assists a Cabinet Minister in specific ministry departments.",
+    "मुख्य अंतर: नियमित कैबिनेट सदस्य नहीं होते (केवल अपने मंत्रालय की चर्चा होने पर बैठक में आमंत्रित)। संबद्ध MoS कैबिनेट मंत्री की सहायता करते हैं।",
+    ["MoS (Indep. Charge)", "No Cabinet Above", "Full Portfolio Authority"]
+  ),
+  Q(53, "PM, Cabinet & CoM",
+    "Who administers the oath of office and secrecy to the Union Ministers under Article 75(4) of the Constitution of India?",
+    "भारतीय संविधान के अनुच्छेद 75(4) के अंतर्गत केंद्रीय मंत्रियों को पद और गोपनीयता की शपथ कौन दिलाता है?",
+    ["Chief Justice of India", "Prime Minister", "Vice President", "President of India"],
+    ["भारत के मुख्य न्यायाधीश", "प्रधानमंत्री", "उपराष्ट्रपति", "भारत के राष्ट्रपति"], 3,
+    "Art. 75(4) → President administers Oath of Office & Secrecy (3rd Schedule) to PM & Union Ministers.",
+    "अनुच्छेद 75(4) → राष्ट्रपति PM व केंद्रीय मंत्रियों को पद व गोपनीयता की शपथ (तीसरी अनुसूची) दिलाते हैं।",
+    "Oath Chain: President ← CJI (Art. 60) | Union Ministers ← President (Art. 75(4)) | State Ministers ← Governor (Art. 164(3)).",
+    "शपथ क्रम: राष्ट्रपति ← CJI (अनु. 60) | केंद्रीय मंत्री ← राष्ट्रपति (अनु. 75(4)) | राज्य मंत्री ← राज्यपाल (अनु. 164(3))।",
+    ["Article 75(4)", "3rd Schedule Oath", "Administered by President"]
+  ),
+  Q(54, "President & VP",
+    "How many times may the President of India ask the Prime Minister to have an executive recommendation reconsidered by the Cabinet?",
+    "भारत के राष्ट्रपति कितनी बार प्रधानमंत्री से किसी कार्यकारी सिफारिश पर मंत्रिमंडल द्वारा पुनर्विचार करने के लिए कह सकते हैं?",
+    ["Twice", "As many times as needed", "Only once", "It is at the President's absolute discretion without limits."],
+    ["दो बार", "जितनी बार आवश्यक हो", "केवल एक बार (Only once)", "यह बिना किसी सीमा के राष्ट्रपति के पूर्ण विवेक पर है।"], 2,
+    "Art. 74(1) Proviso (44th CAA, 1978) → Return Advice ONLY ONCE → Reconsidered Advice = Binding.",
+    "अनुच्छेद 74(1) परंतुक (44वाँ CAA, 1978) → सलाह केवल एक बार पुनर्विचार हेतु लौटा सकते हैं → पुनर्विचारित सलाह बाध्यकारी होती है।",
+    "Amendment Shift: 42nd CAA (1976) = 0 Returns | 44th CAA (1978) = 1 Return. Same Rule (Art. 111): Ordinary Bill can also be returned Only Once (Suspensive Veto).",
+    "बदलाव: 42वाँ CAA (1976) = 0 बार | 44वाँ CAA (1978) = 1 बार। यही नियम (अनु. 111) साधारण विधेयक पर भी लागू होता है।",
+    ["44th CAA (Art. 74)", "Return ONLY ONCE", "Reconsidered = Binding"]
+  ),
+  Q(55, "President & VP",
+    "What power does the President of India hold regarding the Contingency Fund of India?",
+    "भारत की आकस्मिकता निधि (Contingency Fund of India) के संबंध में भारत के राष्ट्रपति के पास क्या शक्ति है?",
+    ["The President approves the annual disbursement of the fund.", "The President controls the fund to advance money for unforeseen expenses.", "The President can only advise on the use of the fund.", "The President delegates the control of the fund to the Finance Commission."],
+    ["राष्ट्रपति निधि के वार्षिक वितरण को मंजूरी देते हैं।", "राष्ट्रपति अप्रत्याशित व्ययों हेतु अग्रिम धन देने के लिए निधि को नियंत्रित करते हैं।", "राष्ट्रपति केवल निधि के उपयोग पर सलाह दे सकते हैं।", "राष्ट्रपति निधि का नियंत्रण वित्त आयोग को सौंपते हैं।"], 1,
+    "Art. 267(1) → Placed at President's Disposal → Advances for Unforeseen Expenses (Parliament approval later).",
+    "अनुच्छेद 267(1) → राष्ट्रपति के व्ययनाधीन → अप्रत्याशित व्ययों के लिए अग्रिम धन (बाद में संसद की स्वीकृति)।",
+    "Held By: Finance Secretary (on President's behalf) | Corpus: ₹30,000 Cr (raised from ₹500 Cr in 2021). 3 Public Funds: Consolidated (Art. 266(1)) | Public Account (Art. 266(2)) | Contingency (Art. 267).",
+    "संचालन: वित्त सचिव (राष्ट्रपति की ओर से) | कोष: ₹30,000 करोड़ (2021 में बढ़ाया गया)। 3 निधियाँ: संचित (266(1)) | लोक लेखा (266(2)) | आकस्मिकता (267)।",
+    ["Article 267(1)", "President's Disposal", "Unforeseen Expenses"]
+  ),
+  Q(56, "PM, Cabinet & CoM",
+    "In the ministerial hierarchy in India, Ministers of State generally have:",
+    "भारत में मंत्रिस्तरीय पदानुक्रम में, राज्य मंत्रियों (Ministers of State) का सामान्यतः क्या स्थान होता है?",
+    ["authority over the Cabinet portfolios", "no executive responsibility in any of the portfolios", "secondary rank within the portfolios assigned to Cabinet Ministers", "equal standing with Cabinet Ministers in their assigned portfolios"],
+    ["कैबिनेट विभागों पर पूर्ण अधिकार", "किसी भी विभाग में कोई कार्यकारी जिम्मेदारी नहीं", "कैबिनेट मंत्रियों को सौंपे गए विभागों के भीतर द्वितीयक (secondary) रैंक", "अपने सौंपे गए विभागों में कैबिनेट मंत्रियों के बराबर दर्जा"], 2,
+    "Cabinet (1st) → MoS (2nd / Secondary Rank) → Deputy (3rd) → Attached MoS work under Cabinet Ministers.",
+    "कैबिनेट (1ला) → राज्य मंत्री (2रा / द्वितीयक रैंक) → उपमंत्री (3रा) → संबद्ध राज्य मंत्री कैबिनेट मंत्रियों के अधीन कार्य करते हैं।",
+    "Exception: MoS (Independent Charge) heads a ministry without a Cabinet Minister above. Deputy Ministers: Never given independent charge; only assist Cabinet / MoS.",
+    "अपवाद: स्वतंत्र प्रभार वाले राज्य मंत्री बिना कैबिनेट मंत्री के मंत्रालय संभालते हैं। उपमंत्रियों को कभी स्वतंत्र प्रभार नहीं मिलता।",
+    ["1st: Cabinet Min.", "2nd: MoS (Secondary)", "3rd: Deputy Min."]
+  )
+];
+
+/* ============================================================================
+   2. APP STATE & DRIFT-FREE SINGLE-TICKER ENGINE (30s PER QUESTION)
+   ============================================================================ */
+let activeChapter = "ALL";
+let questions = [];
+let qState = [];
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let isAdvancing = false;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+// Web Audio API Chime (100% Offline)
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2600);
+}
+
+/* ============================================================================
+   3. LOCALSTORAGE TRACKER DATA MODEL
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1/3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function getChapterLabel(code) {
+  if (code === "ALL") return "Polity Test-05 (All 46 Qs)";
+  return code;
+}
+
+/* ============================================================================
+   4. INITIALIZATION & CHAPTER SWITCHING
+   ============================================================================ */
+function renderChapterTabs() {
+  const c1 = ALL_QUESTIONS.filter(q => q.chapter === "Emergency Provisions").length;
+  const c2 = ALL_QUESTIONS.filter(q => q.chapter === "President & VP").length;
+  const c3 = ALL_QUESTIONS.filter(q => q.chapter === "PM, Cabinet & CoM").length;
+  const tabs = [
+    { code: "ALL", label: `All Chapters (${ALL_QUESTIONS.length})` },
+    { code: "Emergency Provisions", label: `Emergency Provisions (${c1})` },
+    { code: "President & VP", label: `President & VP (${c2})` },
+    { code: "PM, Cabinet & CoM", label: `PM, Cabinet & CoM (${c3})` }
+  ];
+  document.getElementById("chapterTabs").innerHTML = tabs.map(t =>
+    `<button class="chap-pill ${activeChapter === t.code ? 'active' : ''}" onclick="requestChapterSwitch('${t.code}')">${t.label}</button>`
+  ).join("");
+}
+
+function requestChapterSwitch(code) {
+  if (code === activeChapter) return;
+  const hasProgress = qState.some(s => s.selected !== null || s.qSpent > 3);
+  if (hasProgress && !isSubmitted) {
+    openModal(
+      "Switch Chapter?",
+      `<p style="line-height:1.6;color:#334155;">Switching to <strong>${getChapterLabel(code)}</strong> will restart the current attempt timer without submitting your current answers. Continue?</p>`,
+      `<button class="hdr-btn" onclick="closeModal()">Stay Here</button>
+       <button class="btn-primary" onclick="closeModal(); initTest('${code}')">Switch Chapter</button>`
+    );
+  } else {
+    initTest(code);
+  }
+}
+
+function initTest(chapCode = activeChapter) {
+  stopTicker();
+  activeChapter = chapCode;
+  questions = chapCode === "ALL"
+    ? ALL_QUESTIONS.slice()
+    : ALL_QUESTIONS.filter(q => q.chapter === chapCode);
+
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qRemaining: TEST_META.secPerQuestion,
+    qSpent: 0,
+    locked: false,
+    timedOut: false
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  isPaused = false;
+  isSubmitted = false;
+  isAdvancing = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(getChapterLabel(activeChapter)) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent =
+    activeChapter === "ALL" ? TEST_META.examTitle : `RRB NTPC 2026 — ${activeChapter}`;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderChapterTabs();
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+/* ============================================================================
+   5. DRIFT-FREE SINGLE MASTER TICKER (1000ms)
+   ============================================================================ */
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted || isAdvancing) return;
+    const st = qState[currentIdx];
+    if (!st) return;
+
+    if (st.locked) {
+      advanceAfterTimeout();
+      return;
+    }
+
+    if (st.qRemaining > 0) {
+      st.qRemaining -= 1;
+      st.qSpent += 1;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+    }
+
+    if (st.qRemaining <= 0) {
+      isAdvancing = true;
+      st.qRemaining = 0;
+      st.locked = true;
+      st.timedOut = true;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+      renderPaletteAndCounts();
+      playChime();
+      showToast(`⏰ Time up for Q${currentIdx + 1} (${TEST_META.secPerQuestion}s) — Auto-advancing...`, "warn");
+
+      setTimeout(() => {
+        advanceAfterTimeout();
+        isAdvancing = false;
+      }, 450);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) {
+    clearInterval(masterTicker);
+    masterTicker = null;
+  }
+}
+
+function advanceAfterTimeout() {
+  if (isSubmitted) return;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < questions.length; i++) {
+    if (!qState[i].locked) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!qState[i].locked) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx !== -1) {
+    goToQuestion(nextIdx);
+  } else {
+    showToast("⏰ All questions completed — Auto-submitting test!", "success");
+    submitTest(true);
+  }
+}
+
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateQuestionTimerUI() {
+  const st = qState[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const txt = document.getElementById("qTimerText");
+  const bar = document.getElementById("qProgressFill");
+  txt.textContent = formatMMSS(st.qRemaining);
+
+  const pct = (st.qRemaining / TEST_META.secPerQuestion) * 100;
+  bar.style.width = pct + "%";
+
+  pill.classList.remove("warn", "danger");
+  bar.classList.remove("warn", "danger");
+  if (st.qRemaining <= 5) {
+    pill.classList.add("danger");
+    bar.classList.add("danger");
+  } else if (st.qRemaining <= 10) {
+    pill.classList.add("warn");
+    bar.classList.add("warn");
+  }
+}
+
+function updateTotalTimerDisplay() {
+  const totalRem = qState.reduce((acc, s) => acc + s.qRemaining, 0);
+  const h = String(Math.floor(totalRem / 3600)).padStart(2, "0");
+  const m = String(Math.floor((totalRem % 3600) / 60)).padStart(2, "0");
+  const s = String(totalRem % 60).padStart(2, "0");
+  document.getElementById("totHrs").textContent = h;
+  document.getElementById("totMin").textContent = m;
+  document.getElementById("totSec").textContent = s;
+}
+
+/* ============================================================================
+   6. RENDERING ACTIVE QUESTION & PALETTE
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("qLockedBadge").classList.toggle("hidden", !st.locked);
+  document.getElementById("bookmarkBtn").classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+  document.getElementById("qDiagramArea").innerHTML = "";
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''} ${st.locked ? 'locked' : ''}"
+         onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("clearRespBtn").disabled = st.locked;
+  document.getElementById("markReviewBtn").disabled = st.locked;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  const st = qState[currentIdx];
+  if (st.locked) {
+    showToast("🔒 Time expired for this question — response is locked.", "warn");
+    return;
+  }
+  st.selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  const st = qState[currentIdx];
+  if (st.locked) return;
+  st.selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked) st.marked = true;
+  renderPaletteAndCounts();
+  moveToNextManual();
+}
+
+function saveAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked && st.selected !== null) st.marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) {
+    openSubmitModal();
+  } else {
+    moveToNextManual();
+  }
+}
+
+function moveToNextManual() {
+  if (currentIdx < questions.length - 1) {
+    goToQuestion(currentIdx + 1);
+  } else {
+    goToQuestion(0);
+  }
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">
+      ${idx + 1}
+      ${st.locked ? '<span class="pal-lock">🔒</span>' : ''}
+    </button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your per-question 30-second timer and total timer are safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Time Left on Q: <strong>${formatMMSS(qState[currentIdx].qRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   7. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0, locked = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++;
+    else unattempted++;
+    if (st.marked) marked++;
+    if (st.locked) locked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${getChapterLabel(activeChapter)}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Timed Out 🔒</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${locked}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0, totalTime = 0;
+  const wrongQIds = [];
+  const chapMap = {};
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    totalTime += st.qSpent;
+    if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+    chapMap[q.chapter].total++;
+
+    if (st.selected === null) {
+      skipped++;
+      chapMap[q.chapter].skipped++;
+    } else if (st.selected === q.ans) {
+      right++;
+      chapMap[q.chapter].right++;
+    } else {
+      wrong++;
+      chapMap[q.chapter].wrong++;
+      wrongQIds.push("Q" + q.id);
+    }
+  });
+
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = getChapterLabel(activeChapter);
+  const prevAttemptsForChap = db.records.filter(r => r.chapter === chapLabel).length;
+  const attemptNum = prevAttemptsForChap + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+  const dayNum = uniqueDates.size;
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${dayNum} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right,
+    wrong,
+    attempted,
+    unattempted: skipped,
+    score: rawScore,
+    totalMarks,
+    accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false,
+    date: today,
+    timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.slice(0, 10).join(", ")}${wrongQIds.length > 10 ? "..." : ""}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal(chapMap);
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal(chapMapArg = null) {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const chapMap = chapMapArg || {};
+  if (!chapMapArg) {
+    questions.forEach((q, idx) => {
+      const st = qState[idx];
+      if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+      chapMap[q.chapter].total++;
+      if (st.selected === null) chapMap[q.chapter].skipped++;
+      else if (st.selected === q.ans) chapMap[q.chapter].right++;
+      else chapMap[q.chapter].wrong++;
+    });
+  }
+
+  const chapRows = Object.entries(chapMap).map(([ch, d]) => {
+    const att = d.right + d.wrong;
+    const sc = (d.right - d.wrong * TEST_META.negMark).toFixed(2);
+    const acc = att > 0 ? ((d.right / att) * 100).toFixed(1) + "%" : "-";
+    return `<tr><td><strong>${ch}</strong></td><td>${d.right}</td><td>${d.wrong}</td><td>${d.skipped}</td><td><strong>${sc}/${d.total}</strong></td><td>${acc}</td></tr>`;
+  }).join("");
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Chapter-Wise Breakdown</h4>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table class="trk-tbl">
+        <thead><tr><th>Chapter</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${chapRows}</tbody>
+      </table>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   8. SOLUTION REVIEW ENGINE
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solBreadcrumbTitle").textContent = `RRB NTPC 2026 — ${getChapterLabel(activeChapter)}`;
+  document.getElementById("solHeaderTitle").textContent = `RRB NTPC 2026 — ${getChapterLabel(activeChapter)} Solutions`;
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("solPartHeading").textContent = activeChapter === "ALL" ? "Polity Test-05 (46 Qs)" : activeChapter;
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("solAutoNextBadge").classList.toggle("hidden", !st.timedOut);
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = opts.map((opt, idx) => {
+    let cls = "";
+    let rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) {
+        cls = "correct-opt";
+        rightIcon = `<span class="sol-mark-icon ok">✓</span>`;
+      } else if (idx === activeSelection && idx !== q.ans) {
+        cls = "wrong-opt";
+        rightIcon = `<span class="sol-mark-icon bad">✕</span>`;
+      }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${opt}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the 10-second revision logic &amp; related facts.</div>`;
+  } else {
+    const solHtml = currentLang === "hi" ? q.sol_hi : q.sol_en;
+    const trickHtml = currentLang === "hi" ? q.trick_hi : q.trick_en;
+    const svgHtml = q.customSvg ? q.customSvg : makeFlowSVG(q.flow[0], q.flow[1], q.flow[2], `Q${q.id} • 10s Visual Logic`);
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>10-Second Revision Note (Q${q.id} — ${q.chapter})</span>
+        <span style="color:#15803d;">Correct Answer: (${letters[q.ans]})</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-steps">
+          <div><strong>${currentLang === "hi" ? "क्यों (Why):" : "Why:"}</strong> ${solHtml}</div>
+          <div class="sol-trick">💡 <strong>${currentLang === "hi" ? "संबंधित तथ्य:" : "Related Facts:"}</strong> ${trickHtml}</div>
+        </div>
+        <div class="sol-svg-box">${svgHtml}</div>
+      </div>
+    `;
+  }
+}
+
+function retakeTest() {
+  initTest(activeChapter);
+}
+
+/* ============================================================================
+   9. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + 5 OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.analysed = !rec.analysed;
+    saveTrackerDB(db);
+    renderTrackerTab1();
+  }
+}
+
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.notes = val;
+    saveTrackerDB(db);
+  }
+}
+
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) {
+    db.settings[field] = num;
+    saveTrackerDB(db);
+    renderTrackerTab2();
+  }
+}
+
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i] + "T00:00:00");
+    const d2 = new Date(dates[i + 1] + "T00:00:00");
+    const diffDays = Math.round((d1 - d2) / 86400000);
+    if (diffDays === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+/* ---- TAB 1: DAILY ATTEMPT LOG ---- */
+function renderTrackerTab1() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Finish and submit any mock test (Attempt 1, Attempt 2, Day 3...) and your score will automatically appear here — or log an external mock.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td>
+      <td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td>
+      <td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;">
+        <button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button>
+      </td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr>
+              <th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th>
+              <th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th>
+              <th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th>
+              <th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td>
+              <td>${avgAcc}%</td>
+              <td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ---- OFFLINE SVG CHART HELPERS ---- */
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.data.forEach((v, i) => {
+        paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+    }
+  });
+
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => {
+    if (i % step === 0 || i === n - 1) {
+      xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+    }
+  });
+
+  const legend = seriesList.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`
+  ).join("");
+
+  return `<div>${legend}</div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      ${grid}${paths}${xLbls}
+    </svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH;
+    const hW = (r.wrong / total) * plotH;
+    const hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;">
+      <span><span class="dot g"></span> Right</span>
+      <span><span class="dot r"></span> Wrong</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt);
+  const R = 54, C = 2 * Math.PI * R;
+  const pR = (right / total) * C;
+  const pW = (wrong / total) * C;
+  const pU = (unatt / total) * C;
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div>
+  </div>`;
+}
+
+/* ---- TAB 2: OVERALL TRACKER & 5 CHARTS ---- */
+function renderTrackerTab2() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0);
+  const totW = recs.reduce((a, r) => a + r.wrong, 0);
+  const totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs);
+  const analysed = recs.filter(r => r.analysed).length;
+
+  const labels = recs.map((_, i) => `#${i + 1}`);
+  const scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => {
+    const slice = scores.slice(Math.max(0, i - 2), i + 1);
+    return Number((slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(1));
+  });
+  const targetArr = scores.map(() => target);
+  const accArr = recs.map(r => r.accuracy);
+
+  const byChap = {};
+  recs.forEach(r => {
+    if (!byChap[r.chapter]) byChap[r.chapter] = [];
+    byChap[r.chapter].push(r.scorePct);
+  });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+        <span>${ch} (${arr.length} att.)</span><span>${avg}%</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %:
+          <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)">
+        </label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Actual %", data: scores, color: "#3b28cc" },
+          { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true },
+          { name: "Target", data: targetArr, color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>2. Accuracy % Trend</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Accuracy %", data: accArr, color: "#0284c7" },
+          { name: "80% Goal", data: accArr.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>
+        ${buildStackedBarSVG(recs)}
+      </div>
+      <div class="chart-box">
+        <h4>4. Overall Question Mix (All Attempts)</h4>
+        ${buildDonutSVG(totR, totW, totU)}
+      </div>
+      <div class="chart-box" style="grid-column: 1 / -1;">
+        <h4>5. Chapter-Wise Average Score %</h4>
+        ${chapBarHtml}
+      </div>
+    </div>
+  `;
+}
+
+/* ---- TAB 3: MOCK ANALYSIS (OVERALL vs LAST 5 vs LAST 3) ---- */
+function renderTrackerTab3() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    const high = Math.max(...arr.map(r => r.scorePct));
+    const low = Math.min(...arr.map(r => r.scorePct));
+    const avgAcc = arr.reduce((a, r) => a + r.accuracy, 0) / n;
+    const avgR = arr.reduce((a, r) => a + r.right, 0) / n;
+    const avgW = arr.reduce((a, r) => a + r.wrong, 0) / n;
+    return { n, avgScore, high, low, avgAcc, avgR, avgW, gap: avgScore - target };
+  };
+
+  const stAll = calcStats(recs);
+  const st5 = calcStats(recs.slice(-5));
+  const st3 = calcStats(recs.slice(-3));
+
+  const chapTotals = {};
+  recs.forEach(r => {
+    if (!chapTotals[r.chapter]) chapTotals[r.chapter] = [];
+    chapTotals[r.chapter].push(r.scorePct);
+  });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => {
+    const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+    if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; }
+  });
+
+  const insights = [];
+  insights.push({
+    cls: stAll.gap >= 0 ? "good" : "warn",
+    text: stAll.gap >= 0
+      ? `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% cut-off target. Keep the consistency!`
+      : `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target. Cut down wrong answers and revise weak chapters.`
+  });
+
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({
+      cls: diff > 1 ? "good" : diff < -1 ? "bad" : "",
+      text: diff > 1
+        ? `<strong>Recent Momentum (Last 3):</strong> Improving! Your last ${st3.n} attempts average <strong>+${diff.toFixed(1)}% higher</strong> than your overall average.`
+        : diff < -1
+          ? `<strong>Recent Momentum (Last 3):</strong> Dip detected — your last ${st3.n} attempts average <strong>${Math.abs(diff).toFixed(1)}% lower</strong> than your overall average. Review your recent mistakes.`
+          : `<strong>Recent Momentum (Last 3):</strong> Steady form — recent scores closely match your overall average.`
+    });
+  }
+
+  insights.push({
+    cls: stAll.avgAcc < 80 ? "bad" : "good",
+    text: stAll.avgAcc < 80
+      ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Avoid blind guesses — every wrong answer deducts 1/3 mark.`
+      : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — now focus on speeding up inside the 30-second timer to attempt more questions.`
+  });
+
+  if (weakestChap) {
+    insights.push({
+      cls: "warn",
+      text: `<strong>Focus Area:</strong> Lowest average is in <strong>${weakestChap}</strong> (${weakestAvg.toFixed(1)}%). Re-attempt this chapter daily for 7 days to lock in speed and accuracy.`
+    });
+  }
+
+  const last5Rows = recs.slice(-5).map(r => `
+    <tr>
+      <td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+            <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+            <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+            <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+            <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+            <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS — WHAT YOUR NUMBERS SAY</div>
+      <div class="insight-list">
+        ${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead>
+          <tbody>${last5Rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ---- EXTERNAL MOCK ENTRY + CSV/JSON EXPORT & MERGE ---- */
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="Testbook"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 1"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="65"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="10"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. Emergency, President, Cabinet"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong;
+  const unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({
+    id: "ext_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: chapAtt,
+    dayLabel: platform,
+    platform,
+    chapter,
+    right, wrong, attempted, unattempted,
+    score, totalMarks, accuracy, scorePct,
+    analysed: false, date, timeSec: 0, notes
+  });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    const row = [
+      i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`,
+      r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct,
+      r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`
+    ];
+    lines.push(row.join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  const db = loadTrackerDB();
+  downloadBlob(JSON.stringify(db, null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid file");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => {
+        if (!existingIds.has(r.id)) { db.records.push(r); added++; }
+      });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) {
+      showToast("Invalid tracker JSON file.", "warn");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   10. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${q.chapter} • Original Q${q.id})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>
+  `).join("");
+  openModal("📄 Full Question Paper", list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam & 30-Second Timer Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Strict 30-Second Auto-Advance:</strong> Every Polity question has strictly <strong>30 seconds (00:30)</strong>. Whether attempted or not, when the timer hits <code>00:00</code>, the question locks (🔒) and automatically advances to the next question.</li>
+      <li><strong>Chapter-Wise Practice (46 Qs):</strong> Switch between <em>All Chapters (46)</em>, <em>Emergency Provisions (9)</em>, <em>President &amp; VP (19)</em>, or <em>PM, Cabinet &amp; CoM (18)</em> from the top bar.</li>
+      <li><strong>Automatic Daily Tracker:</strong> Every submitted test automatically logs Attempt 1, Attempt 2, Day 3... into <strong>📊 My Tracker</strong> (100% offline in your browser) with 5 SVG charts and Last 3 vs Last 5 analysis.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+// Start App
+initTest("ALL");
+</script>
+</body>
+</html>
