@@ -3,60 +3,46 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>CBT Mock Player</title>
+<title>CBT Test & Auto Cloud Sync</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;overflow:hidden}
+  html,body{height:100%;font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#f8fafc;overflow:hidden}
   .app{display:flex;flex-direction:column;height:100vh;height:100dvh}
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#1e293b;border-bottom:1px solid #334155;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:8px;min-width:0}
-  .badge{background:#7c3aed;color:#fff;font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px}
-  .title{font-size:14px;font-weight:700;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .tmr,.btn{background:#0f172a;color:#f8fafc;border:1px solid #334155;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
-  .btn-p{background:#7c3aed;border-color:#7c3aed;color:#fff}
-  .btn-ok{background:#064e3b;border-color:#10b981;color:#6ee7b7}
-  .btn-del{background:#450a0a;border-color:#ef4444;color:#fca5a5;padding:3px 7px}
-  .stage{flex:1;min-height:0;position:relative;background:#fff}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:#1e1b4b;border-bottom:1px solid #312e81;flex-wrap:wrap;z-index:10}
+  .left,.right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#0f172a;border:1px solid #475569;color:#e2e8f0}
+  .pill.ok{background:#064e3b;border-color:#10b981;color:#6ee7b7}
+  .pill.err{background:#450a0a;border-color:#ef4444;color:#fca5a5}
+  .btn{background:#312e81;color:#fff;border:1px solid #4f46e5;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+  .btn:hover{background:#4338ca}
+  .btn-p{background:#7c3aed;border-color:#7c3aed}
+  .stage{flex:1;min-height:0;background:#fff}
   iframe{width:100%;height:100%;border:0;display:block}
   .empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0f172a;padding:20px;text-align:center}
-  .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:500px}
+  .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px}
   .links a{color:#fff;text-decoration:none;background:#1e293b;border:1px solid #334155;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600}
-  .ov{position:fixed;inset:0;background:rgba(2,6,23,.8);display:none;align-items:center;justify-content:center;padding:12px;z-index:50}
+  .ov{position:fixed;inset:0;background:rgba(2,6,23,.78);display:none;align-items:center;justify-content:center;padding:12px;z-index:50}
   .ov.open{display:flex}
-  .mod{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px}
-  .mod.wide{max-width:840px}
+  .mod{width:100%;max-width:460px;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px}
   .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
   .x{background:none;border:0;color:#94a3b8;font-size:22px;cursor:pointer}
-  .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .f{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
-  .f label{font-size:11px;color:#94a3b8;font-weight:600}
-  .f input,.f select{width:100%;background:#0f172a;color:#fff;border:1px solid #334155;border-radius:7px;padding:7px 9px;font-size:13px}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px;margin-bottom:10px;text-align:center}
-  .stats span{display:block;font-size:10px;color:#94a3b8}
-  .stats strong{font-size:14px}
+  .f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+  .f label{font-size:11px;color:#94a3b8;font-weight:700}
+  .f input{width:100%;background:#0f172a;color:#fff;border:1px solid #334155;border-radius:7px;padding:8px 10px;font-size:13px}
   .msg{font-size:12px;margin-top:8px;min-height:16px}
-  .ok{color:#6ee7b7}.err{color:#fca5a5}
-  .tw{overflow-x:auto;border:1px solid #334155;border-radius:8px}
-  table{width:100%;border-collapse:collapse;font-size:12px}
-  th,td{padding:7px 9px;border-bottom:1px solid #334155;text-align:left;white-space:nowrap}
-  th{background:#0f172a;color:#94a3b8}
+  .msg.ok{color:#6ee7b7}.msg.err{color:#fca5a5}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="bar">
-    <div class="brand">
-      <span class="badge">CBT</span>
-      <span class="title" id="testTitle">Mock Test</span>
+    <div class="left">
+      <span class="pill" id="statusPill">☁️ Cloud Not Connected</span>
     </div>
-    <div class="ctrl">
-      <span class="tmr" id="tmr">⏱ 00:00</span>
-      <button class="btn btn-p" id="logBtn">📝 Log Score</button>
-      <button class="btn" id="histBtn">📊 Tracker</button>
-      <button class="btn" id="cloudBtn">☁️ Connect Cloud</button>
-      <button class="btn" id="fsBtn">⛶</button>
+    <div class="right">
+      <button class="btn" id="syncNowBtn">🔄 Sync Now</button>
+      <button class="btn btn-p" id="cloudBtn">☁️ Connect Cloud</button>
+      <button class="btn" id="fsBtn" title="Fullscreen">⛶</button>
     </div>
   </header>
   <main class="stage" id="stage"></main>
@@ -64,257 +50,224 @@
 
 <div class="ov" id="cloudMod">
   <div class="mod">
-    <div class="mh"><h3>☁️ Connect Cloud</h3><button class="x" data-c="cloudMod">&times;</button></div>
-    <div class="f"><label>Web App URL</label><input type="url" id="cUrl" /></div>
+    <div class="mh"><h3>☁️ Connect Google Sheets Tracker</h3><button class="x" id="closeMod">&times;</button></div>
+    <div class="f"><label>Apps Script Web App URL</label><input type="url" id="cUrl" /></div>
     <div class="f"><label>Secret PIN</label><input type="password" id="cPin" inputmode="numeric" placeholder="2026" /></div>
     <div style="display:flex;gap:8px;justify-content:flex-end">
-      <button class="btn" data-c="cloudMod">Cancel</button>
-      <button class="btn btn-p" id="syncBtn">Save &amp; Sync</button>
+      <button class="btn" id="cancelMod">Cancel</button>
+      <button class="btn btn-p" id="saveSyncBtn">Save &amp; Sync</button>
     </div>
     <div class="msg" id="cMsg"></div>
   </div>
 </div>
 
-<div class="ov" id="logMod">
-  <div class="mod">
-    <div class="mh"><h3>📝 Log Mock Attempt</h3><button class="x" data-c="logMod">&times;</button></div>
-    <div class="g2">
-      <div class="f"><label>Chapter / Test</label><input id="fChap" /></div>
-      <div class="f"><label>Date</label><input type="date" id="fDate" /></div>
-    </div>
-    <div class="g3">
-      <div class="f"><label>Marking</label>
-        <select id="fSch">
-          <option value="1,0.3333">RRB (+1 / -1/3)</option>
-          <option value="2,0.5">SSC (+2 / -0.5)</option>
-          <option value="1,0.25">General (+1 / -0.25)</option>
-          <option value="1,0">No Neg (+1 / 0)</option>
-        </select>
-      </div>
-      <div class="f"><label>Day Label</label><input id="fDay" /></div>
-      <div class="f"><label>Platform</label><input id="fPlat" value="Self CBT" /></div>
-    </div>
-    <div class="g3">
-      <div class="f"><label>Right</label><input type="number" id="fR" min="0" value="0" /></div>
-      <div class="f"><label>Wrong</label><input type="number" id="fW" min="0" value="0" /></div>
-      <div class="f"><label>Unattempted</label><input type="number" id="fU" min="0" value="0" /></div>
-    </div>
-    <div class="stats">
-      <div><span>Score</span><strong id="pSc">0/0</strong></div>
-      <div><span>Attempted</span><strong id="pAt">0</strong></div>
-      <div><span>Accuracy</span><strong id="pAc">0%</strong></div>
-      <div><span>Score %</span><strong id="pPc">0%</strong></div>
-    </div>
-    <div class="g2">
-      <div class="f"><label>Time (sec)</label><input type="number" id="fSec" min="0" value="0" /></div>
-      <div class="f"><label>Notes</label><input id="fNote" placeholder="Weak topics" /></div>
-    </div>
-    <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin:6px 0 10px">
-      <input type="checkbox" id="fAna" /> Marked as Analysed
-    </label>
-    <div style="display:flex;gap:8px;justify-content:flex-end">
-      <button class="btn" data-c="logMod">Cancel</button>
-      <button class="btn btn-p" id="saveBtn">Save Attempt</button>
-    </div>
-    <div class="msg" id="lMsg"></div>
-  </div>
-</div>
-
-<div class="ov" id="histMod">
-  <div class="mod wide">
-    <div class="mh">
-      <h3>📊 My CBT Mock Tracker</h3>
-      <div style="display:flex;gap:6px"><button class="btn" id="refBtn">🔄 Sync</button><button class="x" data-c="histMod">&times;</button></div>
-    </div>
-    <div class="stats">
-      <div><span>Attempts</span><strong id="sTot">0</strong></div>
-      <div><span>Avg Acc</span><strong id="sAcc">0%</strong></div>
-      <div><span>Avg Score%</span><strong id="sPct">0%</strong></div>
-      <div><span>Analysed</span><strong id="sAna">0/0</strong></div>
-    </div>
-    <div class="tw">
-      <table>
-        <thead><tr><th>#</th><th>Date</th><th>Chapter</th><th>R/W/U</th><th>Score</th><th>Acc</th><th>Time</th><th>Ana</th><th>Del</th></tr></thead>
-        <tbody id="hBody"></tbody>
-      </table>
-    </div>
-    <div class="msg" id="hMsg"></div>
-  </div>
-</div>
-
 <script>
 (function () {
-  var CLOUD_URL = "https://script.google.com/macros/s/AKfycbySLe6f8SOc4Zt5wbbSr9H_6dqx9xgF5e2D3wDfSE6ANHJHt8xC7bxnoHpuGEqzJMXy/exec";
-  var K_URL = "cbt_tracker_url", K_PIN = "cbt_tracker_pin", K_REC = "cbt_tracker_records";
+  var STORAGE_KEY = "sk_attarul_cbt_master_tracker_v1";
+  var DEFAULT_URL = "https://script.google.com/macros/s/AKfycbySLe6f8SOc4Zt5wbbSr9H_6dqx9xgF5e2D3wDfSE6ANHJHt8xC7bxnoHpuGEqzJMXy/exec";
+  var K_URL = "cbt_cloud_url", K_PIN = "cbt_cloud_pin";
   var $ = function (id) { return document.getElementById(id); };
-  var r2 = function (n) { return Math.round((Number(n) + Number.EPSILON) * 100) / 100; };
-  var fmt = function (s) { s = Math.max(0, Number(s) || 0); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
-  var esc = function (s) { return String(s || "").replace(/[&<>"']/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]; }); };
-  var today = function () { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
-  var records = [];
-  try { records = JSON.parse(localStorage.getItem(K_REC) || "[]"); if (!Array.isArray(records)) records = []; } catch (e) { records = []; }
-  var saveLoc = function () { try { localStorage.setItem(K_REC, JSON.stringify(records)); } catch (e) {} };
-  var getUrl = function () { try { return localStorage.getItem(K_URL) || CLOUD_URL; } catch (e) { return CLOUD_URL; } };
+  var getUrl = function () { try { return localStorage.getItem(K_URL) || DEFAULT_URL; } catch (e) { return DEFAULT_URL; } };
   var getPin = function () { try { return localStorage.getItem(K_PIN) || ""; } catch (e) { return ""; } };
 
-  // Load test file in iframe
-  var params = new URLSearchParams(window.location.search);
-  var raw = (params.get("test") || "").trim();
-  var safe = /^[a-zA-Z0-9._-]+\.html$/i.test(raw) ? raw : "";
-  var defChap = safe ? safe.replace(/\.html$/i, "").replace(/[-_]+/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }) : "General Mock";
-  $("testTitle").textContent = defChap;
+  function loadDB() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.records)) return parsed;
+      }
+    } catch (e) {}
+    return { settings: { targetPct: 60, negMark: 1 / 3 }, records: [] };
+  }
 
+  function toMap(recs) {
+    var m = {};
+    (recs || []).forEach(function (r) { if (r && r.id) m[String(r.id)] = JSON.stringify(r); });
+    return m;
+  }
+
+  var lastRaw = "";
+  var lastMap = {};
+  var syncing = false;
+  var testFrame = null;
+
+  function initSnapshot() {
+    try { lastRaw = localStorage.getItem(STORAGE_KEY) || ""; } catch (e) { lastRaw = ""; }
+    lastMap = toMap(loadDB().records);
+  }
+
+  function saveDB(db) {
+    var raw = JSON.stringify(db);
+    try { localStorage.setItem(STORAGE_KEY, raw); } catch (e) {}
+    lastRaw = raw;
+    lastMap = toMap(db.records);
+    try {
+      var fw = testFrame && testFrame.contentWindow;
+      if (fw && fw.document) {
+        var tv = fw.document.getElementById("trackerView");
+        if (tv && !tv.classList.contains("hidden") && typeof fw.switchTrackerTab === "function") {
+          fw.switchTrackerTab(fw.activeTrackerTab || 1);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function setStatus(text, cls) {
+    var p = $("statusPill");
+    p.textContent = text;
+    p.className = "pill" + (cls ? " " + cls : "");
+  }
+
+  // Load requested test inside full-height iframe
+  var params = new URLSearchParams(window.location.search);
+  var rawTest = (params.get("test") || "").trim();
+  var safeTest = /^[a-zA-Z0-9._-]+\.html$/i.test(rawTest) ? rawTest : "";
   var stage = $("stage");
-  if (safe) {
-    var fr = document.createElement("iframe");
-    fr.src = safe;
-    fr.allowFullscreen = true;
-    stage.appendChild(fr);
+  if (safeTest) {
+    testFrame = document.createElement("iframe");
+    testFrame.src = safeTest;
+    testFrame.allowFullscreen = true;
+    stage.appendChild(testFrame);
   } else {
     var h = '<div class="empty"><h3>Select a CBT Test</h3><div class="links"><a href="?test=index.html">Maths (index)</a>';
     for (var i = 1; i <= 8; i++) h += '<a href="?test=polity-' + i + '.html">Polity ' + i + '</a>';
     stage.innerHTML = h + '</div></div>';
   }
 
-  // Timer
-  var sec = 0, run = true;
-  setInterval(function () { if (run) { sec++; $("tmr").textContent = "⏱ " + fmt(sec); } }, 1000);
-  $("tmr").onclick = function () { run = !run; $("tmr").textContent = (run ? "⏱ " : "⏸ ") + fmt(sec); };
+  async function postCloud(url, payload) {
+    var r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    var d = await r.json();
+    if (!d.ok) throw new Error(d.error || "Cloud save failed");
+    return d;
+  }
 
-  // Modals & Fullscreen
-  var openM = function (id) { $(id).classList.add("open"); };
-  var closeM = function (id) { $(id).classList.remove("open"); };
-  document.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () { closeM(b.getAttribute("data-c")); }; });
+  // Full 2-way sync between Google Sheets and sk_attarul_cbt_master_tracker_v1
+  async function syncAll(url, pin) {
+    if (syncing) return;
+    syncing = true;
+    setStatus("⏳ Syncing with Google Sheets...", "");
+    try {
+      var res = await fetch(url + "?pin=" + encodeURIComponent(pin));
+      var data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Sync failed");
+
+      var remote = Array.isArray(data.records) ? data.records : [];
+      var remoteIds = {};
+      remote.forEach(function (r) { if (r && r.id) remoteIds[String(r.id)] = true; });
+
+      var db = loadDB();
+      var unsynced = db.records.filter(function (r) { return r && r.id && !remoteIds[String(r.id)]; });
+      if (unsynced.length > 0) {
+        await postCloud(url, { pin: pin, records: unsynced });
+      }
+
+      var mergedMap = {};
+      remote.forEach(function (r) { if (r && r.id) mergedMap[String(r.id)] = r; });
+      unsynced.forEach(function (r) { if (r && r.id) mergedMap[String(r.id)] = r; });
+
+      db.records = Object.keys(mergedMap).map(function (k) { return mergedMap[k]; }).sort(function (a, b) {
+        return (a.date || "").localeCompare(b.date || "") || ((a.attemptNo || 0) - (b.attemptNo || 0));
+      });
+      saveDB(db);
+      setStatus("✔ Auto-Synced (" + db.records.length + " attempts)", "ok");
+      return db.records.length;
+    } catch (err) {
+      setStatus("⚠ Sync Error: " + err.message, "err");
+      throw err;
+    } finally {
+      syncing = false;
+    }
+  }
+
+  // Auto-detect whenever any test submits, edits notes, toggles Analysed, or deletes a row
+  async function checkLocalChanges() {
+    if (syncing) return;
+    var raw = "";
+    try { raw = localStorage.getItem(STORAGE_KEY) || ""; } catch (e) { return; }
+    if (raw === lastRaw) return;
+
+    var db = loadDB();
+    var currMap = toMap(db.records);
+    var changed = [];
+    db.records.forEach(function (r) {
+      if (r && r.id && lastMap[String(r.id)] !== currMap[String(r.id)]) changed.push(r);
+    });
+    var deleted = Object.keys(lastMap).filter(function (id) { return !currMap[id]; });
+
+    lastRaw = raw;
+    lastMap = currMap;
+
+    var pin = getPin(), url = getUrl();
+    if (!pin) {
+      setStatus("☁️ " + db.records.length + " local attempt(s) — Tap Connect Cloud", "");
+      return;
+    }
+    if (!changed.length && !deleted.length) return;
+
+    syncing = true;
+    setStatus("⏳ Saving to Google Sheets...", "");
+    try {
+      if (changed.length) await postCloud(url, { pin: pin, records: changed });
+      for (var i = 0; i < deleted.length; i++) {
+        await postCloud(url, { pin: pin, action: "delete", id: deleted[i] });
+      }
+      setStatus("✔ Auto-Synced (" + db.records.length + " attempts)", "ok");
+    } catch (err) {
+      setStatus("⚠ Auto-Sync Error: " + err.message, "err");
+    } finally {
+      syncing = false;
+    }
+  }
+
+  // Controls
+  function closeM() { $("cloudMod").classList.remove("open"); }
+  $("cloudBtn").onclick = function () {
+    $("cUrl").value = getUrl();
+    $("cPin").value = getPin();
+    $("cMsg").textContent = "";
+    $("cloudMod").classList.add("open");
+  };
+  $("closeMod").onclick = closeM;
+  $("cancelMod").onclick = closeM;
   $("fsBtn").onclick = function () {
     if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
     else if (document.exitFullscreen) document.exitFullscreen();
   };
 
-  function setBadge(synced) {
-    var b = $("cloudBtn");
-    if (synced && getPin()) { b.className = "btn btn-ok"; b.textContent = "☁️ Synced (" + records.length + ")"; }
-    else if (getPin()) { b.className = "btn"; b.textContent = "☁️ Cloud Saved"; }
-    else { b.className = "btn"; b.textContent = "☁️ Connect Cloud"; }
-  }
-
-  async function syncCloud(url, pin) {
-    var res = await fetch(url + "?pin=" + encodeURIComponent(pin));
-    var data = await res.json();
-    if (!data.ok) throw new Error(data.error || "Sync failed");
-    var rem = Array.isArray(data.records) ? data.records : [];
-    var remIds = {};
-    rem.forEach(function (r) { remIds[String(r.id)] = true; });
-    var unsynced = records.filter(function (r) { return r && r.id && !remIds[String(r.id)]; });
-    if (unsynced.length) {
-      var pr = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ pin: pin, records: unsynced }) });
-      var pd = await pr.json();
-      if (!pd.ok) throw new Error(pd.error || "Upload failed");
-    }
-    var map = {};
-    rem.concat(unsynced).forEach(function (r) { map[String(r.id)] = r; });
-    records = Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) { return (a.attemptNo || 0) - (b.attemptNo || 0); });
-    saveLoc(); setBadge(true); renderHist();
-    return records.length;
-  }
-
-  async function postCloud(payload) {
-    if (!getPin() || !getUrl()) return false;
-    payload.pin = getPin();
-    var r = await fetch(getUrl(), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-    var d = await r.json();
-    if (!d.ok) throw new Error(d.error || "Cloud error");
-    setBadge(true);
-    return true;
-  }
-
-  $("cloudBtn").onclick = function () { $("cUrl").value = getUrl(); $("cPin").value = getPin(); $("cMsg").textContent = ""; openM("cloudMod"); };
-  $("syncBtn").onclick = async function () {
+  $("saveSyncBtn").onclick = async function () {
     var u = $("cUrl").value.trim(), p = $("cPin").value.trim(), m = $("cMsg");
-    if (!u || !p) { m.className = "msg err"; m.textContent = "Enter both URL and PIN."; return; }
+    if (!u || !p) { m.className = "msg err"; m.textContent = "Enter both Web App URL and PIN."; return; }
     m.className = "msg"; m.textContent = "Connecting...";
     try {
-      var n = await syncCloud(u, p);
-      localStorage.setItem(K_URL, u); localStorage.setItem(K_PIN, p); setBadge(true);
-      m.className = "msg ok"; m.textContent = "Connected! " + n + " record(s) synced.";
-      setTimeout(function () { closeM("cloudMod"); }, 800);
+      var n = await syncAll(u, p);
+      localStorage.setItem(K_URL, u);
+      localStorage.setItem(K_PIN, p);
+      m.className = "msg ok"; m.textContent = "Connected! " + n + " attempt(s) synced to Google Sheets.";
+      setTimeout(closeM, 800);
     } catch (e) { m.className = "msg err"; m.textContent = "Error: " + e.message; }
   };
 
-  function calc() {
-    var sp = $("fSch").value.split(","), pos = Number(sp[0]), neg = Number(sp[1]);
-    var R = Math.max(0, Number($("fR").value) || 0), W = Math.max(0, Number($("fW").value) || 0), U = Math.max(0, Number($("fU").value) || 0);
-    var att = R + W, tot = att + U, sc = r2(R * pos - W * neg), tm = r2(tot * pos);
-    var ac = att ? r2((R / att) * 100) : 0, pc = tm ? r2((sc / tm) * 100) : 0;
-    $("pSc").textContent = sc + "/" + tm; $("pAt").textContent = att; $("pAc").textContent = ac + "%"; $("pPc").textContent = pc + "%";
-    return { right: R, wrong: W, attempted: att, unattempted: U, score: sc, totalMarks: tm, accuracy: ac, scorePct: pc };
+  $("syncNowBtn").onclick = function () {
+    if (!getPin()) { $("cloudBtn").click(); return; }
+    syncAll(getUrl(), getPin()).catch(function () {});
+  };
+
+  initSnapshot();
+  window.addEventListener("storage", function (e) { if (e.key === STORAGE_KEY) checkLocalChanges(); });
+  setInterval(checkLocalChanges, 1500);
+
+  if (getPin()) {
+    syncAll(getUrl(), getPin()).catch(function () {});
+  } else {
+    var cnt = loadDB().records.length;
+    setStatus(cnt ? "☁️ " + cnt + " local attempt(s) — Connect Cloud" : "☁️ Tap Connect Cloud (PIN 2026)", "");
   }
-  ["fSch", "fR", "fW", "fU"].forEach(function (id) { $(id).oninput = calc; });
-
-  $("logBtn").onclick = function () {
-    $("fChap").value = defChap; $("fDate").value = today(); $("fDay").value = "Day " + (records.length + 1);
-    $("fSec").value = sec; $("lMsg").textContent = ""; calc(); openM("logMod");
-  };
-  $("saveBtn").onclick = async function () {
-    var c = calc(), chap = $("fChap").value.trim() || defChap, m = $("lMsg");
-    var ca = records.filter(function (x) { return String(x.chapter || "").toLowerCase() === chap.toLowerCase(); }).length + 1;
-    var rec = {
-      id: "cbt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-      attemptNo: records.length + 1, chapterAttempt: ca,
-      dayLabel: $("fDay").value.trim() || ("Day " + (records.length + 1)),
-      platform: $("fPlat").value.trim() || "Self CBT", chapter: chap,
-      right: c.right, wrong: c.wrong, attempted: c.attempted, unattempted: c.unattempted,
-      score: c.score, totalMarks: c.totalMarks, accuracy: c.accuracy, scorePct: c.scorePct,
-      analysed: $("fAna").checked, date: $("fDate").value || today(),
-      timeSec: Number($("fSec").value) || 0, notes: $("fNote").value.trim()
-    };
-    records.push(rec); saveLoc(); renderHist();
-    if (getPin()) {
-      m.className = "msg"; m.textContent = "Syncing to Google Sheets...";
-      try { await postCloud({ record: rec }); m.className = "msg ok"; m.textContent = "Saved & synced!"; setTimeout(function () { closeM("logMod"); }, 700); }
-      catch (e) { m.className = "msg err"; m.textContent = "Saved locally; cloud error: " + e.message; }
-    } else {
-      m.className = "msg ok"; m.textContent = "Saved locally. Connect Cloud to sync.";
-      setTimeout(function () { closeM("logMod"); }, 900);
-    }
-  };
-
-  function renderHist() {
-    var n = records.length, sA = 0, sP = 0, an = 0;
-    records.forEach(function (r) { sA += Number(r.accuracy) || 0; sP += Number(r.scorePct) || 0; if (r.analysed) an++; });
-    $("sTot").textContent = n; $("sAcc").textContent = (n ? r2(sA / n) : 0) + "%";
-    $("sPct").textContent = (n ? r2(sP / n) : 0) + "%"; $("sAna").textContent = an + "/" + n;
-    if (!n) { $("hBody").innerHTML = '<tr><td colspan="9" style="text-align:center;color:#94a3b8;padding:14px">No attempts yet.</td></tr>'; return; }
-    $("hBody").innerHTML = records.slice().reverse().map(function (r) {
-      return '<tr><td>' + esc(r.attemptNo) + '</td><td>' + esc(r.date) + '</td><td title="' + esc(r.notes) + '">' + esc(r.chapter) + '</td><td>' +
-        esc(r.right) + '/' + esc(r.wrong) + '/' + esc(r.unattempted) + '</td><td><b>' + esc(r.score) + '</b>/' + esc(r.totalMarks) + '</td><td>' +
-        esc(r.accuracy) + '%</td><td>' + fmt(r.timeSec) + '</td><td><input type="checkbox" ' + (r.analysed ? 'checked' : '') + ' data-t="' + esc(r.id) + '"/></td><td><button class="btn btn-del" data-d="' + esc(r.id) + '">✕</button></td></tr>';
-    }).join("");
-    $("hBody").querySelectorAll("[data-t]").forEach(function (cb) {
-      cb.onchange = function () {
-        var x = records.find(function (r) { return String(r.id) === cb.getAttribute("data-t"); });
-        if (x) { x.analysed = cb.checked; saveLoc(); renderHist(); postCloud({ record: x }).catch(function () {}); }
-      };
-    });
-    $("hBody").querySelectorAll("[data-d]").forEach(function (bt) {
-      bt.onclick = function () {
-        var id = bt.getAttribute("data-d");
-        records = records.filter(function (r) { return String(r.id) !== id; });
-        saveLoc(); renderHist(); postCloud({ action: "delete", id: id }).catch(function () {});
-      };
-    });
-  }
-
-  $("histBtn").onclick = function () { renderHist(); $("hMsg").textContent = ""; openM("histMod"); };
-  $("refBtn").onclick = async function () {
-    if (!getPin()) { closeM("histMod"); openM("cloudMod"); return; }
-    $("hMsg").className = "msg"; $("hMsg").textContent = "Syncing...";
-    try { var n = await syncCloud(getUrl(), getPin()); $("hMsg").className = "msg ok"; $("hMsg").textContent = "Synced " + n + " record(s)."; }
-    catch (e) { $("hMsg").className = "msg err"; $("hMsg").textContent = "Error: " + e.message; }
-  };
-
-  setBadge(false);
-  if (getPin()) syncCloud(getUrl(), getPin()).catch(function () {});
 })();
 </script>
 </body>
