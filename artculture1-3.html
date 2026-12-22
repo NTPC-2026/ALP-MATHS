@@ -1,0 +1,3357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Art &amp; Culture (Part-II) — Set 2 (Q41–Q79)</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Native Offline Math & Box Typography */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 3px;
+    font-size: 0.88em;
+    line-height: 1.15;
+  }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+  .frac .den { padding: 1px 3px 0; }
+  .sqrt { display: inline-flex; align-items: baseline; }
+  .sqrt-rad { border-top: 1.4px solid currentColor; padding: 0 2px; margin-left: -1px; }
+  .math-box {
+    display: inline-block;
+    border: 1.6px solid #16a34a;
+    background: #f0fdf4;
+    color: #15803d;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 6px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-locked-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.warn { background: #fef3c7; color: #b45309; }
+  .q-timer-pill.danger {
+    background: #fee2e2;
+    color: #dc2626;
+    animation: pulseDanger 0.8s infinite;
+  }
+  @keyframes pulseDanger {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* 30s Progress Strip */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger { background: var(--red); }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover:not(.locked) {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-item.locked { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .pal-lock {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    font-size: 10px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 0 2px;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .auto-next-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #b45309;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt {
+    background: #dcfce7;
+    border-color: #86efac;
+  }
+  .sol-opt.wrong-opt {
+    background: #fee2e2;
+    border-color: #fca5a5;
+  }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    max-width: 780px;
+  }
+  .sol-box-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .sol-steps { flex: 1; min-width: 240px; font-size: 14.5px; line-height: 1.75; color: #1e293b; }
+  .sol-trick {
+    margin-top: 10px;
+    padding: 9px 12px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #854d0e;
+    font-weight: 600;
+  }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background: #fff;
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .f-pill {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 30px;
+  }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.trk-tbl th {
+    background: #1e293b;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  table.trk-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff;
+    font-weight: 800;
+    color: #1e1b4b;
+    border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 12px;
+    min-width: 150px;
+    background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 16px;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #475569;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">Art &amp; Culture (Part-II) — Set 2 (Q41–Q79)</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle 30s chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs"></div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">Literature &amp; Books • Q41</span>
+          <span class="q-locked-badge hidden" id="qLockedBadge">🔒 Time Up (Locked)</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill">⏱ <span id="qTimerText">00:30</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div id="qDiagramArea" style="margin-bottom:14px;"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">19</span>:
+              <span class="time-seg" id="totSec">30</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">39</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">Art &amp; Culture (Part-II) — Set 2 (Q41–Q79)</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">Art &amp; Culture (Part-II) — Set 2 Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 39</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">Literature &amp; Books</span>
+            <span class="auto-next-tag hidden" id="solAutoNextBadge">⏱ Auto-Next (30s)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 39</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">Art &amp; Culture Part-II Set 2</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. VERIFIED QUESTION BANK — ART & CULTURE (PART-II) SET 2 (Q41–Q79)
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "Art & Culture (Part-II) — Set 2 (Q41–Q79)",
+  posMark: 1,
+  negMark: 1/3,
+  negDisplay: "-0.33",
+  secPerQuestion: 30,
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+const ALL_QUESTIONS = [
+  {
+    id: 41, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Who among the following wrote the novel Godaan, which is considered a classic of modern Hindi literature?`,
+    q_hi: `निम्नलिखित में से किसने उपन्यास 'गोदान' लिखा, जिसे आधुनिक हिंदी साहित्य की एक उत्कृष्ट कृति माना जाता है?`,
+    opts_en: ["Bankim Chandra Chatterjee", "Munshi Premchand", "RK Narayan", "Rabindranath Tagore"],
+    opts_hi: ["बंकिम चंद्र चटर्जी", "मुंशी प्रेमचंद", "आर.के. नारायण", "रबींद्रनाथ टैगोर"],
+    ans: 1,
+    sol_en: `<strong>Why:</strong> Godaan (1936) = Gift of a Cow → Munshi Premchand's final masterpiece (Protagonist: Hori, a poor farmer).<br><strong>Related Facts:</strong> Real Name → Dhanpat Rai Srivastava | Title → Upanyas Samrat (Emperor of Novels).`,
+    sol_hi: `<strong>क्यों (Why):</strong> गोदान (1936) = गाय का दान → मुंशी प्रेमचंद की अंतिम महान कृति (मुख्य पात्र: होरी, एक गरीब किसान)।<br><strong>संबंधित तथ्य:</strong> वास्तविक नाम → धनपत राय श्रीवास्तव | उपाधि → उपन्यास सम्राट।`,
+    trick: `Other Premchand classics → Gaban, Nirmala, Sevasadan, Kafan.`,
+    svg: ""
+  },
+  {
+    id: 42, chapter: "Paintings & Folk Art", source: "Art & Culture Part-II",
+    q_en: `________ serves as the conventional base material for the art form known as Kalamkari.`,
+    q_hi: `________ कलमकारी के रूप में जानी जाने वाली कला शैली के लिए पारंपरिक आधार सामग्री (Base Material) के रूप में कार्य करता है।`,
+    opts_en: ["Metal", "Wood", "Paper", "Cloth"],
+    opts_hi: ["धातु (Metal)", "लकड़ी (Wood)", "कागज़ (Paper)", "कपड़ा (Cloth)"],
+    ans: 3,
+    sol_en: `<strong>Why:</strong> Kalamkari = Hand-painted or block-printed Cotton Cloth (Andhra Pradesh).<br><strong>Related Facts:</strong> 23-step process → Bleaching → Dung/milk wash → Myrobalan → Natural dyes (Indigo, Madder, Jaggery+Iron).`,
+    sol_hi: `<strong>क्यों (Why):</strong> कलमकारी = हाथ से चित्रित या ब्लॉक-प्रिंटेड सूती कपड़ा (आंध्र प्रदेश)।<br><strong>संबंधित तथ्य:</strong> 23-चरणीय प्रक्रिया → ब्लीचिंग → गोबर/दूध से धुलाई → हरड़ (Myrobalan) → प्राकृतिक रंग (नील, मजीठ, गुड़+लोहा)।`,
+    trick: `GI Tags → Srikalahasti & Machilipatnam Kalamkari.`,
+    svg: ""
+  },
+  {
+    id: 43, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Yoko Ogawa's novel 'Mina's Matchbox' was translated into English and released in August 2024. What is the original language of the novel?`,
+    q_hi: `योको ओगावा के उपन्यास 'मीनाज़ मैचबॉक्स' (Mina's Matchbox) का अंग्रेजी में अनुवाद कर अगस्त 2024 में जारी किया गया। इस उपन्यास की मूल भाषा क्या है?`,
+    opts_en: ["Vietnamese", "Chinese", "Korean", "Japanese"],
+    opts_hi: ["वियतनामी", "चीनी", "कोरियाई", "जापानी"],
+    ans: 3,
+    sol_en: `<strong>Why:</strong> Yoko Ogawa = Acclaimed Japanese novelist; Original <em>Miina no Matchi</em> (2006) → English by Stephen Snyder (2024).<br><strong>Related Facts:</strong> Other famous Yoko Ogawa novels → <em>The Memory Police</em> (International Booker shortlist), <em>The Housekeeper and the Professor</em>.`,
+    sol_hi: `<strong>क्यों (Why):</strong> योको ओगावा = प्रसिद्ध जापानी उपन्यासकार; मूल कृति 'मीना नो माची' (2006) → स्टीफन स्नाइडर द्वारा अंग्रेजी अनुवाद (2024)।<br><strong>संबंधित तथ्य:</strong> अन्य प्रसिद्ध उपन्यास → <em>द मेमोरी पुलिस</em> (इंटरनेशनल बुकर शॉर्टलिस्ट), <em>द हाउसकीपर एंड द प्रोफेसर</em>।`,
+    trick: `Yoko Ogawa = Japanese novelist (The Memory Police, Mina's Matchbox).`,
+    svg: ""
+  },
+  {
+    id: 44, chapter: "Paintings & Folk Art", source: "Art & Culture Part-II",
+    q_en: `The Bagh caves, which contain Buddhist mural paintings, are located in which of the following states of India?`,
+    q_hi: `बाघ की गुफाएँ, जिनमें बौद्ध भित्ति चित्र (mural paintings) स्थित हैं, भारत के निम्नलिखित में से किस राज्य में स्थित हैं?`,
+    opts_en: ["Karnataka", "Maharashtra", "Orissa", "Madhya Pradesh"],
+    opts_hi: ["कर्नाटक", "महाराष्ट्र", "ओडिशा (Orissa)", "मध्य प्रदेश"],
+    ans: 3,
+    sol_en: `<strong>Why:</strong> Dhar District, MP → 9 Rock-cut Buddhist Caves on Baghani River (Vindhya hills).<br><strong>Related Facts:</strong> Cave 4 = Rang Mahal (Hall of Colours) | Era → 5th–6th Century CE (Gupta/Vakataka period).`,
+    sol_hi: `<strong>क्यों (Why):</strong> धार जिला, मध्य प्रदेश → बाघिनी नदी के तट पर (विंध्य पहाड़ियाँ) 9 शैलकृत बौद्ध गुफाएँ।<br><strong>संबंधित तथ्य:</strong> गुफा 4 = रंग महल | काल → 5वीं–6वीं शताब्दी ईस्वी (गुप्त/वाकाटक काल)।`,
+    trick: `Bagh Caves = Dhar, MP (Cave 4: Rang Mahal).`,
+    svg: ""
+  },
+  {
+    id: 45, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Srirangam Srinivasa Rao (Sri Sri), who received the Sahitya Akademi Award in 1972, primarily wrote poetry in which language?`,
+    q_hi: `श्रीरंगम श्रीनिवास राव (श्री श्री), जिन्हें 1972 में साहित्य अकादमी पुरस्कार मिला, मुख्य रूप से किस भाषा में कविता लिखते थे?`,
+    opts_en: ["Kannada", "Malayalam", "Tamil", "Telugu"],
+    opts_hi: ["कन्नड़", "मलयालम", "तमिल", "तेलुगु"],
+    ans: 3,
+    sol_en: `<strong>Why:</strong> Mahakavi Sri Sri → Pioneer of Modern &amp; Progressive Telugu Poetry.<br><strong>Related Facts:</strong> Magnum Opus → <em>Maha Prasthanam</em> (1950) | 1972 Sahitya Akademi Award → <em>Sri Sri Sahityamu</em>.`,
+    sol_hi: `<strong>क्यों (Why):</strong> महाकवि श्री श्री → आधुनिक और प्रगतिशील तेलुगु कविता के अग्रदूत।<br><strong>संबंधित तथ्य:</strong> प्रमुख कृति → <em>महाप्रस्थानम</em> (1950) | 1972 साहित्य अकादमी पुरस्कार → <em>श्री श्री साहित्यमु</em>।`,
+    trick: `Mahakavi Sri Sri = Telugu Poetry (Maha Prasthanam).`,
+    svg: ""
+  },
+  {
+    id: 46, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `<em>The Emperor of Gladness</em>, set in East Gladness, Connecticut, is a 2025 novel by which author?`,
+    q_hi: `ईस्ट ग्लैडनेस, कनेक्टिकट की पृष्ठभूमि पर आधारित 2025 का उपन्यास 'द एम्परर ऑफ ग्लैडनेस' (The Emperor of Gladness) किस लेखक द्वारा लिखा गया है?`,
+    opts_en: ["Dan Brown", "Ocean Vuong", "John Scalzi", "Philip Pullman"],
+    opts_hi: ["डैन ब्राउन", "ओशन वुओंग", "जॉन स्काल्ज़ी", "फिलिप पुलमैन"],
+    ans: 1,
+    sol_en: `<strong>Why:</strong> May 2025 Novel → 2nd novel by Vietnamese-American author Ocean Vuong.<br><strong>Related Facts:</strong> Debut Novel (2019) → <em>On Earth We're Briefly Gorgeous</em> | Poetry collection → <em>Night Sky with Exit Wounds</em> (T.S. Eliot Prize).`,
+    sol_hi: `<strong>क्यों (Why):</strong> मई 2025 का उपन्यास → वियतनामी-अमेरिकी लेखक ओशन वुओंग का दूसरा उपन्यास।<br><strong>संबंधित तथ्य:</strong> पहला उपन्यास (2019) → <em>ऑन अर्थ वी आर ब्रीफली गॉर्जियस</em> | काव्य संग्रह → <em>नाइट स्काई विद एग्जिट वूंड्स</em> (टी.एस. एलियट पुरस्कार)।`,
+    trick: `Ocean Vuong (2025) → The Emperor of Gladness.`,
+    svg: ""
+  },
+  {
+    id: 47, chapter: "Paintings & Folk Art", source: "Art & Culture Part-II",
+    q_en: `Who specifically paints the Pithora artworks?`,
+    q_hi: `पिथौरा कलाकृतियों (Pithora artworks) को विशेष रूप से कौन चित्रित करता है?`,
+    opts_en: ["Potters", "Shepherds", "Lakhara", "Farmers"],
+    opts_hi: ["कुम्हार (Potters)", "चरवाहे (Shepherds)", "लखारा (Lakhara)", "किसान (Farmers)"],
+    ans: 2,
+    sol_en: `<strong>Why:</strong> Pithora Ritual Roles: <strong>Lakhara</strong> (Traditional male Painters) | <strong>Badva</strong> (Head Priest who performs rituals/chants).<br><strong>Related Facts:</strong> Practiced by → Rathwa, Bhil, &amp; Nayak tribes (Gujarat &amp; Madhya Pradesh).`,
+    sol_hi: `<strong>क्यों (Why):</strong> पिथौरा अनुष्ठान भूमिकाएँ: <strong>लखारा</strong> (पारंपरिक पुरुष चित्रकार) | <strong>बड़वा</strong> (मुख्य पुजारी जो मंत्रोच्चार व अनुष्ठान करते हैं)।<br><strong>संबंधित तथ्य:</strong> जनजातियाँ → राठवा, भील और नायक (गुजरात व मध्य प्रदेश)।`,
+    trick: `Signature Motif → 7/8 Sacred Horses of Baba Pithora (drawn for wish fulfillment).`,
+    svg: ""
+  },
+  {
+    id: 48, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Who among the following wrote the book 'I am a Soldier's wife'?`,
+    q_hi: `निम्नलिखित में से किसने 'आई एम ए सोल्जर्स वाइफ' (I am a Soldier's wife) पुस्तक लिखी है?`,
+    opts_en: ["Geetika Lidder", "Soumitra Chatterjee", "Dr. Aishwarya Pandit", "Namita Gokhale"],
+    opts_hi: ["गीतिका लिड्डर", "सौमित्र चटर्जी", "डॉ. ऐश्वर्या पंडित", "नमिता गोखले"],
+    ans: 0,
+    sol_en: `<strong>Why:</strong> 2025 Memoir → <em>I Am A Soldier's Wife: The Life and Love of Toni Lidder</em> by Geetika Lidder (Roli Books).<br><strong>Related Facts:</strong> Tribute to → Late Brigadier Lakhbinder Singh ("Toni") Lidder (2021 Coonoor Mi-17V5 crash with CDS Gen. Bipin Rawat).`,
+    sol_hi: `<strong>क्यों (Why):</strong> 2025 संस्मरण → गीतिका लिड्डर द्वारा लिखित <em>आई एम ए सोल्जर्स वाइफ: द लाइफ एंड लव ऑफ टोनी लिड्डर</em> (रोली बुक्स)।<br><strong>संबंधित तथ्य:</strong> श्रद्धांजलि → दिवंगत ब्रिगेडियर लखबिंदर सिंह ("टोनी") लिड्डर (2021 कुन्नूर Mi-17V5 दुर्घटना, सीडीएस जनरल बिपिन रावत के साथ)।`,
+    trick: `Geetika Lidder → I Am A Soldier's Wife (2025).`,
+    svg: ""
+  },
+  {
+    id: 49, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Who is the author of the 2025 novel <em>Dream Count</em>?`,
+    q_hi: `2025 के उपन्यास 'ड्रीम काउंट' (Dream Count) की लेखिका कौन हैं?`,
+    opts_en: ["Dan Brown", "Philip Pullman", "Ocean Vuong", "Chimamanda Ngozi Adichie"],
+    opts_hi: ["डैन ब्राउन", "फिलिप पुलमैन", "ओशन वुओंग", "चिमामांडा न्गोज़ी अदिची"],
+    ans: 3,
+    sol_en: `<strong>Why:</strong> March 2025 Comeback Novel → Nigerian author Chimamanda Ngozi Adichie's 1st novel in 10+ years (since <em>Americanah</em>, 2013).<br><strong>Related Facts:</strong> Other famous works → <em>Half of a Yellow Sun</em>, <em>Purple Hibiscus</em>, <em>We Should All Be Feminists</em>.`,
+    sol_hi: `<strong>क्यों (Why):</strong> मार्च 2025 उपन्यास → नाइजीरियाई लेखिका चिमामांडा न्गोज़ी अदिची का 10+ वर्षों बाद पहला उपन्यास (<em>अमेरिकाना</em>, 2013 के बाद)।<br><strong>संबंधित तथ्य:</strong> अन्य प्रसिद्ध कृतियाँ → <em>हाफ ऑफ ए येलो सन</em>, <em>पर्पल हिबिस्कस</em>, <em>वी शुड ऑल बी फेमिनिस्ट्स</em>।`,
+    trick: `Dream Count (March 2025) = Chimamanda Ngozi Adichie.`,
+    svg: ""
+  },
+  {
+    id: 50, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Who among the following wrote the book 'Breaking Rocks and Barrier'?`,
+    q_hi: `निम्नलिखित में से किसने 'ब्रेकिंग रॉक्स एंड बैरियर' (Breaking Rocks and Barrier) पुस्तक लिखी है?`,
+    opts_en: ["Sudipta Sengupta", "Pankaj Mishra", "Arun Shourie", "Soumitra Chatterjee"],
+    opts_hi: ["सुदीप्ता सेनगुप्ता", "पंकज मिश्रा", "अरुण शौरी", "सौमित्र चटर्जी"],
+    ans: 0,
+    sol_en: `<strong>Why:</strong> Memoir of a Geologist &amp; Mountaineer → Written by structural geologist Sudipta Sengupta.<br><strong>Related Facts:</strong> Historic 1st → One of the 1st two Indian women on the Indian Antarctic Expedition (1983–84) | Award → Shanti Swarup Bhatnagar Prize (1991).`,
+    sol_hi: `<strong>क्यों (Why):</strong> भूविज्ञानी और पर्वतारोही का संस्मरण → संरचनात्मक भूविज्ञानी सुदीप्ता सेनगुप्ता द्वारा लिखित।<br><strong>संबंधित तथ्य:</strong> ऐतिहासिक उपलब्धि → भारतीय अंटार्कटिक अभियान (1983–84) पर जाने वाली पहली दो भारतीय महिलाओं में से एक | पुरस्कार → शांति स्वरूप भटनागर पुरस्कार (1991)।`,
+    trick: `Sudipta Sengupta (Geologist, Antarctica 1983–84) → Breaking Rocks and Barrier.`,
+    svg: ""
+  },
+  {
+    id: 51, chapter: "Paintings & Folk Art", source: "Art & Culture Part-II",
+    q_en: `What is used along with milk to distill the Pithora colours in Pithora painting?`,
+    q_hi: `पिथौरा चित्रकला में पिथौरा रंगों को घोलने/बनाने के लिए दूध के साथ किसका उपयोग किया जाता है?`,
+    opts_en: ["Apple cider", "Tamarind paste", "Mahuda", "Lime juice"],
+    opts_hi: ["सेब का सिरका", "इमली का पेस्ट", "महुड़ा (महुआ)", "नींबू का रस"],
+    ans: 2,
+    sol_en: `<strong>Why:</strong> Pithora Colour Recipe: Natural Pigments + Cow's Milk + <strong>Mahuda (Mahua) Liquor</strong> = Traditional Pithora Paint.<br><strong>Related Facts:</strong> Mixed in 5 bowls of Khakhra (Palash) leaves | Brushes → Chewed bamboo / neem twigs.`,
+    sol_hi: `<strong>क्यों (Why):</strong> पिथौरा रंग निर्माण: प्राकृतिक रंग + गाय का दूध + <strong>महुड़ा (महुआ) की शराब</strong> = पारंपरिक पिथौरा रंग।<br><strong>संबंधित तथ्य:</strong> खाखरा (पलाश) के पत्तों के 5 कटोरों में घोला जाता है | ब्रश → चबाई हुई बांस या नीम की टहनियाँ।`,
+    trick: `Pithora Paint = Pigments + Cow's Milk + Mahuda (Mahua).`,
+    svg: ""
+  },
+  {
+    id: 52, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `What is the title of Sarojini Naidu's first collection of poems, published in 1905?`,
+    q_hi: `1905 में प्रकाशित सरोजिनी नायडू के पहले कविता संग्रह का शीर्षक क्या है?`,
+    opts_en: ["The Golden Threshold", "Urvasie", "The Captive Lady", "Songs of the Dawn"],
+    opts_hi: ["द गोल्डन थ्रेशोल्ड", "उर्वशी", "द कैप्टिव लेडी", "सॉन्ग्स ऑफ द डॉन"],
+    ans: 0,
+    sol_en: `<strong>Why:</strong> Timeline: 1905 <em>The Golden Threshold</em> → 1912 <em>The Bird of Time</em> → 1917 <em>The Broken Wing</em>.<br><strong>Related Facts:</strong> Famous poems inside → <em>The Palanquin Bearers</em>, <em>Indian Weavers</em>, <em>Coromandel Fishers</em>. Also the name of her ancestral home in Hyderabad.`,
+    sol_hi: `<strong>क्यों (Why):</strong> क्रम: 1905 <em>द गोल्डन थ्रेशोल्ड</em> → 1912 <em>द बर्ड ऑफ टाइम</em> → 1917 <em>द ब्रोकन विंग</em>।<br><strong>संबंधित तथ्य:</strong> प्रमुख कविताएँ → <em>द पालनक्विन बियरर्स</em>, <em>इंडियन वीवर्स</em>, <em>कोरोमंडल फिशर्स</em>। यह हैदराबाद में उनके पैतृक घर का भी नाम है।`,
+    trick: `1905 Golden Threshold → 1912 Bird of Time → 1917 Broken Wing.`,
+    svg: ""
+  },
+  {
+    id: 53, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Which novel by Chimamanda Ngozi Adichie portrays the interconnected lives of four African women?`,
+    q_hi: `चिमामांडा न्गोज़ी अदिची का कौन सा उपन्यास चार अफ्रीकी महिलाओं के आपस में जुड़े जीवन को चित्रित करता है?`,
+    opts_en: ["Dream Count", "Half of a Yellow Sun", "Purple Hibiscus", "Americanah"],
+    opts_hi: ["ड्रीम काउंट", "हाफ ऑफ ए येलो सन", "पर्पल हिबिस्कस", "अमेरिकाना"],
+    ans: 0,
+    sol_en: `<strong>Why:</strong> 4 Women in <em>Dream Count</em> (2025): Chiamaka + Zikora + Omelogor + Kadiatou.<br><strong>Related Facts:</strong> <em>Half of a Yellow Sun</em> → Set during Nigerian Civil War (Biafran War) | <em>Purple Hibiscus</em> → Debut novel (2003).`,
+    sol_hi: `<strong>क्यों (Why):</strong> <em>ड्रीम काउंट</em> (2025) की 4 महिलाएँ: चियामाका + ज़िकोरा + ओमोलोगोर + कादियातू।<br><strong>संबंधित तथ्य:</strong> <em>हाफ ऑफ ए येलो सन</em> → नाइजीरियाई गृहयुद्ध (बियाफ्रन युद्ध) पर आधारित | <em>पर्पल हिबिस्कस</em> → पहला उपन्यास (2003)।`,
+    trick: `4 African women = Dream Count (2025).`,
+    svg: ""
+  },
+  {
+    id: 54, chapter: "Paintings & Folk Art", source: "Art & Culture Part-II",
+    q_en: `In Warli painting, what is the process called where cow dung and water are spread for background preparation?`,
+    q_hi: `वारली चित्रकला में पृष्ठभूमि तैयार करने के लिए गाय के गोबर और पानी को फैलाने की प्रक्रिया क्या कहलाती है?`,
+    opts_en: ["Lihane", "Saravane", "Rangoli", "Lipane"],
+    opts_hi: ["लिहाने (Lihane)", "सरवणे (Saravane)", "रंगोली (Rangoli)", "लिपणे (Lipane)"],
+    ans: 3,
+    sol_en: `<strong>Why:</strong> Warli Step Sequence (Exam Key): 1. <strong>Lipane</strong> (Mud / Cow dung + water base coating) → 2. <strong>Lihane</strong> (Drawing white rice-paste figures).<br><strong>Related Facts:</strong> Note: In some traditional sources Lipane = earth/geru coat &amp; Saravane = cow dung coat, but RRB NTPC official answer key = <strong>Lipane</strong>. 100% Eco-friendly.`,
+    sol_hi: `<strong>क्यों (Why):</strong> वारली चरण क्रम (परीक्षा कुंजी): 1. <strong>लिपणे</strong> (मिट्टी / गोबर + पानी का आधार लेप) → 2. <strong>लिहाने</strong> (सफेद चावल के पेस्ट से आकृतियाँ बनाना)।<br><strong>संबंधित तथ्य:</strong> नोट: कुछ पारंपरिक स्रोतों में लिपणे = गेरू लेप और सरवणे = गोबर लेप है, किंतु RRB NTPC आधिकारिक उत्तर कुंजी = <strong>लिपणे</strong>। 100% पर्यावरण अनुकूल।`,
+    trick: `Step 1: Lipane (Base coat) → Step 2: Lihane (Drawing).`,
+    svg: ""
+  },
+  {
+    id: 55, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Which of the following novels, published in 1961, was written by Attia Hosain and portrays the impact of the Partition on a feudal family?`,
+    q_hi: `1961 में प्रकाशित निम्नलिखित में से कौन सा उपन्यास अतिया हुसैन द्वारा लिखा गया था और एक सामंती परिवार पर विभाजन के प्रभाव को चित्रित करता है?`,
+    opts_en: ["Clear Light of Day", "Sunlight on the Broken Column", "Ice Candy Man", "Midnight's Children"],
+    opts_hi: ["क्लियर लाइट ऑफ डे", "सनलाइट ऑन द ब्रोकन कॉलम", "आइस कैंडी मैन", "मिडनाइट्स चिल्ड्रन"],
+    ans: 1,
+    sol_en: `<strong>Why (Partition Novels Match):</strong> <em>Sunlight on the Broken Column</em> (1961) → Attia Hosain | <em>Clear Light of Day</em> → Anita Desai | <em>Ice Candy Man</em> (Cracking India) → Bapsi Sidhwa | <em>Midnight's Children</em> → Salman Rushdie.<br><strong>Related Facts:</strong> Protagonist → Laila (growing up in a Lucknow taluqdar family during Partition).`,
+    sol_hi: `<strong>क्यों (विभाजन उपन्यास मिलान):</strong> <em>सनलाइट ऑन द ब्रोकन कॉलम</em> (1961) → अतिया हुसैन | <em>क्लियर लाइट ऑफ डे</em> → अनीता देसाई | <em>आइस कैंडी मैन</em> → बप्सी सिधवा | <em>मिडनाइट्स चिल्ड्रन</em> → सलमान रुश्दी।<br><strong>संबंधित तथ्य:</strong> मुख्य पात्र → लैला (विभाजन के दौरान लखनऊ के तालुकदार परिवार में बड़ी होती हुई)।`,
+    trick: `Attia Hosain (1961) → Sunlight on the Broken Column.`,
+    svg: ""
+  },
+  {
+    id: 56, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Lauren Roberts' novel, third in 'The Powerless' trilogy, is titled:`,
+    q_hi: `लॉरेन रॉबर्ट्स के उपन्यास, जो 'द पावरलेस' (The Powerless) त्रयी की तीसरी पुस्तक है, का शीर्षक है:`,
+    opts_en: ["Fearless", "Powerless", "Endless", "Reckless"],
+    opts_hi: ["फियरलेस (Fearless)", "पावरलेस (Powerless)", "एंडलेस (Endless)", "रेकलेस (Reckless)"],
+    ans: 0,
+    sol_en: `<strong>Why:</strong> Trilogy Sequence: Book 1: <em>Powerless</em> (2023) → Book 2: <em>Reckless</em> (2024) → Book 3: <strong><em>Fearless</em></strong> (April 2025).<br><strong>Related Facts:</strong> Genre → Young Adult Romantasy (Characters: Paedyn Gray &amp; Kai Azer, Kingdom of Ilya).`,
+    sol_hi: `<strong>क्यों (Why):</strong> त्रयी क्रम: पुस्तक 1: <em>पावरलेस</em> (2023) → पुस्तक 2: <em>रेकलेस</em> (2024) → पुस्तक 3: <strong><em>फियरलेस</em></strong> (अप्रैल 2025)।<br><strong>संबंधित तथ्य:</strong> विधा → यंग एडल्ट रोमांटैसी (पात्र: पेडिन ग्रे और काई अज़र, इल्या राज्य)।`,
+    trick: `Powerless (1) → Reckless (2) → Fearless (3).`,
+    svg: ""
+  },
+  {
+    id: 57, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `How many poems are included in Behramji Merwanji Malabari's 'The Indian Muse in English Garb'?`,
+    q_hi: `बेहरामजी मेरवानजी मालाबारी की कृति 'द इंडियन म्यूज़ इन इंग्लिश गार्ब' (The Indian Muse in English Garb) में कितनी कविताएँ शामिल हैं?`,
+    opts_en: ["25", "32", "40", "20"],
+    opts_hi: ["25", "32", "40", "20"],
+    ans: 1,
+    sol_en: `<strong>Why:</strong> 1876 Poetry Collection → Contains <strong>32 poems</strong> blending Indian themes in English verse.<br><strong>Related Facts:</strong> B.M. Malabari → Famous Parsi social reformer behind Age of Consent Act, 1891 (against child marriage) | Founded → Seva Sadan (1908).`,
+    sol_hi: `<strong>क्यों (Why):</strong> 1876 कविता संग्रह → अंग्रेजी छंद में भारतीय विषयों को पिरोती <strong>32 कविताएँ</strong> शामिल हैं।<br><strong>संबंधित तथ्य:</strong> बी.एम. मालाबारी → प्रसिद्ध पारसी समाज सुधारक, जो एज ऑफ कंसेंट एक्ट, 1891 (बाल विवाह के विरुद्ध) के सूत्रधार थे | सेवा सदन (1908) के संस्थापक।`,
+    trick: `B.M. Malabari (1876) = 32 poems | Age of Consent Act, 1891.`,
+    svg: ""
+  },
+  {
+    id: 58, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Who, writing under the pen name Ambai, is a well-known feminist writer and the author of the Tamil novel <em>Andhi Malai</em>?`,
+    q_hi: `'अम्बाई' (Ambai) उपनाम से लिखने वाली कौन सी प्रसिद्ध नारीवादी लेखिका तमिल उपन्यास 'अंधी मालई' (Andhi Malai) की लेखिका हैं?`,
+    opts_en: ["Akka Mahadevi", "CS Lakshmi", "Nalapat Balamani Amma", "Daya Pawar"],
+    opts_hi: ["अक्का महादेवी", "सी.एस. लक्ष्मी", "नालापत बालामणि अम्मा", "दया पवार"],
+    ans: 1,
+    sol_en: `<strong>Why:</strong> Pen Name: <strong>Ambai = C.S. Lakshmi</strong> (Tamil feminist writer &amp; researcher).<br><strong>Related Facts:</strong> Sahitya Akademi Award (2021) → <em>Sivappu Kazhuththodu Oru Pachai Paravai</em> (A Red-Necked Green Bird) | Co-founded → SPARROW (Sound &amp; Picture Archives for Research on Women).`,
+    sol_hi: `<strong>क्यों (Why):</strong> उपनाम: <strong>अम्बाई = सी.एस. लक्ष्मी</strong> (तमिल नारीवादी लेखिका व शोधकर्ता)।<br><strong>संबंधित तथ्य:</strong> साहित्य अकादमी पुरस्कार (2021) → <em>शिवप्पु कझुत्तोडु ओरु पच्चई परवई</em> | स्पैरो (SPARROW — महिला शोध अभिलेखागार) की सह-संस्थापक।`,
+    trick: `Ambai = C.S. Lakshmi (Tamil feminist writer, SPARROW).`,
+    svg: ""
+  },
+  {
+    id: 59, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `What is the setting for Alice Feeney's 2025 psychological thriller <em>Beautiful Ugly</em>?`,
+    q_hi: `एलिस फीनी के 2025 के मनोवैज्ञानिक थ्रिलर 'ब्यूटीफुल अग्ली' (Beautiful Ugly) की पृष्ठभूमि (setting) क्या है?`,
+    opts_en: ["East Gladness, Connecticut", "A remote Scottish island", "A Nebraskan town during the Dust Bowl", "Prague, Czech Republic"],
+    opts_hi: ["ईस्ट ग्लैडनेस, कनेक्टिकट", "एक दूरस्थ स्कॉटिश द्वीप", "डस्ट बाउल के दौरान नेब्रास्का का एक शहर", "प्राग, चेक गणराज्य"],
+    ans: 1,
+    sol_en: `<strong>Why:</strong> Amberly Island (Scotland) → Fictional remote island where author Grady Green retreats after his wife vanishes.<br><strong>Related Facts:</strong> Alice Feeney's other thrillers → <em>Sometimes I Lie</em>, <em>Rock Paper Scissors</em>, <em>His &amp; Hers</em>.`,
+    sol_hi: `<strong>क्यों (Why):</strong> एम्बरली द्वीप (स्कॉटलैंड) → काल्पनिक दूरस्थ द्वीप जहाँ लेखक ग्रेडी ग्रीन अपनी पत्नी के गायब होने के बाद चला जाता है।<br><strong>संबंधित तथ्य:</strong> एलिस फीनी के अन्य थ्रिलर → <em>समटाइम्स आई लाई</em>, <em>रॉक पेपर सिज़र्स</em>, <em>हिज़ एंड हर्स</em>।`,
+    trick: `Option 1 (East Gladness, Connecticut) → Setting of Ocean Vuong's The Emperor of Gladness.`,
+    svg: ""
+  },
+  {
+    id: 60, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Which novel by Ocean Vuong follows a 19-year-old named Hai who becomes the caretaker of an elderly woman with dementia?`,
+    q_hi: `ओशन वुओंग का कौन सा उपन्यास 19 वर्षीय 'हाई' (Hai) की कहानी है, जो डिमेंशिया से पीड़ित एक बुजुर्ग महिला की देखभाल करने वाला बन जाता है?`,
+    opts_en: ["On Earth We're Briefly Gorgeous", "Time is a Mother", "The Night Sky with Exit Wounds", "The Emperor of Gladness"],
+    opts_hi: ["ऑन अर्थ वी आर ब्रीफली गॉर्जियस", "टाइम इज़ ए मदर", "द नाइट स्काई विद एग्जिट वूंड्स", "द एम्परर ऑफ ग्लैडनेस"],
+    ans: 3,
+    sol_en: `<strong>Why:</strong> Plot Keywords (2025): Hai (19 yrs) + Grazina (82-yr-old Lithuanian widow with dementia) → <strong><em>The Emperor of Gladness</em></strong>.<br><strong>Related Facts:</strong> <em>Time is a Mother</em> &amp; <em>Night Sky with Exit Wounds</em> → Poetry collections by Ocean Vuong.`,
+    sol_hi: `<strong>क्यों (Why):</strong> कथानक मुख्य शब्द (2025): हाई (19 वर्ष) + ग्राज़िना (82 वर्षीय डिमेंशिया पीड़ित लिथुआनियाई विधवा) → <strong><em>द एम्परर ऑफ ग्लैडनेस</em></strong>।<br><strong>संबंधित तथ्य:</strong> <em>टाइम इज़ ए मदर</em> और <em>नाइट स्काई विद एग्जिट वूंड्स</em> → ओशन वुओंग के काव्य संग्रह हैं।`,
+    trick: `Hai (19) + Grazina (82) = The Emperor of Gladness.`,
+    svg: ""
+  },
+  {
+    id: 61, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Who among the following wrote the book 'Parvat Shiromani Bhagat Singh Koshyari'?`,
+    q_hi: `निम्नलिखित में से किसने 'पर्वत शिरोमणि भगत सिंह कोश्यारी' पुस्तक लिखी है?`,
+    opts_en: ["Madan Mohan Sat", "Arun Shourie", "Gopichand P Hinduja", "PS Raman"],
+    opts_hi: ["मदन मोहन सती (Madan Mohan Sat)", "अरुण शौरी", "गोपीचंद पी. हिंदुजा", "पी.एस. रमन"],
+    ans: 0,
+    sol_en: `<strong>Why:</strong> March 2025 Release (IGNCA, Delhi) → Authored by Madan Mohan Sati (printed as "Madan Mohan Sat" in exam option).<br><strong>Related Facts:</strong> Bhagat Singh Koshyari → Former CM of Uttarakhand &amp; former Governor of Maharashtra / Goa.`,
+    sol_hi: `<strong>क्यों (Why):</strong> मार्च 2025 विमोचन (IGNCA, दिल्ली) → लेखक मदन मोहन सती (परीक्षा विकल्प में "Madan Mohan Sat" छपा है)।<br><strong>संबंधित तथ्य:</strong> भगत सिंह कोश्यारी → उत्तराखंड के पूर्व मुख्यमंत्री तथा महाराष्ट्र व गोवा के पूर्व राज्यपाल।`,
+    trick: `Parvat Shiromani Bhagat Singh Koshyari = Madan Mohan Sat(i).`,
+    svg: ""
+  },
+  {
+    id: 62, chapter: "Paintings & Folk Art", source: "Art & Culture Part-II",
+    q_en: `'The Flying Apsara' painting is a masterpiece in which of the following caves?`,
+    q_hi: `'उड़ती हुई अप्सरा' (The Flying Apsara) चित्रकला निम्नलिखित में से किस गुफा की एक उत्कृष्ट कृति है?`,
+    opts_en: ["Elephanta", "Karle", "Ajanta", "Ellora"],
+    opts_hi: ["एलीफेंटा", "कार्ले", "अजंता", "एलोरा"],
+    ans: 2,
+    sol_en: `<strong>Why:</strong> Cave 17 (Ajanta, Maharashtra) → Iconic Flying Apsara mural (Gupta-Vakataka peak).<br><strong>Related Facts:</strong> Other famous Ajanta paintings → Padmapani &amp; Vajrapani (Cave 1), Dying Princess (Cave 16).`,
+    sol_hi: `<strong>क्यों (Why):</strong> गुफा संख्या 17 (अजंता, महाराष्ट्र) → प्रसिद्ध उड़ती अप्सरा भित्ति चित्र (गुप्त-वाकाटक काल का शिखर)।<br><strong>संबंधित तथ्य:</strong> अन्य प्रसिद्ध अजंता चित्र → पद्मपाणि व वज्रपाणि (गुफा 1), मरणासन्न राजकुमारी (गुफा 16)।`,
+    trick: `Karle Cave → Largest Hinayana Chaitya Hall (Maharashtra).`,
+    svg: ""
+  },
+  {
+    id: 63, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `What is the title of the poetry collection by Michael Madhusudan Dutt, published in 1849, that narrates the story of Prithviraj Chauhan?`,
+    q_hi: `1849 में प्रकाशित माइकल मधुसूदन दत्त के उस काव्य संग्रह का शीर्षक क्या है जो पृथ्वीराज चौहान की कहानी सुनाता है?`,
+    opts_en: ["Echoes of Rajputana", "The Noble King", "The Captive Lady", "The Warrior's Tale"],
+    opts_hi: ["इकोज़ ऑफ राजपुताना", "द नोबल किंग", "द कैप्टिव लेडी", "द वॉरियर्स टेल"],
+    ans: 2,
+    sol_en: `<strong>Why:</strong> 1849 English Poem (2 Cantos) → Story of Prithviraj Chauhan &amp; Sanyogita (elopement + battle).<br><strong>Related Facts:</strong> Michael Madhusudan Dutt → Introduced Blank Verse (Amitrakshar Chhanda) &amp; Sonnet in Bengali | Bengali Epic → <em>Meghnad Badh Kavya</em> (1861).`,
+    sol_hi: `<strong>क्यों (Why):</strong> 1849 अंग्रेजी काव्य (2 सर्ग) → पृथ्वीराज चौहान और संयोगिता की कथा।<br><strong>संबंधित तथ्य:</strong> माइकल मधुसूदन दत्त → बंगाली में अमित्रक्षर छंद (Blank Verse) और सॉनेट के जनक | बंगाली महाकाव्य → <em>मेघनाद वध काव्य</em> (1861)।`,
+    trick: `The Captive Lady (1849) = Michael Madhusudan Dutt.`,
+    svg: ""
+  },
+  {
+    id: 64, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Who among the following wrote the book 'Chhaunk: On Food, Economics and Society'?`,
+    q_hi: `निम्नलिखित में से किसने 'छौंक: ऑन फूड, इकोनॉमिक्स एंड सोसाइटी' (Chhaunk) पुस्तक लिखी है?`,
+    opts_en: ["Raghuram Rajan", "Abhijit Banerjee", "Subramanian Swamy", "Shaktikanta Das"],
+    opts_hi: ["रघुराम राजन", "अभिजीत बनर्जी", "सुब्रमण्यम स्वामी", "शक्तिकांत दास"],
+    ans: 1,
+    sol_en: `<strong>Why:</strong> Chhaunk (Tempering) → 2024 Book blending cooking, culture, &amp; economics by Abhijit Banerjee.<br><strong>Related Facts:</strong> Nobel Prize in Economics (2019) → Abhijit Banerjee + Esther Duflo + Michael Kremer (poverty alleviation).`,
+    sol_hi: `<strong>क्यों (Why):</strong> छौंक → अभिजीत बनर्जी की 2024 की पुस्तक जो भोजन, संस्कृति और अर्थशास्त्र को जोड़ती है।<br><strong>संबंधित तथ्य:</strong> अर्थशास्त्र का नोबेल पुरस्कार (2019) → अभिजीत बनर्जी + एस्थर डुफ्लो + माइकल क्रेमर।`,
+    trick: `Other books by Abhijit Banerjee → Poor Economics, Good Economics for Hard Times.`,
+    svg: ""
+  },
+  {
+    id: 65, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Samantha Bansil's novel, set in precolonial Philippines, is titled:`,
+    q_hi: `पूर्व-औपनिवेशिक फिलीपींस की पृष्ठभूमि पर आधारित सामंथा बंसिल के उपन्यास का शीर्षक क्या है?`,
+    opts_en: ["Island of the Lost", "Black Salt Queen", "The Pearl Diver", "The Bamboo Sword"],
+    opts_hi: ["आइलैंड ऑफ द लॉस्ट", "ब्लैक सॉल्ट क्वीन", "द पर्ल डाइवर", "द बैम्बू स्वॉर्ड"],
+    ans: 1,
+    sol_en: `<strong>Why:</strong> 2025 Fantasy Debut → <em>Black Salt Queen</em> (Letters From Maynara #1) set in precolonial Philippines.<br><strong>Related Facts:</strong> Precolonial Philippines → Communities called <strong>Barangays</strong> led by chieftains called <strong>Datus</strong> (before 1565 Spanish rule).`,
+    sol_hi: `<strong>क्यों (Why):</strong> 2025 फैंटेसी डेब्यू → <em>ब्लैक सॉल्ट क्वीन</em> (पूर्व-औपनिवेशिक फिलीपींस पर आधारित)।<br><strong>संबंधित तथ्य:</strong> पूर्व-औपनिवेशिक फिलीपींस → समुदायों को 'बारंगे' (Barangays) और उनके मुखिया को 'दातु' (Datus) कहा जाता था।`,
+    trick: `Samantha Bansil (2025) → Black Salt Queen.`,
+    svg: ""
+  },
+  {
+    id: 66, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `To which regional language's literature did Girish Karnad contribute most through his works?`,
+    q_hi: `गिरीश कर्नाड ने अपनी रचनाओं के माध्यम से किस क्षेत्रीय भाषा के साहित्य में सर्वाधिक योगदान दिया?`,
+    opts_en: ["Malayalam", "Telugu", "Tamil", "Kannada"],
+    opts_hi: ["मलयालम", "तेलुगु", "तमिल", "कन्नड़"],
+    ans: 3,
+    sol_en: `<strong>Why:</strong> Kannada Playwright Legend → <em>Tughlaq</em>, <em>Hayavadana</em>, <em>Yayati</em>, <em>Taledanda</em>.<br><strong>Related Facts:</strong> Jnanpith Award (1998) | Sangeet Natak Akademi Award (1972) | Also an acclaimed actor &amp; film director (<em>Samskara</em>, <em>Vamsha Vriksha</em>).`,
+    sol_hi: `<strong>क्यों (Why):</strong> प्रसिद्ध कन्नड़ नाटककार → <em>तुगलक</em>, <em>हयवदन</em>, <em>ययाति</em>, <em>तलेदंड</em>।<br><strong>संबंधित तथ्य:</strong> ज्ञानपीठ पुरस्कार (1998) | संगीत नाटक अकादमी पुरस्कार (1972) | प्रसिद्ध अभिनेता व फिल्म निर्देशक (<em>संस्कार</em>, <em>वंश वृक्ष</em>)।`,
+    trick: `Girish Karnad = Kannada Literature (Jnanpith 1998).`,
+    svg: ""
+  },
+  {
+    id: 67, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `The book "Gita Rahasya", a philosophical interpretation of the Bhagavad Gita, was written by which of the following leaders?`,
+    q_hi: `भगवद गीता की दार्शनिक व्याख्या करने वाली पुस्तक "गीता रहस्य" निम्नलिखित में से किस नेता द्वारा लिखी गई थी?`,
+    opts_en: ["Gopal Krishna Gokhale", "Bal Gangadhar Tilak", "Mahatma Gandhi", "Aurobindo Ghosh"],
+    opts_hi: ["गोपाल कृष्ण गोखले", "बाल गंगाधर तिलक", "महात्मा गांधी", "अरबिंदो घोष"],
+    ans: 1,
+    sol_en: `<strong>Why:</strong> Mandalay Jail (Burma), 1915 → Written in Marathi by Lokmanya Tilak → Focus on Karma Yoga (Action).<br><strong>Related Facts:</strong> Tilak's Newspapers → <em>Kesari</em> (Marathi) &amp; <em>Mahratta</em> (English) | Other book → <em>The Arctic Home in the Vedas</em>.`,
+    sol_hi: `<strong>क्यों (Why):</strong> मांडले जेल (बर्मा), 1915 → लोकमान्य तिलक द्वारा मराठी में रचित → कर्म योग पर केंद्रित।<br><strong>संबंधित तथ्य:</strong> तिलक के समाचार पत्र → <em>केसरी</em> (मराठी) और <em>मराठा</em> (अंग्रेजी) | अन्य पुस्तक → <em>द आर्कटिक होम इन द वेदाज़</em>।`,
+    trick: `Gita Rahasya (1915, Mandalay Jail) = Bal Gangadhar Tilak.`,
+    svg: ""
+  },
+  {
+    id: 68, chapter: "Paintings & Folk Art", source: "Art & Culture Part-II",
+    q_en: `In Warli painting, which natural material is used in the first step called 'Lipane' to prepare the wall?`,
+    q_hi: `वारली चित्रकला में दीवार तैयार करने के पहले चरण 'लिपणे' (Lipane) में किस प्राकृतिक सामग्री का उपयोग किया जाता है?`,
+    opts_en: ["Rice paste", "Sand", "Geru", "Charcoal"],
+    opts_hi: ["चावल का पेस्ट", "रेत", "गेरू (Geru)", "कोयला"],
+    ans: 2,
+    sol_en: `<strong>Why:</strong> 2-Material Warli Split: Base Wall (Lipane) → <strong>Geru</strong> (Red Ochre Earth) + Cow dung | Drawing (Lihane) → Rice Paste (White).<br><strong>Related Facts:</strong> Geru gives the iconic reddish-brown earthy backdrop that makes white stick-figures pop.`,
+    sol_hi: `<strong>क्यों (Why):</strong> वारली 2-सामग्री नियम: आधार दीवार (लिपणे) → <strong>गेरू</strong> (लाल मिट्टी) + गोबर | चित्रकारी (लिहाने) → सफेद चावल का पेस्ट।<br><strong>संबंधित तथ्य:</strong> गेरू विशिष्ट लाल-भूरी पृष्ठभूमि देता है जिससे सफेद आकृतियाँ उभर कर दिखती हैं।`,
+    trick: `Lipane = Geru (Red Ochre) | Lihane = White Rice Paste.`,
+    svg: ""
+  },
+  {
+    id: 69, chapter: "Paintings & Folk Art", source: "Art & Culture Part-II",
+    q_en: `In Gond painting, what is the purpose of applying 'chhui' clay on the surface?`,
+    q_hi: `गोंड चित्रकला में सतह पर 'छुई' (chhui) मिट्टी लगाने का उद्देश्य क्या होता है?`,
+    opts_en: [
+      "To create a smooth white base for painting",
+      "To fix cracks on the wall",
+      "To prevent insects from damaging the wall",
+      "To reflect sunlight"
+    ],
+    opts_hi: [
+      "चित्रकारी के लिए एक चिकना सफेद आधार बनाना",
+      "दीवार की दरारें भरना",
+      "दीवार को कीड़ों से बचाना",
+      "सूर्य के प्रकाश को परावर्तित करना"
+    ],
+    ans: 0,
+    sol_en: `<strong>Why:</strong> Chhui (Local White Clay) = Natural Primer → Makes vibrant dots &amp; dashes stand out clearly.<br><strong>Related Facts:</strong> GI Tag (2023) → Gond Painting of Dindori (Madhya Pradesh) | Pioneer artist → Jangarh Singh Shyam (Pardhan Gond).`,
+    sol_hi: `<strong>क्यों (Why):</strong> छुई (स्थानीय सफेद मिट्टी) = प्राकृतिक प्राइमर → जिससे चमकीले बिंदु और रेखाएँ स्पष्ट रूप से उभरती हैं।<br><strong>संबंधित तथ्य:</strong> GI टैग (2023) → डिंडोरी की गोंड पेंटिंग (मध्य प्रदेश) | प्रमुख कलाकार → जनगढ़ सिंह श्याम (परधान गोंड)।`,
+    trick: `Chhui = Smooth white base (Gond Painting, Dindori MP, GI 2023).`,
+    svg: ""
+  },
+  {
+    id: 70, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Who among the following wrote the book 'Power within: The leadership legacy of Narendra Modi'?`,
+    q_hi: `निम्नलिखित में से किसने 'पावर विदिन: द लीडरशिप लिगेसी ऑफ नरेंद्र मोदी' पुस्तक लिखी है?`,
+    opts_en: ["Dr. S Jaishankar", "Dr. Aishwarya Pandit", "Dr. R Balasubramaniam", "Dr. KS Chauhan"],
+    opts_hi: ["डॉ. एस. जयशंकर", "डॉ. ऐश्वर्या पंडित", "डॉ. आर. बालासुब्रमण्यम", "डॉ. के.एस. चौहान"],
+    ans: 2,
+    sol_en: `<strong>Why:</strong> July 2024 Book → Interprets PM Modi's leadership via Western &amp; Indic lenses.<br><strong>Related Facts:</strong> Dr. R. Balasubramaniam → Founder of Swami Vivekananda Youth Movement (SVYM, 1984) &amp; Member (HR), Capacity Building Commission.`,
+    sol_hi: `<strong>क्यों (Why):</strong> जुलाई 2024 की पुस्तक → पश्चिमी और भारतीय दृष्टिकोण से पीएम मोदी के नेतृत्व की व्याख्या करती है।<br><strong>संबंधित तथ्य:</strong> डॉ. आर. बालासुब्रमण्यम → स्वामी विवेकानंद यूथ मूवमेंट (SVYM, 1984) के संस्थापक व क्षमता निर्माण आयोग के सदस्य।`,
+    trick: `Power Within (2024) = Dr. R. Balasubramaniam.`,
+    svg: ""
+  },
+  {
+    id: 71, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Which of the following novels was written by Qurratulain Hyder in 1959 and is known for its deep insights on the Partition of India?`,
+    q_hi: `1959 में कुर्रतुलैन हैदर द्वारा लिखित निम्नलिखित में से कौन सा उपन्यास भारत के विभाजन पर गहरी अंतर्दृष्टि के लिए जाना जाता है?`,
+    opts_en: ["Aag Ka Darya", "Train to Pakistan", "Urvasie", "Pinjar"],
+    opts_hi: ["आग का दरिया", "ट्रेन टू पाकिस्तान", "उर्वशी", "पिंजर"],
+    ans: 0,
+    sol_en: `<strong>Why:</strong> <em>Aag Ka Darya</em> (River of Fire, 1959) → Urdu magnum opus spanning 2,500 years of Indian history up to Partition.<br><strong>Related Facts:</strong> Qurratulain Hyder → Jnanpith Award (1989) (1st woman Urdu writer to win).`,
+    sol_hi: `<strong>क्यों (Why):</strong> <em>आग का दरिया</em> (1959) → 2,500 वर्षों के भारतीय इतिहास से विभाजन तक फैली महान उर्दू कृति।<br><strong>संबंधित तथ्य:</strong> कुर्रतुलैन हैदर → ज्ञानपीठ पुरस्कार (1989) पाने वाली पहली महिला उर्दू लेखिका।`,
+    trick: `Partition Match: Train to Pakistan (Khushwant Singh) | Pinjar (Amrita Pritam).`,
+    svg: ""
+  },
+  {
+    id: 72, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Emily Henry's novel about two rival writers competing to pen a biography of a notorious heiress is titled as:`,
+    q_hi: `एक कुख्यात उत्तराधिकारिणी की जीवनी लिखने के लिए प्रतिस्पर्धा करने वाले दो प्रतिद्वंद्वी लेखकों पर आधारित एमिली हेनरी के उपन्यास का शीर्षक क्या है?`,
+    opts_en: ["Great Big Beautiful Life", "Book Lovers", "Happy Place", "Funny Story"],
+    opts_hi: ["ग्रेट बिग ब्यूटीफुल लाइफ", "बुक लवर्स", "हैप्पी प्लेस", "फनी स्टोरी"],
+    ans: 0,
+    sol_en: `<strong>Why:</strong> April 2025 Release → Writers Alice Scott vs Hayden Anderson compete to write heiress Margaret Ives's biography.<br><strong>Related Facts:</strong> Other Emily Henry bestsellers → <em>Beach Read</em> (2020), <em>People We Meet on Vacation</em> (2021), <em>Book Lovers</em> (2022).`,
+    sol_hi: `<strong>क्यों (Why):</strong> अप्रैल 2025 विमोचन → लेखक एलिस स्कॉट बनाम हेडन एंडरसन, उत्तराधिकारिणी मार्गरेट आइव्स की जीवनी लिखने के लिए प्रतिस्पर्धा करते हैं।<br><strong>संबंधित तथ्य:</strong> अन्य प्रसिद्ध कृतियाँ → <em>बीच रीड</em> (2020), <em>पीपल वी मीट ऑन वेकेशन</em> (2021), <em>बुक लवर्स</em> (2022)।`,
+    trick: `Emily Henry (April 2025) → Great Big Beautiful Life.`,
+    svg: ""
+  },
+  {
+    id: 73, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Which Indian English poet's first poetry collection titled 'The Striders', published in 1966, received a Poetry Book recommendation?`,
+    q_hi: `किस भारतीय अंग्रेजी कवि के 1966 में प्रकाशित पहले कविता संग्रह 'द स्ट्राइडर्स' (The Striders) को पोएट्री बुक सोसाइटी की अनुशंसा प्राप्त हुई थी?`,
+    opts_en: ["AK Ramanujan", "Nissim Ezekiel", "R Parthasarathy", "Dom Moraes"],
+    opts_hi: ["ए.के. रामानुजन", "निसीम एज़ेकिएल", "आर. पार्थसारथी", "डोम मोरेस"],
+    ans: 0,
+    sol_en: `<strong>Why:</strong> <em>The Striders</em> (1966) → Debut poetry collection by A.K. Ramanujan (Poetry Book Society Recommendation, UK).<br><strong>Related Facts:</strong> Sahitya Akademi Award (1999, posthumous) → <em>The Collected Poems</em> | Padma Shri (1976) | Renowned translator of Classical Tamil (Sangam) &amp; Kannada (Vachana) poetry.`,
+    sol_hi: `<strong>क्यों (Why):</strong> <em>द स्ट्राइडर्स</em> (1966) → ए.के. रामानुजन का पहला कविता संग्रह (पोएट्री बुक सोसाइटी अनुशंसा, यूके)।<br><strong>संबंधित तथ्य:</strong> साहित्य अकादमी पुरस्कार (1999, मरणोपरांत) → <em>द कलेक्टेड पोएम्स</em> | पद्म श्री (1976) | तमिल (संगम) व कन्नड़ (वचन) कविता के प्रसिद्ध अनुवादक।`,
+    trick: `The Striders (1966) = A.K. Ramanujan.`,
+    svg: ""
+  },
+  {
+    id: 74, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `What is the title of the first poetry collection by Nissim Ezekiel, one of the most celebrated poets in Indian English Literature?`,
+    q_hi: `भारतीय अंग्रेजी साहित्य के सबसे प्रसिद्ध कवियों में से एक निसीम एज़ेकिएल के पहले कविता संग्रह का शीर्षक क्या है?`,
+    opts_en: ["Echoes of the Soul", "A Time of Change", "Shadows and Dreams", "The Unfinished Verse"],
+    opts_hi: ["इकोज़ ऑफ द सोल", "ए टाइम ऑफ चेंज (A Time of Change)", "शैडोज़ एंड ड्रीम्स", "द अनफिनिश्ड वर्स"],
+    ans: 1,
+    sol_en: `<strong>Why:</strong> 1952 Debut (London) → <em>A Time to Change</em> (written as "A Time of Change" in option) by Nissim Ezekiel.<br><strong>Related Facts:</strong> Called → Father of Post-Independence Indian English Verse | Sahitya Akademi Award (1983) → <em>Latter-Day Psalms</em> | Famous poem → <em>Night of the Scorpion</em>.`,
+    sol_hi: `<strong>क्यों (Why):</strong> 1952 पहला संग्रह (लंदन) → निसीम एज़ेकिएल का <em>ए टाइम टू चेंज</em> (विकल्प में "A Time of Change" लिखा है)।<br><strong>संबंधित तथ्य:</strong> उपाधि → स्वतंत्रोत्तर भारतीय अंग्रेजी काव्य के जनक | साहित्य अकादमी पुरस्कार (1983) → <em>लैटर-डे साम्स</em> | प्रसिद्ध कविता → <em>नाइट ऑफ द स्कॉर्पियन</em>।`,
+    trick: `Nissim Ezekiel (1952) → A Time to/of Change | Night of the Scorpion.`,
+    svg: ""
+  },
+  {
+    id: 75, chapter: "Paintings & Folk Art", source: "Art & Culture Part-II",
+    q_en: `In Gond painting, what is the traditional name given to the handmade brush used by artists locally?`,
+    q_hi: `गोंड चित्रकला में कलाकारों द्वारा स्थानीय रूप से उपयोग किए जाने वाले हस्तनिर्मित ब्रश का पारंपरिक नाम क्या है?`,
+    opts_en: ["Koochi", "Likhani", "Kaadi", "Kalam"],
+    opts_hi: ["कूची (Koochi)", "लिखनी (Likhani)", "काड़ी (Kaadi)", "कलम (Kalam)"],
+    ans: 0,
+    sol_en: `<strong>Why:</strong> <strong>Koochi</strong> = Local handmade brush (bamboo/wood handle + tree-bark fibre / natural bristles).<br><strong>Related Facts:</strong> Core Motif → Mahua Tree (Tree of Life) + Bada Dev (chief deity).`,
+    sol_hi: `<strong>क्यों (Why):</strong> <strong>कूची</strong> = स्थानीय हस्तनिर्मित ब्रश (बांस/लकड़ी का हैंडल + पेड़ की छाल के रेशे)।<br><strong>संबंधित तथ्य:</strong> मुख्य आकृति → महुआ का पेड़ (जीवन वृक्ष) + बड़ा देव।`,
+    trick: `Quick Brush Match: Koochi (Gond) | Salatichi Kaadi (Warli) | Kalam (Kalamkari).`,
+    svg: ""
+  },
+  {
+    id: 76, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Who authored the book 'Hind Swaraj', which outlined the principles of non-violent resistance and self-rule?`,
+    q_hi: `अहिंसक प्रतिरोध और स्वशासन के सिद्धांतों की रूपरेखा प्रस्तुत करने वाली पुस्तक 'हिंद स्वराज' किसने लिखी थी?`,
+    opts_en: ["Gopal Krishna Gokhale", "Jawaharlal Nehru", "Bal Gangadhar Tilak", "Mahatma Gandhi"],
+    opts_hi: ["गोपाल कृष्ण गोखले", "जवाहरलाल नेहरू", "बाल गंगाधर तिलक", "महात्मा गांधी"],
+    ans: 3,
+    sol_en: `<strong>Why:</strong> 1909 (On board SS Kildonan Castle) → Written in Gujarati (London → South Africa voyage).<br><strong>Related Facts:</strong> Banned by British Government in 1910 (for sedition) → Gandhi then translated it into English (<em>Indian Home Rule</em>) | Dialogue format → Between "The Editor" (Gandhi) &amp; "The Reader".`,
+    sol_hi: `<strong>क्यों (Why):</strong> 1909 (SS किल्डोनन कैसल जहाज़ पर) → गुजराती में रचित (लंदन से दक्षिण अफ्रीका की यात्रा के दौरान)।<br><strong>संबंधित तथ्य:</strong> 1910 में ब्रिटिश सरकार द्वारा प्रतिबंधित → गांधीजी ने स्वयं अंग्रेजी में अनुवाद किया (<em>Indian Home Rule</em>) | संवाद शैली → 'संपादक' और 'पाठक' के बीच।`,
+    trick: `Hind Swaraj (1909, Gujarati) = Mahatma Gandhi.`,
+    svg: ""
+  },
+  {
+    id: 77, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `Which writer authored 'Baluta', recognised as the pioneering Dalit autobiographical work in the Marathi language?`,
+    q_hi: `मराठी भाषा में अग्रणी दलित आत्मकथात्मक कृति के रूप में प्रसिद्ध 'बलुता' (Baluta) किस लेखक ने लिखी है?`,
+    opts_en: ["Daya Pawar", "Sharankumar Limbale", "Omprakash Valmiki", "Namdeo Dhasal"],
+    opts_hi: ["दया पवार", "शरणकुमार लिंबाले", "ओमप्रकाश वाल्मीकि", "नामदेव ढसाल"],
+    ans: 0,
+    sol_en: `<strong>Why:</strong> <em>Baluta</em> (1978) → Landmark Marathi Dalit Autobiography by Daya Pawar (Padma Shri, 1990).<br><strong>Related Facts:</strong> Comparison: <em>Baluta</em> → Daya Pawar (Marathi) | <em>Akkarmashi</em> (The Outcaste) → Sharankumar Limbale (Marathi) | <em>Joothan</em> → Omprakash Valmiki (Hindi).`,
+    sol_hi: `<strong>क्यों (Why):</strong> <em>बलुता</em> (1978) → दया पवार (पद्म श्री, 1990) द्वारा रचित मराठी दलित आत्मकथा।<br><strong>संबंधित तथ्य:</strong> तुलना: <em>बलुता</em> → दया पवार (मराठी) | <em>अक्करमाशी</em> → शरणकुमार लिंबाले (मराठी) | <em>जूठन</em> → ओमप्रकाश वाल्मीकि (हिंदी)।`,
+    trick: `Baluta (1978, Marathi) = Daya Pawar.`,
+    svg: ""
+  },
+  {
+    id: 78, chapter: "Literature & Books", source: "Art & Culture Part-II",
+    q_en: `What popular title is used to refer to the Bengali poet Jibanananda Das?`,
+    q_hi: `बंगाली कवि जीबनानंद दास को किस लोकप्रिय उपाधि से जाना जाता है?`,
+    opts_en: ["Kobiraj of Kolkata", "Jibon Kobi", "Rupashi Banglar Kabi", "Bhasha Shaheed Kabi"],
+    opts_hi: ["कोबिराज ऑफ कोलकाता", "जीबोन कोबी", "रूपशी बांग्लार कबी", "भाषा शहीद कबी"],
+    ans: 2,
+    sol_en: `<strong>Why:</strong> <strong>Rupashi Banglar Kabi</strong> = "Poet of Beautiful Bengal" → Named after his iconic anthology <em>Rupasi Bangla</em>.<br><strong>Related Facts:</strong> Most famous poem → <em>Banalata Sen</em> (won Sahitya Akademi Award, 1955 for <em>Shrestha Kabita</em>) | Pioneer of Post-Tagore Modernist Bengali Poetry.`,
+    sol_hi: `<strong>क्यों (Why):</strong> <strong>रूपशी बांग्लार कबी</strong> = "सुंदर बंगाल के कवि" → उनके प्रसिद्ध काव्य संग्रह <em>रूपशी बांगला</em> के नाम पर।<br><strong>संबंधित तथ्य:</strong> सबसे प्रसिद्ध कविता → <em>बनलता सेन</em> (1955 साहित्य अकादमी पुरस्कार — <em>श्रेष्ठ कविता</em>) | टैगोर-उत्तर आधुनिक बंगाली कविता के अग्रदूत।`,
+    trick: `Jibanananda Das = Rupashi Banglar Kabi (Banalata Sen).`,
+    svg: ""
+  },
+  {
+    id: 79, chapter: "Paintings & Folk Art", source: "Art & Culture Part-II",
+    q_en: `Saura painting, a tribal art form, is traditionally practiced by communities in which Indian state?`,
+    q_hi: `सौरा चित्रकला (Saura painting), एक आदिवासी कला शैली, पारंपरिक रूप से भारत के किस राज्य के समुदायों द्वारा की जाती है?`,
+    opts_en: ["Gujarat", "Madhya Pradesh", "Odisha", "Rajasthan"],
+    opts_hi: ["गुजरात", "मध्य प्रदेश", "ओडिशा", "राजस्थान"],
+    ans: 2,
+    sol_en: `<strong>Why:</strong> Saura (Lanjia Saura) Tribe → Rayagada / Gajapati, Odisha (known as <strong>Idital / Ikons</strong>).<br><strong>Related Facts:</strong> GI Tag → Lanjia Saura Painting (Jan 2024).`,
+    sol_hi: `<strong>क्यों (Why):</strong> सौरा (लांजिया सौरा) जनजाति → रायगढ़ा / गजपति, ओडिशा (इसे <strong>इडिटल / आइकन</strong> कहा जाता है)।<br><strong>संबंधित तथ्य:</strong> GI टैग → लांजिया सौरा पेंटिंग (जनवरी 2024)।`,
+    trick: `Saura vs Warli: Both use white stick-figures on red/brown walls, but Saura uses rectangular frames (Idital) for ancestors/deities.`,
+    svg: ""
+  }
+];
+
+/* ============================================================================
+   2. APP STATE & DRIFT-FREE SINGLE-TICKER ENGINE (30 SECONDS PER QUESTION)
+   ============================================================================ */
+let activeChapter = "ALL"; // "ALL" | "Paintings & Folk Art" | "Literature & Books"
+let questions = [];
+let qState = [];
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let isAdvancing = false;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+// Audio Context for Gentle Chime
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2600);
+}
+
+/* ============================================================================
+   3. LOCALSTORAGE TRACKER DATA MODEL (EXACT MASTER KEY)
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1/3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function getChapterLabel(code) {
+  if (code === "ALL") return "Art & Culture Part-II Set 2 (39 Qs)";
+  if (code === "Paintings & Folk Art") return "Paintings & Folk Art (Set 2)";
+  if (code === "Literature & Books") return "Literature & Books (Set 2)";
+  return code;
+}
+
+/* ============================================================================
+   4. INITIALIZATION & CHAPTER SWITCHING
+   ============================================================================ */
+function renderChapterTabs() {
+  const artCount = ALL_QUESTIONS.filter(q => q.chapter === "Paintings & Folk Art").length;
+  const litCount = ALL_QUESTIONS.filter(q => q.chapter === "Literature & Books").length;
+  const tabs = [
+    { code: "ALL", label: `All Set 2 (${ALL_QUESTIONS.length})` },
+    { code: "Paintings & Folk Art", label: `Paintings & Folk Art (${artCount})` },
+    { code: "Literature & Books", label: `Literature & Books (${litCount})` }
+  ];
+  document.getElementById("chapterTabs").innerHTML = tabs.map(t =>
+    `<button class="chap-pill ${activeChapter === t.code ? 'active' : ''}" onclick="requestChapterSwitch('${t.code}')">${t.label}</button>`
+  ).join("");
+}
+
+function requestChapterSwitch(code) {
+  if (code === activeChapter) return;
+  const hasProgress = qState.some(s => s.selected !== null || s.qSpent > 3);
+  if (hasProgress && !isSubmitted) {
+    openModal(
+      "Switch Chapter?",
+      `<p style="line-height:1.6;color:#334155;">Switching to <strong>${getChapterLabel(code)}</strong> will restart the current attempt timer without submitting your current answers. Continue?</p>`,
+      `<button class="hdr-btn" onclick="closeModal()">Stay Here</button>
+       <button class="btn-primary" onclick="closeModal(); initTest('${code}')">Switch Chapter</button>`
+    );
+  } else {
+    initTest(code);
+  }
+}
+
+function initTest(chapCode = activeChapter) {
+  stopTicker();
+  activeChapter = chapCode;
+  questions = chapCode === "ALL"
+    ? ALL_QUESTIONS.slice()
+    : ALL_QUESTIONS.filter(q => q.chapter === chapCode);
+
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qRemaining: TEST_META.secPerQuestion,
+    qSpent: 0,
+    locked: false,
+    timedOut: false
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  isPaused = false;
+  isSubmitted = false;
+  isAdvancing = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(getChapterLabel(activeChapter)) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent =
+    activeChapter === "ALL" ? TEST_META.examTitle : `Art & Culture (Part-II) — ${getChapterLabel(activeChapter)}`;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderChapterTabs();
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+/* ============================================================================
+   5. DRIFT-FREE SINGLE MASTER TICKER (1000ms, 30s PER QUESTION)
+   ============================================================================ */
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted || isAdvancing) return;
+    const st = qState[currentIdx];
+    if (!st) return;
+
+    if (st.locked) {
+      advanceAfterTimeout();
+      return;
+    }
+
+    if (st.qRemaining > 0) {
+      st.qRemaining -= 1;
+      st.qSpent += 1;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+    }
+
+    if (st.qRemaining <= 0) {
+      isAdvancing = true;
+      st.qRemaining = 0;
+      st.locked = true;
+      st.timedOut = true;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+      renderPaletteAndCounts();
+      playChime();
+      showToast(`⏰ Time up for Q${currentIdx + 1} (30s) — Auto-advancing...`, "warn");
+
+      setTimeout(() => {
+        advanceAfterTimeout();
+        isAdvancing = false;
+      }, 450);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) {
+    clearInterval(masterTicker);
+    masterTicker = null;
+  }
+}
+
+function advanceAfterTimeout() {
+  if (isSubmitted) return;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < questions.length; i++) {
+    if (!qState[i].locked) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!qState[i].locked) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx !== -1) {
+    goToQuestion(nextIdx);
+  } else {
+    showToast("⏰ All questions completed — Auto-submitting test!", "success");
+    submitTest(true);
+  }
+}
+
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateQuestionTimerUI() {
+  const st = qState[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const txt = document.getElementById("qTimerText");
+  const bar = document.getElementById("qProgressFill");
+  txt.textContent = formatMMSS(st.qRemaining);
+
+  const pct = (st.qRemaining / TEST_META.secPerQuestion) * 100;
+  bar.style.width = pct + "%";
+
+  pill.classList.remove("warn", "danger");
+  bar.classList.remove("warn", "danger");
+  if (st.qRemaining <= 10) {
+    pill.classList.add("danger");
+    bar.classList.add("danger");
+  } else if (st.qRemaining <= 15) {
+    pill.classList.add("warn");
+    bar.classList.add("warn");
+  }
+}
+
+function updateTotalTimerDisplay() {
+  const totalRem = qState.reduce((acc, s) => acc + s.qRemaining, 0);
+  const h = String(Math.floor(totalRem / 3600)).padStart(2, "0");
+  const m = String(Math.floor((totalRem % 3600) / 60)).padStart(2, "0");
+  const s = String(totalRem % 60).padStart(2, "0");
+  document.getElementById("totHrs").textContent = h;
+  document.getElementById("totMin").textContent = m;
+  document.getElementById("totSec").textContent = s;
+}
+
+/* ============================================================================
+   6. RENDERING ACTIVE QUESTION & PALETTE
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("qLockedBadge").classList.toggle("hidden", !st.locked);
+
+  const bmBtn = document.getElementById("bookmarkBtn");
+  bmBtn.classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+  document.getElementById("qDiagramArea").innerHTML = "";
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''} ${st.locked ? 'locked' : ''}"
+         onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("clearRespBtn").disabled = st.locked;
+  document.getElementById("markReviewBtn").disabled = st.locked;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  const st = qState[currentIdx];
+  if (st.locked) {
+    showToast("🔒 Time expired for this question — response is locked.", "warn");
+    return;
+  }
+  st.selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  const st = qState[currentIdx];
+  if (st.locked) return;
+  st.selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked) st.marked = true;
+  renderPaletteAndCounts();
+  moveToNextManual();
+}
+
+function saveAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked && st.selected !== null) st.marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) {
+    openSubmitModal();
+  } else {
+    moveToNextManual();
+  }
+}
+
+function moveToNextManual() {
+  if (currentIdx < questions.length - 1) {
+    goToQuestion(currentIdx + 1);
+  } else {
+    goToQuestion(0);
+  }
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">
+      ${idx + 1}
+      ${st.locked ? '<span class="pal-lock">🔒</span>' : ''}
+    </button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your per-question 30-second timer and total timer are safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Time Left on Q: <strong>${formatMMSS(qState[currentIdx].qRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   7. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0, locked = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++;
+    else unattempted++;
+    if (st.marked) marked++;
+    if (st.locked) locked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${getChapterLabel(activeChapter)}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Timed Out 🔒</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${locked}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0, totalTime = 0;
+  const wrongQIds = [];
+  const chapMap = {};
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    totalTime += st.qSpent;
+    if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+    chapMap[q.chapter].total++;
+
+    if (st.selected === null) {
+      skipped++;
+      chapMap[q.chapter].skipped++;
+    } else if (st.selected === q.ans) {
+      right++;
+      chapMap[q.chapter].right++;
+    } else {
+      wrong++;
+      chapMap[q.chapter].wrong++;
+      wrongQIds.push("Q" + q.id);
+    }
+  });
+
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = getChapterLabel(activeChapter);
+  const prevAttemptsForChap = db.records.filter(r => r.chapter === chapLabel).length;
+  const attemptNum = prevAttemptsForChap + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+  const dayNum = uniqueDates.size;
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${dayNum} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right,
+    wrong,
+    attempted,
+    unattempted: skipped,
+    score: rawScore,
+    totalMarks,
+    accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false,
+    date: today,
+    timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.join(", ")}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal(chapMap);
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal(chapMapArg = null) {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const chapMap = chapMapArg || {};
+  if (!chapMapArg) {
+    questions.forEach((q, idx) => {
+      const st = qState[idx];
+      if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+      chapMap[q.chapter].total++;
+      if (st.selected === null) chapMap[q.chapter].skipped++;
+      else if (st.selected === q.ans) chapMap[q.chapter].right++;
+      else chapMap[q.chapter].wrong++;
+    });
+  }
+
+  const chapRows = Object.entries(chapMap).map(([ch, d]) => {
+    const att = d.right + d.wrong;
+    const sc = (d.right - d.wrong * TEST_META.negMark).toFixed(2);
+    const acc = att > 0 ? ((d.right / att) * 100).toFixed(1) + "%" : "-";
+    return `<tr><td><strong>${ch}</strong></td><td>${d.right}</td><td>${d.wrong}</td><td>${d.skipped}</td><td><strong>${sc}/${d.total}</strong></td><td>${acc}</td></tr>`;
+  }).join("");
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Chapter-Wise Breakdown</h4>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table class="trk-tbl">
+        <thead><tr><th>Chapter</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${chapRows}</tbody>
+      </table>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   8. SOLUTION REVIEW ENGINE
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solBreadcrumbTitle").textContent = getChapterLabel(activeChapter);
+  document.getElementById("solHeaderTitle").textContent = `${getChapterLabel(activeChapter)} — Solutions`;
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("solPartHeading").textContent = activeChapter === "ALL" ? "Art & Culture Part-II Set 2" : `Chapter : ${activeChapter}`;
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("solAutoNextBadge").classList.toggle("hidden", !st.timedOut);
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = opts.map((opt, idx) => {
+    let cls = "";
+    let rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) {
+        cls = "correct-opt";
+        rightIcon = `<span class="sol-mark-icon ok">✓</span>`;
+      } else if (idx === activeSelection && idx !== q.ans) {
+        cls = "wrong-opt";
+        rightIcon = `<span class="sol-mark-icon bad">✕</span>`;
+      }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${opt}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the explanation.</div>`;
+  } else {
+    const solHtml = currentLang === "hi" ? q.sol_hi : q.sol_en;
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>Solution (Q${q.id} — ${q.chapter})</span>
+        <span style="color:#15803d;">Correct Answer: (${letters[q.ans]})</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-steps">
+          ${solHtml}
+          <div class="sol-trick">💡 ${q.trick}</div>
+        </div>
+        ${q.svg ? `<div class="sol-svg-box">${q.svg}</div>` : ""}
+      </div>
+    `;
+  }
+}
+
+function retakeTest() {
+  initTest(activeChapter);
+}
+
+/* ============================================================================
+   9. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.analysed = !rec.analysed;
+    saveTrackerDB(db);
+    renderTrackerTab1();
+  }
+}
+
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.notes = val;
+    saveTrackerDB(db);
+  }
+}
+
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) {
+    db.settings[field] = num;
+    saveTrackerDB(db);
+    renderTrackerTab2();
+  }
+}
+
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i] + "T00:00:00");
+    const d2 = new Date(dates[i + 1] + "T00:00:00");
+    const diffDays = Math.round((d1 - d2) / 86400000);
+    if (diffDays === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+/* ---- TAB 1: DAILY ATTEMPT LOG ---- */
+function renderTrackerTab1() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Finish and submit any mock test (Attempt 1, Attempt 2, Day 3...) and your score will automatically appear here — or log an external mock from Testbook / RBE / SelectionWay.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td>
+      <td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td>
+      <td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;">
+        <button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button>
+      </td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr>
+              <th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th>
+              <th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th>
+              <th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th>
+              <th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td>
+              <td>${avgAcc}%</td>
+              <td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ---- OFFLINE SVG CHART HELPERS ---- */
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.data.forEach((v, i) => {
+        paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+    }
+  });
+
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => {
+    if (i % step === 0 || i === n - 1) {
+      xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+    }
+  });
+
+  const legend = seriesList.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`
+  ).join("");
+
+  return `<div>${legend}</div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      ${grid}${paths}${xLbls}
+    </svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH;
+    const hW = (r.wrong / total) * plotH;
+    const hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;">
+      <span><span class="dot g"></span> Right</span>
+      <span><span class="dot r"></span> Wrong</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt);
+  const R = 54, C = 2 * Math.PI * R;
+  const pR = (right / total) * C;
+  const pW = (wrong / total) * C;
+  const pU = (unatt / total) * C;
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div>
+  </div>`;
+}
+
+/* ---- TAB 2: OVERALL TRACKER & 5 CHARTS ---- */
+function renderTrackerTab2() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0);
+  const totW = recs.reduce((a, r) => a + r.wrong, 0);
+  const totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs);
+  const analysed = recs.filter(r => r.analysed).length;
+
+  const labels = recs.map((_, i) => `#${i + 1}`);
+  const scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => {
+    const slice = scores.slice(Math.max(0, i - 2), i + 1);
+    return Number((slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(1));
+  });
+  const targetArr = scores.map(() => target);
+  const accArr = recs.map(r => r.accuracy);
+
+  const byChap = {};
+  recs.forEach(r => {
+    if (!byChap[r.chapter]) byChap[r.chapter] = [];
+    byChap[r.chapter].push(r.scorePct);
+  });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+        <span>${ch} (${arr.length} att.)</span><span>${avg}%</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %:
+          <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)">
+        </label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Actual %", data: scores, color: "#3b28cc" },
+          { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true },
+          { name: "Target", data: targetArr, color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>2. Accuracy % Trend</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Accuracy %", data: accArr, color: "#0284c7" },
+          { name: "80% Goal", data: accArr.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>
+        ${buildStackedBarSVG(recs)}
+      </div>
+      <div class="chart-box">
+        <h4>4. Overall Question Mix (All Attempts)</h4>
+        ${buildDonutSVG(totR, totW, totU)}
+      </div>
+      <div class="chart-box" style="grid-column: 1 / -1;">
+        <h4>5. Chapter-Wise Average Score %</h4>
+        ${chapBarHtml}
+      </div>
+    </div>
+  `;
+}
+
+/* ---- TAB 3: MOCK ANALYSIS (OVERALL vs LAST 5 vs LAST 3) ---- */
+function renderTrackerTab3() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    const high = Math.max(...arr.map(r => r.scorePct));
+    const low = Math.min(...arr.map(r => r.scorePct));
+    const avgAcc = arr.reduce((a, r) => a + r.accuracy, 0) / n;
+    const avgR = arr.reduce((a, r) => a + r.right, 0) / n;
+    const avgW = arr.reduce((a, r) => a + r.wrong, 0) / n;
+    return { n, avgScore, high, low, avgAcc, avgR, avgW, gap: avgScore - target };
+  };
+
+  const stAll = calcStats(recs);
+  const st5 = calcStats(recs.slice(-5));
+  const st3 = calcStats(recs.slice(-3));
+
+  const chapTotals = {};
+  recs.forEach(r => {
+    if (!chapTotals[r.chapter]) chapTotals[r.chapter] = [];
+    chapTotals[r.chapter].push(r.scorePct);
+  });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => {
+    const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+    if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; }
+  });
+
+  const insights = [];
+  insights.push({
+    cls: stAll.gap >= 0 ? "good" : "warn",
+    text: stAll.gap >= 0
+      ? `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% cut-off target. Keep the consistency!`
+      : `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target. Cut down wrong answers and revise weak chapters.`
+  });
+
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({
+      cls: diff > 1 ? "good" : diff < -1 ? "bad" : "",
+      text: diff > 1
+        ? `<strong>Recent Momentum (Last 3):</strong> Improving! Your last ${st3.n} attempts average <strong>+${diff.toFixed(1)}% higher</strong> than your overall average.`
+        : diff < -1
+          ? `<strong>Recent Momentum (Last 3):</strong> Dip detected — your last ${st3.n} attempts average <strong>${Math.abs(diff).toFixed(1)}% lower</strong> than your overall average. Review your recent mistakes.`
+          : `<strong>Recent Momentum (Last 3):</strong> Steady form — recent scores closely match your overall average.`
+    });
+  }
+
+  insights.push({
+    cls: stAll.avgAcc < 80 ? "bad" : "good",
+    text: stAll.avgAcc < 80
+      ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Avoid blind guesses — every wrong answer deducts 1/3 mark.`
+      : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — now focus on speeding up inside the 30-second timer to attempt more questions.`
+  });
+
+  if (weakestChap) {
+    insights.push({
+      cls: "warn",
+      text: `<strong>Focus Area:</strong> Lowest average is in <strong>${weakestChap}</strong> (${weakestAvg.toFixed(1)}%). Re-attempt this chapter daily for 7 days to lock in speed and accuracy.`
+    });
+  }
+
+  const last5Rows = recs.slice(-5).map(r => `
+    <tr>
+      <td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+            <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+            <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+            <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+            <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+            <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS — WHAT YOUR NUMBERS SAY</div>
+      <div class="insight-list">
+        ${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead>
+          <tbody>${last5Rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ---- EXTERNAL MOCK ENTRY + CSV/JSON EXPORT & MERGE ---- */
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="SelectionWay"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 9"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="55"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="12"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. Paintings, Books & Authors"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong;
+  const unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({
+    id: "ext_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: chapAtt,
+    dayLabel: platform,
+    platform,
+    chapter,
+    right, wrong, attempted, unattempted,
+    score, totalMarks, accuracy, scorePct,
+    analysed: false, date, timeSec: 0, notes
+  });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    const row = [
+      i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`,
+      r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct,
+      r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`
+    ];
+    lines.push(row.join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  const db = loadTrackerDB();
+  downloadBlob(JSON.stringify(db, null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid file");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => {
+        if (!existingIds.has(r.id)) { db.records.push(r); added++; }
+      });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) {
+      showToast("Invalid tracker JSON file.", "warn");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   10. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${q.chapter} • Original Q${q.id})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>
+  `).join("");
+  openModal("📄 Full Question Paper", list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam & 30-Second Timer Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Strict 30-Second Auto-Advance:</strong> Every question has strictly <strong>30 seconds (00:30)</strong>. Whether attempted or not, when the timer hits <code>00:00</code>, the question locks (🔒) and automatically advances to the next question.</li>
+      <li><strong>Set 2 Chapters:</strong> Switch between <em>All Set 2 (39 Qs — 19m 30s)</em>, <em>Paintings &amp; Folk Art (10 Qs — 5m 00s)</em>, or <em>Literature &amp; Books (29 Qs — 14m 30s)</em> from the top bar.</li>
+      <li><strong>Automatic Daily Tracker:</strong> Every submitted test automatically logs Attempt 1, Attempt 2, Day 3... into <strong>📊 My Tracker</strong> (100% offline in your browser) with 5 SVG charts and Last 3 vs Last 5 analysis.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+// Start App immediately on All Set 2 (39 Qs)
+initTest("ALL");
+</script>
+</body>
+</html>
