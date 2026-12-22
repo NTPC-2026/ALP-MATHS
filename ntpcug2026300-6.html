@@ -1,0 +1,3260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB NTPC 2026 Set 5 (Part 1) — Ratio, Ages &amp; Mixture CBT Mock Test</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Native Offline Math Typography */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 3px;
+    font-size: 0.88em;
+    line-height: 1.15;
+  }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+  .frac .den { padding: 1px 3px 0; }
+  .sqrt { display: inline-flex; align-items: baseline; }
+  .sqrt-rad { border-top: 1.4px solid currentColor; padding: 0 2px; margin-left: -1px; }
+  .math-box {
+    display: inline-block;
+    border: 1.6px solid #16a34a;
+    background: #f0fdf4;
+    color: #15803d;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 6px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-locked-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.warn { background: #fef3c7; color: #b45309; }
+  .q-timer-pill.danger {
+    background: #fee2e2;
+    color: #dc2626;
+    animation: pulseDanger 0.8s infinite;
+  }
+  @keyframes pulseDanger {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* 70s Progress Strip */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger { background: var(--red); }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover:not(.locked) {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-item.locked { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .pal-lock {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    font-size: 10px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 0 2px;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .auto-next-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #b45309;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt {
+    background: #dcfce7;
+    border-color: #86efac;
+  }
+  .sol-opt.wrong-opt {
+    background: #fee2e2;
+    border-color: #fca5a5;
+  }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    max-width: 780px;
+  }
+  .sol-box-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .sol-steps { flex: 1; min-width: 240px; font-size: 14.5px; line-height: 1.75; color: #1e293b; }
+  .sol-trick {
+    margin-top: 10px;
+    padding: 9px 12px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #854d0e;
+    font-weight: 600;
+  }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background: #fff;
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .f-pill {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 30px;
+  }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.trk-tbl th {
+    background: #1e293b;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  table.trk-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff;
+    font-weight: 800;
+    color: #1e1b4b;
+    border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 12px;
+    min-width: 150px;
+    background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 16px;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #475569;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 14.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB NTPC 2026 Set 5 (Part 1) — Ratio, Ages &amp; Mixture</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle 70s chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs"></div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">Ratio &amp; Proportion • Q196</span>
+          <span class="q-locked-badge hidden" id="qLockedBadge">🔒 Time Up (Locked)</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill">⏱ <span id="qTimerText">01:10</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div id="qDiagramArea" style="margin-bottom:14px;"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">25</span>:
+              <span class="time-seg" id="totSec">40</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">22</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">RRB NTPC 2026 Set 5 (Part 1)</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">RRB NTPC 2026 Set 5 (Part 1) — Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 22</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">Ratio &amp; Proportion</span>
+            <span class="auto-next-tag hidden" id="solAutoNextBadge">⏱ Auto-Next (70s)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 22</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">Part - A : CBT</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. TEST SETTINGS & OFFLINE SVG DIAGRAM HELPERS
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB NTPC 2026 Set 5 (Part 1) — Ratio, Ages & Mixture",
+  posMark: 1,
+  negMark: 1/3,
+  negDisplay: "-0.33",
+  secPerQuestion: 70,
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+const F = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const R = (x) => `<span class="sqrt">√<span class="sqrt-rad">${x}</span></span>`;
+
+/** Q196: Earth Hemisphere Split SVG */
+const SVG_Q196 = `<svg width="225" height="145" viewBox="0 0 225 145" xmlns="http://www.w3.org/2000/svg">
+  <rect width="225" height="145" rx="8" fill="#ffffff"/>
+  <text x="112" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">Earth = Avg(North, South)</text>
+  <circle cx="52" cy="74" r="34" fill="#eef2ff" stroke="#3b28cc" stroke-width="2"/>
+  <line x1="18" y1="74" x2="86" y2="74" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+  <text x="52" y="61" text-anchor="middle" font-size="11" font-weight="800" fill="#3b28cc">N</text>
+  <text x="52" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">S</text>
+  <rect x="96" y="34" width="118" height="24" rx="5" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="155" y="50" text-anchor="middle" font-size="10" font-weight="800" fill="#3b28cc">North (×4): 8 : 20</text>
+  <rect x="96" y="63" width="118" height="24" rx="5" fill="#fefce8" stroke="#fde047"/>
+  <text x="155" y="79" text-anchor="middle" font-size="10" font-weight="800" fill="#854d0e">Earth (×7): 7 : 21</text>
+  <rect x="96" y="92" width="118" height="24" rx="5" fill="#dcfce7" stroke="#86efac"/>
+  <text x="155" y="108" text-anchor="middle" font-size="10" font-weight="800" fill="#15803d">South: 6 : 22 = 3 : 11</text>
+</svg>`;
+
+/** Q200: Alligation Cross Diagram SVG */
+const SVG_Q200 = `<svg width="225" height="142" viewBox="0 0 225 142" xmlns="http://www.w3.org/2000/svg">
+  <rect width="225" height="142" rx="8" fill="#ffffff"/>
+  <text x="112" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">Alligation Cross (G : B = 2 : 3)</text>
+  <text x="54" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">B: 65</text>
+  <text x="170" y="42" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">G: 45</text>
+  <line x1="68" y1="48" x2="156" y2="96" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="156" y1="48" x2="68" y2="96" stroke="#dc2626" stroke-width="1.8"/>
+  <rect x="94" y="60" width="36" height="24" rx="6" fill="#fefce8" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="112" y="76" text-anchor="middle" font-size="11.5" font-weight="900" fill="#854d0e">57</text>
+  <text x="54" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#3b28cc">12 (3)</text>
+  <text x="170" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#3b28cc">8 (2)</text>
+  <text x="112" y="132" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">B : G = 3 : 2 ⇒ G : B = 2 : 3</text>
+</svg>`;
+
+/** Q205: Ages Timeline SVG */
+const SVG_Q205 = `<svg width="225" height="125" viewBox="0 0 225 125" xmlns="http://www.w3.org/2000/svg">
+  <rect width="225" height="125" rx="8" fill="#ffffff"/>
+  <text x="112" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">Age Timeline (Mother = 3u)</text>
+  <line x1="26" y1="62" x2="199" y2="62" stroke="#3b28cc" stroke-width="2.2"/>
+  <circle cx="32" cy="62" r="4.5" fill="#dc2626"/>
+  <circle cx="112" cy="62" r="4.5" fill="#3b28cc"/>
+  <circle cx="192" cy="62" r="4.5" fill="#16a34a"/>
+  <text x="32" y="48" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">−5 yrs</text>
+  <text x="112" y="48" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3b28cc">Present</text>
+  <text x="192" y="48" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">+5 yrs</text>
+  <text x="32" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">K = 1u</text>
+  <text x="112" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">4u+5 = 65</text>
+  <text x="192" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Sum = 75</text>
+  <rect x="20" y="94" width="185" height="22" rx="5" fill="#dcfce7"/>
+  <text x="112" y="109" text-anchor="middle" font-size="10" font-weight="800" fill="#15803d">u = 15 ⇒ Kavita = 15 + 5 = 20y</text>
+</svg>`;
+
+/** Q206: Constant Age Gap SVG */
+const SVG_Q206 = `<svg width="225" height="132" viewBox="0 0 225 132" xmlns="http://www.w3.org/2000/svg">
+  <rect width="225" height="132" rx="8" fill="#ffffff"/>
+  <text x="112" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">Constant Age Gap = 2u</text>
+  <rect x="18" y="28" width="189" height="28" rx="6" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="112" y="46" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">−4 yrs: T : D = 3 : 1 (Gap 2)</text>
+  <line x1="112" y1="56" x2="112" y2="72" stroke="#dc2626" stroke-width="2"/>
+  <text x="156" y="68" font-size="9.5" font-weight="800" fill="#dc2626">+1u = 12 yrs</text>
+  <rect x="18" y="72" width="189" height="28" rx="6" fill="#fefce8" stroke="#fde047"/>
+  <text x="112" y="90" text-anchor="middle" font-size="10.5" font-weight="800" fill="#854d0e">+8 yrs: T : D = 4 : 2 (Gap 2)</text>
+  <text x="112" y="120" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">T(+8y) = 48 ⇒ Now = 40 yrs</text>
+</svg>`;
+
+/** Q212: 3-Segment Walking Path SVG */
+const SVG_Q212 = `<svg width="225" height="118" viewBox="0 0 225 118" xmlns="http://www.w3.org/2000/svg">
+  <rect width="225" height="118" rx="8" fill="#ffffff"/>
+  <text x="112" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">3-Segment Walking Path</text>
+  <rect x="14" y="42" width="46" height="32" rx="5" fill="#eef2ff" stroke="#3b28cc" stroke-width="1.8"/>
+  <text x="37" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">18 m</text>
+  <rect x="64" y="42" width="76" height="32" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="102" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">x = 30 m</text>
+  <rect x="144" y="42" width="67" height="32" rx="5" fill="#eef2ff" stroke="#3b28cc" stroke-width="1.8"/>
+  <text x="177" y="62" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">50 m</text>
+  <text x="112" y="98" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">x = √(18 × 50) = √900 = 30 m</text>
+</svg>`;
+
+/** Q214: Equal-Weight Alloy Mixture SVG */
+const SVG_Q214 = `<svg width="225" height="136" viewBox="0 0 225 136" xmlns="http://www.w3.org/2000/svg">
+  <rect width="225" height="136" rx="8" fill="#ffffff"/>
+  <text x="112" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">Equal Weight (Total = 14)</text>
+  <rect x="18" y="28" width="189" height="24" rx="5" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="112" y="44" text-anchor="middle" font-size="10" font-weight="800" fill="#3b28cc">Alloy A (×2): Cu 6 : Zn 8 (14)</text>
+  <rect x="18" y="58" width="189" height="24" rx="5" fill="#fefce8" stroke="#fde047"/>
+  <text x="112" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#854d0e">Alloy B (×1): Cu 5 : Zn 9 (14)</text>
+  <rect x="18" y="92" width="189" height="28" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="112" y="110" text-anchor="middle" font-size="11" font-weight="900" fill="#15803d">New Alloy = 11 : 17</text>
+</svg>`;
+
+/** Q216: Library Books Comparison SVG */
+const SVG_Q216 = `<svg width="225" height="132" viewBox="0 0 225 132" xmlns="http://www.w3.org/2000/svg">
+  <rect width="225" height="132" rx="8" fill="#ffffff"/>
+  <text x="112" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">Budget = ₹4,800 Each</text>
+  <rect x="16" y="30" width="84" height="58" rx="7" fill="#eef2ff" stroke="#3b28cc" stroke-width="1.8"/>
+  <text x="58" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#3b28cc">Biography</text>
+  <text x="58" y="64" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">30 books</text>
+  <text x="58" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">@ ₹160</text>
+  <text x="112" y="62" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">Δ₹40</text>
+  <rect x="125" y="30" width="84" height="58" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="167" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#15803d">Mystery</text>
+  <text x="167" y="64" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">40 books</text>
+  <text x="167" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">@ ₹120</text>
+  <text x="112" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">Biography = 30 books ✓</text>
+</svg>`;
+
+/** Q217: Constant Sum Money Transfer SVG */
+const SVG_Q217 = `<svg width="225" height="136" viewBox="0 0 225 136" xmlns="http://www.w3.org/2000/svg">
+  <rect width="225" height="136" rx="8" fill="#ffffff"/>
+  <text x="112" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">Constant Total = 15 Units</text>
+  <rect x="16" y="28" width="193" height="24" rx="5" fill="#eef2ff" stroke="#a5b4fc"/>
+  <text x="112" y="44" text-anchor="middle" font-size="10" font-weight="800" fill="#3b28cc">Case 1 (−30): 2:1 (×5) → 10 : 5</text>
+  <rect x="16" y="58" width="193" height="24" rx="5" fill="#fefce8" stroke="#fde047"/>
+  <text x="112" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#854d0e">Case 2 (+10): 4:1 (×3) → 12 : 3</text>
+  <rect x="16" y="92" width="193" height="28" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="112" y="110" text-anchor="middle" font-size="10.5" font-weight="900" fill="#15803d">2u = ₹40 ⇒ Total 15u = ₹300</text>
+</svg>`;
+
+/* ============================================================================
+   2. VERIFIED QUESTION BANK (22 QUESTIONS: Q196 - Q217) STRICTLY FROM PDF
+   ============================================================================ */
+const ALL_QUESTIONS = [
+  {
+    id: 196, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `The ratio of land to water for Earth as a whole is 1 : 3, and it is 2 : 5 in the Northern hemisphere. If the areas of the Northern and the Southern hemispheres are equal, then the ratio of land to water in the Southern hemisphere is:`,
+    q_hi: `संपूर्ण पृथ्वी पर भूमि और जल का अनुपात 1 : 3 है, और उत्तरी गोलार्ध में यह 2 : 5 है। यदि उत्तरी और दक्षिणी गोलार्ध का क्षेत्रफल बराबर है, तो दक्षिणी गोलार्ध में भूमि और जल का अनुपात क्या है?`,
+    opts_en: ["1 : 5", "11 : 7", "7 : 5", "3 : 11"],
+    opts_hi: ["1 : 5", "11 : 7", "7 : 5", "3 : 11"],
+    ans: 3,
+    sol_en: `Earth (Land : Water) = 1 : 3 (Total = 4).<br>Northern Hemisphere = 2 : 5 (Total = 7).<br>Equalize totals to LCM(4, 7) = 28:<br>• Earth (×7) = <strong>7 : 21</strong> (Average of North &amp; South)<br>• North (×4) = <strong>8 : 20</strong><br>Since Earth = (North + South) ÷ 2 ⇒ South = 2 × Earth − North = (14 − 8) : (42 − 20) = 6 : 22 = <span class="math-box">3 : 11</span>.`,
+    sol_hi: `संपूर्ण पृथ्वी (भूमि : जल) = 1 : 3 (कुल = 4), उत्तरी गोलार्ध = 2 : 5 (कुल = 7)।<br>दोनों का कुल योग 28 (LCM) बराबर करने पर:<br>• पृथ्वी (×7) = <strong>7 : 21</strong> (उत्तरी व दक्षिणी का औसत)<br>• उत्तरी (×4) = <strong>8 : 20</strong><br>अतः दक्षिणी गोलार्ध = (14 − 8) : (42 − 20) = 6 : 22 = <span class="math-box">3 : 11</span>।`,
+    trick: `ट्रिक: पहले Total (28) बराबर करो, फिर Earth = N व S का Average ⇒ South = 6 : 22 = 3 : 11।`,
+    svg: SVG_Q196
+  },
+  {
+    id: 197, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `The fourth proportional to the first number, the second number, and 20 is 36. If the sum of the first two numbers is 14, find the geometric mean of the first two numbers.`,
+    q_hi: `पहली संख्या, दूसरी संख्या और 20 का चतुर्थानुपाती 36 है। यदि पहली दो संख्याओं का योग 14 है, तो पहली दो संख्याओं का गुणोत्तर माध्य ज्ञात कीजिए।`,
+    opts_en: [`5${R("3")}`, `3${R("5")}`, `5${R("2")}`, `2${R("5")}`],
+    opts_hi: [`5${R("3")}`, `3${R("5")}`, `5${R("2")}`, `2${R("5")}`],
+    ans: 1,
+    sol_en: `Formula: Fourth proportional = (b × c) ÷ a ⇒ ${F("b × 20","a")} = 36 ⇒ ${F("a","b")} = ${F("20","36")} = ${F("5","9")}.<br>Given a + b = 14 ⇒ a = 5 and b = 9 (since 5 + 9 = 14).<br>Geometric Mean = ${R("a × b")} = ${R("5 × 9")} = ${R("45")} = <span class="math-box">3${R("5")}</span>.`,
+    sol_hi: `सूत्र: चतुर्थानुपाती = (b × c) ÷ a ⇒ ${F("b × 20","a")} = 36 ⇒ a : b = 20 : 36 = 5 : 9।<br>योग = 5 + 9 = 14 (दिया है) ⇒ संख्याएँ 5 और 9 हैं।<br>गुणोत्तर माध्य = ${R("5 × 9")} = ${R("45")} = <span class="math-box">3${R("5")}</span>।`,
+    trick: `सूत्र: चतुर्थानुपाती = bc ÷ a, गुणोत्तर माध्य = √(ab) ⇒ सीधा a : b = 5 : 9 (योग = 14)।`,
+    svg: ""
+  },
+  {
+    id: 198, chapter: "Ratio & Proportion", source: "RRB NTPC 2026 ★",
+    q_en: `What is the smallest natural number 'x' that needs to be subtracted from 13 and 25 so that the third proportional of the resulting numbers is 49?`,
+    q_hi: `वह सबसे छोटी प्राकृत संख्या 'x' क्या है जिसे 13 और 25 से घटाने पर प्राप्त संख्याओं का तृतीयानुपाती 49 हो जाए?`,
+    opts_en: ["4", "2", "3", "5"],
+    opts_hi: ["4", "2", "3", "5"],
+    ans: 0,
+    sol_en: `Third proportional of (13 − x) and (25 − x) is 49 ⇒ ${F("(25 − x)²","13 − x")} = 49.<br>Check Option (A) x = 4: Resulting numbers are (13 − 4) = 9 and (25 − 4) = 21.<br>Third proportional = ${F("21²","9")} = ${F("441","9")} = 49 ✓<br>Hence x = <span class="math-box">4</span>.`,
+    sol_hi: `(13 − x) और (25 − x) का तृतीयानुपाती = ${F("(25 − x)²","13 − x")} = 49।<br>विकल्प (A) x = 4 रखने पर संख्याएँ = 9 और 21।<br>तृतीयानुपाती = ${F("21²","9")} = ${F("441","9")} = 49 ✓ अतः x = <span class="math-box">4</span>।`,
+    trick: `सूत्र: तृतीयानुपाती = b² ÷ a — Option Check से x = 4 सीधा (9, 21) देता है!`,
+    svg: ""
+  },
+  {
+    id: 199, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `The sum of two numbers is 72. If the larger number is increased by 8 and the smaller number is decreased by 6, then the resulting numbers are in the ratio 3 : 2, respectively. Find the smaller of the original two numbers.`,
+    q_hi: `दो संख्याओं का योग 72 है। यदि बड़ी संख्या में 8 की वृद्धि की जाए और छोटी संख्या में 6 की कमी की जाए, तो प्राप्त संख्याओं का अनुपात क्रमशः 3 : 2 हो जाता है। मूल दो संख्याओं में से छोटी संख्या ज्ञात कीजिए।`,
+    opts_en: ["32.5", "35.6", "35", "34.2"],
+    opts_hi: ["32.5", "35.6", "35", "34.2"],
+    ans: 1,
+    sol_en: `Original Sum = 72.<br>Net change = +8 − 6 = +2 ⇒ New Sum = 72 + 2 = 74.<br>New ratio = 3 : 2 ⇒ 5 units = 74 ⇒ 1 unit = 14.8.<br>New smaller number = 2 × 14.8 = 29.6.<br>Original smaller number = 29.6 + 6 = <span class="math-box">35.6</span>.`,
+    sol_hi: `मूल योग = 72 ⇒ नया योग = 72 + 8 − 6 = 74।<br>नया अनुपात = 3 : 2 ⇒ 5 यूनिट = 74 ⇒ 2 यूनिट = 29.6।<br>मूल छोटी संख्या = 29.6 + 6 = <span class="math-box">35.6</span>।`,
+    trick: `सीधा नए योग (72 + 8 − 6 = 74) को 3 : 2 में बाँटें और अंत में 6 जोड़ दें!`,
+    svg: ""
+  },
+  {
+    id: 200, chapter: "Mixture & Alligation", source: "RRB NTPC 2026",
+    q_en: `In a class, the average weight of the boys is 65 kg and the average weight of the girls is 45 kg. The average weight of the whole class is 57 kg. What is the ratio of the number of girls to the number of boys in the class?`,
+    q_hi: `एक कक्षा में लड़कों का औसत वजन 65 kg और लड़कियों का औसत वजन 45 kg है। पूरी कक्षा का औसत वजन 57 kg है। कक्षा में लड़कियों की संख्या का लड़कों की संख्या से अनुपात क्या है?`,
+    opts_en: ["4 : 3", "3 : 2", "2 : 3", "3 : 4"],
+    opts_hi: ["4 : 3", "3 : 2", "2 : 3", "3 : 4"],
+    ans: 2,
+    sol_en: `By Alligation:<br>Boys (65) — Mean (57) — Girls (45)<br>Ratio of Boys : Girls = (57 − 45) : (65 − 57) = 12 : 8 = 3 : 2.<br>Careful: Question asks <strong>Girls : Boys</strong> = <span class="math-box">2 : 3</span>.`,
+    sol_hi: `एलीगेशन (Alligation) से:<br>लड़के (65), लड़कियाँ (45), औसत (57) ⇒ B : G = (57 − 45) : (65 − 57) = 12 : 8 = 3 : 2।<br>ध्यान दें: प्रश्न में लड़कियों : लड़कों का अनुपात पूछा है ⇒ <span class="math-box">2 : 3</span>।`,
+    trick: `ध्यान रखें: Alligation से B : G = 3 : 2 आएगा, पर पूछा G : B है ⇒ 2 : 3।`,
+    svg: SVG_Q200
+  },
+  {
+    id: 201, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `Find the mean proportional between (2 + ${R("3")}) and (10 − ${R("75")}).`,
+    q_hi: `(2 + ${R("3")}) और (10 − ${R("75")}) के बीच मध्यानुपाती ज्ञात कीजिए।`,
+    opts_en: [R("3"), `2 + ${R("3")}`, R("2"), R("5")],
+    opts_hi: [R("3"), `2 + ${R("3")}`, R("2"), R("5")],
+    ans: 3,
+    sol_en: `Rewrite 10 − ${R("75")} = 10 − 5${R("3")} = 5(2 − ${R("3")}).<br>Mean Proportional = ${R("a × b")} = ${R(`(2 + ${R("3")}) × 5(2 − ${R("3")})`)} = ${R("5(4 − 3)")} = <span class="math-box">${R("5")}</span>.`,
+    sol_hi: `10 − ${R("75")} = 10 − 5${R("3")} = 5(2 − ${R("3")})।<br>मध्यानुपाती = ${R(`(2 + ${R("3")}) × 5(2 − ${R("3")})`)} = ${R("5(4 − 3)")} = <span class="math-box">${R("5")}</span>।`,
+    trick: `सूत्र: मध्यानुपाती = √(ab) तथा (2 + √3)(2 − √3) = 4 − 3 = 1।`,
+    svg: ""
+  },
+  {
+    id: 202, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `If 27 and 81 are the first two terms of a proportion and the third proportional to these numbers is used as the length of a rectangle whose width is 4 units, what is the numeric value of the area of the rectangle?`,
+    q_hi: `यदि 27 और 81 एक समानुपात के पहले दो पद हैं और इन संख्याओं के तृतीयानुपाती का उपयोग एक आयत की लंबाई के रूप में किया जाता है जिसकी चौड़ाई 4 इकाई है, तो आयत के क्षेत्रफल का संख्यात्मक मान क्या है?`,
+    opts_en: ["972", "6561", "729", "486"],
+    opts_hi: ["972", "6561", "729", "486"],
+    ans: 0,
+    sol_en: `Third proportional (Length L) = ${F("81 × 81","27")} = 81 × 3 = 243 units.<br>Width = 4 units.<br>Area of rectangle = 243 × 4 = <span class="math-box">972</span>.`,
+    sol_hi: `तृतीयानुपाती (लंबाई L) = ${F("81 × 81","27")} = 243।<br>आयत का क्षेत्रफल = लंबाई × चौड़ाई = 243 × 4 = <span class="math-box">972</span>।`,
+    trick: `27 से 81 तीन गुना (×3) है, तो तृतीयानुपाती भी 81 × 3 = 243 होगा ⇒ 243 × 4 = 972।`,
+    svg: ""
+  },
+  {
+    id: 203, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `₹5,278 is divided among X, Y, and Z in such a way that if ₹67, ₹61, and ₹68 are deducted from their respective shares, they have money in the ratio 8 : 20 : 5. Find X's share after deduction.`,
+    q_hi: `₹5,278 को X, Y और Z के बीच इस प्रकार विभाजित किया जाता है कि यदि उनके संबंधित हिस्सों से ₹67, ₹61 और ₹68 घटा दिए जाएँ, तो उनके पास 8 : 20 : 5 के अनुपात में धन बचता है। कटौती के बाद X का हिस्सा ज्ञात कीजिए।`,
+    opts_en: ["₹1,132", "₹1,082", "₹1,232", "₹1,332"],
+    opts_hi: ["₹1,132", "₹1,082", "₹1,232", "₹1,332"],
+    ans: 2,
+    sol_en: `Total deduction = 67 + 61 + 68 = ₹196.<br>Remaining amount = 5,278 − 196 = ₹5,082.<br>Total ratio units = 8 + 20 + 5 = 33 units = ₹5,082 ⇒ 1 unit = ${F("5082","33")} = ₹154.<br>X's share after deduction (8 units) = 8 × 154 = <span class="math-box">₹1,232</span>.`,
+    sol_hi: `कुल कटौती = 67 + 61 + 68 = ₹196 ⇒ शेष राशि = 5,278 − 196 = ₹5,082।<br>कुल अनुपात = 8 + 20 + 5 = 33 यूनिट = ₹5,082 ⇒ 1 यूनिट = 154।<br>कटौती के बाद X का हिस्सा = 8 × 154 = <span class="math-box">₹1,232</span>।`,
+    trick: `ट्रिक: X का हिस्सा 8 का Multiple होगा — केवल ₹1,232 (8 × 154) पूरा कटता है!`,
+    svg: ""
+  },
+  {
+    id: 204, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `Three numbers in the ratio 2 : 5 : 7 are taken as the first, second, and third terms, respectively. If their fourth proportional is 140, find the middle number.`,
+    q_hi: `2 : 5 : 7 के अनुपात में तीन संख्याओं को क्रमशः पहले, दूसरे और तीसरे पद के रूप में लिया जाता है। यदि उनका चतुर्थानुपाती 140 है, तो बीच वाली संख्या ज्ञात कीजिए।`,
+    opts_en: ["50", "35", "30", "40"],
+    opts_hi: ["50", "35", "30", "40"],
+    ans: 3,
+    sol_en: `Let the numbers be 2x, 5x, and 7x.<br>Fourth proportional = ${F("5x · 7x","2x")} = ${F("35x","2")} = 140 ⇒ x = 8.<br>Middle number = 5x = 5 × 8 = <span class="math-box">40</span>.`,
+    sol_hi: `माना संख्याएँ 2x, 5x और 7x हैं।<br>चतुर्थानुपाती = ${F("5x × 7x","2x")} = 140 ⇒ ${F("35x","2")} = 140 ⇒ x = 8।<br>बीच वाली संख्या = 5x = 5 × 8 = <span class="math-box">40</span>।`,
+    trick: `सीधा अनुपात: (5 × 7) ÷ 2 = 17.5 यूनिट = 140 ⇒ 1 यूनिट = 8 ⇒ बीच वाली संख्या = 5 × 8 = 40।`,
+    svg: ""
+  },
+  {
+    id: 205, chapter: "Ages", source: "RRB NTPC 2026",
+    q_en: `Five years ago, the age of Kavita was one-third of the present age of her mother. After 5 years, the sum of their ages will be 75 years. What is Kavita's present age?`,
+    q_hi: `पाँच वर्ष पहले, कविता की आयु उसकी माँ की वर्तमान आयु की एक-तिहाई थी। 5 वर्ष बाद, उनकी आयु का योग 75 वर्ष होगा। कविता की वर्तमान आयु क्या है?`,
+    opts_en: ["21 years", "23 years", "22 years", "20 years"],
+    opts_hi: ["21 वर्ष", "23 वर्ष", "22 वर्ष", "20 वर्ष"],
+    ans: 3,
+    sol_en: `Let Mother's present age = 3u.<br>5 years ago, Kavita's age = 1u ⇒ Kavita's present age = u + 5.<br>Sum of ages after 5 years = 75 ⇒ Present sum = 75 − 10 = 65.<br>So (u + 5) + 3u = 65 ⇒ 4u = 60 ⇒ u = 15.<br>Kavita's present age = 15 + 5 = <span class="math-box">20 years</span>.`,
+    sol_hi: `माना माँ की वर्तमान आयु = 3u ⇒ 5 वर्ष पहले कविता = 1u ⇒ कविता की वर्तमान आयु = u + 5।<br>5 वर्ष बाद योग = 75 ⇒ वर्तमान योग = 75 − 10 = 65।<br>अतः 4u + 5 = 65 ⇒ 1u = 15 ⇒ कविता की वर्तमान आयु = 15 + 5 = <span class="math-box">20 वर्ष</span>।`,
+    trick: `वर्तमान योग = 75 − 10 = 65; सीधा 4u + 5 = 65 ⇒ u = 15 ⇒ कविता = 15 + 5 = 20 वर्ष।`,
+    svg: SVG_Q205
+  },
+  {
+    id: 206, chapter: "Ages", source: "RRB NTPC 2026",
+    q_en: `A school teacher observes that 4 years ago, her age was three times the age of her daughter at that time. 8 years from now, the teacher's age will be twice her daughter's age. What is the present age of the teacher?`,
+    q_hi: `एक स्कूल शिक्षिका देखती है कि 4 वर्ष पहले उसकी आयु उस समय उसकी बेटी की आयु की तीन गुनी थी। अब से 8 वर्ष बाद शिक्षिका की आयु उसकी बेटी की आयु की दोगुनी होगी। शिक्षिका की वर्तमान आयु क्या है?`,
+    opts_en: ["44 years", "40 years", "42 years", "38 years"],
+    opts_hi: ["44 वर्ष", "40 वर्ष", "42 वर्ष", "38 वर्ष"],
+    ans: 1,
+    sol_en: `Keep the age gap equal:<br>• 4 years ago: Teacher : Daughter = 3 : 1 (Gap = 2)<br>• 8 years later: Teacher : Daughter = 2 : 1 = 4 : 2 (Gap = 2)<br>Time shift from −4 yrs to +8 yrs = 12 years = 1 unit (3 → 4).<br>Teacher's age after 8 years = 4 × 12 = 48 years.<br>Present age = 48 − 8 = <span class="math-box">40 years</span>.`,
+    sol_hi: `आयु का अंतर बराबर रखने पर:<br>• 4 वर्ष पहले: T : D = 3 : 1 (अंतर = 2)<br>• 8 वर्ष बाद: T : D = 4 : 2 (अंतर = 2)<br>समय का अंतर = 4 + 8 = 12 वर्ष = 1 यूनिट ⇒ 8 वर्ष बाद शिक्षिका = 4 × 12 = 48 वर्ष।<br>वर्तमान आयु = 48 − 8 = <span class="math-box">40 वर्ष</span>।`,
+    trick: `ट्रिक: दोनों की आयु का अंतर हमेशा समान रखो (Gap = 2) ⇒ 1u = 12y ⇒ 40 वर्ष!`,
+    svg: SVG_Q206
+  },
+  {
+    id: 207, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `Find the third proportional to 8 and 48.2.`,
+    q_hi: `8 और 48.2 का तृतीयानुपाती ज्ञात कीजिए।`,
+    opts_en: ["290.405", "292.805", "296.605", "294.205"],
+    opts_hi: ["290.405", "292.805", "296.605", "294.205"],
+    ans: 0,
+    sol_en: `Third proportional = ${F("(48.2)²","8")} = ${F("(2 × 24.1)²","8")} = ${F("(24.1)²","2")}.<br>Since 24.1 = 25 − 0.9 ⇒ 24.1² = 580.81.<br>Dividing by 2: ${F("580.81","2")} = <span class="math-box">290.405</span>.`,
+    sol_hi: `तृतीयानुपाती = ${F("(48.2)²","8")} = ${F("(24.1)²","2")}।<br>24.1² = 580.81 ⇒ 580.81 ÷ 2 = <span class="math-box">290.405</span>।`,
+    trick: `241 = 250 − 9 ⇒ वर्ग के अंत में .81 आएगा ⇒ .81 ÷ 2 = .405 (केवल विकल्प A)!`,
+    svg: ""
+  },
+  {
+    id: 208, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `There are 400 multiple choice questions in a test. 4 marks are allotted for a correct answer and 1 mark is deducted for a wrong answer or unattempted question. If a candidate has scored 1280 marks in the test, how many questions did the candidate answer correctly?`,
+    q_hi: `एक परीक्षा में 400 बहुविकल्पीय प्रश्न हैं। प्रत्येक सही उत्तर के लिए 4 अंक दिए जाते हैं और गलत उत्तर या अनुत्तरित प्रश्न के लिए 1 अंक काटा जाता है। यदि एक अभ्यर्थी ने परीक्षा में 1280 अंक प्राप्त किए हैं, तो उसने कितने प्रश्नों के सही उत्तर दिए?`,
+    opts_en: ["346", "322", "315", "336"],
+    opts_hi: ["346", "322", "315", "336"],
+    ans: 3,
+    sol_en: `Suppose all 400 answers were correct ⇒ Max score = 400 × 4 = 1600.<br>Actual score = 1280 ⇒ Total marks lost = 1600 − 1280 = 320.<br>Each wrong/unattempted question reduces score by 4 − (−1) = 5 marks.<br>Wrong/Unattempted = ${F("320","5")} = 64 ⇒ Correct = 400 − 64 = <span class="math-box">336</span>.`,
+    sol_hi: `यदि सभी 400 सही हों तो अधिकतम अंक = 400 × 4 = 1600।<br>कमी = 1600 − 1280 = 320 अंक। 1 गलत पर नुकसान = 4 + 1 = 5 अंक।<br>गलत प्रश्न = ${F("320","5")} = 64 ⇒ सही प्रश्न = 400 − 64 = <span class="math-box">336</span>।`,
+    trick: `शिफ्टिंग ट्रिक: 1 गलत पर 5 अंक घटेंगे ⇒ गलत = (1600 − 1280) ÷ 5 = 64 ⇒ सही = 336!`,
+    svg: ""
+  },
+  {
+    id: 209, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `If 2, x, and 18 are in continued proportion, find the positive value of x.`,
+    q_hi: `यदि 2, x और 18 वितत समानुपात (continued proportion) में हैं, तो x का धनात्मक मान ज्ञात कीजिए।`,
+    opts_en: ["12", "4", "6", "9"],
+    opts_hi: ["12", "4", "6", "9"],
+    ans: 2,
+    sol_en: `In continued proportion, ${F("2","x")} = ${F("x","18")} ⇒ x² = 36 ⇒ x = ${R("2 × 18")} = <span class="math-box">6</span>.`,
+    sol_hi: `वितत समानुपात में ${F("2","x")} = ${F("x","18")} ⇒ x² = 36 ⇒ x = ${R("2 × 18")} = <span class="math-box">6</span>।`,
+    trick: `सीधा सूत्र: x = √(2 × 18) = √36 = 6 Direct!`,
+    svg: ""
+  },
+  {
+    id: 210, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `Find the third proportional to (a² − b²) and (a + b), given that a ≠ b.`,
+    q_hi: `(a² − b²) और (a + b) का तृतीयानुपाती ज्ञात कीजिए, दिया गया है कि a ≠ b है।`,
+    opts_en: [F("a + b","a − b"), F("a − b","a + b"), F("a − b","(a + b)²"), F("(a − b)²","a + b")],
+    opts_hi: [F("a + b","a − b"), F("a − b","a + b"), F("a − b","(a + b)²"), F("(a − b)²","a + b")],
+    ans: 0,
+    sol_en: `Third proportional = ${F("(a + b)²","a² − b²")} = ${F("(a + b)²","(a − b)(a + b)")} = <span class="math-box">${F("a + b","a − b")}</span>.`,
+    sol_hi: `तृतीयानुपाती = ${F("(a + b)²","a² − b²")} = ${F("(a + b)²","(a − b)(a + b)")} = <span class="math-box">${F("a + b","a − b")}</span>।`,
+    trick: `a² − b² = (a − b)(a + b) से एक (a + b) काट दें ⇒ (a + b) / (a − b)।`,
+    svg: ""
+  },
+  {
+    id: 211, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `In a college, the ratio of science to arts students is different for each of its three batches. In Batch A, the ratio is 5 : 8, in Batch B it is 7 : 11, and in Batch C it is 3 : 5. Which batch has the highest proportion of science students?`,
+    q_hi: `एक कॉलेज में विज्ञान और कला के छात्रों का अनुपात इसके तीनों बैचों के लिए अलग-अलग है। बैच A में अनुपात 5 : 8 है, बैच B में यह 7 : 11 है और बैच C में यह 3 : 5 है। किस बैच में विज्ञान के छात्रों का अनुपात सबसे अधिक है?`,
+    opts_en: ["Batch B", "Batch C", "All same", "Batch A"],
+    opts_hi: ["बैच B", "बैच C", "सभी समान", "बैच A"],
+    ans: 0,
+    sol_en: `Proportion of Science students:<br>• Batch A = ${F("5","13")}<br>• Batch B = ${F("7","18")}<br>• Batch C = ${F("3","8")}<br>Cross-multiply A vs B: 5 × 18 = 90 vs 7 × 13 = 91 ⇒ <strong>B &gt; A</strong>.<br>Cross-multiply B vs C: 7 × 8 = 56 vs 3 × 18 = 54 ⇒ <strong>B &gt; C</strong>.<br>Highest proportion = <span class="math-box">Batch B</span>.`,
+    sol_hi: `विज्ञान के छात्रों का हिस्सा: बैच A = ${F("5","13")}, बैच B = ${F("7","18")}, बैच C = ${F("3","8")}।<br>तिरछा गुणा (Cross-multiply): A बनाम B (90 &lt; 91) तथा B बनाम C (56 &gt; 54)।<br>अतः सबसे अधिक अनुपात = <span class="math-box">बैच B</span>।`,
+    trick: `क्रॉस मल्टीप्लाई करें: 5/13 बनाम 7/18 (90 < 91) और 7/18 बनाम 3/8 (56 > 54) ⇒ Batch B!`,
+    svg: ""
+  },
+  {
+    id: 212, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `In a fitness park, a straight walking path is divided into three consecutive segments. The lengths of the first and third segments are 18 m and 50 m respectively. If the length of the middle segment is the mean proportional between the other two, what is its length?`,
+    q_hi: `एक फिटनेस पार्क में एक सीधा पैदल पथ तीन क्रमागत खंडों में विभाजित है। पहले और तीसरे खंड की लंबाई क्रमशः 18 m और 50 m है। यदि मध्य खंड की लंबाई अन्य दोनों के बीच मध्यानुपाती है, तो इसकी लंबाई क्या है?`,
+    opts_en: ["30 m", "27 m", "25 m", "36 m"],
+    opts_hi: ["30 m", "27 m", "25 m", "36 m"],
+    ans: 0,
+    sol_en: `Middle segment = Mean proportional of 18 m and 50 m = ${R("18 × 50")} = ${R("900")} = <span class="math-box">30 m</span>.`,
+    sol_hi: `मध्य खंड की लंबाई = ${R("18 × 50")} = ${R("900")} = <span class="math-box">30 m</span>।`,
+    trick: `सीधा मध्यानुपाती: √(18 × 50) = √900 = 30 m।`,
+    svg: SVG_Q212
+  },
+  {
+    id: 213, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `If x is the fourth proportional of 37, 25 and 888, what is the value of x?`,
+    q_hi: `यदि x, संख्याओं 37, 25 और 888 का चतुर्थानुपाती है, तो x का मान क्या है?`,
+    opts_en: ["400", "800", "500", "600"],
+    opts_hi: ["400", "800", "500", "600"],
+    ans: 3,
+    sol_en: `Fourth proportional x = ${F("25 × 888","37")}.<br>Since 37 × 3 = 111 ⇒ 37 × 24 = 888.<br>Therefore x = 25 × 24 = <span class="math-box">600</span>.`,
+    sol_hi: `चतुर्थानुपाती x = ${F("25 × 888","37")}।<br>चूँकि 37 × 24 = 888 ⇒ x = 25 × 24 = <span class="math-box">600</span>।`,
+    trick: `याद रखें: 37 × 3 = 111 ⇒ 37 × 24 = 888 ⇒ 25 × 24 = 600।`,
+    svg: ""
+  },
+  {
+    id: 214, chapter: "Mixture & Alligation", source: "RRB NTPC 2026",
+    q_en: `Two alloys A and B contain copper and zinc in the ratio 3 : 4 and 5 : 9 respectively. If equal weights of both alloys are melted together to form a new alloy, what is the ratio of copper to zinc in the new alloy?`,
+    q_hi: `दो मिश्रधातुओं A और B में ताँबा और जस्ता क्रमशः 3 : 4 और 5 : 9 के अनुपात में हैं। यदि दोनों मिश्रधातुओं की बराबर मात्रा को एक साथ पिघलाकर एक नई मिश्रधातु बनाई जाती है, तो नई मिश्रधातु में ताँबे और जस्ते का अनुपात क्या है?`,
+    opts_en: ["8 : 13", "11 : 17", "9 : 16", "12 : 19"],
+    opts_hi: ["8 : 13", "11 : 17", "9 : 16", "12 : 19"],
+    ans: 1,
+    sol_en: `Equalize total weight of both alloys (LCM of 7 and 14 = 14):<br>• Alloy A = 3 : 4 (Total 7) → ×2 → <strong>6 : 8</strong> (Total 14)<br>• Alloy B = 5 : 9 (Total 14) → ×1 → <strong>5 : 9</strong> (Total 14)<br>Add directly: Copper : Zinc = (6 + 5) : (8 + 9) = <span class="math-box">11 : 17</span>.`,
+    sol_hi: `बराबर मात्रा मिलाने के लिए कुल योग (14) समान करें:<br>• मिश्रधातु A (×2) = <strong>6 : 8</strong> (कुल 14)<br>• मिश्रधातु B (×1) = <strong>5 : 9</strong> (कुल 14)<br>नई मिश्रधातु = (6 + 5) : (8 + 9) = <span class="math-box">11 : 17</span>।`,
+    trick: `ट्रिक: बराबर मात्रा मिलाने पर पहले Total (14) बराबर करो ⇒ 11 : 17!`,
+    svg: SVG_Q214
+  },
+  {
+    id: 215, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `An amount of ₹120 is paid using ₹10, ₹5 and ₹2 coins. If the number of coins of ₹10 and ₹2 are interchanged, then the amount becomes ₹304. If the number of ₹5 and ₹2 coins are interchanged, then the amount is ₹165. How many ₹2 coins are used in the payment of ₹120?`,
+    q_hi: `₹120 की राशि का भुगतान ₹10, ₹5 और ₹2 के सिक्कों से किया जाता है। यदि ₹10 और ₹2 के सिक्कों की संख्या आपस में बदल दी जाए, तो राशि ₹304 हो जाती है। यदि ₹5 और ₹2 के सिक्कों की संख्या आपस में बदल दी जाए, तो राशि ₹165 हो जाती है। ₹120 के भुगतान में ₹2 के कितने सिक्कों का उपयोग किया गया है?`,
+    opts_en: ["20", "15", "25", "10"],
+    opts_hi: ["20", "15", "25", "10"],
+    ans: 2,
+    sol_en: `Let the counts of ₹10, ₹5, and ₹2 coins be x, y, and z.<br>Original: 10x + 5y + 2z = 120.<br>Interchanging ₹10 and ₹2: 10z + 5y + 2x = 304.<br>Subtracting: 8(z − x) = 184 ⇒ z − x = 23 ⇒ <strong>z = 23 + x</strong>.<br>Since x &gt; 0, z must be greater than 23. Checking with 3(z − y) = 45 ⇒ y = z − 15 gives 17z = 425 ⇒ z = <span class="math-box">25</span>.`,
+    sol_hi: `माना ₹10, ₹5 और ₹2 के सिक्के क्रमशः x, y और z हैं।<br>₹10 व ₹2 के सिक्के बदलने पर अंतर: 8(z − x) = 304 − 120 = 184 ⇒ z − x = 23 ⇒ z = 23 + x।<br>अतः z का मान 23 से बड़ा होगा (एकमात्र विकल्प 25) ⇒ <span class="math-box">25</span>।`,
+    trick: `ट्रिक: z = 23 + x ⇒ z हमेशा 23 से बड़ा होगा (एक ही Option!) ⇒ 25।`,
+    svg: ""
+  },
+  {
+    id: 216, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `A local library purchased several biography books and mystery novels for their new collection. The library spent exactly ₹4,800 on biography books and ₹4,800 on mystery novels. Each biography book costs ₹40 more than a mystery novel. The library was able to buy 10 more mystery novels than biography books. Find the number of biography books purchased.`,
+    q_hi: `एक स्थानीय पुस्तकालय ने अपने नए संग्रह के लिए कई जीवनी पुस्तकें और रहस्य उपन्यास खरीदे। पुस्तकालय ने जीवनी पुस्तकों पर ठीक ₹4,800 और रहस्य उपन्यासों पर ₹4,800 खर्च किए। प्रत्येक जीवनी पुस्तक की कीमत एक रहस्य उपन्यास से ₹40 अधिक है। पुस्तकालय जीवनी पुस्तकों की तुलना में 10 अधिक रहस्य उपन्यास खरीद सका। खरीदी गई जीवनी पुस्तकों की संख्या ज्ञात कीजिए।`,
+    opts_en: ["18", "24", "21", "30"],
+    opts_hi: ["18", "24", "21", "30"],
+    ans: 3,
+    sol_en: `Test options where both n and (n + 10) divide ₹4,800 cleanly:<br>Try Option (D) n = 30 Biography books ⇒ Mystery novels = 30 + 10 = 40.<br>• Price per Biography = ${F("4800","30")} = ₹160.<br>• Price per Mystery = ${F("4800","40")} = ₹120.<br>Difference = ₹160 − ₹120 = ₹40 ✓ ⇒ <span class="math-box">30</span>.`,
+    sol_hi: `विकल्प (D) n = 30 जाँचने पर: जीवनी = 30 पुस्तकें (@ ₹160) और रहस्य उपन्यास = 40 पुस्तकें (@ ₹120)।<br>कीमत का अंतर = ₹160 − ₹120 = ₹40 (संतुष्ट!) ⇒ <span class="math-box">30</span>।`,
+    trick: `Option Elimination: केवल 30 और (30 + 10 = 40) दोनों 4,800 को पूरा विभाजित करते हैं!`,
+    svg: SVG_Q216
+  },
+  {
+    id: 217, chapter: "Ratio & Proportion", source: "RRB NTPC 2026",
+    q_en: `Juhi and Mamta have certain amount of money. If Juhi gives ₹30 to Mamta, Juhi will then have twice as much money as Mamta. However, if Mamta gives ₹10 to Juhi, Juhi will then have four times as much money as Mamta. What is the total amount of money (in ₹) that Juhi and Mamta initially had together?`,
+    q_hi: `जूही और ममता के पास कुछ धनराशि है। यदि जूही, ममता को ₹30 देती है, तो जूही के पास ममता से दोगुनी धनराशि होगी। हालाँकि, यदि ममता, जूही को ₹10 देती है, तो जूही के पास ममता से चार गुनी धनराशि होगी। जूही और ममता के पास प्रारंभ में कुल मिलाकर कितनी धनराशि (₹ में) थी?`,
+    opts_en: ["290", "300", "320", "310"],
+    opts_hi: ["290", "300", "320", "310"],
+    ans: 1,
+    sol_en: `Total money remains constant in both transfers (LCM of 3 and 5 = 15):<br>• Case 1 (Juhi −30): J : M = 2 : 1 (Sum 3) → ×5 → <strong>10 : 5</strong><br>• Case 2 (Juhi +10): J : M = 4 : 1 (Sum 5) → ×3 → <strong>12 : 3</strong><br>Shift in Juhi's share = 12 − 10 = 2 units = 30 + 10 = ₹40 ⇒ 1 unit = ₹20.<br>Total money (15 units) = 15 × 20 = <span class="math-box">₹300</span>.`,
+    sol_hi: `दोनों स्थितियों में कुल राशि समान रहेगी (3 और 5 का LCM = 15):<br>• स्थिति 1 (−30): 2 : 1 (×5) → <strong>10 : 5</strong><br>• स्थिति 2 (+10): 4 : 1 (×3) → <strong>12 : 3</strong><br>अंतर: 2 यूनिट = ₹40 (×20) ⇒ कुल राशि 15 यूनिट = 15 × 20 = <span class="math-box">₹300</span>।`,
+    trick: `ट्रिक: कुल राशि 3 और 5 यानी 15 का Multiple होगी (एक ही Option!) ⇒ ₹300!`,
+    svg: SVG_Q217
+  }
+];
+
+/* ============================================================================
+   3. APP STATE & DRIFT-FREE SINGLE-TICKER ENGINE (70 SECONDS / Q)
+   ============================================================================ */
+let activeChapter = "ALL"; // "ALL" | "Ratio & Proportion" | "Ages" | "Mixture & Alligation"
+let questions = [];
+let qState = [];
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let isAdvancing = false;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+// Audio Context for Gentle Chime
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2600);
+}
+
+/* ============================================================================
+   4. LOCALSTORAGE TRACKER DATA MODEL
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1/3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function getChapterLabel(code) {
+  if (code === "ALL") return "Set 5 Part 1 (Ratio, Ages & Mixture)";
+  return code;
+}
+
+/* ============================================================================
+   5. INITIALIZATION & CHAPTER SWITCHING
+   ============================================================================ */
+function renderChapterTabs() {
+  const ratioCount = ALL_QUESTIONS.filter(q => q.chapter === "Ratio & Proportion").length;
+  const agesCount = ALL_QUESTIONS.filter(q => q.chapter === "Ages").length;
+  const mixCount = ALL_QUESTIONS.filter(q => q.chapter === "Mixture & Alligation").length;
+  const tabs = [
+    { code: "ALL", label: `All Chapters (${ALL_QUESTIONS.length})` },
+    { code: "Ratio & Proportion", label: `Ratio & Proportion (${ratioCount})` },
+    { code: "Ages", label: `Ages (${agesCount})` },
+    { code: "Mixture & Alligation", label: `Mixture & Alligation (${mixCount})` }
+  ];
+  document.getElementById("chapterTabs").innerHTML = tabs.map(t =>
+    `<button class="chap-pill ${activeChapter === t.code ? 'active' : ''}" onclick="requestChapterSwitch('${t.code}')">${t.label}</button>`
+  ).join("");
+}
+
+function requestChapterSwitch(code) {
+  if (code === activeChapter) return;
+  const hasProgress = qState.some(s => s.selected !== null || s.qSpent > 3);
+  if (hasProgress && !isSubmitted) {
+    openModal(
+      "Switch Chapter?",
+      `<p style="line-height:1.6;color:#334155;">Switching to <strong>${getChapterLabel(code)}</strong> will restart the current attempt timer without submitting your current answers. Continue?</p>`,
+      `<button class="hdr-btn" onclick="closeModal()">Stay Here</button>
+       <button class="btn-primary" onclick="closeModal(); initTest('${code}')">Switch Chapter</button>`
+    );
+  } else {
+    initTest(code);
+  }
+}
+
+function initTest(chapCode = activeChapter) {
+  stopTicker();
+  activeChapter = chapCode;
+  questions = chapCode === "ALL"
+    ? ALL_QUESTIONS.slice()
+    : ALL_QUESTIONS.filter(q => q.chapter === chapCode);
+
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qRemaining: TEST_META.secPerQuestion,
+    qSpent: 0,
+    locked: false,
+    timedOut: false
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  isPaused = false;
+  isSubmitted = false;
+  isAdvancing = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(getChapterLabel(activeChapter)) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent = activeChapter === "ALL"
+    ? TEST_META.examTitle
+    : `RRB NTPC 2026 Set 5 (Part 1) — ${getChapterLabel(activeChapter)}`;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderChapterTabs();
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+/* ============================================================================
+   6. DRIFT-FREE SINGLE MASTER TICKER (1000ms)
+   ============================================================================ */
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted || isAdvancing) return;
+    const st = qState[currentIdx];
+    if (!st) return;
+
+    if (st.locked) {
+      advanceAfterTimeout();
+      return;
+    }
+
+    if (st.qRemaining > 0) {
+      st.qRemaining -= 1;
+      st.qSpent += 1;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+    }
+
+    if (st.qRemaining <= 0) {
+      isAdvancing = true;
+      st.qRemaining = 0;
+      st.locked = true;
+      st.timedOut = true;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+      renderPaletteAndCounts();
+      playChime();
+      showToast(`⏰ Time up for Q${currentIdx + 1} (${TEST_META.secPerQuestion}s) — Auto-advancing...`, "warn");
+
+      setTimeout(() => {
+        advanceAfterTimeout();
+        isAdvancing = false;
+      }, 450);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) {
+    clearInterval(masterTicker);
+    masterTicker = null;
+  }
+}
+
+function advanceAfterTimeout() {
+  if (isSubmitted) return;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < questions.length; i++) {
+    if (!qState[i].locked) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!qState[i].locked) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx !== -1) {
+    goToQuestion(nextIdx);
+  } else {
+    showToast("⏰ All questions completed — Auto-submitting test!", "success");
+    submitTest(true);
+  }
+}
+
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateQuestionTimerUI() {
+  const st = qState[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const txt = document.getElementById("qTimerText");
+  const bar = document.getElementById("qProgressFill");
+  txt.textContent = formatMMSS(st.qRemaining);
+
+  const pct = (st.qRemaining / TEST_META.secPerQuestion) * 100;
+  bar.style.width = pct + "%";
+
+  pill.classList.remove("warn", "danger");
+  bar.classList.remove("warn", "danger");
+  if (st.qRemaining <= 10) {
+    pill.classList.add("danger");
+    bar.classList.add("danger");
+  } else if (st.qRemaining <= 15) {
+    pill.classList.add("warn");
+    bar.classList.add("warn");
+  }
+}
+
+function updateTotalTimerDisplay() {
+  const totalRem = qState.reduce((acc, s) => acc + s.qRemaining, 0);
+  const h = String(Math.floor(totalRem / 3600)).padStart(2, "0");
+  const m = String(Math.floor((totalRem % 3600) / 60)).padStart(2, "0");
+  const s = String(totalRem % 60).padStart(2, "0");
+  document.getElementById("totHrs").textContent = h;
+  document.getElementById("totMin").textContent = m;
+  document.getElementById("totSec").textContent = s;
+}
+
+/* ============================================================================
+   7. RENDERING ACTIVE QUESTION & PALETTE
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("qLockedBadge").classList.toggle("hidden", !st.locked);
+
+  const bmBtn = document.getElementById("bookmarkBtn");
+  bmBtn.classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+  document.getElementById("qDiagramArea").innerHTML = "";
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''} ${st.locked ? 'locked' : ''}"
+         onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("clearRespBtn").disabled = st.locked;
+  document.getElementById("markReviewBtn").disabled = st.locked;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  const st = qState[currentIdx];
+  if (st.locked) {
+    showToast("🔒 Time expired for this question — response is locked.", "warn");
+    return;
+  }
+  st.selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  const st = qState[currentIdx];
+  if (st.locked) return;
+  st.selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked) st.marked = true;
+  renderPaletteAndCounts();
+  moveToNextManual();
+}
+
+function saveAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked && st.selected !== null) st.marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) {
+    openSubmitModal();
+  } else {
+    moveToNextManual();
+  }
+}
+
+function moveToNextManual() {
+  if (currentIdx < questions.length - 1) {
+    goToQuestion(currentIdx + 1);
+  } else {
+    goToQuestion(0);
+  }
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">
+      ${idx + 1}
+      ${st.locked ? '<span class="pal-lock">🔒</span>' : ''}
+    </button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your per-question 70-second timer and total timer are safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Time Left on Q: <strong>${formatMMSS(qState[currentIdx].qRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   8. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0, locked = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++;
+    else unattempted++;
+    if (st.marked) marked++;
+    if (st.locked) locked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${getChapterLabel(activeChapter)}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Timed Out 🔒</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${locked}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0, totalTime = 0;
+  const wrongQIds = [];
+  const chapMap = {};
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    totalTime += st.qSpent;
+    if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+    chapMap[q.chapter].total++;
+
+    if (st.selected === null) {
+      skipped++;
+      chapMap[q.chapter].skipped++;
+    } else if (st.selected === q.ans) {
+      right++;
+      chapMap[q.chapter].right++;
+    } else {
+      wrong++;
+      chapMap[q.chapter].wrong++;
+      wrongQIds.push("Q" + q.id);
+    }
+  });
+
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = getChapterLabel(activeChapter);
+  const prevAttemptsForChap = db.records.filter(r => r.chapter === chapLabel).length;
+  const attemptNum = prevAttemptsForChap + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+  const dayNum = uniqueDates.size;
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${dayNum} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right,
+    wrong,
+    attempted,
+    unattempted: skipped,
+    score: rawScore,
+    totalMarks,
+    accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false,
+    date: today,
+    timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.join(", ")}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal(chapMap);
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal(chapMapArg = null) {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const chapMap = chapMapArg || {};
+  if (!chapMapArg) {
+    questions.forEach((q, idx) => {
+      const st = qState[idx];
+      if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+      chapMap[q.chapter].total++;
+      if (st.selected === null) chapMap[q.chapter].skipped++;
+      else if (st.selected === q.ans) chapMap[q.chapter].right++;
+      else chapMap[q.chapter].wrong++;
+    });
+  }
+
+  const chapRows = Object.entries(chapMap).map(([ch, d]) => {
+    const att = d.right + d.wrong;
+    const sc = (d.right - d.wrong * TEST_META.negMark).toFixed(2);
+    const acc = att > 0 ? ((d.right / att) * 100).toFixed(1) + "%" : "-";
+    return `<tr><td><strong>${ch}</strong></td><td>${d.right}</td><td>${d.wrong}</td><td>${d.skipped}</td><td><strong>${sc}/${d.total}</strong></td><td>${acc}</td></tr>`;
+  }).join("");
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Chapter-Wise Breakdown</h4>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table class="trk-tbl">
+        <thead><tr><th>Chapter</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${chapRows}</tbody>
+      </table>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   9. SOLUTION REVIEW ENGINE
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solBreadcrumbTitle").textContent = `RRB NTPC 2026 — ${getChapterLabel(activeChapter)}`;
+  document.getElementById("solHeaderTitle").textContent = `RRB NTPC 2026 — ${getChapterLabel(activeChapter)} Solutions`;
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("solPartHeading").textContent = activeChapter === "ALL" ? "Part - A : CBT (Set 5 Pt 1)" : `Chapter : ${activeChapter}`;
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("solAutoNextBadge").classList.toggle("hidden", !st.timedOut);
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = opts.map((opt, idx) => {
+    let cls = "";
+    let rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) {
+        cls = "correct-opt";
+        rightIcon = `<span class="sol-mark-icon ok">✓</span>`;
+      } else if (idx === activeSelection && idx !== q.ans) {
+        cls = "wrong-opt";
+        rightIcon = `<span class="sol-mark-icon bad">✕</span>`;
+      }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${opt}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the step-by-step solution.</div>`;
+  } else {
+    const solHtml = currentLang === "hi" ? q.sol_hi : q.sol_en;
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>Solution (Q${q.id} — ${q.chapter})</span>
+        <span style="color:#15803d;">Correct Answer: (${letters[q.ans]})</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-steps">
+          ${solHtml}
+          <div class="sol-trick">💡 ${q.trick}</div>
+        </div>
+        ${q.svg ? `<div class="sol-svg-box">${q.svg}</div>` : ""}
+      </div>
+    `;
+  }
+}
+
+function retakeTest() {
+  initTest(activeChapter);
+}
+
+/* ============================================================================
+   10. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.analysed = !rec.analysed;
+    saveTrackerDB(db);
+    renderTrackerTab1();
+  }
+}
+
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.notes = val;
+    saveTrackerDB(db);
+  }
+}
+
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) {
+    db.settings[field] = num;
+    saveTrackerDB(db);
+    renderTrackerTab2();
+  }
+}
+
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i] + "T00:00:00");
+    const d2 = new Date(dates[i + 1] + "T00:00:00");
+    const diffDays = Math.round((d1 - d2) / 86400000);
+    if (diffDays === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function renderTrackerTab1() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Finish and submit any mock test (Attempt 1, Attempt 2, Day 3...) and your score will automatically appear here — or log an external mock from Testbook / RBE / SelectionWay.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td>
+      <td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td>
+      <td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;">
+        <button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button>
+      </td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr>
+              <th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th>
+              <th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th>
+              <th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th>
+              <th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td>
+              <td>${avgAcc}%</td>
+              <td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.data.forEach((v, i) => {
+        paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+    }
+  });
+
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => {
+    if (i % step === 0 || i === n - 1) {
+      xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+    }
+  });
+
+  const legend = seriesList.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`
+  ).join("");
+
+  return `<div>${legend}</div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      ${grid}${paths}${xLbls}
+    </svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH;
+    const hW = (r.wrong / total) * plotH;
+    const hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;">
+      <span><span class="dot g"></span> Right</span>
+      <span><span class="dot r"></span> Wrong</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt);
+  const rad = 54, C = 2 * Math.PI * rad;
+  const pR = (right / total) * C;
+  const pW = (wrong / total) * C;
+  const pU = (unatt / total) * C;
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${rad}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${rad}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${rad}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${rad}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div>
+  </div>`;
+}
+
+function renderTrackerTab2() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0);
+  const totW = recs.reduce((a, r) => a + r.wrong, 0);
+  const totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs);
+  const analysed = recs.filter(r => r.analysed).length;
+
+  const labels = recs.map((_, i) => `#${i + 1}`);
+  const scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => {
+    const slice = scores.slice(Math.max(0, i - 2), i + 1);
+    return Number((slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(1));
+  });
+  const targetArr = scores.map(() => target);
+  const accArr = recs.map(r => r.accuracy);
+
+  const byChap = {};
+  recs.forEach(r => {
+    if (!byChap[r.chapter]) byChap[r.chapter] = [];
+    byChap[r.chapter].push(r.scorePct);
+  });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+        <span>${ch} (${arr.length} att.)</span><span>${avg}%</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %:
+          <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)">
+        </label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Actual %", data: scores, color: "#3b28cc" },
+          { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true },
+          { name: "Target", data: targetArr, color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>2. Accuracy % Trend</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Accuracy %", data: accArr, color: "#0284c7" },
+          { name: "80% Goal", data: accArr.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>
+        ${buildStackedBarSVG(recs)}
+      </div>
+      <div class="chart-box">
+        <h4>4. Overall Question Mix (All Attempts)</h4>
+        ${buildDonutSVG(totR, totW, totU)}
+      </div>
+      <div class="chart-box" style="grid-column: 1 / -1;">
+        <h4>5. Chapter-Wise Average Score %</h4>
+        ${chapBarHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderTrackerTab3() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    const high = Math.max(...arr.map(r => r.scorePct));
+    const low = Math.min(...arr.map(r => r.scorePct));
+    const avgAcc = arr.reduce((a, r) => a + r.accuracy, 0) / n;
+    const avgR = arr.reduce((a, r) => a + r.right, 0) / n;
+    const avgW = arr.reduce((a, r) => a + r.wrong, 0) / n;
+    return { n, avgScore, high, low, avgAcc, avgR, avgW, gap: avgScore - target };
+  };
+
+  const stAll = calcStats(recs);
+  const st5 = calcStats(recs.slice(-5));
+  const st3 = calcStats(recs.slice(-3));
+
+  const chapTotals = {};
+  recs.forEach(r => {
+    if (!chapTotals[r.chapter]) chapTotals[r.chapter] = [];
+    chapTotals[r.chapter].push(r.scorePct);
+  });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => {
+    const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+    if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; }
+  });
+
+  const insights = [];
+  insights.push({
+    cls: stAll.gap >= 0 ? "good" : "warn",
+    text: stAll.gap >= 0
+      ? `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% cut-off target. Keep the consistency!`
+      : `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target. Cut down wrong answers and revise weak chapters.`
+  });
+
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({
+      cls: diff > 1 ? "good" : diff < -1 ? "bad" : "",
+      text: diff > 1
+        ? `<strong>Recent Momentum (Last 3):</strong> Improving! Your last ${st3.n} attempts average <strong>+${diff.toFixed(1)}% higher</strong> than your overall average.`
+        : diff < -1
+          ? `<strong>Recent Momentum (Last 3):</strong> Dip detected — your last ${st3.n} attempts average <strong>${Math.abs(diff).toFixed(1)}% lower</strong> than your overall average. Review your recent mistakes.`
+          : `<strong>Recent Momentum (Last 3):</strong> Steady form — recent scores closely match your overall average.`
+    });
+  }
+
+  insights.push({
+    cls: stAll.avgAcc < 80 ? "bad" : "good",
+    text: stAll.avgAcc < 80
+      ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Avoid blind guesses — every wrong answer deducts 1/3 mark.`
+      : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — now focus on speeding up inside the 70-second timer to attempt more questions.`
+  });
+
+  if (weakestChap) {
+    insights.push({
+      cls: "warn",
+      text: `<strong>Focus Area:</strong> Lowest average is in <strong>${weakestChap}</strong> (${weakestAvg.toFixed(1)}%). Re-attempt this chapter daily for 7 days to lock in speed and accuracy.`
+    });
+  }
+
+  const last5Rows = recs.slice(-5).map(r => `
+    <tr>
+      <td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+            <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+            <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+            <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+            <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+            <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS — WHAT YOUR NUMBERS SAY</div>
+      <div class="insight-list">
+        ${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead>
+          <tbody>${last5Rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="SelectionWay"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 9"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="55"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="12"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. Ratio, Ages, Mixture"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong;
+  const unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({
+    id: "ext_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: chapAtt,
+    dayLabel: platform,
+    platform,
+    chapter,
+    right, wrong, attempted, unattempted,
+    score, totalMarks, accuracy, scorePct,
+    analysed: false, date, timeSec: 0, notes
+  });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    const row = [
+      i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`,
+      r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct,
+      r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`
+    ];
+    lines.push(row.join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  const db = loadTrackerDB();
+  downloadBlob(JSON.stringify(db, null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid file");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => {
+        if (!existingIds.has(r.id)) { db.records.push(r); added++; }
+      });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) {
+      showToast("Invalid tracker JSON file.", "warn");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   11. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${q.chapter} • Original Q${q.id})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>
+  `).join("");
+  openModal("📄 Full Question Paper", list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam & 70-Second Timer Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Strict 70-Second Auto-Advance:</strong> Every Maths question has strictly <strong>70 seconds (01:10)</strong>. Whether attempted or not, when the timer hits <code>00:00</code>, the question locks (🔒) and automatically advances to the next question.</li>
+      <li><strong>Chapter-Wise Practice:</strong> Switch between <em>All Chapters (22 Qs)</em>, <em>Ratio &amp; Proportion (18 Qs)</em>, <em>Ages (2 Qs)</em>, or <em>Mixture &amp; Alligation (2 Qs)</em> from the top bar.</li>
+      <li><strong>Automatic Daily Tracker:</strong> Every submitted test automatically logs Attempt 1, Attempt 2, Day 3... into <strong>📊 My Tracker</strong> (100% offline in your browser) with trend charts and Last 3 vs Last 5 analysis.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+// Start App immediately in ALL mode (Q1 = PDF Q196, 01:10 per Q, 00:25:40 total)
+initTest("ALL");
+</script>
+</body>
+</html>
