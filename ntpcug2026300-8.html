@@ -1,0 +1,3519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB NTPC 2026 Set 6 — TSD, Trains, Average &amp; Statistics CBT Mock Test</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Native Offline Math Typography */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 3px;
+    font-size: 0.88em;
+    line-height: 1.15;
+  }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+  .frac .den { padding: 1px 3px 0; }
+  .sqrt { display: inline-flex; align-items: baseline; }
+  .sqrt-rad { border-top: 1.4px solid currentColor; padding: 0 2px; margin-left: -1px; }
+  .math-box {
+    display: inline-block;
+    border: 1.6px solid #16a34a;
+    background: #f0fdf4;
+    color: #15803d;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 6px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-locked-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.warn { background: #fef3c7; color: #b45309; }
+  .q-timer-pill.danger {
+    background: #fee2e2;
+    color: #dc2626;
+    animation: pulseDanger 0.8s infinite;
+  }
+  @keyframes pulseDanger {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* 70s Progress Strip */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger { background: var(--red); }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover:not(.locked) {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-item.locked { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .pal-lock {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    font-size: 10px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 0 2px;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .auto-next-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #b45309;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt {
+    background: #dcfce7;
+    border-color: #86efac;
+  }
+  .sol-opt.wrong-opt {
+    background: #fee2e2;
+    border-color: #fca5a5;
+  }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    max-width: 780px;
+  }
+  .sol-box-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .sol-steps { flex: 1; min-width: 240px; font-size: 14.5px; line-height: 1.75; color: #1e293b; }
+  .sol-trick {
+    margin-top: 10px;
+    padding: 9px 12px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #854d0e;
+    font-weight: 600;
+  }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background: #fff;
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .f-pill {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 30px;
+  }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.trk-tbl th {
+    background: #1e293b;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  table.trk-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff;
+    font-weight: 800;
+    color: #1e1b4b;
+    border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 12px;
+    min-width: 150px;
+    background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 16px;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #475569;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB NTPC 2026 Set 6 — TSD, Trains, Average &amp; Statistics</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle 70s chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs"></div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">Trains • Q254</span>
+          <span class="q-locked-badge hidden" id="qLockedBadge">🔒 Time Up (Locked)</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill">⏱ <span id="qTimerText">01:10</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div id="qDiagramArea" style="margin-bottom:14px;"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">54</span>:
+              <span class="time-seg" id="totSec">50</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">47</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">RRB NTPC 2026 Set 6 — TSD, Trains, Average &amp; Statistics</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">RRB NTPC 2026 Set 6 — Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 47</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">Trains</span>
+            <span class="auto-next-tag hidden" id="solAutoNextBadge">⏱ Auto-Next (70s)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 47</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">Part - A : CBT</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. TEST SETTINGS & OFFLINE INLINE SVG DIAGRAM HELPERS
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB NTPC 2026 Set 6 — TSD, Trains, Average & Statistics",
+  posMark: 1,
+  negMark: 1/3,
+  negDisplay: "-0.33",
+  secPerQuestion: 70,
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+const F = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const R = (x) => `<span class="sqrt">√<span class="sqrt-rad">${x}</span></span>`;
+
+/** Motion / Train SVG Helper */
+function makeMotionSVG(title, topLbl, botLbl, footer, opposite = false) {
+  return `<svg width="225" height="126" viewBox="0 0 225 126" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="126" rx="8" fill="#ffffff"/>
+    <text x="112" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">${title}</text>
+    <rect x="20" y="30" width="96" height="24" rx="6" fill="#eef2ff" stroke="#3b28cc" stroke-width="1.6"/>
+    <text x="68" y="46" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3b28cc">${topLbl}</text>
+    <line x1="120" y1="42" x2="162" y2="42" stroke="#3b28cc" stroke-width="2"/>
+    <polygon points="166,42 159,38 159,46" fill="#3b28cc"/>
+    <rect x="${opposite ? '108' : '20'}" y="62" width="96" height="24" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="${opposite ? '156' : '68'}" y="78" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">${botLbl}</text>
+    ${opposite
+      ? `<line x1="102" y1="74" x2="62" y2="74" stroke="#dc2626" stroke-width="2"/><polygon points="58,74 65,70 65,78" fill="#dc2626"/>`
+      : `<line x1="120" y1="74" x2="152" y2="74" stroke="#16a34a" stroke-width="2"/><polygon points="156,74 149,70 149,78" fill="#16a34a"/>`}
+    <rect x="16" y="96" width="193" height="22" rx="5" fill="#fefce8" stroke="#fde047" stroke-width="1.2"/>
+    <text x="112" y="111" text-anchor="middle" font-size="10" font-weight="800" fill="#854d0e">${footer}</text>
+  </svg>`;
+}
+
+/** Route / Timeline SVG Helper */
+function makeRouteSVG(title, leftLbl, midLbl, rightLbl, footer) {
+  return `<svg width="225" height="122" viewBox="0 0 225 122" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="122" rx="8" fill="#ffffff"/>
+    <text x="112" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">${title}</text>
+    <line x1="24" y1="58" x2="201" y2="58" stroke="#3b28cc" stroke-width="2.2"/>
+    <circle cx="28" cy="58" r="4.5" fill="#3b28cc"/>
+    <circle cx="112" cy="58" r="4.5" fill="#dc2626"/>
+    <circle cx="197" cy="58" r="4.5" fill="#16a34a"/>
+    <text x="28" y="45" text-anchor="middle" font-size="9" font-weight="800" fill="#3b28cc">${leftLbl}</text>
+    <text x="112" y="45" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">${midLbl}</text>
+    <text x="197" y="45" text-anchor="middle" font-size="9" font-weight="800" fill="#15803d">${rightLbl}</text>
+    <rect x="16" y="84" width="193" height="24" rx="6" fill="#fefce8" stroke="#fde047" stroke-width="1.2"/>
+    <text x="112" y="100" text-anchor="middle" font-size="10" font-weight="800" fill="#854d0e">${footer}</text>
+  </svg>`;
+}
+
+/** Alligation Cross Diagram SVG (Q285) */
+const SVG_ALLIG_285 = `<svg width="225" height="136" viewBox="0 0 225 136" xmlns="http://www.w3.org/2000/svg">
+  <rect width="225" height="136" rx="8" fill="#ffffff"/>
+  <text x="112" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">Alligation (÷400): M : S = 2 : 3</text>
+  <text x="52" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">M: 120</text>
+  <text x="172" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">S: 105</text>
+  <line x1="66" y1="46" x2="158" y2="90" stroke="#dc2626" stroke-width="1.8"/>
+  <line x1="158" y1="46" x2="66" y2="90" stroke="#dc2626" stroke-width="1.8"/>
+  <rect x="94" y="56" width="36" height="22" rx="5" fill="#fefce8" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="112" y="71" text-anchor="middle" font-size="11" font-weight="900" fill="#854d0e">111</text>
+  <text x="52" y="106" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">6 (2u)</text>
+  <text x="172" y="106" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">9 (3u)</text>
+  <text x="112" y="126" text-anchor="middle" font-size="10" font-weight="800" fill="#15803d">5u = 50 ⇒ Supervisors 3u = 30</text>
+</svg>`;
+
+/** Grouped Mode Bar Chart SVG (Q297) */
+const SVG_MODE_297 = `<svg width="225" height="136" viewBox="0 0 225 136" xmlns="http://www.w3.org/2000/svg">
+  <rect width="225" height="136" rx="8" fill="#ffffff"/>
+  <text x="112" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">Modal Class: 50–55 (f₁ = 13)</text>
+  <line x1="22" y1="104" x2="204" y2="104" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="30" y="82" width="34" height="22" rx="3" fill="#cbd5e1"/>
+  <text x="47" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">4</text>
+  <text x="47" y="116" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">40–45</text>
+  <rect x="72" y="82" width="34" height="22" rx="3" fill="#a5b4fc"/>
+  <text x="89" y="78" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3b28cc">f₀=4</text>
+  <text x="89" y="116" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">45–50</text>
+  <rect x="114" y="34" width="34" height="70" rx="3" fill="#16a34a"/>
+  <text x="131" y="30" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">f₁=13</text>
+  <text x="131" y="116" text-anchor="middle" font-size="8.5" font-weight="800" fill="#15803d">50–55</text>
+  <rect x="156" y="76" width="34" height="28" rx="3" fill="#fca5a5"/>
+  <text x="173" y="72" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">f₂=5</text>
+  <text x="173" y="116" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">55–60</text>
+  <text x="112" y="131" text-anchor="middle" font-size="9.5" font-weight="800" fill="#854d0e">Mode = 50 + 45/17 ≈ 52.65</text>
+</svg>`;
+
+/* ============================================================================
+   2. VERIFIED QUESTION BANK (ALL 47 QUESTIONS: Q254 - Q300) STRICTLY FROM PDF
+   ============================================================================ */
+const ALL_QUESTIONS = [
+  {
+    id: 254, chapter: "Trains", source: "RRB NTPC 2026",
+    q_en: `A faster train overtakes a slower train, both moving in the same direction. The faster train takes 36 seconds to completely pass the slower train. A passenger sitting in the faster train observes that he passes the slower train in 12 seconds. Find the ratio of the length of the faster train to the length of the slower train.`,
+    q_hi: `एक तेज़ ट्रेन एक धीमी ट्रेन को ओवरटेक करती है, दोनों एक ही दिशा में चल रही हैं। तेज़ ट्रेन को धीमी ट्रेन को पूरी तरह पार करने में 36 सेकंड लगते हैं। तेज़ ट्रेन में बैठा एक यात्री देखता है कि वह धीमी ट्रेन को 12 सेकंड में पार करता है। तेज़ ट्रेन की लंबाई का धीमी ट्रेन की लंबाई से अनुपात ज्ञात कीजिए।`,
+    opts_en: ["3 : 2", "3 : 1", "1 : 1", "2 : 1"],
+    opts_hi: ["3 : 2", "3 : 1", "1 : 1", "2 : 1"],
+    ans: 3,
+    sol_en: `Relative speed is the same in both cases, so Distance ∝ Time.<br>(L₁ + L₂) : L₂ = 36 : 12 = 3 : 1 ⇒ L₁ : L₂ = (3 − 1) : 1 = <span class="math-box">2 : 1</span>.`,
+    sol_hi: `दोनों स्थितियों में सापेक्ष चाल समान है, अतः दूरी ∝ समय।<br>(L₁ + L₂) : L₂ = 36 : 12 = 3 : 1 ⇒ L₁ : L₂ = <span class="math-box">2 : 1</span>.`,
+    trick: `कांसेप्ट: सापेक्ष चाल समान ⇒ दूरी ∝ समय ⇒ L₁ : L₂ = 2 : 1।`,
+    svg: makeMotionSVG("Same Direction Overtake", "Fast (L₁) — 36s", "Slow (L₂) — 12s", "(L₁+L₂):L₂ = 3:1 ⇒ L₁:L₂ = 2:1", false)
+  },
+  {
+    id: 255, chapter: "Trains", source: "RRB NTPC 2026",
+    q_en: `Two trains P and Q measure 200 m and 300 m in length, respectively. The faster train, coming from behind, takes 48 seconds to overtake the slower when moving in the same direction. When they approach each other from opposite directions, they cross each other completely in 20 seconds. Determine the speed of the faster train.`,
+    q_hi: `दो ट्रेनें P और Q क्रमशः 200 मीटर और 300 मीटर लंबी हैं। एक ही दिशा में चलते समय पीछे से आने वाली तेज़ ट्रेन को धीमी ट्रेन को ओवरटेक करने में 48 सेकंड लगते हैं। विपरीत दिशाओं से एक-दूसरे की ओर आते समय वे 20 सेकंड में पूरी तरह पार करती हैं। तेज़ ट्रेन की चाल ज्ञात कीजिए।`,
+    opts_en: ["62.75 km/h", "61.75 km/h", "63.75 km/h", "60.75 km/h"],
+    opts_hi: ["62.75 km/h", "61.75 km/h", "63.75 km/h", "60.75 km/h"],
+    ans: 2,
+    sol_en: `Total distance = 200 + 300 = 500 m.<br>Same direction (48s): S₁ − S₂ = ${F("500","48")} = ${F("125","12")} m/s.<br>Opposite direction (20s): S₁ + S₂ = ${F("500","20")} = 25 m/s.<br>S₁ = (25 + ${F("125","12")}) ÷ 2 = ${F("425","24")} m/s = ${F("425","24")} × ${F("18","5")} = ${F("255","4")} = <span class="math-box">63.75 km/h</span>.`,
+    sol_hi: `कुल दूरी = 200 + 300 = 500 मी.।<br>समान दिशा: S₁ − S₂ = ${F("125","12")} m/s; विपरीत दिशा: S₁ + S₂ = 25 m/s।<br>S₁ = ${F("425","24")} × ${F("18","5")} = ${F("255","4")} = <span class="math-box">63.75 km/h</span>।`,
+    trick: `S₁ = [(S₁+S₂) + (S₁−S₂)] ÷ 2 और m/s को km/h में बदलने के लिए 18/5 से गुणा करें।`,
+    svg: ""
+  },
+  {
+    id: 256, chapter: "TSD", source: "RRB NTPC 2026",
+    q_en: `A car travels from City A to City B at a speed of 60 km/h. After reaching City B, the driver increases the speed by 20 km/h for the return journey. Due to road repairs on the way back, the car is forced to slow down for 30 minutes, during which it travels at only 30 km/h instead of the increased speed. If the total time for the round trip is 7 hours, find the distance between City A and City B.`,
+    q_hi: `एक कार शहर A से शहर B तक 60 km/h की चाल से जाती है। शहर B पहुँचने के बाद वापसी यात्रा के लिए चालक चाल 20 km/h बढ़ा देता है। वापसी में सड़क मरम्मत के कारण कार को 30 मिनट के लिए धीमा होना पड़ता है, जिस दौरान वह बढ़ी हुई चाल के बजाय केवल 30 km/h से चलती है। यदि पूरी यात्रा में कुल 7 घंटे लगते हैं, तो शहर A और B के बीच की दूरी ज्ञात कीजिए।`,
+    opts_en: [`229${F("2","7")} km`, `227${F("2","7")} km`, `219${F("2","7")} km`, `229${F("2","5")} km`],
+    opts_hi: [`229${F("2","7")} km`, `227${F("2","7")} km`, `219${F("2","7")} km`, `229${F("2","5")} km`],
+    ans: 0,
+    sol_en: `Return speed = 60 + 20 = 80 km/h. In 30 min (${F("1","2")} h) at 30 km/h, car covers 15 km (at 80 km/h this 15 km would take ${F("15","80")} = ${F("3","16")} h).<br>Effective full-speed round-trip time = 7 − ${F("1","2")} + ${F("3","16")} = ${F("107","16")} hrs.<br>Formula: D = ${F("S₁ × S₂","S₁ + S₂")} × T = ${F("60 × 80","140")} × ${F("107","16")} = ${F("1605","7")} = <span class="math-box">229${F("2","7")} km</span>.`,
+    sol_hi: `वापसी चाल = 80 km/h। 30 मिनट (${F("1","2")} h) में 30 km/h से 15 km दूरी तय की (80 km/h से इसमें ${F("3","16")} h लगते)।<br>वास्तविक समय = 7 − ${F("1","2")} + ${F("3","16")} = ${F("107","16")} घंटे।<br>सूत्र: D = ${F("60 × 80","140")} × ${F("107","16")} = ${F("1605","7")} = <span class="math-box">229${F("2","7")} km</span>।`,
+    trick: `सूत्र: D = (S₁ × S₂) ÷ (S₁ + S₂) × कुल प्रभावी समय।`,
+    svg: ""
+  },
+  {
+    id: 257, chapter: "TSD", source: "RRB NTPC 2026",
+    q_en: `A cyclist travels from town A to town B, a distance of 182 km. For the first 84 km, he rides at a certain speed. For the remaining distance (98 km), he increases his speed by 7 km/h and therefore reaches 42 minutes earlier than the time he would have taken at the original speed. Find the original speed.`,
+    q_hi: `एक साइकिल चालक शहर A से शहर B तक 182 km की दूरी तय करता है। पहले 84 km वह एक निश्चित चाल से चलता है। शेष 98 km के लिए वह अपनी चाल 7 km/h बढ़ा देता है और इसलिए मूल चाल से लगने वाले समय की तुलना में 42 मिनट पहले पहुँचता है। मूल चाल ज्ञात कीजिए।`,
+    opts_en: ["21 km/hr", "28 km/hr", "22.5 km/hr", "24 km/hr"],
+    opts_hi: ["21 km/hr", "28 km/hr", "22.5 km/hr", "24 km/hr"],
+    ans: 1,
+    sol_en: `42 min = ${F("42","60")} = ${F("7","10")} h = 0.7 h.<br>Check Option (B) S = 28 km/hr: ${F("98","28")} − ${F("98","35")} = 3.5 − 2.8 = 0.7 h ✓<br>Hence original speed = <span class="math-box">28 km/hr</span>.`,
+    sol_hi: `42 मिनट = ${F("7","10")} घंटा = 0.7 h।<br>विकल्प (B) S = 28 रखने पर: ${F("98","28")} − ${F("98","35")} = 3.5 − 2.8 = 0.7 h ✓<br>अतः मूल चाल = <span class="math-box">28 km/hr</span>।`,
+    trick: `Option Check ट्रिक: 98 को पूरा काटने वाला और S+7 से भी साफ कटने वाला विकल्प (28 → 35) सीधे चुनें!`,
+    svg: ""
+  },
+  {
+    id: 258, chapter: "Trains", source: "RRB NTPC 2026",
+    q_en: `Patna Express leaves Delhi at 10:00 AM and reaches Patna at 7:00 PM the same day. Delhi Express leaves Patna at 2:00 PM and reaches Delhi at 1:00 AM on the next day. Both trains travel on the same route in opposite directions. At what time do they meet?`,
+    q_hi: `पटना एक्सप्रेस सुबह 10:00 बजे दिल्ली से निकलती है और उसी दिन शाम 7:00 बजे पटना पहुँचती है। दिल्ली एक्सप्रेस दोपहर 2:00 बजे पटना से निकलती है और अगले दिन सुबह 1:00 बजे दिल्ली पहुँचती है। दोनों ट्रेनें एक ही मार्ग पर विपरीत दिशाओं में चलती हैं। वे किस समय मिलेंगी?`,
+    opts_en: ["04:45 PM", "04:30 PM", "03:45 PM", "04:15 PM"],
+    opts_hi: ["04:45 PM", "04:30 PM", "03:45 PM", "04:15 PM"],
+    ans: 0,
+    sol_en: `Patna Exp takes 9 h (10 AM–7 PM); Delhi Exp takes 11 h (2 PM–1 AM).<br>Let Distance = LCM(9, 11) = 99 km ⇒ Speeds: 11 km/h and 9 km/h.<br>From 10 AM to 2 PM (4 h), Patna Exp covers 4 × 11 = 44 km. Remaining = 99 − 44 = 55 km.<br>Time to meet = ${F("55","11 + 9")} = ${F("11","4")} h = 2 h 45 m.<br>Meeting time = 2:00 PM + 2 h 45 m = <span class="math-box">04:45 PM</span>.`,
+    sol_hi: `पटना एक्सप्रेस = 9 घंटे, दिल्ली एक्सप्रेस = 11 घंटे। दूरी = LCM(9,11) = 99 km ⇒ चालें = 11 व 9 km/h।<br>10 AM से 2 PM (4 घंटे) में दूरी = 44 km; शेष = 55 km।<br>मिलने का समय = ${F("55","11 + 9")} = 2 घंटे 45 मिनट ⇒ 2:00 PM + 2h 45m = <span class="math-box">04:45 PM</span>।`,
+    trick: `दोनों के कुल समय का LCM दूरी मानें, फिर पहले छूटने वाली ट्रेन को दूसरी के समय तक चला लें।`,
+    svg: makeRouteSVG("Dist = LCM(9, 11) = 99 km", "Del 10AM", "44km | 55km", "Pat 2PM", "Meet = 2:00 PM + 2h 45m = 4:45 PM")
+  },
+  {
+    id: 259, chapter: "Trains", source: "RRB NTPC 2026",
+    q_en: `Two trains, A and B, start simultaneously from stations Delhi and Mumbai towards each other. After meeting, train A takes 16 hours to reach Mumbai, and train B takes 9 hours to reach Delhi. If train A's speed is 60 km/h, what is the length of train B (in meters), given that it crosses a pole in 18 seconds?`,
+    q_hi: `दो ट्रेनें A और B एक साथ दिल्ली और मुंबई स्टेशनों से एक-दूसरे की ओर चलती हैं। मिलने के बाद ट्रेन A को मुंबई पहुँचने में 16 घंटे और ट्रेन B को दिल्ली पहुँचने में 9 घंटे लगते हैं। यदि ट्रेन A की चाल 60 km/h है और ट्रेन B एक खंभे को 18 सेकंड में पार करती है, तो ट्रेन B की लंबाई (मीटर में) क्या है?`,
+    opts_en: ["280", "420", "300", "400"],
+    opts_hi: ["280", "420", "300", "400"],
+    ans: 3,
+    sol_en: `Formula: ${F("S₁","S₂")} = ${R(F("t₂","t₁"))} ⇒ ${F("60","S_B")} = ${R(F("9","16"))} = ${F("3","4")} ⇒ S_B = 80 km/h.<br>Length of B = 80 × ${F("5","18")} × 18 = <span class="math-box">400 m</span>.`,
+    sol_hi: `सूत्र: ${F("S₁","S₂")} = ${R(F("t₂","t₁"))} ⇒ ${F("60","S_B")} = ${R(F("9","16"))} = ${F("3","4")} ⇒ S_B = 80 km/h।<br>ट्रेन B की लंबाई = 80 × ${F("5","18")} × 18 = <span class="math-box">400 m</span>।`,
+    trick: `सूत्र: S₁ ÷ S₂ = √(t₂ ÷ t₁) और 18 सेकंड में पार करने पर 18 से 18 सीधे कट जाता है!`,
+    svg: makeRouteSVG("After Meeting Times", "B (9h) ←", "Meet", "→ A (16h)", "S_B = 80 km/h ⇒ Len = 400 m")
+  },
+  {
+    id: 260, chapter: "Trains", source: "RRB NTPC 2026",
+    q_en: `A train passes two persons walking in the same direction in which the train is going. These persons are walking at the rates of 2 km/hr and 4 km/hr respectively, and are completely crossed by the train in 9 seconds and 10 seconds, respectively. What is the length of the train?`,
+    q_hi: `एक ट्रेन उसी दिशा में चल रहे दो व्यक्तियों को पार करती है। ये व्यक्ति क्रमशः 2 km/hr और 4 km/hr की चाल से चल रहे हैं और ट्रेन उन्हें क्रमशः 9 सेकंड और 10 सेकंड में पूरी तरह पार करती है। ट्रेन की लंबाई क्या है?`,
+    opts_en: ["75 meters", "50 meters", "45 meters", "55 meters"],
+    opts_hi: ["75 मीटर", "50 मीटर", "45 मीटर", "55 मीटर"],
+    ans: 1,
+    sol_en: `Train length is equal in both crossings: (S − 2) × 9 = (S − 4) × 10 ⇒ 9S − 18 = 10S − 40 ⇒ S = 22 km/h.<br>Length = (22 − 2) × ${F("5","18")} × 9 = 20 × ${F("5","2")} = <span class="math-box">50 meters</span>.`,
+    sol_hi: `दोनों बार ट्रेन की लंबाई समान: (S − 2) × 9 = (S − 4) × 10 ⇒ S = 22 km/h।<br>लंबाई = (22 − 2) × ${F("5","18")} × 9 = <span class="math-box">50 meters</span>।`,
+    trick: `चाल समान रखने पर (S − 2) × 9 = (S − 4) × 10 से सीधे S = 22 km/h निकालें।`,
+    svg: ""
+  },
+  {
+    id: 261, chapter: "Trains", source: "RRB NTPC 2026",
+    q_en: `A 104-metre-long train crosses another 94-metre-long train running in the same direction in 16.2 seconds. If the speed of the first train is 61 kmph, what is the speed of the second train in kmph?`,
+    q_hi: `एक 104 मीटर लंबी ट्रेन समान दिशा में चल रही 94 मीटर लंबी दूसरी ट्रेन को 16.2 सेकंड में पार करती है। यदि पहली ट्रेन की चाल 61 kmph है, तो दूसरी ट्रेन की चाल (kmph में) क्या है?`,
+    opts_en: ["105 km/hr", "109 km/hr", "17 km/hr", "101 km/hr"],
+    opts_hi: ["105 km/hr", "109 km/hr", "17 km/hr", "101 km/hr"],
+    ans: 2,
+    sol_en: `Total length = 104 + 94 = 198 m.<br>Relative speed = ${F("198","16.2")} × ${F("18","5")} = 44 km/hr.<br>Since first train overtakes second: 61 − S₂ = 44 ⇒ S₂ = <span class="math-box">17 km/hr</span>.`,
+    sol_hi: `कुल दूरी = 104 + 94 = 198 मी.। सापेक्ष चाल = ${F("198","16.2")} × ${F("18","5")} = 44 km/hr।<br>S₂ = 61 − 44 = <span class="math-box">17 km/hr</span>।`,
+    trick: `पहली ट्रेन पार कर रही है ⇒ दूसरी की चाल 61 से कम होगी (केवल एक ही विकल्प: 17 km/hr — Direct!)।`,
+    svg: ""
+  },
+  {
+    id: 262, chapter: "Trains", source: "RRB NTPC 2026",
+    q_en: `A train met with an accident 50 km away from station A. It completed the remaining journey at three-fourth of its original speed and reached station B 35 minutes late. Had the accident occurred 24 km further down the line, it would have been only 25 minutes late. What is the original speed of the train?`,
+    q_hi: `एक ट्रेन स्टेशन A से 50 km दूर दुर्घटनाग्रस्त हो गई। उसने शेष यात्रा अपनी मूल चाल की तीन-चौथाई चाल से पूरी की और स्टेशन B पर 35 मिनट देरी से पहुँची। यदि दुर्घटना 24 km आगे हुई होती, तो वह केवल 25 मिनट देरी से पहुँचती। ट्रेन की मूल चाल क्या है?`,
+    opts_en: ["60 km/hr", "40 km/hr", "45 km/hr", "48 km/hr"],
+    opts_hi: ["60 km/hr", "40 km/hr", "45 km/hr", "48 km/hr"],
+    ans: 3,
+    sol_en: `Over the 24 km stretch, time difference = 35 − 25 = 10 min.<br>Speed ratio = 4 : 3 ⇒ Time ratio = 3 : 4 (diff 1u = 10 min ⇒ original time 3u = 30 min = ${F("1","2")} h).<br>Original speed = 24 ÷ ${F("1","2")} = <span class="math-box">48 km/hr</span>.`,
+    sol_hi: `24 km की दूरी पर समय का अंतर = 35 − 25 = 10 मिनट।<br>चाल = 4 : 3 ⇒ समय = 3 : 4 (1u = 10 मिनट ⇒ मूल समय 3u = 30 मिनट = ${F("1","2")} घंटा)।<br>मूल चाल = 24 ÷ ${F("1","2")} = <span class="math-box">48 km/hr</span>।`,
+    trick: `50 km का कोई उपयोग नहीं — केवल 24 km के अंतर (10 मिनट) से S = 4:3, T = 3:4 लगाएँ!`,
+    svg: makeRouteSVG("Accident Shift (24 km)", "50 km", "24 km (Δ10m)", "Stn B", "3u = 30m (½h) ⇒ S = 48 km/hr")
+  },
+  {
+    id: 263, chapter: "TSD", source: "RRB NTPC 2026",
+    q_en: `A man covers a certain distance by train. Had the train moved 14 km/hr faster, it would have taken 35 minutes less. If it moved 10 km/hr slower, it would have taken 30 minutes more. Find the distance covered by the train during the journey.`,
+    q_hi: `एक व्यक्ति ट्रेन से एक निश्चित दूरी तय करता है। यदि ट्रेन 14 km/hr तेज़ चलती, तो 35 मिनट कम लगते। यदि वह 10 km/hr धीमी चलती, तो 30 मिनट अधिक लगते। यात्रा के दौरान ट्रेन द्वारा तय की गई दूरी ज्ञात कीजिए।`,
+    opts_en: ["480 km", "780 km", "720 km", "560 km"],
+    opts_hi: ["480 km", "780 km", "720 km", "560 km"],
+    ans: 1,
+    sol_en: `Equating distance: ${F("S(S + 14)","14")} × 35 = ${F("S(S − 10)","10")} × 30<br>⇒ ${F("5(S + 14)","2")} = 3(S − 10) ⇒ 5S + 70 = 6S − 60 ⇒ S = 130 km/hr.<br>Distance D = ${F("130 × 120","10")} × ${F("30","60")} = 13 × 60 = <span class="math-box">780 km</span>.`,
+    sol_hi: `दूरी बराबर करने पर: ${F("S(S+14)","14")} × 35 = ${F("S(S−10)","10")} × 30 ⇒ S = 130 km/hr।<br>दूरी D = ${F("130 × 120","10")} × ${F("1","2")} = <span class="math-box">780 km</span>।`,
+    trick: `सूत्र D = [S(S ± ΔS) / ΔS] × Δt दोनों शर्तों के लिए बराबर रखें।`,
+    svg: ""
+  },
+  {
+    id: 264, chapter: "TSD", source: "RRB NTPC 2026",
+    q_en: `A cyclist travels from point A to B and then returns from B to A along the same route. On the onward journey, he covers ${F("2","5")} of the distance at 15 km/hr and the remaining at 20 km/hr. On the return journey, he covers ${F("1","4")} at 16 km/hr and the remaining at 24 km/hr. Find the average speed for the entire trip. (Round off to 2 decimal places)`,
+    q_hi: `एक साइकिल चालक बिंदु A से B तक जाता है और उसी मार्ग से B से A वापस आता है। जाते समय वह दूरी का ${F("2","5")} भाग 15 km/hr से और शेष 20 km/hr से तय करता है। लौटते समय वह ${F("1","4")} भाग 16 km/hr से और शेष 24 km/hr से तय करता है। पूरी यात्रा की औसत चाल ज्ञात कीजिए। (दशमलव के 2 स्थानों तक)`,
+    opts_en: ["19.32 km/hr", "20.56 km/hr", "17.54 km/hr", "23.34 km/hr"],
+    opts_hi: ["19.32 km/hr", "20.56 km/hr", "17.54 km/hr", "23.34 km/hr"],
+    ans: 0,
+    sol_en: `Let one-way distance = 240 km (round trip = 480 km).<br>Onward time = ${F("96","15")} + ${F("144","20")} = 6.4 + 7.2 = 13.6 h (Avg ≈ 17.65).<br>Return time = ${F("60","16")} + ${F("180","24")} = 3.75 + 7.5 = 11.25 h (Avg = 21.33).<br>Overall Avg Speed = ${F("480","13.6 + 11.25")} = ${F("480","24.85")} ≈ <span class="math-box">19.32 km/hr</span>.`,
+    sol_hi: `एक तरफ की दूरी = 240 km (कुल 480 km) मानें।<br>जाने का समय = 6.4 + 7.2 = 13.6 h (औसत 17.65); वापसी समय = 3.75 + 7.5 = 11.25 h (औसत 21.33)।<br>औसत चाल = ${F("480","24.85")} ≈ <span class="math-box">19.32 km/hr</span>।`,
+    trick: `औसत चाल (HM) हमेशा AM (19.5) से थोड़ी कम होती है ⇒ 19.32 km/hr।`,
+    svg: makeMotionSVG("Round Trip Avg Speed", "Go: 17.65 km/h", "Back: 21.33 km/h", "HM < AM (19.5) ⇒ 19.32 km/hr", true)
+  },
+  {
+    id: 265, chapter: "Trains", source: "RRB NTPC 2026",
+    q_en: `Two trains, X and Y, start at the same time from Delhi and Mumbai towards each other. After meeting, train X takes 6 hours to reach Mumbai, and train Y takes 8 hours to reach Delhi. If train X's speed is 60 km/h, what is the speed of train Y?`,
+    q_hi: `दो ट्रेनें X और Y एक ही समय पर दिल्ली और मुंबई से एक-दूसरे की ओर चलती हैं। मिलने के बाद ट्रेन X को मुंबई पहुँचने में 6 घंटे और ट्रेन Y को दिल्ली पहुँचने में 8 घंटे लगते हैं। यदि ट्रेन X की चाल 60 km/h है, तो ट्रेन Y की चाल क्या है?`,
+    opts_en: [`28${R("3")} km/h`, `30${R("2")} km/h`, `28${R("2")} km/h`, `30${R("3")} km/h`],
+    opts_hi: [`28${R("3")} km/h`, `30${R("2")} km/h`, `28${R("2")} km/h`, `30${R("3")} km/h`],
+    ans: 3,
+    sol_en: `${F("60","S_Y")} = ${R(F("8","6"))} = ${R(F("4","3"))} = ${F("2",R("3"))}<br>⇒ S_Y = <span class="math-box">30${R("3")} km/h</span>.`,
+    sol_hi: `${F("60","S_Y")} = ${R(F("8","6"))} = ${F("2",R("3"))} ⇒ S_Y = <span class="math-box">30${R("3")} km/h</span>।`,
+    trick: `सीधा सूत्र: S_X / S_Y = √(t_Y / t_X) = √(8/6) = 2/√3।`,
+    svg: ""
+  },
+  {
+    id: 266, chapter: "TSD", source: "RRB NTPC 2026",
+    q_en: `[HW] A cyclist travels from point A to B and back from B to A along the same route. On the onward journey, he covers one-third of the distance at 12 km/hr and the remaining at 18 km/hr. On the return journey, he covers half at 9 km/hr and the remaining at 18 km/hr. Find the average speed (in km/hr) for the entire round trip.`,
+    q_hi: `[HW] एक साइकिल चालक बिंदु A से B तक जाता है और उसी मार्ग से B से A वापस आता है। जाते समय वह एक-तिहाई दूरी 12 km/hr से और शेष 18 km/hr से तय करता है। लौटते समय वह आधी दूरी 9 km/hr से और शेष 18 km/hr से तय करता है। पूरी यात्रा की औसत चाल (km/hr में) ज्ञात कीजिए।`,
+    opts_en: ["13 km/hr", "13.5 km/h", "11 km/h", "11.5 km/h"],
+    opts_hi: ["13 km/hr", "13.5 km/h", "11 km/h", "11.5 km/h"],
+    ans: 1,
+    sol_en: `Let one-way distance = 108 km (total = 216 km).<br>Onward time = ${F("36","12")} + ${F("72","18")} = 3 + 4 = 7 h (Avg 15.43).<br>Return time = ${F("54","9")} + ${F("54","18")} = 6 + 3 = 9 h (Avg 12).<br>Avg Speed = ${F("216","7 + 9")} = ${F("216","16")} = <span class="math-box">13.5 km/h</span>.`,
+    sol_hi: `एक तरफ की दूरी = 108 km (कुल 216 km) मानें।<br>जाने का समय = 3 + 4 = 7 h; वापसी समय = 6 + 3 = 9 h।<br>औसत चाल = ${F("216","16")} = <span class="math-box">13.5 km/h</span>।`,
+    trick: `Q264 जैसी ही विधि (Homework by Sir): दूरी को चालों व भिन्नों का गुणज (108 km) मान लें!`,
+    svg: ""
+  },
+  {
+    id: 267, chapter: "TSD", source: "RRB NTPC 2026",
+    q_en: `A motorist travels a certain journey in two stages. In the first stage, he travels for one-third of the total time at 30 km/hr. In the second stage, he travels for the rest of the time at 60 km/hr. He returns to the start at a uniform speed of 75 km/hr. What is the average speed for the entire round trip?`,
+    q_hi: `एक मोटर चालक एक यात्रा दो चरणों में पूरी करता है। पहले चरण में वह कुल समय के एक-तिहाई समय तक 30 km/hr की चाल से चलता है। दूसरे चरण में वह शेष समय तक 60 km/hr की चाल से चलता है। वह 75 km/hr की एकसमान चाल से वापस लौटता है। पूरी यात्रा की औसत चाल क्या है?`,
+    opts_en: ["60 km/hr", "62 km/hr", "58 km/hr", "55 km/hr"],
+    opts_hi: ["60 km/hr", "62 km/hr", "58 km/hr", "55 km/hr"],
+    ans: 0,
+    sol_en: `Let onward time = 3 h: 1 h @ 30 = 30 km; 2 h @ 60 = 120 km ⇒ Total one-way = 150 km.<br>Return time = 150 ÷ 75 = 2 h.<br>Average Speed = ${F("150 + 150","3 + 2")} = ${F("300","5")} = <span class="math-box">60 km/hr</span>.`,
+    sol_hi: `जाने का समय = 3 घंटे मानें: 1h में 30 km + 2h में 120 km = 150 km।<br>वापसी समय = 150 ÷ 75 = 2 घंटे।<br>औसत चाल = ${F("300","3 + 2")} = <span class="math-box">60 km/hr</span>।`,
+    trick: `समय 3 घंटे मानने पर बिना भिन्न के सीधा 300 ÷ 5 = 60 km/hr आता है!`,
+    svg: ""
+  },
+  {
+    id: 268, chapter: "Trains", source: "RRB NTPC 2026",
+    q_en: `Two trains, X and Y, are running on parallel tracks. Train X is 200 m long and travels at 72 km/hr. Train Y is 300 m long. If the trains are traveling in opposite directions, they pass each other completely in 15 seconds. If the trains were traveling in the same direction, how long would it take for the faster train to overtake the slower one?`,
+    q_hi: `दो ट्रेनें X और Y समानांतर पटरियों पर चल रही हैं। ट्रेन X की लंबाई 200 मीटर और चाल 72 km/hr है। ट्रेन Y की लंबाई 300 मीटर है। यदि वे विपरीत दिशाओं में चलती हैं तो 15 सेकंड में एक-दूसरे को पूरी तरह पार करती हैं। यदि वे एक ही दिशा में चलें, तो तेज़ ट्रेन को धीमी ट्रेन को ओवरटेक करने में कितना समय लगेगा?`,
+    opts_en: ["72 seconds", "75 seconds", "78 seconds", "67.5 seconds"],
+    opts_hi: ["72 सेकंड", "75 सेकंड", "78 सेकंड", "67.5 सेकंड"],
+    ans: 1,
+    sol_en: `Total length = 200 + 300 = 500 m; S_X = 72 × ${F("5","18")} = 20 m/s.<br>Opposite (15s): 20 + S_Y = ${F("500","15")} = ${F("100","3")} ⇒ S_Y = ${F("40","3")} m/s.<br>Same direction relative speed = 20 − ${F("40","3")} = ${F("20","3")} m/s.<br>Time = 500 ÷ ${F("20","3")} = 25 × 3 = <span class="math-box">75 seconds</span>.`,
+    sol_hi: `कुल लंबाई = 500 m, S_X = 20 m/s। विपरीत (15s) से S_Y = ${F("40","3")} m/s।<br>समान दिशा सापेक्ष चाल = 20 − ${F("40","3")} = ${F("20","3")} m/s ⇒ समय = 500 ÷ ${F("20","3")} = <span class="math-box">75 seconds</span>।`,
+    trick: `सीधे m/s में काम करें: S_X = 20, S_Y = 40/3 ⇒ अंतर = 20/3 ⇒ 500 ÷ (20/3) = 75 सेकंड।`,
+    svg: makeMotionSVG("Opposite (15s) → Same (?)", "X: 200m (20 m/s)", "Y: 300m (40/3 m/s)", "Same: 500 ÷ (20/3) = 75s", true)
+  },
+  {
+    id: 269, chapter: "Trains", source: "RRB NTPC 2026",
+    q_en: `Two trains of equal lengths cross a stationary pole in 12 seconds and 16 seconds, respectively. How long will it take for the trains to cross each other when running in opposite directions? (Rounded off to two decimal places)`,
+    q_hi: `समान लंबाई की दो ट्रेनें एक स्थिर खंभे को क्रमशः 12 सेकंड और 16 सेकंड में पार करती हैं। विपरीत दिशाओं में चलते समय वे एक-दूसरे को कितने समय में पार करेंगी? (दशमलव के दो स्थानों तक)`,
+    opts_en: ["14.53 seconds", "12.61 seconds", "15.43 seconds", "13.71 seconds"],
+    opts_hi: ["14.53 सेकंड", "12.61 सेकंड", "15.43 सेकंड", "13.71 सेकंड"],
+    ans: 3,
+    sol_en: `Let length of each train L = LCM(12, 16) = 48 m.<br>Speeds: S₁ = ${F("48","12")} = 4 m/s, S₂ = ${F("48","16")} = 3 m/s.<br>Time = ${F("48 + 48","4 + 3")} = ${F("96","7")} = <span class="math-box">13.71 seconds</span>.`,
+    sol_hi: `प्रत्येक ट्रेन की लंबाई L = LCM(12, 16) = 48 m ⇒ चालें = 4 m/s व 3 m/s।<br>समय = ${F("48 + 48","4 + 3")} = ${F("96","7")} = <span class="math-box">13.71 seconds</span>।`,
+    trick: `समान लंबाई होने पर समय = 2 t₁ t₂ / (t₁ + t₂) या LCM मेथड से 96/7 = 13.71 सेकंड।`,
+    svg: ""
+  },
+  {
+    id: 270, chapter: "Trains", source: "RRB NTPC 2026",
+    q_en: `A train A passes a fixed pole in 24 seconds. The same train completely crosses another train B of length 150 m coming from the opposite direction in 20 seconds. Train B's speed is 54 km/h. Find the length and the speed of train A.`,
+    q_hi: `एक ट्रेन A एक स्थिर खंभे को 24 सेकंड में पार करती है। वही ट्रेन विपरीत दिशा से आ रही 150 मीटर लंबी दूसरी ट्रेन B को 20 सेकंड में पूरी तरह पार करती है। ट्रेन B की चाल 54 km/h है। ट्रेन A की लंबाई और चाल ज्ञात कीजिए।`,
+    opts_en: ["900 m and 134 km/h", "600 m and 135 km/h", "500 m and 135 km/h", "900 m and 135 km/h"],
+    opts_hi: ["900 m और 134 km/h", "600 m और 135 km/h", "500 m और 135 km/h", "900 m और 135 km/h"],
+    ans: 3,
+    sol_en: `S_B = 54 × ${F("5","18")} = 15 m/s; L_A = 24 S.<br>Crossing B: 24S + 150 = 20(S + 15) = 20S + 300 ⇒ 4S = 150 ⇒ S = ${F("75","2")} m/s.<br>S_A = ${F("75","2")} × ${F("18","5")} = 135 km/h; L_A = 24 × ${F("75","2")} = <span class="math-box">900 m &amp; 135 km/h</span>.`,
+    sol_hi: `S_B = 15 m/s; L_A = 24S। समीकरण: 24S + 150 = 20(S + 15) ⇒ S = ${F("75","2")} m/s = 135 km/h।<br>लंबाई L_A = 24 × ${F("75","2")} = <span class="math-box">900 m और 135 km/h</span>।`,
+    trick: `खंभे के समय (24s) से L_A = 24S रखें और सीधे 4S = 150 प्राप्त करें!`,
+    svg: ""
+  },
+  {
+    id: 271, chapter: "TSD", source: "RRB NTPC 2026",
+    q_en: `A car travels 560 km in 9.5 hours, partly at 40 km/h and partly at 160 km/h. Find the distance travelled at 160 km/h.`,
+    q_hi: `एक कार 9.5 घंटे में 560 km की दूरी तय करती है, कुछ भाग 40 km/h और शेष 160 km/h की चाल से। 160 km/h की चाल से तय की गई दूरी ज्ञात कीजिए।`,
+    opts_en: ["216 km", "240 km", "230 km", "260 km"],
+    opts_hi: ["216 km", "240 km", "230 km", "260 km"],
+    ans: 1,
+    sol_en: `Break 160 = 40 + 120.<br>Base distance at 40 km/h for 9.5 h = 40 × 9.5 = 380 km.<br>Extra distance = 560 − 380 = 180 km covered by extra 120 km/h ⇒ Time at 160 km/h = ${F("180","120")} = 1.5 h.<br>Distance at 160 km/h = 160 × 1.5 = <span class="math-box">240 km</span>.`,
+    sol_hi: `Break Method (160 = 40 + 120): 40 km/h से 9.5h में = 380 km।<br>अतिरिक्त दूरी = 560 − 380 = 180 km ⇒ समय = ${F("180","120")} = 1.5 घंटे।<br>160 km/h से दूरी = 160 × 1.5 = <span class="math-box">240 km</span>।`,
+    trick: `Break Method (160 = 40 + 120) से बिना समीकरण बनाए 240 km तुरंत निकालें!`,
+    svg: ""
+  },
+  {
+    id: 272, chapter: "TSD", source: "RRB NTPC 2026",
+    q_en: `A daily commuter usually reaches his office on time by driving at a speed of 40 km/hr. One day, due to traffic, he drives at 30 km/hr and reaches 20 minutes late. What is the distance to his office?`,
+    q_hi: `एक दैनिक यात्री सामान्यतः 40 km/hr की चाल से गाड़ी चलाकर समय पर ऑफिस पहुँचता है। एक दिन ट्रैफिक के कारण वह 30 km/hr की चाल से चलता है और 20 मिनट देरी से पहुँचता है। उसके ऑफिस की दूरी क्या है?`,
+    opts_en: ["40 km", "60 km", "50 km", "30 km"],
+    opts_hi: ["40 km", "60 km", "50 km", "30 km"],
+    ans: 0,
+    sol_en: `D = ${F("S₁ × S₂","S₁ − S₂")} × Δt = ${F("40 × 30","10")} × ${F("20","60")} = 120 × ${F("1","3")} = <span class="math-box">40 km</span>.`,
+    sol_hi: `सूत्र: D = ${F("40 × 30","10")} × ${F("1","3")} = <span class="math-box">40 km</span>।`,
+    trick: `सीधा सूत्र: D = (S₁ × S₂ ÷ अंतर) × समय अंतर (घंटे में) = 40 km Direct!`,
+    svg: ""
+  },
+  {
+    id: 273, chapter: "TSD", source: "RRB NTPC 2026",
+    q_en: `A delivery rider travels from Warehouse A to Store B, a distance of 48 km, at a speed of 32 km/hr. On the return journey along the same route, due to traffic, he travels at a speed of 24 km/hr. What is the rider's average speed for the entire trip? (Round off to 2 decimal places)`,
+    q_hi: `एक डिलीवरी राइडर वेयरहाउस A से स्टोर B तक 48 km की दूरी 32 km/hr की चाल से तय करता है। उसी मार्ग से वापसी में ट्रैफिक के कारण वह 24 km/hr से चलता है। पूरी यात्रा के लिए राइडर की औसत चाल क्या है? (दशमलव के 2 स्थानों तक)`,
+    opts_en: ["23.74 km/hr", "27.43 km/hr", "24.56 km/hr", "26.85 km/hr"],
+    opts_hi: ["23.74 km/hr", "27.43 km/hr", "24.56 km/hr", "26.85 km/hr"],
+    ans: 1,
+    sol_en: `Avg Speed = ${F("2 × S₁ × S₂","S₁ + S₂")} = ${F("2 × 32 × 24","32 + 24")} = ${F("1536","56")} = ${F("192","7")} ≈ <span class="math-box">27.43 km/hr</span>.`,
+    sol_hi: `औसत चाल = ${F("2 × 32 × 24","56")} = ${F("192","7")} ≈ <span class="math-box">27.43 km/hr</span>।`,
+    trick: `सूत्र: समान दूरी पर औसत चाल = (2 × S₁ × S₂) ÷ (S₁ + S₂) — 48 km का उपयोग करने की ज़रूरत नहीं!`,
+    svg: ""
+  },
+  {
+    id: 274, chapter: "TSD", source: "RRB NTPC 2026",
+    q_en: `Two buses start at the same time from two towns that are 264 km apart and travel towards each other along the same highway. The first bus travels at 22 km/h, while the second travels at 26 km/h. After how much time will they meet?`,
+    q_hi: `दो बसें एक ही समय पर 264 km दूर स्थित दो शहरों से एक ही राजमार्ग पर एक-दूसरे की ओर चलती हैं। पहली बस 22 km/h और दूसरी 26 km/h की चाल से चलती है। वे कितने समय बाद मिलेंगी?`,
+    opts_en: ["6.25 hours", "6.5 hours", "5.5 hours", "5 hours"],
+    opts_hi: ["6.25 घंटे", "6.5 घंटे", "5.5 घंटे", "5 घंटे"],
+    ans: 2,
+    sol_en: `Relative speed (opposite) = 22 + 26 = 48 km/h.<br>Time = ${F("264","48")} = ${F("11","2")} = <span class="math-box">5.5 hours</span>.`,
+    sol_hi: `विपरीत दिशा सापेक्ष चाल = 22 + 26 = 48 km/h।<br>समय = ${F("264","48")} = ${F("11","2")} = <span class="math-box">5.5 hours</span>।`,
+    trick: `विपरीत दिशा में चालें जुड़ती हैं: 264 ÷ 48 = 5.5 घंटे।`,
+    svg: makeRouteSVG("Opposite Direction (264 km)", "22 km/h →", "Meet", "← 26 km/h", "Time = 264 ÷ 48 = 5.5 hrs")
+  },
+  {
+    id: 275, chapter: "Trains", source: "RRB NTPC 2026",
+    q_en: `Two trains, 130 meters and 120 meters long, are running on parallel tracks in the same direction at speeds of 62 km/hr and 44 km/hr, respectively. How much time will the faster train take to completely cross the slower one?`,
+    q_hi: `130 मीटर और 120 मीटर लंबी दो ट्रेनें समानांतर पटरियों पर एक ही दिशा में क्रमशः 62 km/hr और 44 km/hr की चाल से चल रही हैं। तेज़ ट्रेन को धीमी ट्रेन को पूरी तरह पार करने में कितना समय लगेगा?`,
+    opts_en: ["45 seconds", "50 seconds", "60 seconds", "55 seconds"],
+    opts_hi: ["45 सेकंड", "50 सेकंड", "60 सेकंड", "55 सेकंड"],
+    ans: 1,
+    sol_en: `Total length = 130 + 120 = 250 m.<br>Relative speed = 62 − 44 = 18 km/h = 5 m/s.<br>Time = ${F("250","5")} = <span class="math-box">50 seconds</span>.`,
+    sol_hi: `कुल दूरी = 130 + 120 = 250 m। सापेक्ष चाल = 62 − 44 = 18 km/h = 5 m/s।<br>समय = ${F("250","5")} = <span class="math-box">50 seconds</span>।`,
+    trick: `याद रखें: 18 km/h = 5 m/s ⇒ 250 ÷ 5 = 50 सेकंड।`,
+    svg: ""
+  },
+  {
+    id: 276, chapter: "TSD", source: "RRB NTPC 2026",
+    q_en: `A car travels from Gwalior to Jhansi at 60 km/hr and returns at 80 km/hr. If the total travel time is 3.5 hours, what is the one-way distance?`,
+    q_hi: `एक कार ग्वालियर से झाँसी 60 km/hr की चाल से जाती है और 80 km/hr से लौटती है। यदि कुल यात्रा समय 3.5 घंटे है, तो एक तरफ की दूरी क्या है?`,
+    opts_en: ["125 km", "120 km", "112 km", "110 km"],
+    opts_hi: ["125 km", "120 km", "112 km", "110 km"],
+    ans: 1,
+    sol_en: `D = ${F("S₁ × S₂","S₁ + S₂")} × Total Time = ${F("60 × 80","140")} × 3.5 = 60 × 2 = <span class="math-box">120 km</span>.`,
+    sol_hi: `D = ${F("60 × 80","140")} × 3.5 = 60 × 2 = <span class="math-box">120 km</span>।`,
+    trick: `सूत्र: D = (S₁ × S₂) ÷ (S₁ + S₂) × कुल समय ⇒ 120 km।`,
+    svg: ""
+  },
+  {
+    id: 277, chapter: "TSD", source: "RRB NTPC 2026",
+    q_en: `Three friends Arshdeep, Sandeep and Avtar are on a trip by a car. Arshdeep drives during the first 3 hours at 52 km/hr, Sandeep drives the next 4 hours at 65 km/hr, and Avtar drives the next 3 hours at 76 km/hr. Their average speed during the 10-hour journey was:`,
+    q_hi: `तीन मित्र अर्शदीप, संदीप और अवतार कार से यात्रा पर हैं। अर्शदीप पहले 3 घंटे 52 km/hr से, संदीप अगले 4 घंटे 65 km/hr से, और अवतार अगले 3 घंटे 76 km/hr से कार चलाता है। 10 घंटे की यात्रा के दौरान उनकी औसत चाल थी:`,
+    opts_en: ["64.4 km/hr", "60.2 km/hr", "56.4 km/hr", "65.2 km/hr"],
+    opts_hi: ["64.4 km/hr", "60.2 km/hr", "56.4 km/hr", "65.2 km/hr"],
+    ans: 0,
+    sol_en: `Distances: 3 × 52 = 156 km, 4 × 65 = 260 km, 3 × 76 = 228 km.<br>Total distance = 156 + 260 + 228 = 644 km; Total time = 10 h.<br>Average Speed = ${F("644","10")} = <span class="math-box">64.4 km/hr</span>.`,
+    sol_hi: `दूरियाँ: 156 + 260 + 228 = 644 km; कुल समय = 10 घंटे।<br>औसत चाल = ${F("644","10")} = <span class="math-box">64.4 km/hr</span>।`,
+    trick: `कुल दूरी ÷ कुल समय = (156 + 260 + 228) ÷ 10 = 64.4 km/hr।`,
+    svg: ""
+  },
+  {
+    id: 278, chapter: "TSD", source: "RRB NTPC 2026",
+    q_en: `[★ Reconstructed] A bus covers 150 km at 60 km/hr, 120 km at 80 km/hr and 180 km at 90 km/hr without any stops. What is the average speed of the bus for the entire journey?`,
+    q_hi: `[★ Reconstructed] एक बस बिना रुके 150 km की दूरी 60 km/hr से, 120 km की दूरी 80 km/hr से और 180 km की दूरी 90 km/hr से तय करती है। पूरी यात्रा के लिए बस की औसत चाल क्या है?`,
+    opts_en: ["72 km/hr", "70 km/hr", "85 km/hr", "75 km/hr"],
+    opts_hi: ["72 km/hr", "70 km/hr", "85 km/hr", "75 km/hr"],
+    ans: 3,
+    sol_en: `Times: ${F("150","60")} = 2.5 h, ${F("120","80")} = 1.5 h, ${F("180","90")} = 2 h ⇒ Total time = 6 h.<br>Total distance = 150 + 120 + 180 = 450 km.<br>Average Speed = ${F("450","6")} = <span class="math-box">75 km/hr</span>.`,
+    sol_hi: `समय: 2.5h + 1.5h + 2h = 6 घंटे; कुल दूरी = 450 km।<br>औसत चाल = ${F("450","6")} = <span class="math-box">75 km/hr</span>।`,
+    trick: `हर खंड का समय अलग निकालें (2.5 + 1.5 + 2 = 6h) और 450 ÷ 6 = 75 km/hr।`,
+    svg: ""
+  },
+  {
+    id: 279, chapter: "Trains", source: "RRB NTPC 2026",
+    q_en: `Two trains of lengths 250 m and 300 m run in opposite directions at 72 km/hr and 108 km/hr. In how many seconds will they completely cross each other?`,
+    q_hi: `250 मीटर और 300 मीटर लंबाई की दो ट्रेनें विपरीत दिशाओं में 72 km/hr और 108 km/hr की चाल से चलती हैं। वे एक-दूसरे को कितने सेकंड में पूरी तरह पार करेंगी?`,
+    opts_en: ["11 seconds", "14 seconds", "15 seconds", "12 seconds"],
+    opts_hi: ["11 सेकंड", "14 सेकंड", "15 सेकंड", "12 सेकंड"],
+    ans: 0,
+    sol_en: `Total length = 250 + 300 = 550 m.<br>Relative speed = 72 + 108 = 180 km/h = 50 m/s.<br>Time = ${F("550","50")} = <span class="math-box">11 seconds</span>.`,
+    sol_hi: `कुल लंबाई = 550 m; सापेक्ष चाल = 72 + 108 = 180 km/h = 50 m/s।<br>समय = ${F("550","50")} = <span class="math-box">11 seconds</span>।`,
+    trick: `180 km/h = 50 m/s ⇒ 550 ÷ 50 = 11 सेकंड Direct!`,
+    svg: ""
+  },
+  {
+    id: 280, chapter: "Trains", source: "RRB NTPC 2026",
+    q_en: `The ratio between the speeds of two trains is 5 : 8. If the second train covers 300 km in 3 hours, then find the speed of the first train.`,
+    q_hi: `दो ट्रेनों की चालों का अनुपात 5 : 8 है। यदि दूसरी ट्रेन 3 घंटे में 300 km तय करती है, तो पहली ट्रेन की चाल ज्ञात कीजिए।`,
+    opts_en: ["63.8 km/h", "62.5 km/h", "65.2 km/h", "72.5 km/h"],
+    opts_hi: ["63.8 km/h", "62.5 km/h", "65.2 km/h", "72.5 km/h"],
+    ans: 1,
+    sol_en: `Speed of 2nd train = ${F("300","3")} = 100 km/h.<br>8 units = 100 ⇒ 1 unit = 12.5 km/h.<br>Speed of 1st train (5 units) = 5 × 12.5 = <span class="math-box">62.5 km/h</span>.`,
+    sol_hi: `दूसरी ट्रेन की चाल = ${F("300","3")} = 100 km/h (8 यूनिट) ⇒ 1 यूनिट = 12.5।<br>पहली ट्रेन (5 यूनिट) = 5 × 12.5 = <span class="math-box">62.5 km/h</span>।`,
+    trick: `8u = 100 (×12.5) ⇒ 5u = 5 × 12.5 = 62.5 km/h।`,
+    svg: ""
+  },
+  {
+    id: 281, chapter: "TSD", source: "RRB NTPC 2026",
+    q_en: `Lata walks from home to the market, 20 km away, at 10 km/h. She stays there for 1 hour for shopping and returns home by an e-rickshaw at 20 km/h. Find the average speed for the whole trip.`,
+    q_hi: `लता घर से 20 km दूर बाज़ार तक 10 km/h की चाल से पैदल जाती है। वह वहाँ खरीदारी के लिए 1 घंटा रुकती है और 20 km/h की चाल से ई-रिक्शा से घर लौटती है। पूरी यात्रा की औसत चाल ज्ञात कीजिए।`,
+    opts_en: ["9 km/h", "10 km/h", "6 km/h", "8 km/h"],
+    opts_hi: ["9 km/h", "10 km/h", "6 km/h", "8 km/h"],
+    ans: 1,
+    sol_en: `Going time = ${F("20","10")} = 2 h; Stay = 1 h; Return time = ${F("20","20")} = 1 h.<br>Total distance = 20 + 20 = 40 km; Total time = 2 + 1 + 1 = 4 h.<br>Average Speed = ${F("40","4")} = <span class="math-box">10 km/h</span>.`,
+    sol_hi: `जाने का समय = 2h, ठहराव = 1h, वापसी = 1h ⇒ कुल समय = 4 घंटे।<br>औसत चाल = ${F("20 + 20","4")} = <span class="math-box">10 km/h</span>।`,
+    trick: `पूरी यात्रा में रुकने का समय (1 घंटा) भी कुल समय में जोड़ा जाता है!`,
+    svg: ""
+  },
+  {
+    id: 282, chapter: "Trains", source: "RRB NTPC 2026",
+    q_en: `A man is walking at 4 km/hr. A 180 m long train crosses him in 12 seconds while coming from the opposite direction. What is the speed of the train (in km/hr)?`,
+    q_hi: `एक व्यक्ति 4 km/hr की चाल से चल रहा है। विपरीत दिशा से आ रही 180 मीटर लंबी ट्रेन उसे 12 सेकंड में पार करती है। ट्रेन की चाल (km/hr में) क्या है?`,
+    opts_en: ["32", "50", "61", "45"],
+    opts_hi: ["32", "50", "61", "45"],
+    ans: 1,
+    sol_en: `Relative speed = ${F("180","12")} × ${F("18","5")} = 15 × ${F("18","5")} = 54 km/hr.<br>Opposite direction: S + 4 = 54 ⇒ S = 54 − 4 = <span class="math-box">50 km/hr</span>.`,
+    sol_hi: `सापेक्ष चाल = ${F("180","12")} × ${F("18","5")} = 54 km/hr।<br>विपरीत दिशा: S + 4 = 54 ⇒ S = <span class="math-box">50 km/hr</span>।`,
+    trick: `180/12 = 15 m/s = 54 km/h ⇒ ट्रेन की चाल = 54 − 4 = 50 km/hr।`,
+    svg: makeMotionSVG("Train Crosses Walking Man", "Train: 180m (S)", "Man: 4 km/hr", "S + 4 = 54 ⇒ S = 50 km/hr", true)
+  },
+  {
+    id: 283, chapter: "TSD", source: "RRB NTPC 2026",
+    q_en: `A car covers 360 km at a uniform speed in 8 hours. Find its speed in metres per second.`,
+    q_hi: `एक कार 8 घंटे में एकसमान चाल से 360 km की दूरी तय करती है। मीटर प्रति सेकंड में इसकी चाल ज्ञात कीजिए।`,
+    opts_en: ["13.5 m/s", "12.5 m/s", "12 m/s", "13 m/s"],
+    opts_hi: ["13.5 m/s", "12.5 m/s", "12 m/s", "13 m/s"],
+    ans: 1,
+    sol_en: `Speed = ${F("360","8")} = 45 km/h.<br>In m/s: 45 × ${F("5","18")} = ${F("25","2")} = <span class="math-box">12.5 m/s</span>.`,
+    sol_hi: `चाल = ${F("360","8")} = 45 km/h ⇒ 45 × ${F("5","18")} = ${F("25","2")} = <span class="math-box">12.5 m/s</span>।`,
+    trick: `km/h से m/s में बदलने के लिए 5/18 से गुणा करें (45 × 5/18 = 12.5 m/s)।`,
+    svg: ""
+  },
+  {
+    id: 284, chapter: "Average & Statistics", subTag: "Average", source: "RRB NTPC 2026",
+    q_en: `In a school, Class A has 24 students with an average height of 160 cm, and Class B has 20 students with an average height of 168 cm. The average height of students in Class C is 165 cm. If the overall average height of all students from Classes A, B and C is 164 cm, find the number of students in Class C.`,
+    q_hi: `एक स्कूल में कक्षा A के 24 छात्रों की औसत ऊँचाई 160 cm और कक्षा B के 20 छात्रों की औसत ऊँचाई 168 cm है। कक्षा C के छात्रों की औसत ऊँचाई 165 cm है। यदि तीनों कक्षाओं के सभी छात्रों की कुल औसत ऊँचाई 164 cm है, तो कक्षा C में छात्रों की संख्या ज्ञात कीजिए।`,
+    opts_en: ["20", "26", "18", "16"],
+    opts_hi: ["20", "26", "18", "16"],
+    ans: 3,
+    sol_en: `Using Deviation from overall average (164 cm):<br>Class A: 24 × (−4) = −96<br>Class B: 20 × (+4) = +80<br>Class C: n × (+1) = +n<br>Net Deviation = 0 ⇒ −96 + 80 + n = 0 ⇒ n = <span class="math-box">16</span>.`,
+    sol_hi: `कुल औसत (164 cm) से विचलन (Deviation):<br>A: 24(−4) = −96; B: 20(+4) = +80; C: n(+1) = +n।<br>कुल विचलन = 0 ⇒ −96 + 80 + n = 0 ⇒ n = <span class="math-box">16</span>।`,
+    trick: `ट्रिक (Net Deviation = 0): बड़े गुणा किए बिना सीधे −96 + 80 + n = 0 ⇒ n = 16!`,
+    svg: ""
+  },
+  {
+    id: 285, chapter: "Average & Statistics", subTag: "Alligation", source: "RRB NTPC 2026",
+    q_en: `In a batch of 50 managers and supervisors, the average monthly salary of managers is ₹48,000 and that of supervisors is ₹42,000. If the overall monthly average salary of the batch is ₹44,400, find the number of supervisors in the batch.`,
+    q_hi: `50 प्रबंधकों और पर्यवेक्षकों के एक बैच में, प्रबंधकों का औसत मासिक वेतन ₹48,000 और पर्यवेक्षकों का ₹42,000 है। यदि पूरे बैच का औसत मासिक वेतन ₹44,400 है, तो बैच में पर्यवेक्षकों की संख्या ज्ञात कीजिए।`,
+    opts_en: ["33", "24", "27", "30"],
+    opts_hi: ["33", "24", "27", "30"],
+    ans: 3,
+    sol_en: `Divide all salaries by 400: Managers = 120, Supervisors = 105, Mean = 111.<br>By Alligation: M : S = (111 − 105) : (120 − 111) = 6 : 9 = 2 : 3.<br>Total 5u = 50 (×10) ⇒ Supervisors (3u) = 3 × 10 = <span class="math-box">30</span>.`,
+    sol_hi: `सभी को 400 से भाग देने पर: M = 120, S = 105, औसत = 111।<br>Alligation से M : S = 6 : 9 = 2 : 3।<br>5u = 50 ⇒ पर्यवेक्षक (3u) = 3 × 10 = <span class="math-box">30</span>।`,
+    trick: `Alligation क्रॉस से M : S = 2 : 3 ⇒ 5u = 50 ⇒ 3u = 30।`,
+    svg: SVG_ALLIG_285
+  },
+  {
+    id: 286, chapter: "Average & Statistics", subTag: "Average", source: "RRB NTPC 2026",
+    q_en: `A factory produces three types of widgets: A, B, and C. In one week, 12 units of A (average weight 47 kg each), 8 units of B (average weight 62 kg each), and 15 units of C (average weight 53 kg each) are manufactured. What is the weighted average weight of the widgets produced in that week?`,
+    q_hi: `एक कारखाना तीन प्रकार के विजेट A, B और C बनाता है। एक सप्ताह में A की 12 इकाइयाँ (औसत भार 47 kg), B की 8 इकाइयाँ (औसत भार 62 kg) और C की 15 इकाइयाँ (औसत भार 53 kg) बनाई जाती हैं। उस सप्ताह उत्पादित विजेट्स का भारित औसत भार क्या है?`,
+    opts_en: ["51 kg", "54 kg", "52.5 kg", "53 kg"],
+    opts_hi: ["51 kg", "54 kg", "52.5 kg", "53 kg"],
+    ans: 3,
+    sol_en: `Total weight = 12×47 + 8×62 + 15×53 = 564 + 496 + 795 = 1855 kg.<br>Total units = 12 + 8 + 15 = 35.<br>Weighted Avg = ${F("1855","35")} = <span class="math-box">53 kg</span>.<br>Divisibility check: 12×47 (3x) and 15×53 (3x) are divisible by 3, but 8×62 is NOT ⇒ Sum &amp; Avg cannot be divisible by 3! Only 53 kg is not divisible by 3.`,
+    sol_hi: `कुल भार = 564 + 496 + 795 = 1855 kg; कुल इकाइयाँ = 35 ⇒ औसत = ${F("1855","35")} = <span class="math-box">53 kg</span>।<br>ट्रिक: 12×47 और 15×53 दोनों 3 के गुणज हैं पर 8×62 नहीं ⇒ उत्तर 3 से नहीं कटेगा (केवल 53 kg)।`,
+    trick: `उल्टी Divisibility (कौन 3 से नहीं कटता) ⇒ 51, 54, 52.5 तीनों 3 से कटते हैं, केवल 53 kg नहीं! Opt. Elim.`,
+    svg: ""
+  },
+  {
+    id: 287, chapter: "Average & Statistics", subTag: "Average", source: "RRB NTPC 2026",
+    q_en: `A student's marks were incorrectly entered as 37 instead of 22. Due to this, the average marks of the class got increased by ${F("5","4")}. What is the number of students in the class?`,
+    q_hi: `एक छात्र के अंक गलती से 22 के बजाय 37 दर्ज कर दिए गए। इसके कारण कक्षा के औसत अंक ${F("5","4")} बढ़ गए। कक्षा में छात्रों की संख्या क्या है?`,
+    opts_en: ["4", "11", "12", "21"],
+    opts_hi: ["4", "11", "12", "21"],
+    ans: 2,
+    sol_en: `Change in total = 37 − 22 = +15.<br>Number of students n = ${F("15",F("5","4"))} = 3 × 4 = <span class="math-box">12</span>.`,
+    sol_hi: `कुल योग में बदलाव = 37 − 22 = 15।<br>छात्रों की संख्या = 15 ÷ ${F("5","4")} = 3 × 4 = <span class="math-box">12</span>।`,
+    trick: `ट्रिक: संख्या = Total में Change ÷ Avg में Change = 15 ÷ (5/4) = 12।`,
+    svg: ""
+  },
+  {
+    id: 288, chapter: "Average & Statistics", subTag: "Average", source: "RRB NTPC 2026",
+    q_en: `The average of k numbers is x. If 48 is subtracted from each of any two of the numbers, then we get (x − 12) as the new average. Find the value of k.`,
+    q_hi: `k संख्याओं का औसत x है। यदि किन्हीं दो संख्याओं में से प्रत्येक में से 48 घटाया जाता है, तो नया औसत (x − 12) प्राप्त होता है। k का मान ज्ञात कीजिए।`,
+    opts_en: ["10", "5", "3", "8"],
+    opts_hi: ["10", "5", "3", "8"],
+    ans: 3,
+    sol_en: `Total change = −48 × 2 = −96; Average change = −12.<br>k = ${F("−96","−12")} = <span class="math-box">8</span>.`,
+    sol_hi: `कुल कमी = 48 × 2 = 96; औसत में कमी = 12।<br>k = ${F("96","12")} = <span class="math-box">8</span>।`,
+    trick: `k = (48 × 2) ÷ 12 = 8 Direct!`,
+    svg: ""
+  },
+  {
+    id: 289, chapter: "Average & Statistics", subTag: "Average", source: "RRB NTPC 2026",
+    q_en: `The average of 12 numbers is 38. If two more numbers 50 and 62 are included, the new average is (Round off to two decimal places):`,
+    q_hi: `12 संख्याओं का औसत 38 है। यदि दो और संख्याएँ 50 और 62 शामिल कर ली जाएँ, तो नया औसत क्या होगा? (दशमलव के दो स्थानों तक)`,
+    opts_en: ["40.57", "39.57", "41.57", "38.57"],
+    opts_hi: ["40.57", "39.57", "41.57", "38.57"],
+    ans: 0,
+    sol_en: `Extra over 38: (50 − 38) + (62 − 38) = +12 + 24 = +36.<br>Distributed among 12 + 2 = 14 numbers: +${F("36","14")} = +2.57.<br>New Average = 38 + 2.57 = <span class="math-box">40.57</span>.`,
+    sol_hi: `38 से अतिरिक्त: +12 और +24 = +36, जिसे 14 संख्याओं में बाँटने पर = +${F("36","14")} = +2.57।<br>नया औसत = 38 + 2.57 = <span class="math-box">40.57</span>।`,
+    trick: `Deviation मेथड: सीधे 38 + (12 + 24)/14 = 38 + 2.57 = 40.57।`,
+    svg: ""
+  },
+  {
+    id: 290, chapter: "Average & Statistics", subTag: "Average", source: "RRB NTPC 2026",
+    q_en: `At a health club, 40% of the members are women and 60% are men. If the average age of the men is 51 years and the average age of the women is 55 years, what is the average age (in years) of all the members?`,
+    q_hi: `एक हेल्थ क्लब में 40% सदस्य महिलाएँ और 60% पुरुष हैं। यदि पुरुषों की औसत आयु 51 वर्ष और महिलाओं की औसत आयु 55 वर्ष है, तो सभी सदस्यों की औसत आयु (वर्षों में) क्या है?`,
+    opts_en: ["60.9", "59.7", "52.6", "50.2"],
+    opts_hi: ["60.9", "59.7", "52.6", "50.2"],
+    ans: 2,
+    sol_en: `Overall average must strictly lie between 51 and 55 — only 52.6 satisfies this!<br>Exact check: ${F("3 × 51 + 2 × 55","5")} = ${F("263","5")} = <span class="math-box">52.6</span>.`,
+    sol_hi: `औसत हमेशा 51 और 55 के बीच होना चाहिए — केवल एक ही विकल्प (52.6) है!<br>जाँच: ${F("3×51 + 2×55","5")} = ${F("263","5")} = <span class="math-box">52.6</span>।`,
+    trick: `औसत हमेशा न्यूनतम (51) और अधिकतम (55) के बीच होता है — केवल 52.6 Direct!`,
+    svg: ""
+  },
+  {
+    id: 291, chapter: "Average & Statistics", subTag: "Average", source: "RRB NTPC 2026",
+    q_en: `The average monthly income of six employees in an office is ₹24,000. When a new employee joins the office, the average income of all seven employees becomes ₹25,500. What is the monthly income of the new employee?`,
+    q_hi: `एक कार्यालय के छह कर्मचारियों की औसत मासिक आय ₹24,000 है। जब एक नया कर्मचारी शामिल होता है, तो सभी सात कर्मचारियों की औसत आय ₹25,500 हो जाती है। नए कर्मचारी की मासिक आय क्या है?`,
+    opts_en: ["₹34,000", "₹33,000", "₹33,500", "₹34,500"],
+    opts_hi: ["₹34,000", "₹33,000", "₹33,500", "₹34,500"],
+    ans: 3,
+    sol_en: `Average increases by ₹1,500 for all 7 employees.<br>New employee's income = 24,000 + (7 × 1,500) = 24,000 + 10,500 = <span class="math-box">₹34,500</span>.`,
+    sol_hi: `सभी 7 कर्मचारियों का औसत ₹1,500 बढ़ा।<br>नए कर्मचारी की आय = 24,000 + (7 × 1,500) = <span class="math-box">₹34,500</span>।`,
+    trick: `नया मान = पुराना औसत + (नई संख्या × औसत वृद्धि) = 24,000 + 10,500 = ₹34,500।`,
+    svg: ""
+  },
+  {
+    id: 292, chapter: "Average & Statistics", subTag: "Average", source: "RRB NTPC 2026",
+    q_en: `The average of 7 consecutive even numbers is 32. Find the sum of the smallest and largest numbers.`,
+    q_hi: `7 क्रमागत सम संख्याओं का औसत 32 है। सबसे छोटी और सबसे बड़ी संख्या का योग ज्ञात कीजिए।`,
+    opts_en: ["68", "62", "64", "66"],
+    opts_hi: ["68", "62", "64", "66"],
+    ans: 2,
+    sol_en: `In any Arithmetic Progression (AP), Average = (First + Last) ÷ 2.<br>Therefore, First + Last = 2 × 32 = <span class="math-box">64</span>.`,
+    sol_hi: `समांतर श्रेणी (AP) में औसत = (पहली + अंतिम) ÷ 2।<br>अतः पहली + अंतिम = 32 × 2 = <span class="math-box">64</span>।`,
+    trick: `सूत्र: AP में (पहली + अंतिम) ÷ 2 = औसत ⇒ योग = 32 × 2 = 64 Direct!`,
+    svg: ""
+  },
+  {
+    id: 293, chapter: "Average & Statistics", subTag: "Average", source: "RRB NTPC 2026",
+    q_en: `What is the average of prime numbers lying between 5 and 30?`,
+    q_hi: `5 और 30 के बीच स्थित अभाज्य संख्याओं का औसत क्या है?`,
+    opts_en: ["17", "19", "21", "23"],
+    opts_hi: ["17", "19", "21", "23"],
+    ans: 0,
+    sol_en: `Primes between 5 and 30: 7, 11, 13, 17, 19, 23, 29 (total 7 numbers).<br>Sum = (7+23) + (11+19) + (13+29) + 17 = 30 + 30 + 42 + 17 = 119.<br>Average = ${F("119","7")} = <span class="math-box">17</span>.`,
+    sol_hi: `5 और 30 के बीच अभाज्य संख्याएँ: 7, 11, 13, 17, 19, 23, 29 (कुल 7)।<br>योग = 119 ⇒ औसत = ${F("119","7")} = <span class="math-box">17</span>।`,
+    trick: `जोड़े बनाकर जोड़ें: (7+23) + (11+19) + (13+29) + 17 = 119 ⇒ 119 ÷ 7 = 17।`,
+    svg: ""
+  },
+  {
+    id: 294, chapter: "Average & Statistics", subTag: "Average", source: "RRB NTPC 2026",
+    q_en: `The average of 6.5, 10.8, 20 and a is 15. The value of a is:`,
+    q_hi: `6.5, 10.8, 20 और a का औसत 15 है। a का मान है:`,
+    opts_en: ["21.7", "24.7", "22.7", "23.7"],
+    opts_hi: ["21.7", "24.7", "22.7", "23.7"],
+    ans: 2,
+    sol_en: `Total of 4 numbers = 4 × 15 = 60.<br>Sum of known three = 6.5 + 10.8 + 20 = 37.3.<br>a = 60 − 37.3 = <span class="math-box">22.7</span>.`,
+    sol_hi: `कुल योग = 4 × 15 = 60। तीनों का योग = 37.3।<br>a = 60 − 37.3 = <span class="math-box">22.7</span>।`,
+    trick: `सीधे कुल योग 60 में से 37.3 घटाएँ ⇒ 22.7।`,
+    svg: ""
+  },
+  {
+    id: 295, chapter: "Average & Statistics", subTag: "Average", source: "RRB NTPC 2026",
+    q_en: `The average of 8 numbers is 43. If each number is decreased by 7, what will the new average be?`,
+    q_hi: `8 संख्याओं का औसत 43 है। यदि प्रत्येक संख्या में 7 की कमी की जाती है, तो नया औसत क्या होगा?`,
+    opts_en: ["43", "36", "8", "29"],
+    opts_hi: ["43", "36", "8", "29"],
+    ans: 1,
+    sol_en: `If every observation is decreased by 7, the average also decreases by 7.<br>New Average = 43 − 7 = <span class="math-box">36</span>.`,
+    sol_hi: `प्रत्येक संख्या 7 कम करने पर औसत भी 7 कम होगा।<br>नया औसत = 43 − 7 = <span class="math-box">36</span>।`,
+    trick: `प्रत्येक संख्या −7 ⇒ औसत भी −7 ⇒ 43 − 7 = 36 Direct!`,
+    svg: ""
+  },
+  {
+    id: 296, chapter: "Average & Statistics", subTag: "Average", source: "RRB NTPC 2026",
+    q_en: `The average of 5 numbers is 18.5. If one number is removed, the average of the remaining 4 numbers becomes 16. Find the number that was removed.`,
+    q_hi: `5 संख्याओं का औसत 18.5 है। यदि एक संख्या हटा दी जाए, तो शेष 4 संख्याओं का औसत 16 हो जाता है। हटाई गई संख्या ज्ञात कीजिए।`,
+    opts_en: ["28", "29.5", "28.5", "29"],
+    opts_hi: ["28", "29.5", "28.5", "29"],
+    ans: 2,
+    sol_en: `Total of 5 numbers = 5 × 18.5 = 92.5.<br>Total of remaining 4 numbers = 4 × 16 = 64.<br>Removed number = 92.5 − 64 = <span class="math-box">28.5</span>.`,
+    sol_hi: `5 संख्याओं का योग = 92.5; 4 संख्याओं का योग = 64।<br>हटाई गई संख्या = 92.5 − 64 = <span class="math-box">28.5</span>।`,
+    trick: `या Deviation से: 18.5 + 4 × (18.5 − 16) = 18.5 + 10 = 28.5।`,
+    svg: ""
+  },
+  {
+    id: 297, chapter: "Average & Statistics", subTag: "Statistics", source: "RRB NTPC 2026",
+    q_en: `[★ Reconstructed] Find the mode of the following distribution:<br><table style="margin-top:8px;border-collapse:collapse;font-size:14px;"><tr><th style="border:1px solid #cbd5e1;padding:6px 12px;background:#f1f5f9;">Class</th><td style="border:1px solid #cbd5e1;padding:6px 12px;">40–45</td><td style="border:1px solid #cbd5e1;padding:6px 12px;">45–50</td><td style="border:1px solid #cbd5e1;padding:6px 12px;">50–55</td><td style="border:1px solid #cbd5e1;padding:6px 12px;">55–60</td></tr><tr><th style="border:1px solid #cbd5e1;padding:6px 12px;background:#f1f5f9;">Freq</th><td style="border:1px solid #cbd5e1;padding:6px 12px;text-align:center;">4</td><td style="border:1px solid #cbd5e1;padding:6px 12px;text-align:center;">4</td><td style="border:1px solid #cbd5e1;padding:6px 12px;text-align:center;">13</td><td style="border:1px solid #cbd5e1;padding:6px 12px;text-align:center;">5</td></tr></table>`,
+    q_hi: `[★ Reconstructed] निम्नलिखित बंटन का बहुलक (Mode) ज्ञात कीजिए:<br><table style="margin-top:8px;border-collapse:collapse;font-size:14px;"><tr><th style="border:1px solid #cbd5e1;padding:6px 12px;background:#f1f5f9;">वर्ग (Class)</th><td style="border:1px solid #cbd5e1;padding:6px 12px;">40–45</td><td style="border:1px solid #cbd5e1;padding:6px 12px;">45–50</td><td style="border:1px solid #cbd5e1;padding:6px 12px;">50–55</td><td style="border:1px solid #cbd5e1;padding:6px 12px;">55–60</td></tr><tr><th style="border:1px solid #cbd5e1;padding:6px 12px;background:#f1f5f9;">बारंबारता (Freq)</th><td style="border:1px solid #cbd5e1;padding:6px 12px;text-align:center;">4</td><td style="border:1px solid #cbd5e1;padding:6px 12px;text-align:center;">4</td><td style="border:1px solid #cbd5e1;padding:6px 12px;text-align:center;">13</td><td style="border:1px solid #cbd5e1;padding:6px 12px;text-align:center;">5</td></tr></table>`,
+    opts_en: ["54.60", "53.20", "52.65", "51.40"],
+    opts_hi: ["54.60", "53.20", "52.65", "51.40"],
+    ans: 2,
+    sol_en: `Modal class = 50–55 (highest freq f₁ = 13), L = 50, f₀ = 4, f₂ = 5, h = 5.<br>Mode = L + ${F("f₁ − f₀","2f₁ − f₀ − f₂")} × h = 50 + ${F("13 − 4","26 − 4 − 5")} × 5 = 50 + ${F("45","17")} ≈ <span class="math-box">52.65</span>.`,
+    sol_hi: `बहुलक वर्ग = 50–55; L = 50, f₁ = 13, f₀ = 4, f₂ = 5, h = 5।<br>बहुलक = 50 + ${F("9 × 5","26 − 9")} = 50 + ${F("45","17")} ≈ <span class="math-box">52.65</span>।`,
+    trick: `सूत्र: बहुलक = L + [(f₁ − f₀) ÷ (2f₁ − f₀ − f₂)] × h।`,
+    svg: SVG_MODE_297
+  },
+  {
+    id: 298, chapter: "Average & Statistics", subTag: "Statistics", source: "RRB NTPC 2026",
+    q_en: `What is the mode of the following data?<br>40, 47, 54, 45, 50, 43, 53, 52, 53, 49, 40, 50, 42, 52, 44, 52, 47, 55`,
+    q_hi: `निम्नलिखित आँकड़ों का बहुलक (Mode) क्या है?<br>40, 47, 54, 45, 50, 43, 53, 52, 53, 49, 40, 50, 42, 52, 44, 52, 47, 55`,
+    opts_en: ["40", "52", "47", "54"],
+    opts_hi: ["40", "52", "47", "54"],
+    ans: 1,
+    sol_en: `Counting frequencies: 52 appears 3 times (highest); 40, 47, 50, 53 appear twice each.<br>Hence Mode = <span class="math-box">52</span>.`,
+    sol_hi: `बारंबारता गिनने पर 52 सबसे अधिक 3 बार आया है।<br>अतः बहुलक = <span class="math-box">52</span>।`,
+    trick: `बहुलक (Mode) = सबसे अधिक बार आने वाली संख्या (52, 3 बार)।`,
+    svg: ""
+  },
+  {
+    id: 299, chapter: "Average & Statistics", subTag: "Statistics", source: "RRB NTPC 2026",
+    q_en: `A student scores 75, 80 and 90 in three tests with weights 2, 3 and 5 respectively. What is the weighted average score?`,
+    q_hi: `एक छात्र तीन परीक्षाओं में क्रमशः 2, 3 और 5 के भार (weights) के साथ 75, 80 और 90 अंक प्राप्त करता है। भारित औसत अंक क्या है?`,
+    opts_en: ["84", "82", "83", "85"],
+    opts_hi: ["84", "82", "83", "85"],
+    ans: 0,
+    sol_en: `Weighted Average = Σ(Weight × Score) ÷ ΣWeight<br>= ${F("2×75 + 3×80 + 5×90","2 + 3 + 5")} = ${F("150 + 240 + 450","10")} = ${F("840","10")} = <span class="math-box">84</span>.`,
+    sol_hi: `भारित औसत = ${F("150 + 240 + 450","10")} = ${F("840","10")} = <span class="math-box">84</span>।`,
+    trick: `सूत्र: भारित औसत = Σ(Weight × Score) ÷ ΣWeight = 84।`,
+    svg: ""
+  },
+  {
+    id: 300, chapter: "Average & Statistics", subTag: "Statistics", source: "RRB NTPC 2026",
+    q_en: `[HW] What is the mode of the following data:<br>12, 15, 18, 18, 20, 18, 22, 22, 25, 28, 22, 15, 18, 12`,
+    q_hi: `[HW] निम्नलिखित आँकड़ों का बहुलक (Mode) क्या है:<br>12, 15, 18, 18, 20, 18, 22, 22, 25, 28, 22, 15, 18, 12`,
+    opts_en: ["22", "18", "15", "12"],
+    opts_hi: ["22", "18", "15", "12"],
+    ans: 1,
+    sol_en: `Counting frequencies: 18 appears 4 times (highest), 22 appears 3 times, 12 and 15 appear 2 times each.<br>Hence Mode = <span class="math-box">18</span>.`,
+    sol_hi: `18 सबसे अधिक 4 बार आया है (22 तीन बार आया है)।<br>अतः बहुलक = <span class="math-box">18</span>।`,
+    trick: `Highest frequency = 18 (4 times — Homework by Sir)।`,
+    svg: ""
+  }
+];
+
+/* ============================================================================
+   3. APP STATE & DRIFT-FREE SINGLE-TICKER ENGINE (70 SECONDS / Q)
+   ============================================================================ */
+let activeChapter = "ALL"; // "ALL" | "TSD" | "Trains" | "Average & Statistics"
+let questions = [];
+let qState = [];
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let isAdvancing = false;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+// Audio Context for Gentle Chime
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2600);
+}
+
+/* ============================================================================
+   4. LOCALSTORAGE TRACKER DATA MODEL
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1/3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function getChapterLabel(code) {
+  if (code === "ALL") return "Set 6 All Chapters (TSD, Trains, Avg & Stat)";
+  if (code === "TSD") return "Set 6: TSD";
+  if (code === "Trains") return "Set 6: Trains";
+  if (code === "Average & Statistics") return "Set 6: Average & Statistics";
+  return code;
+}
+
+/* ============================================================================
+   5. INITIALIZATION & CHAPTER SWITCHING
+   ============================================================================ */
+function renderChapterTabs() {
+  const tsdCount = ALL_QUESTIONS.filter(q => q.chapter === "TSD").length;
+  const trainsCount = ALL_QUESTIONS.filter(q => q.chapter === "Trains").length;
+  const avgCount = ALL_QUESTIONS.filter(q => q.chapter === "Average & Statistics").length;
+  const tabs = [
+    { code: "ALL", label: `All Chapters (${ALL_QUESTIONS.length})` },
+    { code: "TSD", label: `TSD (${tsdCount})` },
+    { code: "Trains", label: `Trains (${trainsCount})` },
+    { code: "Average & Statistics", label: `Average & Statistics (${avgCount})` }
+  ];
+  document.getElementById("chapterTabs").innerHTML = tabs.map(t =>
+    `<button class="chap-pill ${activeChapter === t.code ? 'active' : ''}" onclick="requestChapterSwitch('${t.code}')">${t.label}</button>`
+  ).join("");
+}
+
+function requestChapterSwitch(code) {
+  if (code === activeChapter) return;
+  const hasProgress = qState.some(s => s.selected !== null || s.qSpent > 3);
+  if (hasProgress && !isSubmitted) {
+    openModal(
+      "Switch Chapter?",
+      `<p style="line-height:1.6;color:#334155;">Switching to <strong>${getChapterLabel(code)}</strong> will restart the current attempt timer without submitting your current answers. Continue?</p>`,
+      `<button class="hdr-btn" onclick="closeModal()">Stay Here</button>
+       <button class="btn-primary" onclick="closeModal(); initTest('${code}')">Switch Chapter</button>`
+    );
+  } else {
+    initTest(code);
+  }
+}
+
+function initTest(chapCode = activeChapter) {
+  stopTicker();
+  activeChapter = chapCode;
+  questions = chapCode === "ALL"
+    ? ALL_QUESTIONS.slice()
+    : ALL_QUESTIONS.filter(q => q.chapter === chapCode);
+
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qRemaining: TEST_META.secPerQuestion,
+    qSpent: 0,
+    locked: false,
+    timedOut: false
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  isPaused = false;
+  isSubmitted = false;
+  isAdvancing = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(getChapterLabel(activeChapter)) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent = activeChapter === "ALL"
+    ? TEST_META.examTitle
+    : `RRB NTPC 2026 — ${getChapterLabel(activeChapter)}`;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderChapterTabs();
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+/* ============================================================================
+   6. DRIFT-FREE SINGLE MASTER TICKER (1000ms)
+   ============================================================================ */
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted || isAdvancing) return;
+    const st = qState[currentIdx];
+    if (!st) return;
+
+    if (st.locked) {
+      advanceAfterTimeout();
+      return;
+    }
+
+    if (st.qRemaining > 0) {
+      st.qRemaining -= 1;
+      st.qSpent += 1;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+    }
+
+    if (st.qRemaining <= 0) {
+      isAdvancing = true;
+      st.qRemaining = 0;
+      st.locked = true;
+      st.timedOut = true;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+      renderPaletteAndCounts();
+      playChime();
+      showToast(`⏰ Time up for Q${currentIdx + 1} (${TEST_META.secPerQuestion}s) — Auto-advancing...`, "warn");
+
+      setTimeout(() => {
+        advanceAfterTimeout();
+        isAdvancing = false;
+      }, 450);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) {
+    clearInterval(masterTicker);
+    masterTicker = null;
+  }
+}
+
+function advanceAfterTimeout() {
+  if (isSubmitted) return;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < questions.length; i++) {
+    if (!qState[i].locked) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!qState[i].locked) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx !== -1) {
+    goToQuestion(nextIdx);
+  } else {
+    showToast("⏰ All questions completed — Auto-submitting test!", "success");
+    submitTest(true);
+  }
+}
+
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateQuestionTimerUI() {
+  const st = qState[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const txt = document.getElementById("qTimerText");
+  const bar = document.getElementById("qProgressFill");
+  txt.textContent = formatMMSS(st.qRemaining);
+
+  const pct = (st.qRemaining / TEST_META.secPerQuestion) * 100;
+  bar.style.width = pct + "%";
+
+  pill.classList.remove("warn", "danger");
+  bar.classList.remove("warn", "danger");
+  if (st.qRemaining <= 10) {
+    pill.classList.add("danger");
+    bar.classList.add("danger");
+  } else if (st.qRemaining <= 15) {
+    pill.classList.add("warn");
+    bar.classList.add("warn");
+  }
+}
+
+function updateTotalTimerDisplay() {
+  const totalRem = qState.reduce((acc, s) => acc + s.qRemaining, 0);
+  const h = String(Math.floor(totalRem / 3600)).padStart(2, "0");
+  const m = String(Math.floor((totalRem % 3600) / 60)).padStart(2, "0");
+  const s = String(totalRem % 60).padStart(2, "0");
+  document.getElementById("totHrs").textContent = h;
+  document.getElementById("totMin").textContent = m;
+  document.getElementById("totSec").textContent = s;
+}
+
+/* ============================================================================
+   7. RENDERING ACTIVE QUESTION & PALETTE
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `${q.subTag || q.chapter} • Q${q.id}`;
+  document.getElementById("qLockedBadge").classList.toggle("hidden", !st.locked);
+
+  const bmBtn = document.getElementById("bookmarkBtn");
+  bmBtn.classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+  document.getElementById("qDiagramArea").innerHTML = "";
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''} ${st.locked ? 'locked' : ''}"
+         onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("clearRespBtn").disabled = st.locked;
+  document.getElementById("markReviewBtn").disabled = st.locked;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  const st = qState[currentIdx];
+  if (st.locked) {
+    showToast("🔒 Time expired for this question — response is locked.", "warn");
+    return;
+  }
+  st.selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  const st = qState[currentIdx];
+  if (st.locked) return;
+  st.selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked) st.marked = true;
+  renderPaletteAndCounts();
+  moveToNextManual();
+}
+
+function saveAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked && st.selected !== null) st.marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) {
+    openSubmitModal();
+  } else {
+    moveToNextManual();
+  }
+}
+
+function moveToNextManual() {
+  if (currentIdx < questions.length - 1) {
+    goToQuestion(currentIdx + 1);
+  } else {
+    goToQuestion(0);
+  }
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">
+      ${idx + 1}
+      ${st.locked ? '<span class="pal-lock">🔒</span>' : ''}
+    </button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your per-question 70-second timer and total timer are safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Time Left on Q: <strong>${formatMMSS(qState[currentIdx].qRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   8. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0, locked = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++;
+    else unattempted++;
+    if (st.marked) marked++;
+    if (st.locked) locked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${getChapterLabel(activeChapter)}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Timed Out 🔒</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${locked}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0, totalTime = 0;
+  const wrongQIds = [];
+  const chapMap = {};
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    totalTime += st.qSpent;
+    if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+    chapMap[q.chapter].total++;
+
+    if (st.selected === null) {
+      skipped++;
+      chapMap[q.chapter].skipped++;
+    } else if (st.selected === q.ans) {
+      right++;
+      chapMap[q.chapter].right++;
+    } else {
+      wrong++;
+      chapMap[q.chapter].wrong++;
+      wrongQIds.push("Q" + q.id);
+    }
+  });
+
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = getChapterLabel(activeChapter);
+  const prevAttemptsForChap = db.records.filter(r => r.chapter === chapLabel).length;
+  const attemptNum = prevAttemptsForChap + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+  const dayNum = uniqueDates.size;
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${dayNum} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right,
+    wrong,
+    attempted,
+    unattempted: skipped,
+    score: rawScore,
+    totalMarks,
+    accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false,
+    date: today,
+    timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.join(", ")}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal(chapMap);
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal(chapMapArg = null) {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const chapMap = chapMapArg || {};
+  if (!chapMapArg) {
+    questions.forEach((q, idx) => {
+      const st = qState[idx];
+      if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+      chapMap[q.chapter].total++;
+      if (st.selected === null) chapMap[q.chapter].skipped++;
+      else if (st.selected === q.ans) chapMap[q.chapter].right++;
+      else chapMap[q.chapter].wrong++;
+    });
+  }
+
+  const chapRows = Object.entries(chapMap).map(([ch, d]) => {
+    const att = d.right + d.wrong;
+    const sc = (d.right - d.wrong * TEST_META.negMark).toFixed(2);
+    const acc = att > 0 ? ((d.right / att) * 100).toFixed(1) + "%" : "-";
+    return `<tr><td><strong>${ch}</strong></td><td>${d.right}</td><td>${d.wrong}</td><td>${d.skipped}</td><td><strong>${sc}/${d.total}</strong></td><td>${acc}</td></tr>`;
+  }).join("");
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Chapter-Wise Breakdown</h4>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table class="trk-tbl">
+        <thead><tr><th>Chapter</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${chapRows}</tbody>
+      </table>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   9. SOLUTION REVIEW ENGINE
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solBreadcrumbTitle").textContent = `RRB NTPC 2026 — ${getChapterLabel(activeChapter)}`;
+  document.getElementById("solHeaderTitle").textContent = `RRB NTPC 2026 — ${getChapterLabel(activeChapter)} Solutions`;
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("solPartHeading").textContent = activeChapter === "ALL" ? "Part - A : CBT (Set 6)" : `Chapter : ${activeChapter}`;
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `${q.subTag || q.chapter} • Q${q.id}`;
+  document.getElementById("solAutoNextBadge").classList.toggle("hidden", !st.timedOut);
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = opts.map((opt, idx) => {
+    let cls = "";
+    let rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) {
+        cls = "correct-opt";
+        rightIcon = `<span class="sol-mark-icon ok">✓</span>`;
+      } else if (idx === activeSelection && idx !== q.ans) {
+        cls = "wrong-opt";
+        rightIcon = `<span class="sol-mark-icon bad">✕</span>`;
+      }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${opt}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the step-by-step solution.</div>`;
+  } else {
+    const solHtml = currentLang === "hi" ? q.sol_hi : q.sol_en;
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>Solution (Q${q.id} — ${q.subTag || q.chapter})</span>
+        <span style="color:#15803d;">Correct Answer: (${letters[q.ans]})</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-steps">
+          ${solHtml}
+          <div class="sol-trick">💡 ${q.trick}</div>
+        </div>
+        ${q.svg ? `<div class="sol-svg-box">${q.svg}</div>` : ""}
+      </div>
+    `;
+  }
+}
+
+function retakeTest() {
+  initTest(activeChapter);
+}
+
+/* ============================================================================
+   10. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.analysed = !rec.analysed;
+    saveTrackerDB(db);
+    renderTrackerTab1();
+  }
+}
+
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.notes = val;
+    saveTrackerDB(db);
+  }
+}
+
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) {
+    db.settings[field] = num;
+    saveTrackerDB(db);
+    renderTrackerTab2();
+  }
+}
+
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i] + "T00:00:00");
+    const d2 = new Date(dates[i + 1] + "T00:00:00");
+    const diffDays = Math.round((d1 - d2) / 86400000);
+    if (diffDays === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function renderTrackerTab1() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Finish and submit any mock test (Attempt 1, Attempt 2, Day 3...) and your score will automatically appear here — or log an external mock from Testbook / RBE / SelectionWay.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td>
+      <td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td>
+      <td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;">
+        <button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button>
+      </td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr>
+              <th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th>
+              <th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th>
+              <th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th>
+              <th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td>
+              <td>${avgAcc}%</td>
+              <td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.data.forEach((v, i) => {
+        paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+    }
+  });
+
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => {
+    if (i % step === 0 || i === n - 1) {
+      xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+    }
+  });
+
+  const legend = seriesList.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`
+  ).join("");
+
+  return `<div>${legend}</div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      ${grid}${paths}${xLbls}
+    </svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH;
+    const hW = (r.wrong / total) * plotH;
+    const hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;">
+      <span><span class="dot g"></span> Right</span>
+      <span><span class="dot r"></span> Wrong</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt);
+  const rad = 54, C = 2 * Math.PI * rad;
+  const pR = (right / total) * C;
+  const pW = (wrong / total) * C;
+  const pU = (unatt / total) * C;
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${rad}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${rad}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${rad}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${rad}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div>
+  </div>`;
+}
+
+function renderTrackerTab2() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0);
+  const totW = recs.reduce((a, r) => a + r.wrong, 0);
+  const totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs);
+  const analysed = recs.filter(r => r.analysed).length;
+
+  const labels = recs.map((_, i) => `#${i + 1}`);
+  const scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => {
+    const slice = scores.slice(Math.max(0, i - 2), i + 1);
+    return Number((slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(1));
+  });
+  const targetArr = scores.map(() => target);
+  const accArr = recs.map(r => r.accuracy);
+
+  const byChap = {};
+  recs.forEach(r => {
+    if (!byChap[r.chapter]) byChap[r.chapter] = [];
+    byChap[r.chapter].push(r.scorePct);
+  });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+        <span>${ch} (${arr.length} att.)</span><span>${avg}%</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %:
+          <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)">
+        </label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Actual %", data: scores, color: "#3b28cc" },
+          { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true },
+          { name: "Target", data: targetArr, color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>2. Accuracy % Trend</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Accuracy %", data: accArr, color: "#0284c7" },
+          { name: "80% Goal", data: accArr.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>
+        ${buildStackedBarSVG(recs)}
+      </div>
+      <div class="chart-box">
+        <h4>4. Overall Question Mix (All Attempts)</h4>
+        ${buildDonutSVG(totR, totW, totU)}
+      </div>
+      <div class="chart-box" style="grid-column: 1 / -1;">
+        <h4>5. Chapter-Wise Average Score %</h4>
+        ${chapBarHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderTrackerTab3() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    const high = Math.max(...arr.map(r => r.scorePct));
+    const low = Math.min(...arr.map(r => r.scorePct));
+    const avgAcc = arr.reduce((a, r) => a + r.accuracy, 0) / n;
+    const avgR = arr.reduce((a, r) => a + r.right, 0) / n;
+    const avgW = arr.reduce((a, r) => a + r.wrong, 0) / n;
+    return { n, avgScore, high, low, avgAcc, avgR, avgW, gap: avgScore - target };
+  };
+
+  const stAll = calcStats(recs);
+  const st5 = calcStats(recs.slice(-5));
+  const st3 = calcStats(recs.slice(-3));
+
+  const chapTotals = {};
+  recs.forEach(r => {
+    if (!chapTotals[r.chapter]) chapTotals[r.chapter] = [];
+    chapTotals[r.chapter].push(r.scorePct);
+  });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => {
+    const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+    if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; }
+  });
+
+  const insights = [];
+  insights.push({
+    cls: stAll.gap >= 0 ? "good" : "warn",
+    text: stAll.gap >= 0
+      ? `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% cut-off target. Keep the consistency!`
+      : `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target. Cut down wrong answers and revise weak chapters.`
+  });
+
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({
+      cls: diff > 1 ? "good" : diff < -1 ? "bad" : "",
+      text: diff > 1
+        ? `<strong>Recent Momentum (Last 3):</strong> Improving! Your last ${st3.n} attempts average <strong>+${diff.toFixed(1)}% higher</strong> than your overall average.`
+        : diff < -1
+          ? `<strong>Recent Momentum (Last 3):</strong> Dip detected — your last ${st3.n} attempts average <strong>${Math.abs(diff).toFixed(1)}% lower</strong> than your overall average. Review your recent mistakes.`
+          : `<strong>Recent Momentum (Last 3):</strong> Steady form — recent scores closely match your overall average.`
+    });
+  }
+
+  insights.push({
+    cls: stAll.avgAcc < 80 ? "bad" : "good",
+    text: stAll.avgAcc < 80
+      ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Avoid blind guesses — every wrong answer deducts 1/3 mark.`
+      : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — now focus on speeding up inside the 70-second timer to attempt more questions.`
+  });
+
+  if (weakestChap) {
+    insights.push({
+      cls: "warn",
+      text: `<strong>Focus Area:</strong> Lowest average is in <strong>${weakestChap}</strong> (${weakestAvg.toFixed(1)}%). Re-attempt this chapter daily for 7 days to lock in speed and accuracy.`
+    });
+  }
+
+  const last5Rows = recs.slice(-5).map(r => `
+    <tr>
+      <td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+            <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+            <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+            <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+            <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+            <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS — WHAT YOUR NUMBERS SAY</div>
+      <div class="insight-list">
+        ${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead>
+          <tbody>${last5Rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="SelectionWay"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 9"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="55"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="12"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. TSD, Trains, Average"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong;
+  const unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({
+    id: "ext_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: chapAtt,
+    dayLabel: platform,
+    platform,
+    chapter,
+    right, wrong, attempted, unattempted,
+    score, totalMarks, accuracy, scorePct,
+    analysed: false, date, timeSec: 0, notes
+  });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    const row = [
+      i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`,
+      r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct,
+      r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`
+    ];
+    lines.push(row.join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  const db = loadTrackerDB();
+  downloadBlob(JSON.stringify(db, null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid file");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => {
+        if (!existingIds.has(r.id)) { db.records.push(r); added++; }
+      });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) {
+      showToast("Invalid tracker JSON file.", "warn");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   11. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${q.subTag || q.chapter} • Original Q${q.id})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>
+  `).join("");
+  openModal("📄 Full Question Paper", list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam & 70-Second Timer Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Strict 70-Second Auto-Advance:</strong> Every Maths question has strictly <strong>70 seconds (01:10)</strong>. Whether attempted or not, when the timer hits <code>00:00</code>, the question locks (🔒) and automatically advances to the next question.</li>
+      <li><strong>Chapter-Wise Practice:</strong> Switch between <em>All Chapters (47 Qs)</em>, <em>TSD (15 Qs)</em>, <em>Trains (15 Qs)</em>, or <em>Average &amp; Statistics (17 Qs)</em> from the top bar.</li>
+      <li><strong>Automatic Daily Tracker:</strong> Every submitted test automatically logs Attempt 1, Attempt 2, Day 3... into <strong>📊 My Tracker</strong> (100% offline in your browser) with trend charts and Last 3 vs Last 5 analysis.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+// Start App immediately in ALL mode (Q1 = PDF Q254, 01:10 per Q, 00:54:50 total)
+initTest("ALL");
+</script>
+</body>
+</html>
