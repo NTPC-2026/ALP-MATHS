@@ -1,0 +1,3671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB NTPC 2026 — Set 1 (Ch 1–3) CBT Mock Test</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Native Offline Math Typography */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 3px;
+    font-size: 0.88em;
+    line-height: 1.15;
+  }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+  .frac .den { padding: 1px 3px 0; }
+  .sqrt { display: inline-flex; align-items: baseline; }
+  .sqrt-rad { border-top: 1.4px solid currentColor; padding: 0 2px; margin-left: -1px; }
+  .math-box {
+    display: inline-block;
+    border: 1.6px solid #16a34a;
+    background: #f0fdf4;
+    color: #15803d;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 6px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-locked-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.warn { background: #fef3c7; color: #b45309; }
+  .q-timer-pill.danger {
+    background: #fee2e2;
+    color: #dc2626;
+    animation: pulseDanger 0.8s infinite;
+  }
+  @keyframes pulseDanger {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* 70s Progress Strip */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger { background: var(--red); }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover:not(.locked) {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-item.locked { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .pal-lock {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    font-size: 10px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 0 2px;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .auto-next-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #b45309;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt {
+    background: #dcfce7;
+    border-color: #86efac;
+  }
+  .sol-opt.wrong-opt {
+    background: #fee2e2;
+    border-color: #fca5a5;
+  }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    max-width: 780px;
+  }
+  .sol-box-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .sol-steps { flex: 1; min-width: 240px; font-size: 14.5px; line-height: 1.75; color: #1e293b; }
+  .sol-trick {
+    margin-top: 10px;
+    padding: 9px 12px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: #854d0e;
+    font-weight: 600;
+  }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background: #fff;
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .f-pill {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 30px;
+  }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.trk-tbl th {
+    background: #1e293b;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  table.trk-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff;
+    font-weight: 800;
+    color: #1e1b4b;
+    border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 12px;
+    min-width: 150px;
+    background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 16px;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #475569;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB NTPC 2026 — Set 1 (Ch 1–3)</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle 70s chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs"></div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">Percentage • Q1</span>
+          <span class="q-locked-badge hidden" id="qLockedBadge">🔒 Time Up (Locked)</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill">⏱ <span id="qTimerText">01:10</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div id="qDiagramArea" style="margin-bottom:14px;"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">01</span>:
+              <span class="time-seg" id="totMin">00</span>:
+              <span class="time-seg" id="totSec">40</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">52</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">RRB NTPC 2026 — Set 1 (Ch 1–3)</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">RRB NTPC 2026 CBT-1 — Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 52</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">Percentage</span>
+            <span class="auto-next-tag hidden" id="solAutoNextBadge">⏱ Auto-Next (70s)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 52</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">Part - A : CBT</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <!-- TAB 1 -->
+    <div id="trkTab1"></div>
+    <!-- TAB 2 -->
+    <div id="trkTab2" class="hidden"></div>
+    <!-- TAB 3 -->
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. COMPLETE 52-QUESTION BANK (Q1 – Q52) — 100% OFFLINE + NATIVE MATH & SVG
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB NTPC 2026 — Set 1 (Ch 1–3)",
+  posMark: 1,
+  negMark: 1/3,
+  negDisplay: "-0.33",
+  secPerQuestion: 70,
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+const F = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const R = (x) => `<span class="sqrt">√<span class="sqrt-rad">${x}</span></span>`;
+
+function makeTriangleSVG({labelA="", labelB="", labelC="", sideP="", sideB="", sideH="", angleTop="", angleBot="", title=""}) {
+  return `
+  <svg width="215" height="145" viewBox="0 0 215 145" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="215" height="145" rx="8" fill="#ffffff"/>
+    <polygon points="48,24 48,114 172,114" fill="#eef2ff" stroke="#3b28cc" stroke-width="2.2" stroke-linejoin="round"/>
+    <polyline points="48,101 61,101 61,114" fill="none" stroke="#3b28cc" stroke-width="1.8"/>
+    ${angleBot ? `<path d="M 146,114 A 26,26 0 0,1 151,99" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="128" y="108" font-size="11.5" font-weight="700" fill="#dc2626">${angleBot}</text>` : ""}
+    ${angleTop ? `<path d="M 48,50 A 26,26 0 0,0 68,39" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="53" y="61" font-size="11.5" font-weight="700" fill="#dc2626">${angleTop}</text>` : ""}
+    ${labelA ? `<text x="36" y="24" font-size="12" font-weight="800" fill="#0f172a">${labelA}</text>` : ""}
+    ${labelB ? `<text x="34" y="124" font-size="12" font-weight="800" fill="#0f172a">${labelB}</text>` : ""}
+    ${labelC ? `<text x="176" y="122" font-size="12" font-weight="800" fill="#0f172a">${labelC}</text>` : ""}
+    <text x="42" y="73" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e293b">${sideP}</text>
+    <text x="110" y="131" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${sideB}</text>
+    <text x="122" y="62" font-size="11.5" font-weight="700" fill="#3b28cc">${sideH}</text>
+    ${title ? `<text x="107" y="14" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">${title}</text>` : ""}
+  </svg>`;
+}
+
+const ALL_QUESTIONS = [
+  /* ===================== CHAPTER 1: PERCENTAGE (Q1 – Q15) ===================== */
+  {
+    id: 1, chapter: "Percentage", source: "RRB NTPC 2026",
+    q_en: `The angles of a triangle are in the ratio 2 : 3 : 4. What percentage of the total angle measure is the largest angle (to the nearest integer)?`,
+    q_hi: `एक त्रिभुज के कोण 2 : 3 : 4 के अनुपात में हैं। सबसे बड़ा कोण कुल कोण माप का कितना प्रतिशत है (निकटतम पूर्णांक तक)?`,
+    opts_en: ["40%", "44%", "45%", "50%"],
+    opts_hi: ["40%", "44%", "45%", "50%"],
+    ans: 1,
+    sol_en: `180° is not needed! Largest = 4, Total = 2 + 3 + 4 = 9.<br>
+             Required % = ${F("4","9")} × 100% = 4 × 11.11% = 44.44% ≈ <span class="math-box">44%</span>.`,
+    sol_hi: `180° की ज़रूरत नहीं! सबसे बड़ा = 4, कुल = 2 + 3 + 4 = 9.<br>
+             अभीष्ट % = ${F("4","9")} × 100% = 4 × 11.11% = 44.44% ≈ <span class="math-box">44%</span>.`,
+    trick: `ट्रिक: 1/9 = 11.11% ⇒ 4/9 = 44.44% (Direct!)`,
+    svg: ""
+  },
+  {
+    id: 2, chapter: "Percentage", source: "RRB NTPC 2026",
+    q_en: `Girish scored 831 marks in an exam and his marks were 72 less than 35% of the maximum marks. His friend scored 774 marks in the same exam. What is the percentage of marks scored by his friend?`,
+    q_hi: `गिरीश ने एक परीक्षा में 831 अंक प्राप्त किए और उसके अंक अधिकतम अंकों के 35% से 72 कम थे। उसके मित्र ने उसी परीक्षा में 774 अंक प्राप्त किए। उसके मित्र द्वारा प्राप्त अंकों का प्रतिशत क्या है?`,
+    opts_en: ["28%", "30%", "32%", "35%"],
+    opts_hi: ["28%", "30%", "32%", "35%"],
+    ans: 1,
+    sol_en: `831 = 35% − 72 ⇒ 35% = 831 + 72 = 903.<br>
+             Divide by 7 ⇒ 5% = 129.<br>
+             Friend's marks = 774 = 129 × 6 ⇒ 5% × 6 = <span class="math-box">30%</span>.`,
+    sol_hi: `831 = 35% − 72 ⇒ 35% = 831 + 72 = 903.<br>
+             7 से भाग देने पर ⇒ 5% = 129.<br>
+             मित्र के अंक = 774 = 129 × 6 ⇒ 5% × 6 = <span class="math-box">30%</span>.`,
+    trick: `अधिकतम अंक (Max Marks) निकालने की ज़रूरत नहीं! 5% = 129 ⇒ 774 = 129 × 6 = 30%.`,
+    svg: ""
+  },
+  {
+    id: 3, chapter: "Percentage", source: "RRB NTPC 2026",
+    q_en: `In an election between two candidates, 86% of the registered voters cast their votes. 20% of the votes were found invalid. The winning candidate got 55% of the valid votes and won by 3,010 votes. How many voters were registered in total?`,
+    q_hi: `दो उम्मीदवारों के बीच एक चुनाव में, 86% पंजीकृत मतदाताओं ने अपने वोट डाले। 20% वोट अवैध पाए गए। विजेता उम्मीदवार को वैध वोटों का 55% मिला और वह 3,010 वोटों से जीत गया। कुल कितने मतदाता पंजीकृत थे?`,
+    opts_en: ["42,500", "43,750", "45,200", "44,600"],
+    opts_hi: ["42,500", "43,750", "45,200", "44,600"],
+    ans: 1,
+    sol_en: `Winner = 55%, Loser = 45% ⇒ Difference = 10% = ${F("1","10")}.<br>
+             N × ${F("86","100")} × ${F("4","5")} × ${F("1","10")} = 3,010.<br>
+             43 divides 3,010 → 70 times ⇒ N = 625 × 70 = <span class="math-box">43,750</span>.`,
+    sol_hi: `विजेता = 55%, हारने वाला = 45% ⇒ अंतर = 10% = ${F("1","10")}.<br>
+             N × ${F("86","100")} × ${F("4","5")} × ${F("1","10")} = 3,010.<br>
+             43 से 3,010 कटा 70 बार ⇒ N = 625 × 70 = <span class="math-box">43,750</span>.`,
+    trick: `ट्रिक: 625 का multiple → आखिरी 2 अंक 25 से कटने चाहिए (Option Elimination!).`,
+    svg: ""
+  },
+  {
+    id: 4, chapter: "Percentage", source: "RRB NTPC 2026",
+    q_en: `The price of fuel decreases by 30%, 20%, and 50% in three successive months, but increases by 40% in the fourth month. What is the percentage increase or decrease in the price of fuel in the fourth month compared to the original price?`,
+    q_hi: `ईंधन की कीमत लगातार तीन महीनों में 30%, 20% और 50% कम हो जाती है, लेकिन चौथे महीने में 40% बढ़ जाती है। मूल कीमत की तुलना में चौथे महीने में ईंधन की कीमत में कितने प्रतिशत की वृद्धि या कमी हुई है?`,
+    opts_en: ["60.8% dec", "58.4% dec", "60.8% inc", "58.4% inc"],
+    opts_hi: ["60.8% कमी", "58.4% कमी", "60.8% वृद्धि", "58.4% वृद्धि"],
+    ans: 0,
+    sol_en: `Ratio = ${F("7","10")} × ${F("4","5")} × ${F("1","2")} × ${F("7","5")} = ${F("49","125")}.<br>
+             Multiply numerator &amp; denominator by 0.8 ⇒ ${F("39.2","100")}.<br>
+             Decrease = 100 − 39.2 = <span class="math-box">60.8% dec</span>.`,
+    sol_hi: `अनुपात = ${F("7","10")} × ${F("4","5")} × ${F("1","2")} × ${F("7","5")} = ${F("49","125")}.<br>
+             अंश और हर में 0.8 से गुणा करने पर ⇒ ${F("39.2","100")}.<br>
+             कमी = 100 − 39.2 = <span class="math-box">60.8% कमी</span>.`,
+    trick: `ट्रिक: Base 125 आए तो 0.8 से गुणा करके 100 बना लो → Direct %!`,
+    svg: ""
+  },
+  {
+    id: 5, chapter: "Percentage", source: "RRB NTPC 2026",
+    q_en: `160% of 75% of A is equal to twice of 150% of B. By what percent is A more or less than B?`,
+    q_hi: `A के 75% का 160%, B के 150% के दोगुने के बराबर है। A, B से कितने प्रतिशत अधिक या कम है?`,
+    opts_en: ["150% less", "150% more", "60% more", "120% more"],
+    opts_hi: ["150% कम", "150% अधिक", "60% अधिक", "120% अधिक"],
+    ans: 1,
+    sol_en: `A × 75% × 160% = B × 150% × 200% (since twice = 200%).<br>
+             ${F("A","B")} = ${F("5","2")} ⇒ A = 5, B = 2.<br>
+             A is more than B by ${F("3","2")} × 100% = <span class="math-box">150% more</span> (Base = B).`,
+    sol_hi: `A × 75% × 160% = B × 150% × 200%.<br>
+             ${F("A","B")} = ${F("5","2")} ⇒ A = 5, B = 2.<br>
+             A, B से अधिक = ${F("3","2")} × 100% = <span class="math-box">150% अधिक</span> (आधार = B).`,
+    trick: `75×2 = 150 और 80 से 160 (2) व 400 (5) कटता है ⇒ A/B = 5/2 ⇒ +3/2 = 150% more.`,
+    svg: ""
+  },
+  {
+    id: 6, chapter: "Percentage", source: "RRB NTPC 2026",
+    q_en: `20% of a number is 210 more than 20% of 620. Find the number.`,
+    q_hi: `किसी संख्या का 20%, 620 के 20% से 210 अधिक है। वह संख्या ज्ञात कीजिए।`,
+    opts_en: ["1620", "1650", "1670", "1720"],
+    opts_hi: ["1620", "1650", "1670", "1720"],
+    ans: 2,
+    sol_en: `20% of 620 = 62 × 2 = 124.<br>
+             20% of number = 124 + 210 = 334.<br>
+             100% = 334 × 5 = <span class="math-box">1670</span>.`,
+    sol_hi: `620 का 20% = 62 × 2 = 124.<br>
+             संख्या का 20% = 124 + 210 = 334.<br>
+             100% = 334 × 5 = <span class="math-box">1670</span>.`,
+    trick: `20% = 334 ⇒ सीधा ×5 करने पर 100% = 1670.`,
+    svg: ""
+  },
+  {
+    id: 7, chapter: "Percentage", source: "RRB NTPC 2026",
+    q_en: `The population of a village was 2,90,000. It increased by 15% in the first year and by 30% in the second year. What is its population after 2 years?`,
+    q_hi: `एक गाँव की जनसंख्या 2,90,000 थी। पहले वर्ष में इसमें 15% और दूसरे वर्ष में 30% की वृद्धि हुई। 2 वर्ष बाद इसकी जनसंख्या क्या है?`,
+    opts_en: ["4,33,500", "4,33,550", "4,33,000", "4,34,200"],
+    opts_hi: ["4,33,500", "4,33,550", "4,33,000", "4,34,200"],
+    ans: 1,
+    sol_en: `Population after 2 years = 2,90,000 × 1.15 × 1.3.<br>
+             3 decimal places cancel 3 zeros ⇒ 290 × 115 × 13 = <span class="math-box">4,33,550</span>.`,
+    sol_hi: `2 वर्ष बाद जनसंख्या = 2,90,000 × 1.15 × 1.3.<br>
+             3 दशमलव से 3 जीरो कट! ⇒ 290 × 115 × 13 = <span class="math-box">4,33,550</span>.`,
+    trick: `3 दशमलव से 3 जीरो कट! बचा 1 जीरो + Unit Digit: 9 × 5 × 3 = 135 ⇒ अंत में ...50 (Option Elim. से Direct B!).`,
+    svg: ""
+  },
+  {
+    id: 8, chapter: "Percentage", source: "RRB NTPC 2026",
+    q_en: `In an election between two candidates, one candidate got 38% of the total votes and lost by 28,800 votes. What is the total number of voters?`,
+    q_hi: `दो उम्मीदवारों के बीच एक चुनाव में, एक उम्मीदवार को कुल वोटों का 38% मिला और वह 28,800 वोटों से हार गया। मतदाताओं की कुल संख्या क्या है?`,
+    opts_en: ["1,00,000", "1,10,000", "1,20,000", "1,40,000"],
+    opts_hi: ["1,00,000", "1,10,000", "1,20,000", "1,40,000"],
+    ans: 2,
+    sol_en: `Loser = 38%, Winner = 62%.<br>
+             Difference = 62% − 38% = 24% = 28,800 (×1200 times).<br>
+             Total voters (100%) = 100 × 1200 = <span class="math-box">1,20,000</span>.`,
+    sol_hi: `हारने वाला = 38%, विजेता = 62%.<br>
+             अंतर = 62% − 38% = 24% = 28,800 (×1200 गुना).<br>
+             कुल मतदाता (100%) = 100 × 1200 = <span class="math-box">1,20,000</span>.`,
+    trick: `24% = 28,800 ⇒ 1% = 1,200 ⇒ 100% = 1,20,000.`,
+    svg: ""
+  },
+  {
+    id: 9, chapter: "Percentage", source: "RRB NTPC 2026",
+    q_en: `A's salary is 13% more than B's. By what percent is B's salary less than A's (correct to two decimal places)?`,
+    q_hi: `A का वेतन B के वेतन से 13% अधिक है। B का वेतन A के वेतन से कितने प्रतिशत कम है (दो दशमलव स्थानों तक सही)?`,
+    opts_en: ["12.15%", "10.85%", "11.50%", "13.00%"],
+    opts_hi: ["12.15%", "10.85%", "11.50%", "13.00%"],
+    ans: 2,
+    sol_en: `Base Change: +${F("13","100")} ⇒ −${F("13","113")} × 100% = ${F("1300","113")}%<br>
+             113 × 1 = 113, remainder 170 ⇒ 11.something = <span class="math-box">11.50%</span>.`,
+    sol_hi: `आधार परिवर्तन: +${F("13","100")} ⇒ −${F("13","113")} × 100% = ${F("1300","113")}%<br>
+             113 × 1 = 113, बचा 170 ⇒ 11.something = <span class="math-box">11.50%</span>.`,
+    trick: `ऊपर वही संख्या रहेगी, नीचे दोनों का action (100 + 13 = 113).`,
+    svg: ""
+  },
+  {
+    id: 10, chapter: "Percentage", source: "RRB NTPC 2026",
+    q_en: `A's salary is 126% more than B's. By what percent is B's salary less than A's (approx.)?`,
+    q_hi: `A का वेतन B के वेतन से 126% अधिक है। B का वेतन A के वेतन से लगभग कितने प्रतिशत कम है?`,
+    opts_en: ["54.25%", "55.75%", "56.50%", "52.80%"],
+    opts_hi: ["54.25%", "55.75%", "56.50%", "52.80%"],
+    ans: 1,
+    sol_en: `126% = +${F("63","50")} ⇒ −${F("63","50 + 63")} × 100% = ${F("6300","113")}%<br>
+             113 × 5 = 565, remainder 650, again 5 times ⇒ <span class="math-box">55.75%</span>.`,
+    sol_hi: `126% = +${F("63","50")} ⇒ −${F("63","50 + 63")} × 100% = ${F("6300","113")}%<br>
+             113 × 5 = 565, बचा 650 फिर 5 बार ⇒ <span class="math-box">55.75%</span>.`,
+    trick: `113 × 5 = 565, बचा 650 फिर 5 बार ⇒ 55.75%.`,
+    svg: ""
+  },
+  {
+    id: 11, chapter: "Percentage", source: "RRB NTPC 2026",
+    q_en: `Due to a decrease in manpower, the production in a factory falls by 52%. By what percent should the working hours be increased to restore the original level of production?`,
+    q_hi: `जनशक्ति में कमी के कारण एक कारखाने में उत्पादन 52% गिर जाता है। उत्पादन के मूल स्तर को बहाल करने के लिए कार्य के घंटों में कितने प्रतिशत की वृद्धि की जानी चाहिए?`,
+    opts_en: [`104${F("1","3")}%`, "96%", `108${F("1","3")}%`, `92${F("1","3")}%`],
+    opts_hi: [`104${F("1","3")}%`, "96%", `108${F("1","3")}%`, `92${F("1","3")}%`],
+    ans: 2,
+    sol_en: `Production = Manpower × Hours (Constant).<br>
+             Manpower ↓ 52% = −${F("13","25")} ⇒ Hours ↑ +${F("13","25 − 13")} = +${F("13","12")}.<br>
+             ${F("13","12")} = 1 + ${F("1","12")} = 100% + 8${F("1","3")}% = <span class="math-box">108${F("1","3")}%</span>.`,
+    sol_hi: `उत्पादन = जनशक्ति × घंटे (नियत).<br>
+             जनशक्ति ↓ 52% = −${F("13","25")} ⇒ घंटे ↑ +${F("13","25 − 13")} = +${F("13","12")}.<br>
+             ${F("13","12")} = 1 + ${F("1","12")} = 100% + 8${F("1","3")}% = <span class="math-box">108${F("1","3")}%</span>.`,
+    trick: `−13/25 ⇒ +13/12 = 100% + 8⅓% = 108⅓%.`,
+    svg: ""
+  },
+  {
+    id: 12, chapter: "Percentage", source: "RRB NTPC 2026",
+    q_en: `The present population of a town is 4.5 lakh. The population is increasing at the rate of 25% per annum. What is the difference between the population 3 years ago and 2 years ago?`,
+    q_hi: `एक कस्बे की वर्तमान जनसंख्या 4.5 लाख है। जनसंख्या 25% प्रति वर्ष की दर से बढ़ रही है। 3 वर्ष पहले और 2 वर्ष पहले की जनसंख्या के बीच का अंतर क्या है?`,
+    opts_en: ["56,550", "57,600", "58,250", "54,450"],
+    opts_hi: ["56,550", "57,600", "58,250", "54,450"],
+    ans: 1,
+    sol_en: `25% = ${F("1","4")} ⇒ Over 3 years: 4³ = 64 → 5³ = 125.<br>
+             −3 yr = 64, −2 yr = 80 ⇒ Difference = 16 units.<br>
+             125 units = 4,50,000 (×3600) ⇒ 16 × 3600 = <span class="math-box">57,600</span>.`,
+    sol_hi: `25% = ${F("1","4")} ⇒ 3 वर्ष में: 4³ = 64 → 5³ = 125.<br>
+             −3 वर्ष = 64, −2 वर्ष = 80 ⇒ अंतर = 16 यूनिट।<br>
+             125 यूनिट = 4,50,000 (×3600) ⇒ 16 × 3600 = <span class="math-box">57,600</span>.`,
+    trick: `अंतर = 64 × 1/4 = 16 यूनिट (उत्तर 16 का multiple होगा!).`,
+    svg: ""
+  },
+  {
+    id: 13, chapter: "Percentage", source: "RRB NTPC 2026",
+    q_en: `If 16% of 50 − ${F("4","5")} × ∛729 × ${R("25")} = y, find the value of y.`,
+    q_hi: `यदि 50 का 16% − ${F("4","5")} × ∛729 × ${R("25")} = y है, तो y का मान ज्ञात कीजिए।`,
+    opts_en: ["28", "−28", "−24", "32"],
+    opts_hi: ["28", "−28", "−24", "32"],
+    ans: 1,
+    sol_en: `16% of 50 = 50% of 16 = 8.<br>
+             y = 8 − ${F("4","5")} × 9 × 5 = 8 − 36 = <span class="math-box">−28</span>.`,
+    sol_hi: `50 का 16% = 16 का 50% = 8.<br>
+             y = 8 − ${F("4","5")} × 9 × 5 = 8 − 36 = <span class="math-box">−28</span>.`,
+    trick: `16% of 50 = 50% of 16 = 8 (तुरंत मन में हल करें!).`,
+    svg: ""
+  },
+  {
+    id: 14, chapter: "Percentage", source: "RRB NTPC 2026",
+    q_en: `Two numbers A and B are such that the sum of 10% of A and 20% of B is ${F("3","4")} of the sum of 20% of A and 10% of B. Find the ratio of A to B.`,
+    q_hi: `दो संख्याएँ A और B इस प्रकार हैं कि A के 10% और B के 20% का योग, A के 20% और B के 10% के योग का ${F("3","4")} है। A और B का अनुपात ज्ञात कीजिए।`,
+    opts_en: ["2 : 5", "3 : 2", "5 : 2", "4 : 3"],
+    opts_hi: ["2 : 5", "3 : 2", "5 : 2", "4 : 3"],
+    ans: 2,
+    sol_en: `Cancel % and 0 from both sides:<br>
+             4(A + 2B) = 3(2A + B) ⇒ 4A + 8B = 6A + 3B.<br>
+             2A = 5B ⇒ ${F("A","B")} = ${F("5","2")} = <span class="math-box">5 : 2</span>.`,
+    sol_hi: `दोनों तरफ से % और 0 काटने पर:<br>
+             4(A + 2B) = 3(2A + B) ⇒ 4A + 8B = 6A + 3B.<br>
+             2A = 5B ⇒ ${F("A","B")} = ${F("5","2")} = <span class="math-box">5 : 2</span>.`,
+    trick: `दोनों तरफ से % और 0 काटकर सीधे 4(A+2B) = 3(2A+B) लिखें।`,
+    svg: ""
+  },
+  {
+    id: 15, chapter: "Percentage", source: "RRB NTPC 2026",
+    q_en: `Increasing a number by 25% makes it equal to a number which is 20% less than a third number. Find the ratio of the first number to the third number.`,
+    q_hi: `किसी संख्या में 25% की वृद्धि करने पर वह उस संख्या के बराबर हो जाती है जो तीसरी संख्या से 20% कम है। पहली संख्या और तीसरी संख्या का अनुपात ज्ञात कीजिए।`,
+    opts_en: ["16 : 25", "25 : 16", "4 : 5", "5 : 4"],
+    opts_hi: ["16 : 25", "25 : 16", "4 : 5", "5 : 4"],
+    ans: 0,
+    sol_en: `A × 125% = B × 80% (divide by 5) ⇒ 25A = 16B.<br>
+             ${F("A","B")} = ${F("16","25")} = <span class="math-box">16 : 25</span>.`,
+    sol_hi: `A × 125% = B × 80% (÷5) ⇒ 25A = 16B.<br>
+             ${F("A","B")} = ${F("16","25")} = <span class="math-box">16 : 25</span>.`,
+    trick: `125A = 80B ⇒ 25A = 16B ⇒ A : B = 16 : 25.`,
+    svg: ""
+  },
+
+  /* ============== CHAPTER 2: PROFIT, LOSS & DISCOUNT (Q16 – Q35) ============== */
+  {
+    id: 16, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `By selling an article at ${F("2","5")} of its marked price, Aman incurs a loss of 21%. If he sells it at 56% of its marked price, what will be the profit percentage?`,
+    q_hi: `किसी वस्तु को उसके अंकित मूल्य के ${F("2","5")} पर बेचने पर अमन को 21% की हानि होती है। यदि वह इसे अंकित मूल्य के 56% पर बेचता है, तो लाभ प्रतिशत क्या होगा?`,
+    opts_en: ["9.8%", "10.6%", "11.4%", "12.2%"],
+    opts_hi: ["9.8%", "10.6%", "11.4%", "12.2%"],
+    ans: 1,
+    sol_en: `Let MP = 5 ⇒ SP₁ = 2 → 79% of CP.<br>
+             SP₂ = 56% of 5 = 2.8 = 2 × 1.4 ⇒ 79% × 1.4 = 110.6%.<br>
+             CP = 100% ⇒ Profit = 110.6 − 100 = <span class="math-box">10.6%</span>.`,
+    sol_hi: `माना MP = 5 ⇒ SP₁ = 2 → 79%.<br>
+             SP₂ = 5 का 56% = 2.8 = 2 × 1.4 ⇒ 79% × 1.4 = 110.6%.<br>
+             CP = 100% ⇒ लाभ = 110.6 − 100 = <span class="math-box">10.6%</span>.`,
+    trick: `2 → 79%, तो 2.8 (= 2×1.4) → 79% × 1.4 = 110.6% ⇒ 10.6% लाभ!`,
+    svg: ""
+  },
+  {
+    id: 17, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `By selling an article at ${F("4","11")} of its actual selling price, Nirbhay incurs a loss of 20%. If he sells it at 71% of its actual selling price, what will be the profit percentage?`,
+    q_hi: `किसी वस्तु को उसके वास्तविक विक्रय मूल्य के ${F("4","11")} पर बेचने पर निर्भय को 20% की हानि होती है। यदि वह इसे वास्तविक विक्रय मूल्य के 71% पर बेचता है, तो लाभ प्रतिशत क्या होगा?`,
+    opts_en: ["56.2%", "56.3%", "56.5%", "56.8%"],
+    opts_hi: ["56.2%", "56.3%", "56.5%", "56.8%"],
+    ans: 0,
+    sol_en: `Actual SP = 11 ⇒ 4 → 80% (×20).<br>
+             71% of 11 = 7.81 ⇒ 7.81 × 20 = 156.2%.<br>
+             Profit = 156.2 − 100 = <span class="math-box">56.2%</span>.`,
+    sol_hi: `वास्तविक SP = 11 ⇒ 4 → 80% (×20).<br>
+             11 का 71% = 7.81 ⇒ 7.81 × 20 = 156.2%.<br>
+             लाभ = 156.2 − 100 = <span class="math-box">56.2%</span>.`,
+    trick: `11 × 71 = 7(7+1)1 = 781 → 7.81; Unit Digit: 1 × 2 = 2 ⇒ 56.2%!`,
+    svg: ""
+  },
+  {
+    id: 18, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `During a sale, 35% of the goods are sold at a profit of 22%. 40% of the remaining goods are sold at a profit of 37%. The remaining goods after that are sold at a loss of 38%. If the overall profit is x%, find x.`,
+    q_hi: `एक सेल के दौरान, 35% माल 22% के लाभ पर बेचा जाता है। शेष माल का 40%, 37% के लाभ पर बेचा जाता है। उसके बाद बचा हुआ माल 38% की हानि पर बेचा जाता है। यदि कुल लाभ x% है, तो x ज्ञात कीजिए।`,
+    opts_en: ["1.8", "5.4", "2.5", "6.8"],
+    opts_hi: ["1.8", "5.4", "2.5", "6.8"],
+    ans: 2,
+    sol_en: `Total = 100 (Part 1 = 35 at +22%; Rem = 65 → 40% = 26 at +37%; Left = 39 at −38%).<br>
+             x = 35(0.22) + 26(0.37) − 39(0.38) = 7.70 + 9.62 − 14.82 = <span class="math-box">2.5</span>.<br>
+             Digital Sum check: 8×4 + 8×1 − 3×2 = 5 + 8 − 6 = 7 ⇒ Opt (C) 2.5 (D.S. = 7).`,
+    sol_hi: `कुल = 100 (35 पर +22%; शेष 65 का 40% = 26 पर +37%; बचा 39 पर −38%).<br>
+             x = 35(0.22) + 26(0.37) − 39(0.38) = 7.70 + 9.62 − 14.82 = <span class="math-box">2.5</span>.<br>
+             D.S.: 8×4 + 8×1 − 3×2 = 5 + 8 − 6 = 7 ⇒ विकल्प (C) 2.5 (D.S. = 7).`,
+    trick: `बड़ी गुणा मत करो — सीधा Digital Sum (D.S.) लगाओ!`,
+    svg: ""
+  },
+  {
+    id: 19, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `A shopkeeper bought 33 dozen articles at ₹620 per dozen and sold each article at ₹93. What is his profit percentage?`,
+    q_hi: `एक दुकानदार ने ₹620 प्रति दर्जन की दर से 33 दर्जन वस्तुएँ खरीदीं और प्रत्येक वस्तु को ₹93 में बेचा। उसका लाभ प्रतिशत क्या है?`,
+    opts_en: ["60%", "75%", "80%", "85%"],
+    opts_hi: ["60%", "75%", "80%", "85%"],
+    ans: 2,
+    sol_en: `Ignore 33 dozen! For 1 article: CP : SP = ${F("620","12")} : 93 (÷31).<br>
+             ⇒ 20 : 36 ⇒ 5 : 9 ⇒ Profit = ${F("4","5")} = <span class="math-box">80%</span>.`,
+    sol_hi: `33 दर्जन की ज़रूरत नहीं! 1 वस्तु के लिए: CP : SP = ${F("620","12")} : 93 (÷31).<br>
+             ⇒ 20 : 36 ⇒ 5 : 9 ⇒ लाभ = ${F("4","5")} = <span class="math-box">80%</span>.`,
+    trick: `33 दर्जन की ज़रूरत नहीं! सिर्फ 1 वस्तु का CP : SP = 620/12 : 93 = 5 : 9 ⇒ 80%.`,
+    svg: ""
+  },
+  {
+    id: 20, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `A man bought two types of chocolates in equal numbers: the first type at 9 chocolates for ₹8 and the second type at ₹8 per chocolate. He sold all of them at ₹8 per chocolate. Find his profit percentage.`,
+    q_hi: `एक व्यक्ति ने समान संख्या में दो प्रकार की चॉकलेट खरीदीं: पहली प्रकार की ₹8 में 9 चॉकलेट और दूसरी प्रकार की ₹8 प्रति चॉकलेट। उसने उन सभी को ₹8 प्रति चॉकलेट की दर से बेच दिया। उसका लाभ प्रतिशत ज्ञात कीजिए।`,
+    opts_en: ["60%", "70%", "80%", "90%"],
+    opts_hi: ["60%", "70%", "80%", "90%"],
+    ans: 2,
+    sol_en: `For 2 chocolates (1 of each type): CP = ${F("8","9")} + 8 = ${F("80","9")}, SP = 8 + 8 = 16.<br>
+             CP : SP = ${F("80","9")} : 16 (÷16) ⇒ 5 : 9 ⇒ Profit = ${F("4","5")} = <span class="math-box">80%</span>.`,
+    sol_hi: `2 चॉकलेट के लिए: CP = ${F("8","9")} + 8 = ${F("80","9")}, SP = 8 + 8 = 16.<br>
+             CP : SP = ${F("80","9")} : 16 (÷16) ⇒ 5 : 9 ⇒ लाभ = ${F("4","5")} = <span class="math-box">80%</span>.`,
+    trick: `1 + 1 = 2 चॉकलेट पर CP : SP = 80/9 : 16 = 5 : 9 ⇒ 80%.`,
+    svg: ""
+  },
+  {
+    id: 21, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `Piyush bought an article for ₹331 and sold it to Payal at a 5% loss. With the amount received, he bought another article and sold it at a 60% profit. Find Piyush's overall profit percentage.`,
+    q_hi: `पीयूष ने एक वस्तु ₹331 में खरीदी और पायल को 5% हानि पर बेच दी। प्राप्त राशि से उसने एक अन्य वस्तु खरीदी और उसे 60% लाभ पर बेच दिया। पीयूष का कुल लाभ प्रतिशत ज्ञात कीजिए।`,
+    opts_en: ["50%", "52%", "55%", "48%"],
+    opts_hi: ["50%", "52%", "55%", "48%"],
+    ans: 1,
+    sol_en: `₹331 is not needed! Apply Successive (−5%, +60%):<br>
+             −5 + 60 − ${F("5 × 60","100")} = 55 − 3 = <span class="math-box">52%</span>.`,
+    sol_hi: `₹331 की ज़रूरत नहीं! Successive (−5%, +60%) लगाएँ:<br>
+             −5 + 60 − ${F("5 × 60","100")} = 55 − 3 = <span class="math-box">52%</span>.`,
+    trick: `₹331 की ज़रूरत नहीं! सीधा Successive (−5%, +60%) लगाएँ = 52%.`,
+    svg: ""
+  },
+  {
+    id: 22, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `P sells an article to Q at a profit of 53%. Q sells the same article to R at a loss of 68%. R pays ₹3,060 for the article. At what price did P buy the article?`,
+    q_hi: `P एक वस्तु Q को 53% के लाभ पर बेचता है। Q वही वस्तु R को 68% की हानि पर बेचता है। R वस्तु के लिए ₹3,060 का भुगतान करता है। P ने वह वस्तु किस कीमत पर खरीदी थी?`,
+    opts_en: ["₹6,124", "₹6,250", "₹6,412", "₹6,385"],
+    opts_hi: ["₹6,124", "₹6,250", "₹6,412", "₹6,385"],
+    ans: 1,
+    sol_en: `P × ${F("153","100")} × ${F("8","25")} = 3,060 (since 68% = ${F("17","25")} ⇒ remaining ${F("8","25")}).<br>
+             153 × 20 = 3,060 ⇒ P = 1250 × 5 = <span class="math-box">₹6,250</span>.`,
+    sol_hi: `P × ${F("153","100")} × ${F("8","25")} = 3,060 (68% हानि = ${F("17","25")} ⇒ शेष ${F("8","25")}).<br>
+             153 × 20 = 3,060 ⇒ P = 1250 × 5 = <span class="math-box">₹6,250</span>.`,
+    trick: `153 से 3,060 सीधा 20 बार कटता है ⇒ P = 20 × 2500 / 8 = ₹6,250.`,
+    svg: ""
+  },
+  {
+    id: 23, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `A seller bought 40 oranges for ₹220 and sold them at ₹98 per dozen. Find his approximate profit or loss percentage.`,
+    q_hi: `एक विक्रेता ने ₹220 में 40 संतरे खरीदे और उन्हें ₹98 प्रति दर्जन की दर से बेचा। उसका अनुमानित लाभ या हानि प्रतिशत ज्ञात कीजिए।`,
+    opts_en: ["30% profit", "48.5% loss", "48.5% profit", "30% loss"],
+    opts_hi: ["30% लाभ", "48.5% हानि", "48.5% लाभ", "30% हानि"],
+    ans: 2,
+    sol_en: `CP of 1 = ${F("220","40")} = ${F("11","2")} (₹5.5), SP of 1 = ${F("98","12")} = ${F("49","6")} (≈₹8.17).<br>
+             CP : SP = ${F("11","2")} : ${F("49","6")} ⇒ 33 : 49.<br>
+             Profit = ${F("16","33")} ≈ <span class="math-box">48.5% profit</span>.`,
+    sol_hi: `1 संतरे का CP = ${F("220","40")} = ${F("11","2")}, SP = ${F("98","12")} = ${F("49","6")}.<br>
+             CP : SP = 33 : 49 ⇒ लाभ = ${F("16","33")} ≈ <span class="math-box">48.5% लाभ</span>.`,
+    trick: `16/33, 50% (16.5/33) से हल्का कम ⇒ 48.5% लाभ!`,
+    svg: ""
+  },
+  {
+    id: 24, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `A shopkeeper spent ₹54,000 to buy 45 identical calculators. He sold 30 calculators at 25% profit and the remaining at 20% loss. What is the overall profit or loss percentage?`,
+    q_hi: `एक दुकानदार ने 45 एक समान कैलकुलेटर खरीदने में ₹54,000 खर्च किए। उसने 30 कैलकुलेटर 25% लाभ पर और शेष 20% हानि पर बेचे। कुल लाभ या हानि प्रतिशत क्या है?`,
+    opts_en: ["10% profit", "10% loss", "12% profit", "8% profit"],
+    opts_hi: ["10% लाभ", "10% हानि", "12% लाभ", "8% लाभ"],
+    ans: 0,
+    sol_en: `Quantity Ratio = 30 : 15 = 2 : 1 (₹54,000 is not needed!).<br>
+             Overall = ${F("2(+25%) + 1(−20%)","2 + 1")} = ${F("+30%","3")} = <span class="math-box">10% profit</span>.`,
+    sol_hi: `मात्रा अनुपात = 30 : 15 = 2 : 1 (₹54,000 की ज़रूरत नहीं!).<br>
+             कुल = ${F("2(+25%) + 1(−20%)","2 + 1")} = ${F("+30%","3")} = <span class="math-box">10% लाभ</span>.`,
+    trick: `₹54,000 बेकार है! सिर्फ मात्रा अनुपात 2 : 1 पर Weighted Average लगाएँ।`,
+    svg: ""
+  },
+  {
+    id: 25, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `A shopkeeper sold two articles at ₹10,000 each. On one he incurred a 20% loss and on the other a 20% profit. What is the overall profit or loss percentage?`,
+    q_hi: `एक दुकानदार ने दो वस्तुएँ ₹10,000 प्रत्येक में बेचीं। एक पर उसे 20% की हानि और दूसरी पर 20% का लाभ हुआ। कुल लाभ या हानि प्रतिशत क्या है?`,
+    opts_en: ["No profit no loss", "4% loss", "4% profit", "2% loss"],
+    opts_hi: ["न लाभ न हानि", "4% हानि", "4% लाभ", "2% हानि"],
+    ans: 1,
+    sol_en: `When SP₁ = SP₂ and +x%, −x%, there is always a loss:<br>
+             Loss% = ${F("x²","100")}% = ${F("20²","100")}% = <span class="math-box">4% loss</span>.`,
+    sol_hi: `जब SP₁ = SP₂ और +x%, −x% हो, तो हमेशा हानि होती है:<br>
+             हानि% = ${F("x²","100")}% = ${F("20²","100")}% = <span class="math-box">4% हानि</span>.`,
+    trick: `Same SP पर +x% और −x% में हमेशा x²/100% की हानि होती है!`,
+    svg: ""
+  },
+  {
+    id: 26, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `The cost price of 48 books is equal to the selling price of 36 books. Find the profit percentage.`,
+    q_hi: `48 पुस्तकों का क्रय मूल्य 36 पुस्तकों के विक्रय मूल्य के बराबर है। लाभ प्रतिशत ज्ञात कीजिए।`,
+    opts_en: ["25%", "30%", "33.33%", "40%"],
+    opts_hi: ["25%", "30%", "33.33%", "40%"],
+    ans: 2,
+    sol_en: `48 CP = 36 SP ⇒ 4 CP = 3 SP ⇒ ${F("CP","SP")} = ${F("3","4")}.<br>
+             Profit = ${F("1","3")} = <span class="math-box">33.33%</span>.`,
+    sol_hi: `48 CP = 36 SP ⇒ 4 CP = 3 SP ⇒ ${F("CP","SP")} = ${F("3","4")}.<br>
+             लाभ = ${F("1","3")} = <span class="math-box">33.33%</span>.`,
+    trick: `48 CP = 36 SP ⇒ CP : SP = 3 : 4 ⇒ 1/3 = 33.33%.`,
+    svg: ""
+  },
+  {
+    id: 27, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `The selling price of 48 pieces of an article is equal to the cost price of x pieces. If the profit is 25%, find the value of x.`,
+    q_hi: `एक वस्तु के 48 पीस का विक्रय मूल्य x पीस के क्रय मूल्य के बराबर है। यदि लाभ 25% है, तो x का मान ज्ञात कीजिए।`,
+    opts_en: ["54", "60", "64", "56"],
+    opts_hi: ["54", "60", "64", "56"],
+    ans: 1,
+    sol_en: `25% = ${F("1","4")} ⇒ CP = 4, SP = 5.<br>
+             48 × SP = x × CP ⇒ 48 × 5 = x × 4 ⇒ x = 12 × 5 = <span class="math-box">60</span>.`,
+    sol_hi: `25% = ${F("1","4")} ⇒ CP = 4, SP = 5.<br>
+             48 × SP = x × CP ⇒ 48 × 5 = x × 4 ⇒ x = 12 × 5 = <span class="math-box">60</span>.`,
+    trick: `48 × 5 = 4x ⇒ x = 60.`,
+    svg: ""
+  },
+  {
+    id: 28, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `A man sells burgers at ₹15 each and soft drinks at ₹5 each. By selling a total of 87 items, he earns ₹785. How many soft drinks did he sell?`,
+    q_hi: `एक आदमी बर्गर ₹15 प्रति पीस और सॉफ्ट ड्रिंक ₹5 प्रति पीस बेचता है। कुल 87 वस्तुएँ बेचकर वह ₹785 कमाता है। उसने कितनी सॉफ्ट ड्रिंक बेचीं?`,
+    opts_en: ["48", "50", "52", "54"],
+    opts_hi: ["48", "50", "52", "54"],
+    ans: 2,
+    sol_en: `Assume all 87 items are Burgers @ ₹15 ⇒ 87 × 15 = ₹1,305.<br>
+             Difference = 1,305 − 785 = ₹520 less (each Soft Drink is ₹10 cheaper).<br>
+             Soft Drinks = ${F("520","10")} = <span class="math-box">52</span>.`,
+    sol_hi: `मान लें सभी 87 वस्तुएँ ₹15 की हैं ⇒ 87 × 15 = ₹1,305.<br>
+             अंतर = 1,305 − 785 = ₹520 कम (हर Drink ₹10 सस्ती).<br>
+             Soft Drinks = ${F("520","10")} = <span class="math-box">52</span>.`,
+    trick: `Break Method: सभी को ₹15 मान लो ⇒ ₹520 कम ÷ ₹10 = 52 Soft Drinks!`,
+    svg: ""
+  },
+  {
+    id: 29, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `A trader gives a 10% discount on marked price and also gives 16 articles free on every purchase of 104 articles. He earns a 17% profit overall. By what percent is the marked price more than the cost price?`,
+    q_hi: `एक व्यापारी अंकित मूल्य पर 10% की छूट देता है और प्रत्येक 104 वस्तुओं की खरीद पर 16 वस्तुएँ मुफ्त भी देता है। वह कुल मिलाकर 17% लाभ कमाता है। अंकित मूल्य, क्रय मूल्य से कितने प्रतिशत अधिक है?`,
+    opts_en: ["40%", "45%", "50%", "60%"],
+    opts_hi: ["40%", "45%", "50%", "60%"],
+    ans: 2,
+    sol_en: `Free Discount = ${F("16","104 + 16")} = ${F("2","15")} ⇒ factor ${F("13","15")}.<br>
+             ${F("MP","CP")} × ${F("9","10")} × ${F("13","15")} = ${F("117","100")} ⇒ ${F("MP","CP")} = ${F("3","2")} ⇒ <span class="math-box">50%</span>.`,
+    sol_hi: `मुफ्त छूट = ${F("16","104 + 16")} = ${F("2","15")} ⇒ गुणक ${F("13","15")}.<br>
+             ${F("MP","CP")} × ${F("9","10")} × ${F("13","15")} = ${F("117","100")} ⇒ ${F("MP","CP")} = ${F("3","2")} ⇒ <span class="math-box">50%</span>.`,
+    trick: `Markup% और Discount% का Successive = Profit%!`,
+    svg: ""
+  },
+  {
+    id: 30, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `A pharmaceutical lab buys testing kits at ₹1,000/kit. The supplier offers "Buy 10, Get 2 Free", a 15% volume discount on purchases > ₹1 lakh, and an additional 5% institutional discount. What is the effective discount percentage?`,
+    q_hi: `एक फार्मास्युटिकल लैब ₹1,000/किट की दर से टेस्टिंग किट खरीदती है। आपूर्तिकर्ता "10 खरीदें, 2 मुफ्त पाएँ", ₹1 लाख से अधिक की खरीद पर 15% वॉल्यूम छूट और अतिरिक्त 5% संस्थागत छूट देता है। प्रभावी छूट प्रतिशत क्या है?`,
+    opts_en: ["30.7%", "31.7%", "32.7%", "33.7%"],
+    opts_hi: ["30.7%", "31.7%", "32.7%", "33.7%"],
+    ans: 2,
+    sol_en: `Buy 10 Get 2 Free = ${F("2","12")} = ${F("1","6")} off (${F("5","6")}), 15% off (${F("17","20")}), 5% off (${F("19","20")}).<br>
+             Ratio = ${F("5","6")} × ${F("17","20")} × ${F("19","20")} = ${F("323","480")}.<br>
+             Disc% = ${F("157","480")} × 100% = ${F("157","24")} × 5 ≈ 6.54 × 5 = <span class="math-box">32.7%</span>.`,
+    sol_hi: `10 पर 2 मुफ्त = ${F("1","6")} छूट (${F("5","6")}), 15% छूट (${F("17","20")}), 5% छूट (${F("19","20")}).<br>
+             अनुपात = ${F("5","6")} × ${F("17","20")} × ${F("19","20")} = ${F("323","480")}.<br>
+             छूट% = ${F("157","480")} × 100% ≈ <span class="math-box">32.7%</span>.`,
+    trick: `तीनों छूट का Multiplying Factor: 5/6 × 17/20 × 19/20 = 323/480 ⇒ 157/480 ≈ 32.7%.`,
+    svg: ""
+  },
+  {
+    id: 31, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `A man gives a discount of d% on the marked price of an article and then another discount equal in rupees to the first discount, selling it for ₹234. If the marked price is ₹1,800, find d.`,
+    q_hi: `एक व्यक्ति किसी वस्तु के अंकित मूल्य पर d% की छूट देता है और फिर पहली छूट के बराबर रुपये में एक और छूट देता है, जिससे वह इसे ₹234 में बेचता है। यदि अंकित मूल्य ₹1,800 है, तो d ज्ञात कीजिए।`,
+    opts_en: ["42.5", "43.5", "44.5", "45.0"],
+    opts_hi: ["42.5", "43.5", "44.5", "45.0"],
+    ans: 1,
+    sol_en: `Both discounts equal d% of MP ⇒ Total discount = 2d%.<br>
+             MP : SP = 1800 : 234 (÷18) = 100 : 13.<br>
+             Total Disc = 2d% = 87% ⇒ d = <span class="math-box">43.5</span>.`,
+    sol_hi: `दोनों छूट MP के d% के बराबर हैं ⇒ कुल छूट = 2d%.<br>
+             MP : SP = 1800 : 234 (÷18) = 100 : 13.<br>
+             कुल छूट = 2d% = 87% ⇒ d = <span class="math-box">43.5</span>.`,
+    trick: `समान रुपये की दूसरी छूट = सीधे −d% − d% = −2d% (सक्सेसिव नहीं!).`,
+    svg: ""
+  },
+  {
+    id: 32, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `A shopkeeper marks an article 180% above its cost price. What percentage discount should be given on the marked price to earn a profit of 152%?`,
+    q_hi: `एक दुकानदार किसी वस्तु का मूल्य उसके क्रय मूल्य से 180% अधिक अंकित करता है। 152% का लाभ कमाने के लिए अंकित मूल्य पर कितने प्रतिशत की छूट दी जानी चाहिए?`,
+    opts_en: ["10%", "12%", "15%", "8%"],
+    opts_hi: ["10%", "12%", "15%", "8%"],
+    ans: 0,
+    sol_en: `CP = 100 ⇒ MP = 280, SP = 252.<br>
+             Discount = 280 − 252 = 28 ⇒ ${F("28","280")} × 100% = <span class="math-box">10%</span>.`,
+    sol_hi: `CP = 100 ⇒ MP = 280, SP = 252.<br>
+             छूट = 280 − 252 = 28 ⇒ ${F("28","280")} × 100% = <span class="math-box">10%</span>.`,
+    trick: `CP=100 → MP=280, SP=252 ⇒ 28/280 = 10%.`,
+    svg: ""
+  },
+  {
+    id: 33, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `A shopkeeper fixes the marked price of an item 136% above the cost price. What percentage discount should be given on the marked price to earn an 18% profit?`,
+    q_hi: `एक दुकानदार किसी वस्तु का अंकित मूल्य क्रय मूल्य से 136% अधिक तय करता है। 18% लाभ कमाने के लिए अंकित मूल्य पर कितने प्रतिशत की छूट दी जानी चाहिए?`,
+    opts_en: ["40%", "45%", "50%", "55%"],
+    opts_hi: ["40%", "45%", "50%", "55%"],
+    ans: 2,
+    sol_en: `CP = 100 ⇒ MP = 236, SP = 118.<br>
+             Since 118 is exactly half of 236 ⇒ Discount = <span class="math-box">50%</span>.`,
+    sol_hi: `CP = 100 ⇒ MP = 236, SP = 118.<br>
+             236 का आधा 118 है ⇒ छूट = <span class="math-box">50%</span>.`,
+    trick: `236 का सीधा आधा 118 है ⇒ Disc = 50% (Direct!).`,
+    svg: ""
+  },
+  {
+    id: 34, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `A trader buys two articles X and Y at ₹800 each and marks the same price on both. He sells X after two discounts of 45% and 73%, earning a profit of ₹523. If he sells Y at a single discount of 89%, find the profit percentage on Y.`,
+    q_hi: `एक व्यापारी दो वस्तुएँ X और Y ₹800 प्रत्येक में खरीदता है और दोनों पर समान मूल्य अंकित करता है। वह X को 45% और 73% की दो छूट के बाद बेचता है और ₹523 का लाभ कमाता है। यदि वह Y को 89% की एकल छूट पर बेचता है, तो Y पर लाभ प्रतिशत ज्ञात कीजिए।`,
+    opts_en: ["20%", "22.5%", "25%", "18.5%"],
+    opts_hi: ["20%", "22.5%", "25%", "18.5%"],
+    ans: 1,
+    sol_en: `For X: SP = 800 + 523 = 1,323.<br>
+             MP × ${F("11","20")} × ${F("27","100")} = 1,323 ⇒ MP = ${F("49 × 2000","11")}.<br>
+             For Y: CP : SP = 800 : (${F("49 × 2000","11")} × ${F("11","100")}) = 40 : 49.<br>
+             Profit = ${F("9","40")} = 9 × 2.5% = <span class="math-box">22.5%</span>.`,
+    sol_hi: `X के लिए: SP = 800 + 523 = 1,323.<br>
+             MP × ${F("11","20")} × ${F("27","100")} = 1,323 ⇒ MP = ${F("49 × 2000","11")}.<br>
+             Y के लिए: CP : SP = 800 : 980 = 40 : 49 ⇒ लाभ = ${F("9","40")} = <span class="math-box">22.5%</span>.`,
+    trick: `11 से 11 कट जाएगा! CP : SP = 40 : 49 ⇒ 9/40 = 22.5%.`,
+    svg: ""
+  },
+  {
+    id: 35, chapter: "Profit, Loss & Discount", source: "RRB NTPC 2026",
+    q_en: `A shopkeeper claims to sell his goods at a 35% loss, but uses a faulty balance and earns a profit of 55%. What weight (in grams) does he actually use instead of 1 kg?`,
+    q_hi: `एक दुकानदार अपने माल को 35% हानि पर बेचने का दावा करता है, लेकिन दोषपूर्ण तराजू का उपयोग करता है और 55% का लाभ कमाता है। वह 1 किग्रा के बजाय वास्तव में कितना वजन (ग्राम में) उपयोग करता है?`,
+    opts_en: ["418 g", "419 g", "420 g", "421 g"],
+    opts_hi: ["418 g", "419 g", "420 g", "421 g"],
+    ans: 1,
+    sol_en: `${F("13","20")} × ${F("1000","w")} = ${F("31","20")}.<br>
+             ⇒ w = ${F("13000","31")} ≈ 419.35 g ≈ <span class="math-box">419 g</span>.`,
+    sol_hi: `${F("13","20")} × ${F("1000","w")} = ${F("31","20")}.<br>
+             ⇒ w = ${F("13000","31")} ≈ <span class="math-box">419 g</span>.`,
+    trick: `35% हानि (13/20) × (1000/w) = 55% लाभ (31/20) ⇒ w = 13000/31 ≈ 419 g.`,
+    svg: ""
+  },
+
+  /* ============ CHAPTER 3: TRIGONOMETRY & HEIGHT AND DISTANCE (Q36 – Q52) ============ */
+  {
+    id: 36, chapter: "Trigonometry", source: "RRB NTPC 2026",
+    q_en: `If 3(sin²θ + cosec²θ) = 10, find the value of cot⁶θ + cosec⁶θ.`,
+    q_hi: `यदि 3(sin²θ + cosec²θ) = 10 है, तो cot⁶θ + cosec⁶θ का मान ज्ञात कीजिए।`,
+    opts_en: ["33", "35", "37", "29"],
+    opts_hi: ["33", "35", "37", "29"],
+    ans: 1,
+    sol_en: `Given: sin²θ + ${F("1","sin²θ")} = ${F("10","3")} = ${F("1","3")} + 3.<br>
+             Since sin²θ ≤ 1, we take <strong>sin²θ = ${F("1","3")}</strong> ⇒ <strong>cosec²θ = 3</strong>, <strong>cot²θ = 3 − 1 = 2</strong>.<br>
+             (cot²θ)³ + (cosec²θ)³ = 2³ + 3³ = 8 + 27 = <span class="math-box">35</span>.`,
+    sol_hi: `दिया है: sin²θ + ${F("1","sin²θ")} = ${F("10","3")} = ${F("1","3")} + 3.<br>
+             चूँकि sin²θ ≤ 1 ⇒ <strong>sin²θ = ${F("1","3")}</strong>, <strong>cosec²θ = 3</strong>, <strong>cot²θ = 2</strong>.<br>
+             (cot²θ)³ + (cosec²θ)³ = 2³ + 3³ = 8 + 27 = <span class="math-box">35</span>.`,
+    trick: `sin²θ ≤ 1, इसलिए sin²θ = 1/3 और cosec²θ = 3 सीधा चुनें!`,
+    svg: ""
+  },
+  {
+    id: 37, chapter: "Trigonometry", source: "RRB NTPC 2026",
+    q_en: `If cot A = ${F("3","4")} and A is an acute angle, find the value of sin 2A − cos 3A.`,
+    q_hi: `यदि cot A = ${F("3","4")} और A एक न्यून कोण है, तो sin 2A − cos 3A का मान ज्ञात कीजिए।`,
+    opts_en: [F("217","125"), F("237","125"), F("137","125"), F("3","125")],
+    opts_hi: [F("217","125"), F("237","125"), F("137","125"), F("3","125")],
+    ans: 1,
+    sol_en: `cot A = ${F("B","P")} = ${F("3","4")} ⇒ 3-4-5 Triplet (H = 5).<br>
+             sin 2A = 2(${F("4","5")})(${F("3","5")}) = ${F("24","25")} = ${F("120","125")}.<br>
+             cos 3A = 4 cos³A − 3 cos A = ${F("108 − 225","125")} = −${F("117","125")}.<br>
+             sin 2A − cos 3A = ${F("120 + 117","125")} = <span class="math-box">${F("237","125")}</span>.`,
+    sol_hi: `cot A = ${F("3","4")} ⇒ 3-4-5 ट्रिपलेट (H = 5).<br>
+             sin 2A = ${F("24","25")} = ${F("120","125")}, cos 3A = −${F("117","125")}.<br>
+             अंतर = ${F("120 + 117","125")} = <span class="math-box">${F("237","125")}</span>.`,
+    trick: `3-4-5 Triplet + sin 2A = 2 sin A cos A, cos 3A = 4 cos³A − 3 cos A.`,
+    svg: makeTriangleSVG({angleBot:"A", sideP:"P = 4", sideB:"B = 3", sideH:"H = 5", title:"3-4-5 Triplet"})
+  },
+  {
+    id: 38, chapter: "Trigonometry", source: "RRB NTPC 2026",
+    q_en: `Find the value of cosec²63° + 3 sec²56° − 3 cot²34° − tan²27°.`,
+    q_hi: `cosec²63° + 3 sec²56° − 3 cot²34° − tan²27° का मान ज्ञात कीजिए।`,
+    opts_en: ["2", "3", "4", "5"],
+    opts_hi: ["2", "3", "4", "5"],
+    ans: 2,
+    sol_en: `63° + 27° = 90° ⇒ tan²27° = cot²63°; 56° + 34° = 90° ⇒ cot²34° = tan²56°.<br>
+             (cosec²63° − cot²63°) + 3(sec²56° − tan²56°) = 1 + 3(1) = <span class="math-box">4</span>.`,
+    sol_hi: `63° + 27° = 90° तथा 56° + 34° = 90°.<br>
+             (cosec²63° − cot²63°) + 3(sec²56° − tan²56°) = 1 + 3(1) = <span class="math-box">4</span>.`,
+    trick: `A + B = 90° ⇒ tan B = cot A, cot B = tan A (पूरक कोण!).`,
+    svg: ""
+  },
+  {
+    id: 39, chapter: "Trigonometry", source: "RRB NTPC 2026",
+    q_en: `Simplify: ${F("cot θ − cos θ","cot θ + cos θ")}.`,
+    q_hi: `सरल कीजिए: ${F("cot θ − cos θ","cot θ + cos θ")}।`,
+    opts_en: [F("cosec θ − 1","cosec θ + 1"), F("sec θ − 1","sec θ + 1"), F("cosec θ + 1","cosec θ − 1"), F("1 − sin θ","1 + sin θ")],
+    opts_hi: [F("cosec θ − 1","cosec θ + 1"), F("sec θ − 1","sec θ + 1"), F("cosec θ + 1","cosec θ − 1"), F("1 − sin θ","1 + sin θ")],
+    ans: 0,
+    sol_en: `cot = c/s ⇒ cancel common c:<br>
+             ${F("1/s − 1","1/s + 1")} = <span class="math-box">${F("cosec θ − 1","cosec θ + 1")}</span>.`,
+    sol_hi: `cot = c/s रखकर c common काट दें:<br>
+             ${F("1/s − 1","1/s + 1")} = <span class="math-box">${F("cosec θ − 1","cosec θ + 1")}</span>.`,
+    trick: `cot = c/s लिखें और c common काट दें!`,
+    svg: ""
+  },
+  {
+    id: 40, chapter: "Trigonometry", source: "RRB NTPC 2026",
+    q_en: `Simplify: ${F("(4 + 4 cot²A) · tan A","(3 + 3 tan²A) · cosec A")}.`,
+    q_hi: `सरल कीजिए: ${F("(4 + 4 cot²A) · tan A","(3 + 3 tan²A) · cosec A")}।`,
+    opts_en: [`${F("4","3")} sin A`, `${F("4","3")} cos A`, `${F("3","4")} cos A`, `${F("3","4")} sin A`],
+    opts_hi: [`${F("4","3")} sin A`, `${F("4","3")} cos A`, `${F("3","4")} cos A`, `${F("3","4")} sin A`],
+    ans: 1,
+    sol_en: `Put A = 30° (at 45°, sin = cos!): ${F("16 × (1/√3)","4 × 2")} = ${F("2",R("3"))}.<br>
+             Opt (B): ${F("4","3")} × ${F(R("3"),"2")} = ${F("2",R("3"))} ✓ ⇒ <span class="math-box">${F("4","3")} cos A</span>.`,
+    sol_hi: `A = 30° रखने पर: ${F("16 × (1/√3)","4 × 2")} = ${F("2",R("3"))}.<br>
+             विकल्प (B): ${F("4","3")} cos 30° = ${F("2",R("3"))} ✓ ⇒ <span class="math-box">${F("4","3")} cos A</span>.`,
+    trick: `A = 30° रखें (45° पर sin = cos होता है!).`,
+    svg: ""
+  },
+  {
+    id: 41, chapter: "Trigonometry", source: "RRB NTPC 2026",
+    q_en: `If sin A = ${F(R("3"),"7")} (A is acute), find the value of ${R("3")} sec A · cosec A.`,
+    q_hi: `यदि sin A = ${F(R("3"),"7")} (A न्यून कोण है), तो ${R("3")} sec A · cosec A का मान ज्ञात कीजिए।`,
+    opts_en: [F("14",R("46")), F("7",R("46")), F("49",R("46")), F("14",R("43"))],
+    opts_hi: [F("14",R("46")), F("7",R("46")), F("49",R("46")), F("14",R("43"))],
+    ans: 2,
+    sol_en: `P = ${R("3")}, H = 7 ⇒ B = ${R("49 − 3")} = ${R("46")}.<br>
+             ${R("3")} × ${F("7",R("46"))} × ${F("7",R("3"))} = <span class="math-box">${F("49",R("46"))}</span>.`,
+    sol_hi: `P = ${R("3")}, H = 7 ⇒ B = ${R("46")}.<br>
+             ${R("3")} × ${F("7",R("46"))} × ${F("7",R("3"))} = <span class="math-box">${F("49",R("46"))}</span>.`,
+    trick: `अंश = 7 × 7 = 49 केवल विकल्प (C) में है!`,
+    svg: makeTriangleSVG({angleBot:"A", sideP:"P = √3", sideB:"B = √46", sideH:"H = 7", title:"Pythagoras Theorem"})
+  },
+  {
+    id: 42, chapter: "Trigonometry", source: "RRB NTPC 2026",
+    q_en: `If 2 cosec A = 3 sec A, find the value of ${F("(1 − cos A)(1 + cos A)","(1 − sin A)(1 + sin A)")}.`,
+    q_hi: `यदि 2 cosec A = 3 sec A है, तो ${F("(1 − cos A)(1 + cos A)","(1 − sin A)(1 + sin A)")} का मान ज्ञात कीजिए।`,
+    opts_en: [F("2","3"), F("3","2"), F("4","9"), F("5","7")],
+    opts_hi: [F("2","3"), F("3","2"), F("4","9"), F("5","7")],
+    ans: 2,
+    sol_en: `Expression = ${F("sin²A","cos²A")} = tan²A (Perfect Square!).<br>
+             tan A = ${F("sec A","cosec A")} = ${F("2","3")} ⇒ tan²A = <span class="math-box">${F("4","9")}</span>.`,
+    sol_hi: `व्यंजक = ${F("sin²A","cos²A")} = tan²A.<br>
+             tan A = ${F("sec A","cosec A")} = ${F("2","3")} ⇒ tan²A = <span class="math-box">${F("4","9")}</span>.`,
+    trick: `tan A = sec A / cosec A और cot A = cosec A / sec A याद रखो!`,
+    svg: ""
+  },
+  {
+    id: 43, chapter: "Trigonometry", source: "RRB NTPC 2026",
+    q_en: `Simplify: ${F("cos θ","1 + sin θ")} + ${F("1 + sin θ","cos θ")}.`,
+    q_hi: `सरल कीजिए: ${F("cos θ","1 + sin θ")} + ${F("1 + sin θ","cos θ")}।`,
+    opts_en: ["2 cosec θ", "2 sec θ", "2 cos θ", "2 sin θ"],
+    opts_hi: ["2 cosec θ", "2 sec θ", "2 cos θ", "2 sin θ"],
+    ans: 1,
+    sol_en: `${F("cos θ","1 + sin θ")} = ${F("1 − sin θ","cos θ")}.<br>
+             Add ${F("1 + sin θ","cos θ")} ⇒ ${F("1 − sin θ + 1 + sin θ","cos θ")} = ${F("2","cos θ")} = <span class="math-box">2 sec θ</span>.`,
+    sol_hi: `${F("cos θ","1 + sin θ")} = ${F("1 − sin θ","cos θ")}.<br>
+             जोड़ने पर ⇒ ${F("2","cos θ")} = <span class="math-box">2 sec θ</span>.`,
+    trick: `c/(1+s) = (1−s)/c → जोड़ने पर सीधा 2/c = 2 sec θ!`,
+    svg: ""
+  },
+  {
+    id: 44, chapter: "Trigonometry", source: "RRB NTPC 2026",
+    q_en: `If cosec A = ${F("5","3")}, find the value of ${F("9(1 + cot²A)","80(1 − sec A)(1 + sec A)")}.`,
+    q_hi: `यदि cosec A = ${F("5","3")} है, तो ${F("9(1 + cot²A)","80(1 − sec A)(1 + sec A)")} का मान ज्ञात कीजिए।`,
+    opts_en: [F("5","9"), `−${F("5","9")}`, F("7","9"), `−${F("7","9")}`],
+    opts_hi: [F("5","9"), `−${F("5","9")}`, F("7","9"), `−${F("7","9")}`],
+    ans: 1,
+    sol_en: `3-4-5 Triplet (P=3, B=4, H=5). 1 + cot²A = cosec²A = ${F("25","9")}; 1 − sec²A = −tan²A = −${F("9","16")}.<br>
+             Value = ${F("9 × (25/9)","80 × (−9/16)")} = ${F("25","−45")} = <span class="math-box">−${F("5","9")}</span>.`,
+    sol_hi: `3-4-5 ट्रिपलेट (P=3, B=4, H=5).<br>
+             मान = ${F("9 × (25/9)","80 × (−9/16)")} = ${F("25","−45")} = <span class="math-box">−${F("5","9")}</span>.`,
+    trick: `1 − sec²A = −tan²A ⇒ Ans Negative, और 3-4-5 Triplet में 7 कभी पैदा नहीं होगा! Direct (B) −5/9.`,
+    svg: makeTriangleSVG({angleBot:"A", sideP:"P = 3", sideB:"B = 4", sideH:"H = 5", title:"3-4-5 Triplet"})
+  },
+  {
+    id: 45, chapter: "Trigonometry", source: "RRB NTPC 2026",
+    q_en: `If x = a sin θ and y = a cos θ, find the relation between x, y, and a.`,
+    q_hi: `यदि x = a sin θ और y = a cos θ है, तो x, y और a के बीच संबंध ज्ञात कीजिए।`,
+    opts_en: ["x² − y² = a²", "x² + y² = a²", "x + y = a", "x² + y² = 1"],
+    opts_hi: ["x² − y² = a²", "x² + y² = a²", "x + y = a", "x² + y² = 1"],
+    ans: 1,
+    sol_en: `Square &amp; Add: x² + y² = a²(sin²θ + cos²θ) = <span class="math-box">x² + y² = a²</span>.`,
+    sol_hi: `वर्ग करके जोड़ने पर: x² + y² = a²(sin²θ + cos²θ) = <span class="math-box">x² + y² = a²</span>.`,
+    trick: `Sq & Add → sin²θ + cos²θ = 1.`,
+    svg: ""
+  },
+  {
+    id: 46, chapter: "Trigonometry", source: "RRB NTPC 2026",
+    q_en: `Let ABC be a right-angled triangle with ∠B = 90°, AB = 12, AC = 13. Find tan A − cot C.`,
+    q_hi: `माना ABC एक समकोण त्रिभुज है जिसमें ∠B = 90°, AB = 12, AC = 13 है। tan A − cot C ज्ञात कीजिए।`,
+    opts_en: ["0", "1", F("5","12"), F("12","5")],
+    opts_hi: ["0", "1", F("5","12"), F("12","5")],
+    ans: 0,
+    sol_en: `∠B = 90° ⇒ A + C = 90° (complementary angles).<br>
+             Therefore tan A = cot C ⇒ tan A − cot C = <span class="math-box">0</span>.`,
+    sol_hi: `∠B = 90° ⇒ A + C = 90° (पूरक कोण).<br>
+             अतः tan A = cot C ⇒ tan A − cot C = <span class="math-box">0</span>.`,
+    trick: `A + C = 90° (पूरक कोण) ⇒ tan A = cot C ⇒ अंतर = 0 (भुजाओं की ज़रूरत नहीं!).`,
+    svg: makeTriangleSVG({labelA:"A", labelB:"B", labelC:"C", sideP:"AB = 12", sideB:"BC = 5", sideH:"AC = 13", title:"∠B = 90° ⇒ A + C = 90°"})
+  },
+  {
+    id: 47, chapter: "Trigonometry", source: "RRB NTPC 2026",
+    q_en: `In a right-angled triangle, the side opposite to angle θ and its adjacent side are 7 and 21 respectively. Find tan θ.`,
+    q_hi: `एक समकोण त्रिभुज में, कोण θ की सम्मुख भुजा और उसकी संलग्न भुजा क्रमशः 7 और 21 हैं। tan θ ज्ञात कीजिए।`,
+    opts_en: ["3", F("1","3"), F("1","7"), F("7","20")],
+    opts_hi: ["3", F("1","3"), F("1","7"), F("7","20")],
+    ans: 1,
+    sol_en: `tan θ = ${F("P","B")} = ${F("7","21")} = <span class="math-box">${F("1","3")}</span>.`,
+    sol_hi: `tan θ = ${F("P","B")} = ${F("7","21")} = <span class="math-box">${F("1","3")}</span>.`,
+    trick: `tan θ = सम्मुख / संलग्न = 7/21 = 1/3.`,
+    svg: makeTriangleSVG({angleBot:"θ", sideP:"Opp = 7", sideB:"Adj = 21", sideH:"H", title:"tan θ = Opp / Adj"})
+  },
+  {
+    id: 48, chapter: "Height & Distance", source: "RRB NTPC 2026",
+    q_en: `A 24 m long ladder leans against a wall. If the ladder makes an angle of 30° with the wall, find the distance of the foot of the ladder from the wall.`,
+    q_hi: `एक 24 m लंबी सीढ़ी एक दीवार के सहारे टिकी है। यदि सीढ़ी दीवार के साथ 30° का कोण बनाती है, तो दीवार से सीढ़ी के आधार की दूरी ज्ञात कीजिए।`,
+    opts_en: ["12 m", `12${R("3")} m`, `8${R("3")} m`, "16 m"],
+    opts_hi: ["12 m", `12${R("3")} m`, `8${R("3")} m`, "16 m"],
+    ans: 0,
+    sol_en: `90° → 2 unit = 24 m ⇒ 30° → 1 unit = <span class="math-box">12 m</span>.`,
+    sol_hi: `90° → 2 यूनिट = 24 m ⇒ 30° → 1 यूनिट = <span class="math-box">12 m</span>.`,
+    trick: `ट्रिक (30°-60°-90°): भुजाओं का अनुपात = 1 : √3 : 2.`,
+    svg: makeTriangleSVG({angleTop:"30°", sideP:"Wall (√3 u)", sideB:"12 m (1 u)", sideH:"24 m (2 u)", title:"30°-60°-90° Ratio"})
+  },
+  {
+    id: 49, chapter: "Height & Distance", source: "RRB NTPC 2026",
+    q_en: `Find the length of a ladder if the angle of elevation of the ladder against a wall is 60° and the foot of the ladder is 11.5 m from the wall.`,
+    q_hi: `एक सीढ़ी की लंबाई ज्ञात कीजिए यदि दीवार के सहारे सीढ़ी का उन्नयन कोण 60° है और सीढ़ी का आधार दीवार से 11.5 m दूर है।`,
+    opts_en: ["23 m", `23${R("3")} m`, `11.5${R("3")} m`, "20 m"],
+    opts_hi: ["23 m", `23${R("3")} m`, `11.5${R("3")} m`, "20 m"],
+    ans: 0,
+    sol_en: `Elevation = 60° ⇒ top angle = 30° → 1 unit = 11.5 m.<br>
+             90° → 2 unit = 11.5 × 2 = <span class="math-box">23 m</span>.`,
+    sol_hi: `उन्नयन कोण = 60° ⇒ ऊपरी कोण = 30° → 1 यूनिट = 11.5 m.<br>
+             90° → 2 यूनिट = <span class="math-box">23 m</span>.`,
+    trick: `30° → 1 unit = 11.5 m ⇒ 90° → 2 unit = 23 m (सीधा दोगुना!).`,
+    svg: makeTriangleSVG({angleTop:"30°", angleBot:"60°", sideP:"Wall", sideB:"11.5 m (1 u)", sideH:"23 m (2 u)", title:"Angle of Elevation 60°"})
+  },
+  {
+    id: 50, chapter: "Height & Distance", source: "RRB NTPC 2026",
+    q_en: `In a park, there is a flagpole. A man standing 30 m away from the flagpole observes that the angle of elevation of its top is 30°. Find the height of the flagpole.`,
+    q_hi: `एक पार्क में एक ध्वजस्तंभ है। ध्वजस्तंभ से 30 m दूर खड़ा एक व्यक्ति देखता है कि इसके शीर्ष का उन्नयन कोण 30° है। ध्वजस्तंभ की ऊँचाई ज्ञात कीजिए।`,
+    opts_en: [`15${R("3")} m`, `10${R("3")} m`, `30${R("3")} m`, "10 m"],
+    opts_hi: [`15${R("3")} m`, `10${R("3")} m`, `30${R("3")} m`, "10 m"],
+    ans: 1,
+    sol_en: `60° → ${R("3")} unit = 30 m ⇒ 30° → 1 unit = ${F("30",R("3"))} = <span class="math-box">10${R("3")} m</span>.`,
+    sol_hi: `60° → ${R("3")} यूनिट = 30 m ⇒ 30° → 1 यूनिट = ${F("30",R("3"))} = <span class="math-box">10${R("3")} m</span>.`,
+    trick: `√3 = 30 m ⇒ 1 = 30/√3 = 10√3 m.`,
+    svg: makeTriangleSVG({angleBot:"30°", sideP:"h (1 u)", sideB:"30 m (√3 u)", sideH:"Line of Sight", title:"Flagpole Height"})
+  },
+  {
+    id: 51, chapter: "Height & Distance", source: "RRB NTPC 2026",
+    q_en: `A boy flying a kite holds a 24.4 m long string such that it makes an angle of 30° with the ground. What is the height of the kite from the ground?`,
+    q_hi: `पतंग उड़ा रहा एक लड़का 24.4 m लंबी डोरी को इस प्रकार पकड़े है कि यह जमीन के साथ 30° का कोण बनाती है। जमीन से पतंग की ऊँचाई क्या है?`,
+    opts_en: [`12.2${R("3")} m`, "12.2 m", "14.2 m", "11.2 m"],
+    opts_hi: [`12.2${R("3")} m`, "12.2 m", "14.2 m", "11.2 m"],
+    ans: 1,
+    sol_en: `90° → 2 unit = 24.4 m ⇒ 30° → 1 unit = ${F("24.4","2")} = <span class="math-box">12.2 m</span>.`,
+    sol_hi: `90° → 2 यूनिट = 24.4 m ⇒ 30° → 1 यूनिट = <span class="math-box">12.2 m</span>.`,
+    trick: `90° → 2 = 24.4 m ⇒ 30° → 1 = 12.2 m (आधा!).`,
+    svg: makeTriangleSVG({angleBot:"30°", sideP:"12.2 m (1 u)", sideB:"Ground", sideH:"24.4 m (2 u)", title:"Kite String = 24.4 m"})
+  },
+  {
+    id: 52, chapter: "Height & Distance", source: "RRB NTPC 2026",
+    q_en: `A 28 m long ladder leans against a wall making an angle of 60° with the ground. Find the height at which the ladder touches the wall (take ${R("3")} ≈ 1.74).`,
+    q_hi: `एक 28 m लंबी सीढ़ी जमीन के साथ 60° का कोण बनाते हुए एक दीवार के सहारे टिकी है। उस ऊँचाई को ज्ञात कीजिए जहाँ सीढ़ी दीवार को छूती है (${R("3")} ≈ 1.74 लें)।`,
+    opts_en: ["24.12 m", "24.24 m", "24.36 m", "24.48 m"],
+    opts_hi: ["24.12 m", "24.24 m", "24.36 m", "24.48 m"],
+    ans: 2,
+    sol_en: `90° → 2 unit = 28 m ⇒ 1 unit = 14 m.<br>
+             h (opposite 60°) = 14${R("3")} = 14 × 1.74 = <span class="math-box">24.36 m</span>.`,
+    sol_hi: `90° → 2 यूनिट = 28 m ⇒ 1 यूनिट = 14 m.<br>
+             h = 14${R("3")} = 14 × 1.74 = <span class="math-box">24.36 m</span>.`,
+    trick: `Unit Digit: 4 × 4 = 16 (अंत में 6) ⇒ Direct 24.36 m!`,
+    svg: makeTriangleSVG({angleBot:"60°", sideP:"14√3 m", sideB:"14 m (1 u)", sideH:"28 m (2 u)", title:"Ladder Height = 14√3"})
+  }
+];
+
+/* ============================================================================
+   2. APP STATE & DRIFT-FREE SINGLE-TICKER ENGINE
+   ============================================================================ */
+let activeChapter = "ALL"; // "ALL" | "Percentage" | "Profit, Loss & Discount" | "TRIG_HD"
+let questions = [];
+let qState = []; // { selected, marked, visited, bookmarked, qRemaining, qSpent, locked, timedOut }
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let isAdvancing = false;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+// Audio Context for Gentle Chime
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2600);
+}
+
+/* ============================================================================
+   3. LOCALSTORAGE TRACKER DATA MODEL
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1/3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function getChapterLabel(code) {
+  if (code === "ALL") return "All Chapters (Ch 1–3)";
+  if (code === "TRIG_HD") return "Ch 3: Trig & H&D";
+  return code;
+}
+
+/* ============================================================================
+   4. INITIALIZATION & CHAPTER SWITCHING
+   ============================================================================ */
+function renderChapterTabs() {
+  const pctCount = ALL_QUESTIONS.filter(q => q.chapter === "Percentage").length;
+  const pldCount = ALL_QUESTIONS.filter(q => q.chapter === "Profit, Loss & Discount").length;
+  const trigHdCount = ALL_QUESTIONS.filter(q => q.chapter === "Trigonometry" || q.chapter === "Height & Distance").length;
+  const tabs = [
+    { code: "ALL", label: `All Chapters (${ALL_QUESTIONS.length})` },
+    { code: "Percentage", label: `Ch 1: Percentage (${pctCount})` },
+    { code: "Profit, Loss & Discount", label: `Ch 2: Profit, Loss & Discount (${pldCount})` },
+    { code: "TRIG_HD", label: `Ch 3: Trig & H&D (${trigHdCount})` }
+  ];
+  document.getElementById("chapterTabs").innerHTML = tabs.map(t =>
+    `<button class="chap-pill ${activeChapter === t.code ? 'active' : ''}" onclick="requestChapterSwitch('${t.code}')">${t.label}</button>`
+  ).join("");
+}
+
+function requestChapterSwitch(code) {
+  if (code === activeChapter) return;
+  const hasProgress = qState.some(s => s.selected !== null || s.qSpent > 3);
+  if (hasProgress && !isSubmitted) {
+    openModal(
+      "Switch Chapter?",
+      `<p style="line-height:1.6;color:#334155;">Switching to <strong>${getChapterLabel(code)}</strong> will restart the current attempt timer without submitting your current answers. Continue?</p>`,
+      `<button class="hdr-btn" onclick="closeModal()">Stay Here</button>
+       <button class="btn-primary" onclick="closeModal(); initTest('${code}')">Switch Chapter</button>`
+    );
+  } else {
+    initTest(code);
+  }
+}
+
+function initTest(chapCode = activeChapter) {
+  stopTicker();
+  activeChapter = chapCode;
+  if (chapCode === "ALL") {
+    questions = ALL_QUESTIONS.slice();
+  } else if (chapCode === "TRIG_HD") {
+    questions = ALL_QUESTIONS.filter(q => q.chapter === "Trigonometry" || q.chapter === "Height & Distance");
+  } else {
+    questions = ALL_QUESTIONS.filter(q => q.chapter === chapCode);
+  }
+
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qRemaining: TEST_META.secPerQuestion,
+    qSpent: 0,
+    locked: false,
+    timedOut: false
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  isPaused = false;
+  isSubmitted = false;
+  isAdvancing = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(getChapterLabel(activeChapter)) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent = `RRB NTPC 2026 — ${getChapterLabel(activeChapter)}`;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderChapterTabs();
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+/* ============================================================================
+   5. DRIFT-FREE SINGLE MASTER TICKER (1000ms)
+   ============================================================================ */
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted || isAdvancing) return;
+    const st = qState[currentIdx];
+    if (!st) return;
+
+    if (st.locked) {
+      advanceAfterTimeout();
+      return;
+    }
+
+    if (st.qRemaining > 0) {
+      st.qRemaining -= 1;
+      st.qSpent += 1;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+    }
+
+    if (st.qRemaining <= 0) {
+      isAdvancing = true;
+      st.qRemaining = 0;
+      st.locked = true;
+      st.timedOut = true;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+      renderPaletteAndCounts();
+      playChime();
+      showToast(`⏰ Time up for Q${currentIdx + 1} (${TEST_META.secPerQuestion}s) — Auto-advancing...`, "warn");
+
+      setTimeout(() => {
+        advanceAfterTimeout();
+        isAdvancing = false;
+      }, 450);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) {
+    clearInterval(masterTicker);
+    masterTicker = null;
+  }
+}
+
+function advanceAfterTimeout() {
+  if (isSubmitted) return;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < questions.length; i++) {
+    if (!qState[i].locked) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!qState[i].locked) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx !== -1) {
+    goToQuestion(nextIdx);
+  } else {
+    showToast("⏰ All questions completed — Auto-submitting test!", "success");
+    submitTest(true);
+  }
+}
+
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateQuestionTimerUI() {
+  const st = qState[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const txt = document.getElementById("qTimerText");
+  const bar = document.getElementById("qProgressFill");
+  txt.textContent = formatMMSS(st.qRemaining);
+
+  const pct = (st.qRemaining / TEST_META.secPerQuestion) * 100;
+  bar.style.width = pct + "%";
+
+  pill.classList.remove("warn", "danger");
+  bar.classList.remove("warn", "danger");
+  if (st.qRemaining <= 10) {
+    pill.classList.add("danger");
+    bar.classList.add("danger");
+  } else if (st.qRemaining <= 15) {
+    pill.classList.add("warn");
+    bar.classList.add("warn");
+  }
+}
+
+function updateTotalTimerDisplay() {
+  const totalRem = qState.reduce((acc, s) => acc + s.qRemaining, 0);
+  const h = String(Math.floor(totalRem / 3600)).padStart(2, "0");
+  const m = String(Math.floor((totalRem % 3600) / 60)).padStart(2, "0");
+  const s = String(totalRem % 60).padStart(2, "0");
+  document.getElementById("totHrs").textContent = h;
+  document.getElementById("totMin").textContent = m;
+  document.getElementById("totSec").textContent = s;
+}
+
+/* ============================================================================
+   6. RENDERING ACTIVE QUESTION & PALETTE
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("qLockedBadge").classList.toggle("hidden", !st.locked);
+
+  const bmBtn = document.getElementById("bookmarkBtn");
+  bmBtn.classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+  document.getElementById("qDiagramArea").innerHTML = "";
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''} ${st.locked ? 'locked' : ''}"
+         onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("clearRespBtn").disabled = st.locked;
+  document.getElementById("markReviewBtn").disabled = st.locked;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  const st = qState[currentIdx];
+  if (st.locked) {
+    showToast("🔒 Time expired for this question — response is locked.", "warn");
+    return;
+  }
+  st.selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  const st = qState[currentIdx];
+  if (st.locked) return;
+  st.selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked) st.marked = true;
+  renderPaletteAndCounts();
+  moveToNextManual();
+}
+
+function saveAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked && st.selected !== null) st.marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) {
+    openSubmitModal();
+  } else {
+    moveToNextManual();
+  }
+}
+
+function moveToNextManual() {
+  if (currentIdx < questions.length - 1) {
+    goToQuestion(currentIdx + 1);
+  } else {
+    goToQuestion(0);
+  }
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">
+      ${idx + 1}
+      ${st.locked ? '<span class="pal-lock">🔒</span>' : ''}
+    </button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your per-question 70-second timer and total timer are safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Time Left on Q: <strong>${formatMMSS(qState[currentIdx].qRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   7. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0, locked = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++;
+    else unattempted++;
+    if (st.marked) marked++;
+    if (st.locked) locked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${getChapterLabel(activeChapter)}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Timed Out 🔒</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${locked}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0, totalTime = 0;
+  const wrongQIds = [];
+  const chapMap = {};
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    totalTime += st.qSpent;
+    if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+    chapMap[q.chapter].total++;
+
+    if (st.selected === null) {
+      skipped++;
+      chapMap[q.chapter].skipped++;
+    } else if (st.selected === q.ans) {
+      right++;
+      chapMap[q.chapter].right++;
+    } else {
+      wrong++;
+      chapMap[q.chapter].wrong++;
+      wrongQIds.push("Q" + q.id);
+    }
+  });
+
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = getChapterLabel(activeChapter);
+  const prevAttemptsForChap = db.records.filter(r => r.chapter === chapLabel).length;
+  const attemptNum = prevAttemptsForChap + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+  const dayNum = uniqueDates.size;
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${dayNum} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right,
+    wrong,
+    attempted,
+    unattempted: skipped,
+    score: rawScore,
+    totalMarks,
+    accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false,
+    date: today,
+    timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.join(", ")}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal(chapMap);
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal(chapMapArg = null) {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const chapMap = chapMapArg || {};
+  if (!chapMapArg) {
+    questions.forEach((q, idx) => {
+      const st = qState[idx];
+      if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+      chapMap[q.chapter].total++;
+      if (st.selected === null) chapMap[q.chapter].skipped++;
+      else if (st.selected === q.ans) chapMap[q.chapter].right++;
+      else chapMap[q.chapter].wrong++;
+    });
+  }
+
+  const chapRows = Object.entries(chapMap).map(([ch, d]) => {
+    const att = d.right + d.wrong;
+    const sc = (d.right - d.wrong * TEST_META.negMark).toFixed(2);
+    const acc = att > 0 ? ((d.right / att) * 100).toFixed(1) + "%" : "-";
+    return `<tr><td><strong>${ch}</strong></td><td>${d.right}</td><td>${d.wrong}</td><td>${d.skipped}</td><td><strong>${sc}/${d.total}</strong></td><td>${acc}</td></tr>`;
+  }).join("");
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Chapter-Wise Breakdown</h4>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table class="trk-tbl">
+        <thead><tr><th>Chapter</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${chapRows}</tbody>
+      </table>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   8. SOLUTION REVIEW ENGINE
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solBreadcrumbTitle").textContent = `RRB NTPC 2026 — ${getChapterLabel(activeChapter)}`;
+  document.getElementById("solHeaderTitle").textContent = `RRB NTPC 2026 — ${getChapterLabel(activeChapter)} Solutions`;
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("solPartHeading").textContent = activeChapter === "ALL" ? "Part - A : CBT (Set 1: Ch 1–3)" : `Chapter : ${getChapterLabel(activeChapter)}`;
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("solAutoNextBadge").classList.toggle("hidden", !st.timedOut);
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = opts.map((opt, idx) => {
+    let cls = "";
+    let rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) {
+        cls = "correct-opt";
+        rightIcon = `<span class="sol-mark-icon ok">✓</span>`;
+      } else if (idx === activeSelection && idx !== q.ans) {
+        cls = "wrong-opt";
+        rightIcon = `<span class="sol-mark-icon bad">✕</span>`;
+      }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${opt}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the step-by-step solution.</div>`;
+  } else {
+    const solHtml = currentLang === "hi" ? q.sol_hi : q.sol_en;
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>Solution (Q${q.id} — ${q.chapter})</span>
+        <span style="color:#15803d;">Correct Answer: (${letters[q.ans]})</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-steps">
+          ${solHtml}
+          <div class="sol-trick">💡 ${q.trick}</div>
+        </div>
+        ${q.svg ? `<div class="sol-svg-box">${q.svg}</div>` : ""}
+      </div>
+    `;
+  }
+}
+
+function retakeTest() {
+  initTest(activeChapter);
+}
+
+/* ============================================================================
+   9. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.analysed = !rec.analysed;
+    saveTrackerDB(db);
+    renderTrackerTab1();
+  }
+}
+
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.notes = val;
+    saveTrackerDB(db);
+  }
+}
+
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) {
+    db.settings[field] = num;
+    saveTrackerDB(db);
+    renderTrackerTab2();
+  }
+}
+
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i] + "T00:00:00");
+    const d2 = new Date(dates[i + 1] + "T00:00:00");
+    const diffDays = Math.round((d1 - d2) / 86400000);
+    if (diffDays === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+/* ---- TAB 1: DAILY ATTEMPT LOG ---- */
+function renderTrackerTab1() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Finish and submit any mock test (Attempt 1, Attempt 2, Day 3...) and your score will automatically appear here — or log an external mock from Testbook / RBE / SelectionWay.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td>
+      <td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td>
+      <td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;">
+        <button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button>
+      </td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr>
+              <th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th>
+              <th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th>
+              <th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th>
+              <th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td>
+              <td>${avgAcc}%</td>
+              <td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ---- OFFLINE SVG CHART HELPERS ---- */
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.data.forEach((v, i) => {
+        paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+    }
+  });
+
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => {
+    if (i % step === 0 || i === n - 1) {
+      xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+    }
+  });
+
+  const legend = seriesList.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`
+  ).join("");
+
+  return `<div>${legend}</div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      ${grid}${paths}${xLbls}
+    </svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH;
+    const hW = (r.wrong / total) * plotH;
+    const hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;">
+      <span><span class="dot g"></span> Right</span>
+      <span><span class="dot r"></span> Wrong</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt);
+  const R = 54, C = 2 * Math.PI * R;
+  const pR = (right / total) * C;
+  const pW = (wrong / total) * C;
+  const pU = (unatt / total) * C;
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div>
+  </div>`;
+}
+
+/* ---- TAB 2: OVERALL TRACKER & 5 CHARTS ---- */
+function renderTrackerTab2() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0);
+  const totW = recs.reduce((a, r) => a + r.wrong, 0);
+  const totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs);
+  const analysed = recs.filter(r => r.analysed).length;
+
+  const labels = recs.map((_, i) => `#${i + 1}`);
+  const scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => {
+    const slice = scores.slice(Math.max(0, i - 2), i + 1);
+    return Number((slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(1));
+  });
+  const targetArr = scores.map(() => target);
+  const accArr = recs.map(r => r.accuracy);
+
+  const byChap = {};
+  recs.forEach(r => {
+    if (!byChap[r.chapter]) byChap[r.chapter] = [];
+    byChap[r.chapter].push(r.scorePct);
+  });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+        <span>${ch} (${arr.length} att.)</span><span>${avg}%</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %:
+          <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)">
+        </label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Actual %", data: scores, color: "#3b28cc" },
+          { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true },
+          { name: "Target", data: targetArr, color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>2. Accuracy % Trend</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Accuracy %", data: accArr, color: "#0284c7" },
+          { name: "80% Goal", data: accArr.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>
+        ${buildStackedBarSVG(recs)}
+      </div>
+      <div class="chart-box">
+        <h4>4. Overall Question Mix (All Attempts)</h4>
+        ${buildDonutSVG(totR, totW, totU)}
+      </div>
+      <div class="chart-box" style="grid-column: 1 / -1;">
+        <h4>5. Chapter-Wise Average Score %</h4>
+        ${chapBarHtml}
+      </div>
+    </div>
+  `;
+}
+
+/* ---- TAB 3: MOCK ANALYSIS (OVERALL vs LAST 5 vs LAST 3) ---- */
+function renderTrackerTab3() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    const high = Math.max(...arr.map(r => r.scorePct));
+    const low = Math.min(...arr.map(r => r.scorePct));
+    const avgAcc = arr.reduce((a, r) => a + r.accuracy, 0) / n;
+    const avgR = arr.reduce((a, r) => a + r.right, 0) / n;
+    const avgW = arr.reduce((a, r) => a + r.wrong, 0) / n;
+    return { n, avgScore, high, low, avgAcc, avgR, avgW, gap: avgScore - target };
+  };
+
+  const stAll = calcStats(recs);
+  const st5 = calcStats(recs.slice(-5));
+  const st3 = calcStats(recs.slice(-3));
+
+  const chapTotals = {};
+  recs.forEach(r => {
+    if (!chapTotals[r.chapter]) chapTotals[r.chapter] = [];
+    chapTotals[r.chapter].push(r.scorePct);
+  });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => {
+    const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+    if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; }
+  });
+
+  const insights = [];
+  insights.push({
+    cls: stAll.gap >= 0 ? "good" : "warn",
+    text: stAll.gap >= 0
+      ? `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% cut-off target. Keep the consistency!`
+      : `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target. Cut down wrong answers and revise weak chapters.`
+  });
+
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({
+      cls: diff > 1 ? "good" : diff < -1 ? "bad" : "",
+      text: diff > 1
+        ? `<strong>Recent Momentum (Last 3):</strong> Improving! Your last ${st3.n} attempts average <strong>+${diff.toFixed(1)}% higher</strong> than your overall average.`
+        : diff < -1
+          ? `<strong>Recent Momentum (Last 3):</strong> Dip detected — your last ${st3.n} attempts average <strong>${Math.abs(diff).toFixed(1)}% lower</strong> than your overall average. Review your recent mistakes.`
+          : `<strong>Recent Momentum (Last 3):</strong> Steady form — recent scores closely match your overall average.`
+    });
+  }
+
+  insights.push({
+    cls: stAll.avgAcc < 80 ? "bad" : "good",
+    text: stAll.avgAcc < 80
+      ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Avoid blind guesses — every wrong answer deducts 1/3 mark.`
+      : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — now focus on speeding up inside the 70-second timer to attempt more questions.`
+  });
+
+  if (weakestChap) {
+    insights.push({
+      cls: "warn",
+      text: `<strong>Focus Area:</strong> Lowest average is in <strong>${weakestChap}</strong> (${weakestAvg.toFixed(1)}%). Re-attempt this chapter daily for 7 days to lock in speed and accuracy.`
+    });
+  }
+
+  const last5Rows = recs.slice(-5).map(r => `
+    <tr>
+      <td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+            <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+            <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+            <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+            <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+            <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS — WHAT YOUR NUMBERS SAY</div>
+      <div class="insight-list">
+        ${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead>
+          <tbody>${last5Rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ---- EXTERNAL MOCK ENTRY + CSV/JSON EXPORT & MERGE ---- */
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="SelectionWay"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 9"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="55"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="12"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. Mensuration, Trigonometry"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong;
+  const unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({
+    id: "ext_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: chapAtt,
+    dayLabel: platform,
+    platform,
+    chapter,
+    right, wrong, attempted, unattempted,
+    score, totalMarks, accuracy, scorePct,
+    analysed: false, date, timeSec: 0, notes
+  });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    const row = [
+      i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`,
+      r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct,
+      r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`
+    ];
+    lines.push(row.join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  const db = loadTrackerDB();
+  downloadBlob(JSON.stringify(db, null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid file");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => {
+        if (!existingIds.has(r.id)) { db.records.push(r); added++; }
+      });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) {
+      showToast("Invalid tracker JSON file.", "warn");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   10. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${q.chapter} • Original Q${q.id})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>
+  `).join("");
+  openModal("📄 Full Question Paper", list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam & 70-Second Timer Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Strict 70-Second Auto-Advance:</strong> Every Maths question has strictly <strong>70 seconds (01:10)</strong>. Whether attempted or not, when the timer hits <code>00:00</code>, the question locks (🔒) and automatically advances to the next question.</li>
+      <li><strong>Chapter-Wise Practice:</strong> Switch between <em>All Chapters (52 Qs)</em>, <em>Ch 1: Percentage (15 Qs)</em>, <em>Ch 2: Profit, Loss &amp; Discount (20 Qs)</em>, or <em>Ch 3: Trig &amp; H&amp;D (17 Qs)</em> from the top bar.</li>
+      <li><strong>Automatic Daily Tracker:</strong> Every submitted test automatically logs Attempt 1, Attempt 2, Day 3... into <strong>📊 My Tracker</strong> (100% offline in your browser) with trend charts and Last 3 vs Last 5 analysis.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+// Start App
+initTest("ALL");
+</script>
+</body>
+</html>
