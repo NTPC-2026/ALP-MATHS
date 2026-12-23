@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Knowledge — Programming Languages, Translators &amp; Core Concepts (26 PYQs) | Sk Attarul</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --sky-bg: #e6f3fc;
+    --sky-light: #f3f9fe;
+    --sky-mid: #cde6f9;
+    --sky-border: #b9dcf5;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --amber: #f59e0b;
+    --amber-bg: #fef3c7;
+    --purple: #7c3aed;
+    --purple-bg: #ede9fe;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.48; cursor: not-allowed; }
+  input, select, textarea { font-family: inherit; }
+
+  /* Top Header */
+  .top-header {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    color: #fff;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+    z-index: 30;
+  }
+  .brand-area { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand-badge {
+    background: #fbbf24;
+    color: #1e293b;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .exam-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 440px;
+  }
+  .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .hdr-btn {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.26);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .hdr-btn:hover { background: rgba(255,255,255,0.28); }
+  .hdr-btn.submit-top { background: #ef4444; border-color: #fca5a5; }
+  .hdr-btn.submit-top:hover { background: #dc2626; }
+  .cand-pill {
+    background: rgba(15,23,42,0.38);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Toast */
+  .toast-container {
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    border: 1px solid #334155;
+    animation: toastIn 0.2s ease;
+  }
+  .toast.warn { background: #991b1b; border-color: #fca5a5; }
+  .toast.ok { background: #166534; border-color: #86efac; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CBT Shell */
+  .cbt-shell {
+    flex: 1;
+    display: flex;
+    position: relative;
+    min-height: calc(100vh - 56px);
+  }
+  .main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg);
+  }
+
+  /* Question Topbar & Progress */
+  .q-topbar {
+    background: var(--surface);
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .q-meta-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .q-num-badge { font-size: 15px; font-weight: 800; color: #1e3a8a; }
+  .tag-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+  .marks-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+  .lock-pill {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+  }
+  .q-timer-pill {
+    font-size: 14px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #3730a3;
+    border: 1.5px solid #818cf8;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 92px;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.amber { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .q-timer-pill.red { background: #fee2e2; color: #991b1b; border-color: #ef4444; animation: pulseTimer 0.7s infinite; }
+  @keyframes pulseTimer { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .progress-track { width: 100%; height: 7px; background: #e2e8f0; overflow: hidden; }
+  .progress-fill {
+    height: 100%;
+    width: 100%;
+    background: #4f46e5;
+    transition: width 0.9s linear, background-color 0.3s ease;
+  }
+  .progress-fill.amber { background: #f59e0b; }
+  .progress-fill.red { background: #ef4444; animation: pulseBar 0.7s infinite; }
+  @keyframes pulseBar { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+  /* Question Body */
+  .q-body-scroll { flex: 1; padding: 18px; overflow-y: auto; }
+  .q-card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .locked-banner {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .q-text {
+    font-size: 17px;
+    line-height: 1.58;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 18px;
+    white-space: pre-line;
+  }
+  .opts-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 15.5px;
+    line-height: 1.42;
+  }
+  .opt-card:hover:not(.disabled) { border-color: #6366f1; background: #f8fafc; }
+  .opt-card.selected { border-color: #4f46e5; background: #eef2ff; }
+  .opt-card.disabled { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border-radius: 50%;
+    border: 2px solid #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #475569;
+    margin-top: 1px;
+  }
+  .opt-card.selected .opt-radio { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+
+  /* Sticky Bottom Bar */
+  .sticky-bottom {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cbt-btn {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-mark { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+  .btn-mark:hover { background: #ddd6fe; }
+  .btn-clear { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+  .btn-clear:hover { background: #e2e8f0; }
+  .btn-prev { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+  .btn-prev:hover { background: #bae6fd; }
+  .btn-next { background: #4f46e5; color: #fff; }
+  .btn-next:hover { background: #4338ca; }
+  .btn-submit { background: #dc2626; color: #fff; }
+  .btn-submit:hover { background: #b91c1c; }
+
+  /* Sky-Blue Collapsible Right Sidebar (#e6f3fc / #b9dcf5) */
+  .sidebar-wrap {
+    position: relative;
+    display: flex;
+    background: var(--sky-bg);
+    border-left: 2px solid var(--sky-border);
+    transition: width 0.25s ease;
+    width: 312px;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .sidebar-toggle {
+    position: absolute;
+    left: -26px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 54px;
+    background: #0284c7;
+    color: #fff;
+    border-radius: 8px 0 0 8px;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: -2px 2px 8px rgba(0,0,0,0.16);
+    z-index: 20;
+  }
+  .sidebar-inner {
+    width: 312px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 56px);
+    overflow: hidden;
+  }
+  .sb-cand-card {
+    background: var(--sky-light);
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--sky-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sb-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sb-cand-name { font-size: 14px; font-weight: 800; color: #0c4a6e; }
+  .sb-cand-sub { font-size: 11px; color: #0369a1; font-weight: 600; }
+  .sb-timer-box {
+    background: #0284c7;
+    color: #fff;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sb-timer-label { font-size: 12px; font-weight: 600; opacity: 0.94; }
+  .sb-timer-val { font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0.5px; }
+
+  /* Authentic CBT Status Shapes */
+  .sb-legend {
+    padding: 10px 12px;
+    background: var(--sky-light);
+    border-bottom: 1px solid var(--sky-border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .shape {
+    width: 24px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .sh-ans {
+    background: #16a34a;
+    clip-path: polygon(0 25%, 25% 0, 75% 0, 100% 25%, 100% 100%, 0 100%);
+  }
+  .sh-notans {
+    background: #dc2626;
+    clip-path: polygon(0 0, 100% 0, 100% 75%, 75% 100%, 25% 100%, 0 75%);
+  }
+  .sh-notvis {
+    background: #e2e8f0;
+    color: #334155;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+  }
+  .sh-mark { background: #7c3aed; border-radius: 50%; }
+  .sh-ansmark { background: #7c3aed; border-radius: 50%; }
+  .sh-ansmark::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+  }
+
+  .sb-palette-title {
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0c4a6e;
+    background: var(--sky-mid);
+    border-bottom: 1px solid var(--sky-border);
+  }
+  .sb-palette {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    align-content: start;
+  }
+  .pal-btn {
+    height: 36px;
+    font-size: 12px;
+    font-weight: 800;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+  }
+  .pal-btn.current { outline: 3px solid #0284c7; outline-offset: 1px; }
+  .pal-lock {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    font-size: 9.5px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 1px;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+  }
+  .sb-footer { padding: 10px 12px; background: var(--sky-light); border-top: 1px solid var(--sky-border); }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.74);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 14px;
+  }
+  .modal-backdrop.hidden { display: none; }
+  .modal-box {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 650px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.32);
+    padding: 22px;
+  }
+  .modal-box.wide { max-width: 1060px; }
+  .modal-title { font-size: 20px; font-weight: 800; color: #1e3a8a; margin-bottom: 5px; }
+  .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.45; }
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 13px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 9px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .seg-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg-btn {
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .seg-btn.active { background: #4f46e5; color: #fff; }
+  .primary-cta {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 800;
+    margin-top: 8px;
+  }
+  .primary-cta:hover { filter: brightness(1.06); }
+  .secondary-cta {
+    width: 100%;
+    padding: 11px;
+    border-radius: 10px;
+    background: #e6f3fc;
+    color: #0369a1;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 8px;
+    border: 1px solid #b9dcf5;
+  }
+
+  /* Result & Solution Review Screen */
+  .review-screen {
+    display: none;
+    padding: 18px;
+    max-width: 1080px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .review-screen.active { display: block; }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 11px;
+    margin-bottom: 16px;
+  }
+  .score-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 13px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+  }
+  .sc-val { font-size: 22px; font-weight: 900; color: #1e3a8a; }
+  .sc-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .filter-bar {
+    background: #fff;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    box-shadow: var(--shadow);
+  }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .f-pill {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #334155;
+  }
+  .f-pill.active { background: #1e3a8a; color: #fff; }
+  .sol-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+  }
+  .sol-opt {
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #e2e8f0;
+    margin-bottom: 7px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .sol-opt.correct { background: #dcfce7; border-color: #16a34a; font-weight: 700; color: #14532d; }
+  .sol-opt.wrong-pick { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; font-weight: 700; }
+
+  .exp-panel {
+    margin-top: 12px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .exp-kw-title { font-size: 11.5px; font-weight: 800; color: #3730a3; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
+  .exp-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 13px; line-height: 1.45; }
+  .exp-facts { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; }
+  .typo-badge {
+    display: inline-block;
+    margin-top: 8px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .exp-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .exp-svg-box svg { width: 100%; max-width: 315px; height: auto; display: block; }
+
+  /* Tracker Styles */
+  .tr-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .tr-utils { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tr-util-btn {
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+  }
+  .tr-util-btn:hover { background: #e2e8f0; }
+  .tr-util-btn.add { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  .tr-tabs { display: flex; gap: 6px; border-bottom: 2px solid #e2e8f0; margin-bottom: 14px; flex-wrap: wrap; }
+  .tr-tab {
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    background: transparent;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+  }
+  .tr-tab.active { color: #4f46e5; border-bottom-color: #4f46e5; }
+  .tr-table-wrap { overflow-x: auto; }
+  table.tr-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.tr-table th, table.tr-table td { padding: 8px 9px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  table.tr-table th { background: #f8fafc; font-weight: 800; color: #334155; white-space: nowrap; }
+  .note-inp { width: 150px; padding: 5px 7px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; }
+  .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 13px; margin-top: 12px; }
+  .chart-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+  .chart-title { font-size: 12.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 7px; }
+  .comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .comp-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 13px; }
+  .insight-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px; margin-top: 10px; }
+  .insight-box li { margin-left: 18px; margin-bottom: 6px; font-size: 13.5px; }
+
+  @media (max-width: 860px) {
+    .sidebar-wrap {
+      position: fixed;
+      right: 0;
+      top: 54px;
+      bottom: 0;
+      z-index: 40;
+      box-shadow: -4px 0 20px rgba(0,0,0,0.22);
+    }
+    .exp-panel { grid-template-columns: 1fr; }
+    .exam-title { max-width: 195px; font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Header -->
+<header class="top-header">
+  <div class="brand-area">
+    <span class="brand-badge">26 PYQs</span>
+    <div class="exam-title">Computer Knowledge — Programming Languages &amp; Translators (26 PYQs)</div>
+  </div>
+  <div class="header-actions">
+    <button class="hdr-btn" id="btnLang" onclick="toggleLang()">🌐 EN ▾</button>
+    <button class="hdr-btn" id="btnSound" onclick="toggleSound()">🔊 Chime</button>
+    <button class="hdr-btn" onclick="openTracker()">📊 My Tracker</button>
+    <button class="hdr-btn" onclick="toggleSidebar()" title="Toggle Palette Sidebar">☰ Palette</button>
+    <button class="hdr-btn submit-top" id="btnTopSubmit" onclick="openSubmitConfirm()">Submit Test</button>
+    <span class="cand-pill">👤 Sk Attarul</span>
+  </div>
+</header>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Live CBT Workspace -->
+<div class="cbt-shell" id="cbtShell">
+  <main class="main-area">
+    <div class="q-topbar">
+      <div class="q-meta-left">
+        <span class="q-num-badge" id="qNumLabel">Q 1 / 26</span>
+        <span class="tag-badge" id="qTagBadge">RRB NTPC</span>
+        <span class="marks-badge" id="qMarksBadge">+1 / -0.33</span>
+        <span class="lock-pill" id="lockPill" style="display:none;">🔒 Locked</span>
+      </div>
+      <div class="q-timer-pill" id="qTimerPill">⏱ 00:30</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="qProgressFill"></div></div>
+
+    <div class="q-body-scroll">
+      <div class="q-card">
+        <div class="locked-banner" id="lockedBanner" style="display:none;">
+          🔒 Time Expired for this question — Locked (Read-Only).
+        </div>
+        <div class="q-text" id="qText">Loading question...</div>
+        <div class="opts-list" id="optsList"></div>
+      </div>
+    </div>
+
+    <div class="sticky-bottom">
+      <div class="btn-group">
+        <button class="cbt-btn btn-mark" id="btnMark" onclick="markAndNext()">🟣 Mark for Review &amp; Next</button>
+        <button class="cbt-btn btn-clear" id="btnClear" onclick="clearResponse()">Clear Response</button>
+      </div>
+      <div class="btn-group">
+        <button class="cbt-btn btn-prev" id="btnPrev" onclick="goPrev()">◀ Previous</button>
+        <button class="cbt-btn btn-next" id="btnNext" onclick="saveAndNext()">Save &amp; Next ▶</button>
+        <button class="cbt-btn btn-submit" id="btnBotSubmit" onclick="openSubmitConfirm()">Submit Test</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sky-Blue Collapsible Right Sidebar (#e6f3fc) -->
+  <aside class="sidebar-wrap" id="sidebarWrap">
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" title="Collapse / Expand Sidebar">❯</button>
+    <div class="sidebar-inner">
+      <div class="sb-cand-card">
+        <div class="sb-avatar">SA</div>
+        <div>
+          <div class="sb-cand-name">Sk Attarul</div>
+          <div class="sb-cand-sub" id="sbAttemptLabel">Attempt #1 • 26 Questions</div>
+        </div>
+      </div>
+      <div class="sb-timer-box">
+        <span class="sb-timer-label" id="sbTimeLabel">Time Left</span>
+        <span class="sb-timer-val" id="sbTimeVal">13:00</span>
+      </div>
+      <div class="sb-legend">
+        <div class="leg-item"><span class="shape sh-ans" id="cntAns">0</span> <span id="lblAns">Answered</span></div>
+        <div class="leg-item"><span class="shape sh-notans" id="cntNotAns">0</span> <span id="lblNotAns">Not Answered</span></div>
+        <div class="leg-item"><span class="shape sh-notvis" id="cntNotVis">26</span> <span id="lblNotVis">Not Visited</span></div>
+        <div class="leg-item"><span class="shape sh-mark" id="cntMark">0</span> <span id="lblMark">Marked</span></div>
+        <div class="leg-item" style="grid-column:span 2;"><span class="shape sh-ansmark" id="cntAnsMark">0</span> <span id="lblAnsMark">Answered &amp; Marked</span> &nbsp;|&nbsp; 🔒 <span id="cntLock">0</span></div>
+      </div>
+      <div class="sb-palette-title">Question Palette (1–26)</div>
+      <div class="sb-palette" id="sbPalette"></div>
+      <div class="sb-footer">
+        <button class="cbt-btn btn-submit" style="width:100%;justify-content:center;" onclick="openSubmitConfirm()">Submit Test</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Result Summary & 10-Second Visual Solution Review Screen -->
+<section class="review-screen" id="reviewScreen">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+    <div>
+      <h2 style="font-size:20px;color:#1e3a8a;">📊 Result Summary &amp; 10-Second Visual Solutions</h2>
+      <div style="font-size:13px;color:#475569;" id="revSub">Candidate: Sk Attarul</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="cbt-btn btn-next" onclick="reAttemptTest()">🔁 Re-Attempt Test</button>
+      <button class="cbt-btn btn-prev" onclick="openTracker()">📊 Open My Tracker</button>
+      <button class="cbt-btn btn-clear" onclick="document.getElementById('solutionsAnchor').scrollIntoView({behavior:'smooth'})">📖 View Solutions</button>
+    </div>
+  </div>
+  <div class="score-grid" id="scoreGrid"></div>
+  <div class="filter-bar" id="solutionsAnchor">
+    <div class="filter-pills" id="statusFilterPills"></div>
+  </div>
+  <div id="solutionsList"></div>
+</section>
+
+<!-- Start / Instruction Modal -->
+<div class="modal-backdrop" id="startModal">
+  <div class="modal-box">
+    <div class="modal-title">💻 Computer Knowledge — Programming Languages &amp; Translators (26 PYQs)</div>
+    <div class="modal-sub">RRB NTPC 2016–2026 • SSC CGL/CHSL 2022–2024 • RRB JE/SSE • UP LEKHPAL 2026</div>
+    <div class="setting-row">
+      <div><strong>Candidate:</strong> Sk Attarul</div>
+      <div id="startAttemptBadge" style="font-weight:800;color:#4f46e5;">Attempt #1</div>
+    </div>
+    <div class="setting-row">
+      <div><strong>Timer per Question</strong></div>
+      <div class="seg-group">
+        <button class="seg-btn active" id="tm30" onclick="setTimerMode(30)">30s / Q (Default - 13 min)</button>
+        <button class="seg-btn" id="tm60" onclick="setTimerMode(60)">60s / Q (1 Min - 26 min)</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div><strong>Marking Scheme</strong></div>
+      <div class="seg-group">
+        <button class="seg-btn active" id="mkRRB" onclick="setMarking('rrb')">+1 / -0.33 (RRB NTPC Default)</button>
+        <button class="seg-btn" id="mkSSC" onclick="setMarking('ssc')">+2 / -0.50 (SSC Pattern)</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div><strong>Language Default</strong></div>
+      <div class="seg-group">
+        <button class="seg-btn active" id="stLangEN" onclick="setStartLang('EN')">English (EN)</button>
+        <button class="seg-btn" id="stLangHI" onclick="setStartLang('HI')">Hindi (HI)</button>
+      </div>
+    </div>
+    <button class="primary-cta" onclick="startTest()">🚀 Start Mock Test</button>
+    <button class="secondary-cta" onclick="openTracker()">📊 My Tracker</button>
+  </div>
+</div>
+
+<!-- Submit Confirm Modal -->
+<div class="modal-backdrop hidden" id="submitModal">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-title">Submit Mock Test?</div>
+    <div class="modal-sub" id="submitSummaryText">Submit now to view your score and 10-second visual SVG solutions?</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button class="cbt-btn btn-clear" onclick="closeModal('submitModal')">Cancel</button>
+      <button class="cbt-btn btn-submit" onclick="finalizeSubmit(false)">Yes, Submit Test</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Attempt Confirm Modal -->
+<div class="modal-backdrop hidden" id="deleteModal">
+  <div class="modal-box" style="max-width:390px;">
+    <div class="modal-title">Delete Attempt Record?</div>
+    <div class="modal-sub">This will permanently remove this attempt from your offline tracker.</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="cbt-btn btn-clear" onclick="closeModal('deleteModal')">Cancel</button>
+      <button class="cbt-btn btn-submit" id="confirmDelBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Log External Mock Modal -->
+<div class="modal-backdrop hidden" id="extMockModal">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="modal-title">+ Log External Mock</div>
+    <div class="modal-sub">Add any external mock test score into your unified 21-day tracker.</div>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <input id="extName" placeholder="Test Name (e.g., RRB NTPC Mock 10)" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input id="extDate" type="date" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+        <input id="extScore" type="number" step="0.01" placeholder="Score (e.g., 22.5)" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input id="extMax" type="number" step="1" placeholder="Max Score" value="26" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+        <input id="extAcc" type="number" step="0.1" placeholder="Accuracy %" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+      </div>
+      <input id="extNotes" placeholder="Notes / Mistakes..." style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="cbt-btn btn-clear" onclick="closeModal('extMockModal')">Cancel</button>
+      <button class="cbt-btn btn-next" onclick="saveExternalMock()">Save Mock</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3-Tab Auto-Tracker Modal -->
+<div class="modal-backdrop hidden" id="trackerModal">
+  <div class="modal-box wide">
+    <div class="tr-header">
+      <div>
+        <div class="modal-title" style="margin-bottom:2px;">📊 My Tracker — Sk Attarul (3-Tab Auto-Tracker)</div>
+        <div style="font-size:12px;color:#475569;">100% Offline • Key: <code>sk_attarul_cbt_master_tracker_v1</code></div>
+      </div>
+      <div class="tr-utils">
+        <button class="tr-util-btn add" onclick="openExtMockModal()">+ Log External Mock</button>
+        <button class="tr-util-btn" onclick="exportCSV()">⬇ Export CSV</button>
+        <button class="tr-util-btn" onclick="backupJSON()">💾 Backup JSON</button>
+        <button class="tr-util-btn" onclick="document.getElementById('importFile').click()">📂 Import JSON (Merge)</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+        <button class="tr-util-btn" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;" onclick="closeModal('trackerModal')">✕ Close</button>
+      </div>
+    </div>
+    <div class="tr-tabs">
+      <button class="tr-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">Tab 1: Daily Attempt Log</button>
+      <button class="tr-tab" id="tabBtn2" onclick="switchTrackerTab(2)">Tab 2: Overall Tracker (5 SVG Charts)</button>
+      <button class="tr-tab" id="tabBtn3" onclick="switchTrackerTab(3)">Tab 3: Last 3 vs Last 5 Analysis</button>
+    </div>
+    <div id="trackerTabContent"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   ALL 26 VERBATIM QUESTIONS (EN + HI + SVG + TYPO FLAGS)
+   ========================================================= */
+const QUESTIONS = [
+  {id:1,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:1,svg:"translator_sys",typo:null,
+   en:"Which classification best describes a compiler based on its role in program translation?",
+   hi:"प्रोग्राम अनुवाद में इसकी भूमिका के आधार पर कौन सा वर्गीकरण कंपाइलर का सबसे अच्छा वर्णन करता है?",
+   optsEN:["It is a hardware abstraction layer","System software because it converts code for OS execution","Application software because users launch it manually","Application software because it edits documents"],
+   optsHI:["यह एक हार्डवेयर एब्स्ट्रैक्शन लेयर है","सिस्टम सॉफ़्टवेयर क्योंकि यह OS निष्पादन के लिए कोड परिवर्तित करता है","एप्लिकेशन सॉफ़्टवेयर क्योंकि उपयोगकर्ता इसे मैन्युअल रूप से लॉन्च करते हैं","एप्लिकेशन सॉफ़्टवेयर क्योंकि यह दस्तावेज़ संपादित करता है"],
+   kwEN:["Compiler = Language Translator ➡️ <b>System Software</b>","High-Level Code ➡️ Machine Code (0/1) for OS/CPU execution"],
+   kwHI:["कंपाइलर = भाषा अनुवादक ➡️ <b>सिस्टम सॉफ़्टवेयर</b>","उच्च-स्तरीय कोड ➡️ OS/CPU निष्पादन हेतु मशीन कोड (0/1)"],
+   factsEN:["System Software: OS, Compiler, Interpreter, Assembler, Device Drivers","Application Software: MS Word, Excel, Chrome, Photoshop"],
+   factsHI:["सिस्टम सॉफ़्टवेयर: OS, कंपाइलर, इंटरप्रेटर, असेंबलर, डिवाइस ड्राइवर","एप्लिकेशन सॉफ़्टवेयर: MS Word, Excel, Chrome, Photoshop"]},
+
+  {id:2,tag:"CHSL Exam 2024 Tier I",ans:2,svg:"gen_timeline",typo:null,
+   en:"Which was the first programmable general-purpose computer in the world?",
+   hi:"विश्व का पहला प्रोग्रामेबल सामान्य-उद्देश्य (general-purpose) कंप्यूटर कौन सा था?",
+   optsEN:["Pascaline","Napier's bones","ENIAC","Mark I"],
+   optsHI:["पास्कलाइन","नेपियर बोन्स","ENIAC","मार्क I"],
+   kwEN:["<b>ENIAC (1945)</b> = Electronic Numerical Integrator and Computer","1st programmable electronic general-purpose computer (1st Gen)"],
+   kwHI:["<b>ENIAC (1945)</b> = इलेक्ट्रॉनिक न्यूमेरिकल इंटीग्रेटर एंड कंप्यूटर","विश्व का पहला प्रोग्रामेबल इलेक्ट्रॉनिक सामान्य-उद्देश्य कंप्यूटर (प्रथम पीढ़ी)"],
+   factsEN:["Inventors: J. Presper Eckert & John Mauchly (Univ. of Pennsylvania)","Hardware: ~18,000 Vacuum Tubes; weighed ~30 tons"],
+   factsHI:["आविष्कारक: जे. प्रेस्पर एकर्ट और जॉन मौचली","हार्डवेयर: ~18,000 वैक्यूम ट्यूब; वजन ~30 टन"]},
+
+  {id:3,tag:"CHSL Exam 2022 Tier I",ans:3,svg:"oop_pillars",typo:null,
+   en:"C++ is an example of which type of computer language?",
+   hi:"C++ किस प्रकार की कंप्यूटर भाषा का उदाहरण है?",
+   optsEN:["Visual Programming Language","Business Data Processing","String and List Processing","Object-Oriented Language"],
+   optsHI:["विजुअल प्रोग्रामिंग लैंग्वेज","बिजनेस डेटा प्रोसेसिंग","स्ट्रिंग और लिस्ट प्रोसेसिंग","ऑब्जेक्ट-ओरिएंटेड लैंग्वेज"],
+   kwEN:["<b>C++</b> ➡️ <b>Object-Oriented Programming (OOP)</b> Language","Core unit: Classes & Objects (extension of C)"],
+   kwHI:["<b>C++</b> ➡️ <b>ऑब्जेक्ट-ओरिएंटेड प्रोग्रामिंग (OOP)</b> भाषा","मुख्य इकाई: क्लासेस और ऑब्जेक्ट्स (C का विस्तार)"],
+   factsEN:["Inventor: Bjarne Stroustrup at Bell Labs (1979/1983)","4 OOP Pillars: Encapsulation, Abstraction, Inheritance, Polymorphism"],
+   factsHI:["आविष्कारक: ब्योर्न स्ट्राउस्ट्रप (बेल लैब्स, 1979/1983)","4 OOP स्तंभ: एनकैप्सुलेशन, एब्स्ट्रैक्शन, इनहेरिटेंस, पॉलीमॉर्फिज़्म"]},
+
+  {id:4,tag:"CGL 2022 Tier-Il Paper I",ans:3,svg:"cpu_registers",typo:null,
+   en:"The instruction that is not to be executed immediately is placed in the",
+   hi:"वह निर्देश (instruction) जिसे तुरंत निष्पादित नहीं किया जाना है, उसे कहाँ रखा जाता है?",
+   optsEN:["Program Counter (PC)","Current Instruction Register (CIR)","Memory Address Register (MAR)","Instruction Buffer Register (IBR)"],
+   optsHI:["प्रोग्राम काउंटर (PC)","करंट इंस्ट्रक्शन रजिस्टर (CIR)","मेमोरी एड्रेस रजिस्टर (MAR)","इंस्ट्रक्शन बफर रजिस्टर (IBR)"],
+   kwEN:["<b>IBR</b> = Instruction Buffer Register (IAS / Von Neumann CPU)","Temporarily holds the right-hand instruction NOT executed immediately"],
+   kwHI:["<b>IBR</b> = इंस्ट्रक्शन बफर रजिस्टर (वॉन न्यूमैन CPU)","उस निर्देश को अस्थायी रूप से रखता है जिसे तुरंत निष्पादित नहीं करना है"],
+   factsEN:["PC = Address of next instruction | CIR/IR = Current instruction executing","MAR = Memory address to read/write | MBR/MDR = Data buffer"],
+   factsHI:["PC = अगले निर्देश का पता | CIR/IR = वर्तमान में चल रहा निर्देश","MAR = मेमोरी पता | MBR/MDR = डेटा बफर"]},
+
+  {id:5,tag:"RRB NTPC Stage-I 09/03/2021 (Shift-l)",ans:3,svg:"lang_ladder",typo:null,
+   en:"Which of the following is not a high-level language?",
+   hi:"निम्नलिखित में से कौन सी एक उच्च-स्तरीय भाषा (high-level language) नहीं है?",
+   optsEN:["Java","C","C++","Machine Language"],
+   optsHI:["जावा (Java)","C","C++","मशीन लैंग्वेज (Machine Language)"],
+   kwEN:["<b>Machine Language (0s & 1s)</b> = Low-Level (1GL) ❌ NOT High-Level","Java, C, C++ = High-Level Languages (3GL)"],
+   kwHI:["<b>मशीन लैंग्वेज (0 और 1)</b> = निम्न-स्तरीय (1GL) ❌ उच्च-स्तरीय नहीं","Java, C, C++ = उच्च-स्तरीय भाषाएँ (3GL)"],
+   factsEN:["Low-Level Languages: Machine Language (1GL) & Assembly Language (2GL)","High-Level Languages need Compiler/Interpreter to convert to 0/1"],
+   factsHI:["निम्न-स्तरीय भाषाएँ: मशीन लैंग्वेज (1GL) और असेंबली लैंग्वेज (2GL)","उच्च-स्तरीय भाषाओं को 0/1 में बदलने हेतु कंपाइलर/इंटरप्रेटर चाहिए"]},
+
+  {id:6,tag:"RRB NTPC Stage-I 08/03/2021 (Shift-l)",ans:0,svg:"gen_timeline",typo:null,
+   en:"In which generation of computers were FORTRAN and COBOL languages first used?",
+   hi:"कंप्यूटर की किस पीढ़ी में FORTRAN और COBOL भाषाओं का पहली बार उपयोग किया गया था?",
+   optsEN:["II Generation","I Generation","V Generation","IV Generation"],
+   optsHI:["द्वितीय पीढ़ी (II Generation)","प्रथम पीढ़ी (I Generation)","पाँचवीं पीढ़ी (V Generation)","चतुर्थ पीढ़ी (IV Generation)"],
+   kwEN:["<b>II Generation (1956–1963, Transistors)</b> ➡️ FORTRAN & COBOL introduced","1st Gen used only Machine Language (Binary)"],
+   kwHI:["<b>द्वितीय पीढ़ी (1956–1963, ट्रांजिस्टर)</b> ➡️ FORTRAN और COBOL की शुरुआत","पहली पीढ़ी में केवल मशीन लैंग्वेज (बाइनरी) का उपयोग हुआ"],
+   factsEN:["FORTRAN (1957) = Scientific/Math | COBOL (1959) = Business (Grace Hopper)","2nd Gen also used Assembly Language & Magnetic Core memory"],
+   factsHI:["FORTRAN (1957) = विज्ञान/गणित | COBOL (1959) = व्यापार (ग्रेस हॉपर)","दूसरी पीढ़ी में असेंबली भाषा और मैग्नेटिक कोर मेमोरी भी उपयोग हुई"]},
+
+  {id:7,tag:"RRB NTPC Stage-I 03/02/2021 (Shift-l)",ans:3,svg:"fortran_cobol",typo:null,
+   en:"is a high-level programming language for scientific and mathematical use-",
+   hi:"वैज्ञानिक और गणितीय उपयोग के लिए एक उच्च-स्तरीय प्रोग्रामिंग भाषा है—",
+   optsEN:["EDP","COBOL","RFID","FORTRAN"],
+   optsHI:["EDP","COBOL","RFID","FORTRAN"],
+   kwEN:["<b>FORTRAN</b> = <b>FOR</b>mula <b>TRAN</b>slation","Purpose ➡️ Scientific, Engineering & Mathematical calculations"],
+   kwHI:["<b>FORTRAN</b> = <b>FOR</b>mula <b>TRAN</b>slation","उद्देश्य ➡️ वैज्ञानिक, इंजीनियरिंग और गणितीय गणनाएँ"],
+   factsEN:["Developed by John Backus & IBM team in 1957","COBOL = Common Business-Oriented Language (for Business, not Science)"],
+   factsHI:["1957 में जॉन बैकस और IBM टीम द्वारा विकसित","COBOL = कॉमन बिजनेस-ओरिएंटेड लैंग्वेज (व्यापार के लिए)"]},
+
+  {id:8,tag:"RRB NTPC Stage-I 08/01/2021 (Shift-l)",ans:1,svg:"lang_ladder",typo:null,
+   en:"FORTRAN is the",
+   hi:"FORTRAN है—",
+   optsEN:["Language of the fifth generation computers","First high-level programming language","First electronic digital computer of the world","Link to connect all the universities"],
+   optsHI:["पाँचवीं पीढ़ी के कंप्यूटर की भाषा","पहली उच्च-स्तरीय प्रोग्रामिंग भाषा (First high-level programming language)","विश्व का पहला इलेक्ट्रॉनिक डिजिटल कंप्यूटर","सभी विश्वविद्यालयों को जोड़ने वाला लिंक"],
+   kwEN:["<b>FORTRAN (1957)</b> ➡️ <b>World's First High-Level Programming Language</b>","Replaced tedious assembly/machine coding for scientists"],
+   kwHI:["<b>FORTRAN (1957)</b> ➡️ <b>विश्व की पहली उच्च-स्तरीय प्रोग्रामिंग भाषा</b>","वैज्ञानिकों के लिए जटिल असेंबली/मशीन कोडिंग को आसान बनाया"],
+   factsEN:["5th Gen AI languages: PROLOG & LISP","1st electronic digital computer = ENIAC | Univ. link = ARPANET"],
+   factsHI:["5वीं पीढ़ी की AI भाषाएँ: PROLOG और LISP","पहला इलेक्ट्रॉनिक कंप्यूटर = ENIAC | विश्वविद्यालय लिंक = ARPANET"]},
+
+  {id:9,tag:"RRB NTPC Stage-I 21/01/2021 (Shift-l)",ans:3,svg:"compiler_vs_interp",typo:null,
+   en:"A computer program that converts an entire program into machine language is called a/an",
+   hi:"एक कंप्यूटर प्रोग्राम जो पूरे प्रोग्राम को एक साथ मशीन लैंग्वेज में परिवर्तित करता है, उसे क्या कहते हैं?",
+   optsEN:["Converter","Interpreter","Simulator","Compiler"],
+   optsHI:["कन्वर्टर","इंटरप्रेटर","सिमुलेटर","कंपाइलर (Compiler)"],
+   kwEN:["<b>Compiler</b> ➡️ Converts <b>ENTIRE</b> High-Level program at once into Machine Code","Fast execution; lists all errors together after scanning"],
+   kwHI:["<b>कंपाइलर</b> ➡️ पूरे उच्च-स्तरीय प्रोग्राम को <b>एक साथ</b> मशीन कोड में बदलता है","तेज़ निष्पादन; स्कैनिंग के बाद सभी त्रुटियाँ एक साथ दिखाता है"],
+   factsEN:["Interpreter ➡️ Converts line-by-line (Python, JS, BASIC)","C & C++ are classic Compiled languages"],
+   factsHI:["इंटरप्रेटर ➡️ लाइन-बाय-लाइन अनुवाद करता है (Python, JS, BASIC)","C और C++ प्रमुख कंपाइल्ड भाषाएँ हैं"]},
+
+  {id:10,tag:"RRB NTPC Stage-I 13/01/2021 (Shift-l)",ans:2,svg:"sql_rdbms",
+   typo:"PDF prints missing blank word ('managing') & 'relation database' instead of 'relational database'.",
+   en:"The ______ is a simple query language used for accessing handling and ______ data in a relation database.",
+   hi:"______ एक सरल क्वेरी भाषा है जिसका उपयोग रिलेशनल डेटाबेस में डेटा को एक्सेस, हैंडल और मैनेज करने के लिए किया जाता है।",
+   optsEN:["ISO","DDL","SQL","DML"],
+   optsHI:["ISO","DDL","SQL","DML"],
+   kwEN:["<b>SQL</b> = Structured Query Language","Standard query language for <b>RDBMS</b> (Relational Database Management Systems)"],
+   kwHI:["<b>SQL</b> = स्ट्रक्चर्ड क्वेरी लैंग्वेज","<b>RDBMS</b> (रिलेशनल डेटाबेस) के लिए मानक क्वेरी भाषा"],
+   factsEN:["SQL subsets: DDL (CREATE/DROP), DML (INSERT/UPDATE), DQL (SELECT), DCL (GRANT)","Created at IBM (1970s) by Donald Chamberlin & Raymond Boyce (orig. SEQUEL)"],
+   factsHI:["SQL के भाग: DDL (CREATE/DROP), DML (INSERT/UPDATE), DQL (SELECT), DCL (GRANT)","IBM (1970 के दशक) में डोनाल्ड चेम्बरलिन और रेमंड बॉयस द्वारा निर्मित"]},
+
+  {id:11,tag:"RRB NTPC Stage-I 20/01/2021 (Shift-l)",ans:0,svg:"pioneers_card",typo:null,
+   en:"Who is credited with developing \"C\" language?",
+   hi:"\"C\" भाषा विकसित करने का श्रेय किसे दिया जाता है?",
+   optsEN:["Dennis Ritchie","Steve Rogers","Bill Gates","Yashwant Kanetkar"],
+   optsHI:["डेनिस रिची (Dennis Ritchie)","स्टीव रोजर्स","बिल गेट्स","यशवंत कानेटकर"],
+   kwEN:["<b>Dennis Ritchie (1972, Bell Labs)</b> ➡️ Creator of <b>C Language</b>","Also co-developed UNIX OS with Ken Thompson"],
+   kwHI:["<b>डेनिस रिची (1972, बेल लैब्स)</b> ➡️ <b>C भाषा</b> के जनक","केन थॉम्पसन के साथ UNIX OS का भी सह-विकास किया"],
+   factsEN:["C = Mid-level procedural language; predecessor was 'B' language (Ken Thompson)","Yashwant Kanetkar wrote the famous book 'Let Us C' (not inventor)"],
+   factsHI:["C = मिड-लेवल प्रोसीजरल भाषा; पूर्ववर्ती 'B' भाषा थी","यशवंत कानेटकर प्रसिद्ध पुस्तक 'Let Us C' के लेखक हैं"]},
+
+  {id:12,tag:"RRB NTPC Stage-II 18/01/2021 (Shift-III)",ans:2,svg:"compiler_vs_interp",typo:null,
+   en:"Which of the following is used by a computer to convert a process-oriented language program to a machine language program?",
+   hi:"प्रोसेस-ओरिएंटेड भाषा के प्रोग्राम को मशीन भाषा के प्रोग्राम में बदलने के लिए कंप्यूटर द्वारा निम्नलिखित में से किसका उपयोग किया जाता है?",
+   optsEN:["Scanner","Plotter","Compiler","VDU"],
+   optsHI:["स्कैनर","प्लॉटर","कंपाइलर (Compiler)","VDU"],
+   kwEN:["Process/Procedure-Oriented HLL (C, COBOL, FORTRAN) ➡️ Machine Code = <b>Compiler</b>","Option Elimination: Scanner (Input), Plotter & VDU (Output) are hardware"],
+   kwHI:["प्रोसेस-ओरिएंटेड HLL ➡️ मशीन कोड = <b>कंपाइलर</b>","विकल्प उन्मूलन: स्कैनर (इनपुट), प्लॉटर और VDU (आउटपुट) हार्डवेयर हैं"],
+   factsEN:["Compiler produces Object Code (.obj) ➡️ Linker produces Executable (.exe)","VDU = Visual Display Unit (Monitor)"],
+   factsHI:["कंपाइलर ऑब्जेक्ट कोड (.obj) बनाता है ➡️ लिंकर एग्जीक्यूटेबल (.exe) बनाता है","VDU = विजुअल डिस्प्ले यूनिट (मॉनिटर)"]},
+
+  {id:13,tag:"RRB SSE 21/12/2014",ans:3,svg:"lang_ladder",typo:null,
+   en:"Machine language",
+   hi:"मशीन लैंग्वेज (Machine language)—",
+   optsEN:["Is the one in which the first programs were written","Is the only language that a computer understands","One type of computer language which is different from another type","All of these"],
+   optsHI:["वह भाषा है जिसमें पहले प्रोग्राम लिखे गए थे","एकमात्र भाषा है जिसे कंप्यूटर समझता है","एक प्रकार की कंप्यूटर भाषा है जो दूसरे प्रकार से भिन्न होती है","उपरोक्त सभी (All of these)"],
+   kwEN:["1st programs written in 0/1 ✅ + Only native CPU language ✅ + Machine-dependent ✅","All 3 statements true ➡️ <b>All of these</b>"],
+   kwHI:["पहले प्रोग्राम 0/1 में लिखे गए ✅ + कंप्यूटर की एकमात्र मूल भाषा ✅ + मशीन-आधारित ✅","तीनों कथन सत्य ➡️ <b>उपरोक्त सभी</b>"],
+   factsEN:["Zero translator required ➡️ Fastest execution speed","Machine-dependent (non-portable across different CPU architectures)"],
+   factsHI:["किसी अनुवादक की आवश्यकता नहीं ➡️ सबसे तेज़ निष्पादन गति","मशीन-निर्भर (अलग CPU आर्किटेक्चर पर पोर्टेबल नहीं)"]},
+
+  {id:14,tag:"RRB SSE 21/12/2014",ans:1,svg:"translator_sys",
+   typo:"PDF prints 'into machine' (missing word 'language' at end of Option B).",
+   en:"In a computer, assembler is",
+   hi:"कंप्यूटर में, असेंबलर (assembler) क्या है?",
+   optsEN:["A program that prepares the program in memory to operate it","A program that mechanically translates the assembly language into machine","A program that accepts a program written in higher language and creates an object program","A program that appears to operate the source program"],
+   optsHI:["एक प्रोग्राम जो मेमोरी में प्रोग्राम को संचालित करने के लिए तैयार करता है","एक प्रोग्राम जो असेंबली भाषा को मशीन (भाषा) में अनुवादित करता है","एक प्रोग्राम जो उच्च भाषा के प्रोग्राम को स्वीकार कर ऑब्जेक्ट प्रोग्राम बनाता है","एक प्रोग्राम जो सोर्स प्रोग्राम को संचालित करता प्रतीत होता है"],
+   kwEN:["<b>Assembler</b> ➡️ Assembly Language (Mnemonics: ADD, MOV) ➡️ Machine Language (0/1)","Elimination: Opt A = Loader | Opt C = Compiler | Opt D = Interpreter"],
+   kwHI:["<b>असेंबलर</b> ➡️ असेंबली भाषा (निमोनिक्स: ADD, MOV) ➡️ मशीन भाषा (0/1)","उन्मूलन: A = लोडर | C = कंपाइलर | D = इंटरप्रेटर"],
+   factsEN:["Assembly Language = 2nd Generation Language (2GL)","Mnemonics are short symbolic codes representing binary CPU opcodes"],
+   factsHI:["असेंबली भाषा = दूसरी पीढ़ी की भाषा (2GL)","निमोनिक्स बाइनरी ऑपकोड के लिए छोटे प्रतीकात्मक कोड होते हैं"]},
+
+  {id:15,tag:"RRB NTPC Stage-I 26/07/2021 (Shift-II)",ans:1,svg:"software_classify",typo:null,
+   en:"Which of the following is a computer programming language?",
+   hi:"निम्नलिखित में से कौन सी एक कंप्यूटर प्रोग्रामिंग भाषा है?",
+   optsEN:["UNIX","Scratch","Norton","BOSS"],
+   optsHI:["UNIX","स्क्रैच (Scratch)","नॉर्टन (Norton)","BOSS"],
+   kwEN:["<b>Scratch (MIT Media Lab)</b> ➡️ Visual block-based <b>Programming Language</b>","Elimination: UNIX & BOSS = OS | Norton = Antivirus"],
+   kwHI:["<b>स्क्रैच (MIT मीडिया लैब)</b> ➡️ विजुअल ब्लॉक-आधारित <b>प्रोग्रामिंग भाषा</b>","उन्मूलन: UNIX व BOSS = OS | नॉर्टन = एंटीवायरस"],
+   factsEN:["BOSS = Bharat Operating System Solutions (Linux-based OS by C-DAC India)","Scratch uses drag-and-drop color blocks to teach coding logic"],
+   factsHI:["BOSS = भारत ऑपरेटिंग सिस्टम सॉल्यूशंस (C-DAC द्वारा लिनक्स-आधारित OS)","स्क्रैच कोडिंग सिखाने हेतु ड्रैग-एंड-ड्रॉप ब्लॉक का उपयोग करता है"]},
+
+  {id:16,tag:"RRB SSE 21/12/2014",ans:2,svg:"c_operators",
+   typo:"PDF prints 'logical relation operation C' instead of 'relational operator in C'.",
+   en:"Which of the following logical relation operation C means 'not equal to'?",
+   hi:"C भाषा में निम्नलिखित में से किस रिलेशनल ऑपरेटर का अर्थ 'बराबर नहीं' (not equal to) है?",
+   optsEN:["#","==","!=","<="],
+   optsHI:["#","==","!=","<="],
+   kwEN:["In C: <code>!</code> (NOT) + <code>=</code> (Equal) ➡️ <b><code>!=</code></b> means 'Not Equal To'","<code>==</code> = Equal to | <code>&lt;=</code> = Less than or equal | <code>#</code> = Preprocessor"],
+   kwHI:["C में: <code>!</code> (NOT) + <code>=</code> (Equal) ➡️ <b><code>!=</code></b> का अर्थ 'बराबर नहीं'","<code>==</code> = बराबर | <code>&lt;=</code> = छोटा या बराबर | <code>#</code> = प्रीप्रोसेसर"],
+   factsEN:["Single '=' is Assignment operator (a = 5), whereas '==' compares equality","Logical operators in C: && (AND), || (OR), ! (NOT)"],
+   factsHI:["एकल '=' असाइनमेंट ऑपरेटर है, जबकि '==' समानता की तुलना करता है","C में लॉजिकल ऑपरेटर: && (AND), || (OR), ! (NOT)"]},
+
+  {id:17,tag:"UP LEKHPAL 2026",ans:1,svg:"pioneers_card",typo:null,
+   en:"The MULTICS operating system was written in which programming language?",
+   hi:"MULTICS ऑपरेटिंग सिस्टम किस प्रोग्रामिंग भाषा में लिखा गया था?",
+   optsEN:["Java","PL/I","C++","C"],
+   optsHI:["जावा","PL/I","C++","C"],
+   kwEN:["<b>MULTICS (1964)</b> ➡️ Written in <b>PL/I</b> (Programming Language One)","First major OS written in a High-Level Language instead of Assembly"],
+   kwHI:["<b>MULTICS (1964)</b> ➡️ <b>PL/I</b> (प्रोग्रामिंग लैंग्वेज वन) में लिखा गया","असेंबली के बजाय उच्च-स्तरीय भाषा में लिखा गया पहला प्रमुख OS"],
+   factsEN:["MULTICS = Multiplexed Information and Computing Service (MIT, GE, Bell Labs)","UNIX (inspired by MULTICS) was later rewritten in C language (1973)"],
+   factsHI:["MULTICS = मल्टीप्लेक्स्ड इन्फॉर्मेशन एंड कंप्यूटिंग सर्विस (MIT, GE, बेल लैब्स)","UNIX को बाद में 1973 में C भाषा में फिर से लिखा गया"]},
+
+  {id:18,tag:"UP LEKHPAL 2026",ans:1,svg:"web_trio",typo:null,
+   en:"Which of the following is a standard front-end markup language used to create web pages?",
+   hi:"वेब पेज बनाने के लिए उपयोग की जाने वाली मानक फ्रंट-एंड मार्कअप भाषा कौन सी है?",
+   optsEN:["Python","HTML","C++","Java"],
+   optsHI:["पायथन","HTML","C++","जावा"],
+   kwEN:["<b>HTML</b> = HyperText Markup Language ➡️ Builds Web Page Structure","Uses tags (&lt;html&gt;, &lt;h1&gt;, &lt;p&gt;) — Markup language, not a programming language"],
+   kwHI:["<b>HTML</b> = हाइपरटेक्स्ट मार्कअप लैंग्वेज ➡️ वेब पेज की संरचना बनाता है","टैग्स (&lt;html&gt;, &lt;h1&gt;, &lt;p&gt;) का उपयोग करता है"],
+   factsEN:["Invented by Tim Berners-Lee (1991) | Current standard: HTML5","Web Front-End Trio: HTML (Structure) + CSS (Styling) + JavaScript (Logic)"],
+   factsHI:["आविष्कारक: टिम बर्नर्स-ली (1991) | वर्तमान मानक: HTML5","वेब फ्रंट-एंड त्रयी: HTML (संरचना) + CSS (स्टाइल) + JavaScript (लॉजिक)"]},
+
+  {id:19,tag:"CGL 2022 Tier-II Paper I",ans:3,svg:"mem_hierarchy",typo:null,
+   en:"______ memory is sometimes used to increase the speed of processing by making current programs and data available to the CPU at a rapid rate.",
+   hi:"______ मेमोरी का उपयोग कभी-कभी वर्तमान प्रोग्राम और डेटा को तेज़ी से CPU को उपलब्ध कराकर प्रोसेसिंग गति बढ़ाने के लिए किया जाता है।",
+   optsEN:["Backup","Main","Auxiliary","Cache"],
+   optsHI:["बैकअप","मेन","ऑक्जिलरी","कैश (Cache)"],
+   kwEN:["<b>Cache Memory (SRAM)</b> ➡️ High-speed buffer between CPU & Main Memory (RAM)","Reduces CPU wait time ➡️ Rapid access to active data/instructions"],
+   kwHI:["<b>कैश मेमोरी (SRAM)</b> ➡️ CPU और मेन मेमोरी (RAM) के बीच हाई-स्पीड बफर","CPU का प्रतीक्षा समय कम करती है ➡️ तेज़ डेटा एक्सेस"],
+   factsEN:["Speed Order: Registers > Cache (L1/L2/L3) > RAM > SSD/HDD","Works on 'Locality of Reference' (keeps frequently used data near CPU)"],
+   factsHI:["गति क्रम: रजिस्टर > कैश (L1/L2/L3) > RAM > SSD/HDD","'लोकैलिटी ऑफ रेफरेंस' सिद्धांत पर काम करती है"]},
+
+  {id:20,tag:"RRB NTPC Stage-I 29/01/2021 (Shift-II)",ans:0,svg:"software_classify",
+   typo:"PDF prints 'Calci' (LibreOffice Calc) and 'VisiCale' (VisiCalc).",
+   en:"Which of the following is NOT a spreadsheet program?",
+   hi:"निम्नलिखित में से कौन सा एक स्प्रेडशीट प्रोग्राम नहीं है?",
+   optsEN:["Ubuntu","Calci","Excel","VisiCale"],
+   optsHI:["उबंटू (Ubuntu)","Calci","एक्सेल (Excel)","VisiCale"],
+   kwEN:["<b>Ubuntu</b> ➡️ Open-source Linux <b>Operating System</b> ❌ NOT a Spreadsheet!","Calc, Excel, VisiCalc ➡️ All are Spreadsheet (rows × columns) apps"],
+   kwHI:["<b>उबंटू</b> ➡️ ओपन-सोर्स लिनक्स <b>ऑपरेटिंग सिस्टम</b> ❌ स्प्रेडशीट नहीं!","Calc, Excel, VisiCalc ➡️ सभी स्प्रेडशीट प्रोग्राम हैं"],
+   factsEN:["VisiCalc (1979) = World's 1st electronic spreadsheet software (Apple II)","Other spreadsheets: Google Sheets, Lotus 1-2-3, Apple Numbers"],
+   factsHI:["VisiCalc (1979) = विश्व का पहला इलेक्ट्रॉनिक स्प्रेडशीट सॉफ़्टवेयर","अन्य स्प्रेडशीट: Google Sheets, Lotus 1-2-3, Apple Numbers"]},
+
+  {id:21,tag:"RRB NTPC Stage-I 22/02/2021 (Shift-I)",ans:2,svg:"lang_family",typo:null,
+   en:"Which of the following is NOT a computer programming language?",
+   hi:"निम्नलिखित में से कौन सी एक कंप्यूटर प्रोग्रामिंग भाषा नहीं है?",
+   optsEN:["Python","Java","C++++","Swift"],
+   optsHI:["पायथन","जावा","C++++","स्विफ्ट"],
+   kwEN:["<b>C++++</b> ❌ Does NOT exist! (Valid C-family: C, C++, C#)","Python, Java, Swift ✅ All are real modern programming languages"],
+   kwHI:["<b>C++++</b> ❌ कोई भाषा नहीं है! (मान्य C-परिवार: C, C++, C#)","Python, Java, Swift ✅ सभी वास्तविक आधुनिक प्रोग्रामिंग भाषाएँ हैं"],
+   factsEN:["Swift = Developed by Apple (2014) for iOS & macOS apps","Python = Guido van Rossum (1991) | Java = James Gosling (1995)"],
+   factsHI:["Swift = एप्पल द्वारा विकसित (2014, iOS/macOS के लिए)","Python = गुइडो वैन रोसुम (1991) | Java = जेम्स गोसलिंग (1995)"]},
+
+  {id:22,tag:"RRB NTPC Stage-I 05/04/2016 (Shift-III)",ans:1,svg:"email_protocols",typo:null,
+   en:"Which of the following is not a member of the group of programming languages?",
+   hi:"निम्नलिखित में से कौन प्रोग्रामिंग भाषाओं के समूह का सदस्य नहीं है?",
+   optsEN:["Assembly language","POP3","C++","Java"],
+   optsHI:["असेंबली लैंग्वेज","POP3","C++","जावा"],
+   kwEN:["<b>POP3</b> = Post Office Protocol v3 ➡️ <b>Email Receiving Protocol</b> ❌ NOT a Language","Assembly, C++, Java ➡️ Programming Languages"],
+   kwHI:["<b>POP3</b> = पोस्ट ऑफिस प्रोटोकॉल v3 ➡️ <b>ईमेल प्राप्त करने का प्रोटोकॉल</b> ❌ भाषा नहीं","असेंबली, C++, Java ➡️ प्रोग्रामिंग भाषाएँ"],
+   factsEN:["Email Protocols: SMTP (Send, Port 25) | POP3 (Receive, Port 110) | IMAP (Sync, Port 143)","POP3 downloads emails to local device and typically deletes from server"],
+   factsHI:["ईमेल प्रोटोकॉल: SMTP (भेजना, पोर्ट 25) | POP3 (प्राप्त करना, पोर्ट 110) | IMAP (सिंक, पोर्ट 143)","POP3 ईमेल को लोकल डिवाइस पर डाउनलोड करता है"]},
+
+  {id:23,tag:"RRB JE 14/12/2014",ans:1,svg:"oop_pillars",typo:null,
+   en:"Preet wants to use object-oriented programming language for her application. Which among the following languages should she pick?",
+   hi:"प्रीत अपने एप्लिकेशन के लिए ऑब्जेक्ट-ओरिएंटेड प्रोग्रामिंग भाषा का उपयोग करना चाहती है। उसे कौन सी भाषा चुननी चाहिए?",
+   optsEN:["Either Java or Pascal","Java","Pascal","BASIC"],
+   optsHI:["जावा या पास्कल दोनों में से कोई","जावा (Java)","पास्कल (Pascal)","BASIC"],
+   kwEN:["<b>Java</b> ➡️ <b>Object-Oriented Programming (OOP)</b> Language ✅","Pascal & BASIC ➡️ Procedural / Structured Languages ❌"],
+   kwHI:["<b>जावा (Java)</b> ➡️ <b>ऑब्जेक्ट-ओरिएंटेड प्रोग्रामिंग (OOP)</b> भाषा ✅","Pascal और BASIC ➡️ प्रोसीजरल / स्ट्रक्चर्ड भाषाएँ ❌"],
+   factsEN:["Java Creator: James Gosling (Sun Microsystems, 1995) | Motto: WORA (Write Once, Run Anywhere)","BASIC = Beginner's All-purpose Symbolic Instruction Code"],
+   factsHI:["जावा जनक: जेम्स गोसलिंग (सन माइक्रोसिस्टम्स, 1995) | सिद्धांत: WORA","BASIC = बिगिनर्स ऑल-पर्पस सिंबोलिक इंस्ट्रक्शन कोड"]},
+
+  {id:24,tag:"RRB NTPC Stage-I 16/04/2016 (Shift-I)",ans:0,svg:"pioneers_card",typo:null,
+   en:"Which is the official language for development of android?",
+   hi:"एंड्रॉइड (Android) के विकास के लिए आधिकारिक भाषा कौन सी है?",
+   optsEN:["Java","Cobol","Fortran","Ada"],
+   optsHI:["जावा (Java)","कोबोल","फोरट्रान","एडा"],
+   kwEN:["<b>Java</b> ➡️ Official Android App Development Language (2016 PYQ)","Runs on Android Runtime (ART / Dalvik VM)"],
+   kwHI:["<b>जावा (Java)</b> ➡️ एंड्रॉइड ऐप विकास की आधिकारिक भाषा (2016 PYQ)","एंड्रॉइड रनटाइम (ART / Dalvik VM) पर चलता है"],
+   factsEN:["Note: Google later named Kotlin as preferred official Android language (2017/2019)","Android OS is based on the Linux Kernel; acquired by Google in 2005"],
+   factsHI:["नोट: गूगल ने बाद में कोटलिन (Kotlin) को पसंदीदा आधिकारिक भाषा बनाया (2017/2019)","Android OS लिनक्स कर्नेल पर आधारित है; गूगल ने 2005 में खरीदा"]},
+
+  {id:25,tag:"RRB NTPC Stage-I 31/01/2021 (Shift-II)",ans:0,svg:"compiler_vs_interp",typo:null,
+   en:"Which of the following is a programme that translates each instruction of high-level language and executes it before passing on to the next instruction?",
+   hi:"निम्नलिखित में से कौन सा प्रोग्राम उच्च-स्तरीय भाषा के प्रत्येक निर्देश का अनुवाद करता है और अगले निर्देश पर जाने से पहले उसे निष्पादित करता है?",
+   optsEN:["Interpreter","Multi Processing","Assembler","Data Processing"],
+   optsHI:["इंटरप्रेटर (Interpreter)","मल्टी प्रोसेसिंग","असेंबलर","डेटा प्रोसेसिंग"],
+   kwEN:["<b>Interpreter</b> ➡️ Translates & executes <b>LINE-BY-LINE</b> (1 statement at a time)","Stops immediately at 1st error ➡️ Easy debugging, slower runtime"],
+   kwHI:["<b>इंटरप्रेटर</b> ➡️ <b>लाइन-बाय-लाइन</b> अनुवाद और निष्पादन करता है","पहली त्रुटि पर तुरंत रुकता है ➡️ आसान डीबगिंग"],
+   factsEN:["Compiler = Whole program at once | Assembler = Assembly ➡️ Machine","No permanent object/executable file is created by an Interpreter"],
+   factsHI:["कंपाइलर = पूरा प्रोग्राम एक साथ | असेंबलर = असेंबली ➡️ मशीन","इंटरप्रेटर कोई स्थायी ऑब्जेक्ट फ़ाइल नहीं बनाता"]},
+
+  {id:26,tag:"RRB NTPC Stage-I 29/03/2016 (Shift-III)",ans:2,svg:"debug_cycle",typo:null,
+   en:"Debugging is-",
+   hi:"डीबगिंग (Debugging) क्या है?",
+   optsEN:["The process of rolling out a software program","The process of modifying a software program","The process of finding the error in a software program","The process of changing the design structure of a program"],
+   optsHI:["सॉफ़्टवेयर प्रोग्राम को रोल आउट करने की प्रक्रिया","सॉफ़्टवेयर प्रोग्राम को संशोधित करने की प्रक्रिया","सॉफ़्टवेयर प्रोग्राम में त्रुटि (error) खोजने की प्रक्रिया","प्रोग्राम की डिज़ाइन संरचना बदलने की प्रक्रिया"],
+   kwEN:["Bug = Software Error/Flaw ➡️ <b>Debugging</b> = Finding & Fixing Errors in code","Essential step in Software Development Life Cycle (SDLC)"],
+   kwHI:["बग = सॉफ़्टवेयर त्रुटि ➡️ <b>डीबगिंग</b> = कोड में त्रुटियाँ खोजना व ठीक करना","SDLC का आवश्यक चरण"],
+   factsEN:["Term popularized by Grace Hopper (1947 — real moth found inside Harvard Mark II)","3 Main Error Types: Syntax Error, Logical Error, Runtime Error"],
+   factsHI:["ग्रेस हॉपर ने लोकप्रिय बनाया (1947 — हार्वर्ड मार्क II में असली कीड़ा मिला था)","3 मुख्य त्रुटियाँ: सिंटैक्स एरर, लॉजिकल एरर, रनटाइम एरर"]}
+];
+
+/* =========================================================
+   STATE & CONFIG
+   ========================================================= */
+const STORAGE_KEY = "sk_attarul_cbt_master_tracker_v1";
+const TEST_NAME = "Programming Languages & Translators (26 PYQs)";
+let lang = "EN";
+let soundOn = true;
+let secPerQ = 30;
+let marking = { pos: 1, neg: 0.33, label: "+1 / -0.33" };
+
+let testActive = false;
+let currentIdx = 0;
+let answers = [];
+let visited = [];
+let marked = [];
+let qLocked = [];
+let qTimeLeft = [];
+let qTimeSpent = [];
+
+let masterTicker = null;
+let isAdvancing = false; // mutex lock
+
+let reviewFilter = "all";
+let activeTrackerTab = 1;
+let pendingDeleteId = null;
+
+/* =========================================================
+   WEB AUDIO CHIME (100% OFFLINE)
+   ========================================================= */
+let audioCtx = null;
+function playChime() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(860, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(520, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.25);
+  } catch (e) {}
+}
+
+/* =========================================================
+   TOAST & MODAL HELPERS
+   ========================================================= */
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const d = document.createElement("div");
+  d.className = "toast " + type;
+  d.textContent = msg;
+  c.appendChild(d);
+  setTimeout(() => { d.style.opacity = "0"; setTimeout(() => d.remove(), 220); }, 2500);
+}
+function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+function getAttempts() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch (e) { return []; }
+}
+function saveAttempts(arr) { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }
+
+function refreshStartBadge() {
+  const n = getAttempts().length + 1;
+  document.getElementById("startAttemptBadge").textContent = "Attempt #" + n;
+  document.getElementById("sbAttemptLabel").textContent = "Attempt #" + n + " • 26 Questions";
+}
+
+function setTimerMode(sec) {
+  secPerQ = sec;
+  document.getElementById("tm30").classList.toggle("active", sec === 30);
+  document.getElementById("tm60").classList.toggle("active", sec === 60);
+}
+function setMarking(mode) {
+  document.getElementById("mkRRB").classList.toggle("active", mode === "rrb");
+  document.getElementById("mkSSC").classList.toggle("active", mode === "ssc");
+  marking = mode === "rrb" ? { pos: 1, neg: 0.33, label: "+1 / -0.33" } : { pos: 2, neg: 0.5, label: "+2 / -0.50" };
+}
+function setStartLang(l) {
+  lang = l;
+  document.getElementById("stLangEN").classList.toggle("active", l === "EN");
+  document.getElementById("stLangHI").classList.toggle("active", l === "HI");
+  document.getElementById("btnLang").textContent = l === "EN" ? "🌐 EN ▾" : "🌐 HI ▾";
+}
+
+function initState() {
+  const n = QUESTIONS.length;
+  answers = new Array(n).fill(null);
+  visited = new Array(n).fill(false);
+  marked = new Array(n).fill(false);
+  qLocked = new Array(n).fill(false);
+  qTimeLeft = new Array(n).fill(secPerQ);
+  qTimeSpent = new Array(n).fill(0);
+  currentIdx = 0;
+  isAdvancing = false;
+  visited[0] = true;
+}
+
+function startTest() {
+  closeModal("startModal");
+  document.getElementById("reviewScreen").classList.remove("active");
+  document.getElementById("cbtShell").style.display = "flex";
+  document.getElementById("btnTopSubmit").style.display = "inline-flex";
+  initState();
+  testActive = true;
+  refreshStartBadge();
+  renderAll();
+  startMasterTicker();
+  showToast("Mock Test Started! Good luck Sk Attarul 🚀", "ok");
+}
+
+function reAttemptTest() {
+  refreshStartBadge();
+  openModal("startModal");
+}
+
+/* =========================================================
+   DRIFT-FREE 1000ms MASTER TICKER WITH MUTEX LOCK
+   ========================================================= */
+function stopMasterTicker() {
+  if (masterTicker) { clearInterval(masterTicker); masterTicker = null; }
+}
+function startMasterTicker() {
+  stopMasterTicker();
+  masterTicker = setInterval(() => {
+    if (!testActive || isAdvancing) return;
+    if (qLocked[currentIdx]) { advanceToNextUnlocked(); return; }
+
+    if (qTimeLeft[currentIdx] > 0) {
+      qTimeLeft[currentIdx]--;
+      qTimeSpent[currentIdx]++;
+    }
+    updateTimersUI();
+
+    if (qTimeLeft[currentIdx] <= 0) {
+      handleTimeout(currentIdx);
+    }
+  }, 1000);
+}
+
+function handleTimeout(idx) {
+  if (isAdvancing) return;
+  isAdvancing = true;
+  qLocked[idx] = true;
+  qTimeLeft[idx] = 0;
+  playChime();
+  showToast(`⏱️ Time Up! Q${idx + 1} locked — moving to next...`, "warn");
+  renderPalette();
+  updateLegendCounts();
+
+  const allLocked = qLocked.every(Boolean);
+  if (allLocked) {
+    setTimeout(() => { isAdvancing = false; finalizeSubmit(true); }, 350);
+    return;
+  }
+
+  setTimeout(() => {
+    let nextIdx = -1;
+    for (let i = idx + 1; i < QUESTIONS.length; i++) {
+      if (!qLocked[i]) { nextIdx = i; break; }
+    }
+    if (nextIdx === -1) {
+      for (let i = 0; i < idx; i++) {
+        if (!qLocked[i]) { nextIdx = i; break; }
+      }
+    }
+    if (nextIdx === -1) {
+      isAdvancing = false;
+      finalizeSubmit(true);
+    } else {
+      currentIdx = nextIdx;
+      visited[currentIdx] = true;
+      isAdvancing = false;
+      renderAll();
+    }
+  }, 300);
+}
+
+function advanceToNextUnlocked() {
+  if (isAdvancing) return;
+  isAdvancing = true;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < QUESTIONS.length; i++) {
+    if (!qLocked[i]) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!qLocked[i]) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx === -1) {
+    isAdvancing = false;
+    finalizeSubmit(true);
+  } else {
+    currentIdx = nextIdx;
+    visited[currentIdx] = true;
+    isAdvancing = false;
+    renderAll();
+  }
+}
+
+/* =========================================================
+   UI RENDERING
+   ========================================================= */
+function fmtMMSS(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function updateTimersUI() {
+  const rem = qTimeLeft[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const fill = document.getElementById("qProgressFill");
+  pill.textContent = (qLocked[currentIdx] ? "🔒 " : "⏱ ") + fmtMMSS(rem);
+
+  pill.classList.remove("amber", "red");
+  fill.classList.remove("amber", "red");
+  if (rem <= 10) { pill.classList.add("red"); fill.classList.add("red"); }
+  else if (rem <= 15) { pill.classList.add("amber"); fill.classList.add("amber"); }
+
+  fill.style.width = Math.max(0, (rem / secPerQ) * 100) + "%";
+  const totalRem = qTimeLeft.reduce((a, b) => a + b, 0);
+  document.getElementById("sbTimeVal").textContent = fmtMMSS(totalRem);
+}
+
+function renderQuestion() {
+  const qObj = QUESTIONS[currentIdx];
+  const isHi = lang === "HI";
+  document.getElementById("qNumLabel").textContent = (isHi ? "प्र. " : "Q ") + `${currentIdx + 1} / ${QUESTIONS.length}`;
+  document.getElementById("qTagBadge").textContent = qObj.tag;
+  document.getElementById("qMarksBadge").textContent = marking.label;
+
+  const isLocked = qLocked[currentIdx];
+  document.getElementById("lockPill").style.display = isLocked ? "inline-flex" : "none";
+  document.getElementById("lockedBanner").style.display = isLocked ? "flex" : "none";
+  document.getElementById("qText").textContent = isHi ? qObj.hi : qObj.en;
+
+  const opts = isHi ? qObj.optsHI : qObj.optsEN;
+  const list = document.getElementById("optsList");
+  list.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  opts.forEach((optText, i) => {
+    const card = document.createElement("div");
+    card.className = "opt-card" + (answers[currentIdx] === i ? " selected" : "") + (isLocked ? " disabled" : "");
+    card.innerHTML = `<span class="opt-radio">${letters[i]}</span><span>${escapeHTML(optText)}</span>`;
+    if (!isLocked) card.onclick = () => selectOption(i);
+    list.appendChild(card);
+  });
+
+  document.getElementById("btnPrev").disabled = currentIdx === 0;
+  document.getElementById("btnClear").disabled = isLocked;
+  document.getElementById("btnMark").disabled = isLocked;
+  updateTimersUI();
+}
+
+function selectOption(i) {
+  if (qLocked[currentIdx]) return;
+  answers[currentIdx] = i;
+  renderQuestion(); renderPalette(); updateLegendCounts();
+}
+function clearResponse() {
+  if (qLocked[currentIdx]) return;
+  answers[currentIdx] = null;
+  renderQuestion(); renderPalette(); updateLegendCounts();
+}
+function markAndNext() {
+  if (qLocked[currentIdx]) return;
+  marked[currentIdx] = true;
+  if (currentIdx < QUESTIONS.length - 1) { currentIdx++; visited[currentIdx] = true; }
+  renderAll();
+}
+function saveAndNext() {
+  if (currentIdx < QUESTIONS.length - 1) { currentIdx++; visited[currentIdx] = true; renderAll(); }
+  else openSubmitConfirm();
+}
+function goPrev() {
+  if (currentIdx > 0) { currentIdx--; visited[currentIdx] = true; renderAll(); }
+}
+function jumpTo(i) {
+  currentIdx = i; visited[i] = true; renderAll();
+}
+
+function getStatusClass(i) {
+  if (!visited[i]) return "sh-notvis";
+  if (marked[i] && answers[i] !== null) return "sh-ansmark";
+  if (marked[i]) return "sh-mark";
+  if (answers[i] !== null) return "sh-ans";
+  return "sh-notans";
+}
+
+function renderPalette() {
+  const pal = document.getElementById("sbPalette");
+  pal.innerHTML = "";
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const b = document.createElement("button");
+    b.className = `pal-btn shape ${getStatusClass(i)}` + (i === currentIdx ? " current" : "");
+    b.innerHTML = `${i + 1}${qLocked[i] ? '<span class="pal-lock">🔒</span>' : ""}`;
+    b.onclick = () => jumpTo(i);
+    pal.appendChild(b);
+  }
+}
+
+function updateLegendCounts() {
+  let ans = 0, notAns = 0, notVis = 0, mk = 0, ansMk = 0, lk = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (qLocked[i]) lk++;
+    if (!visited[i]) notVis++;
+    else if (marked[i] && answers[i] !== null) ansMk++;
+    else if (marked[i]) mk++;
+    else if (answers[i] !== null) ans++;
+    else notAns++;
+  }
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntNotAns").textContent = notAns;
+  document.getElementById("cntNotVis").textContent = notVis;
+  document.getElementById("cntMark").textContent = mk;
+  document.getElementById("cntAnsMark").textContent = ansMk;
+  document.getElementById("cntLock").textContent = lk;
+}
+
+function renderAll() { renderQuestion(); renderPalette(); updateLegendCounts(); }
+
+function toggleSidebar() {
+  const w = document.getElementById("sidebarWrap");
+  w.classList.toggle("collapsed");
+  document.getElementById("sidebarToggle").textContent = w.classList.contains("collapsed") ? "❮" : "❯";
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById("btnSound").textContent = soundOn ? "🔊 Chime" : "🔇 Muted";
+  showToast(soundOn ? "Chime Enabled 🔊" : "Chime Muted 🔇");
+}
+function toggleLang() {
+  setStartLang(lang === "EN" ? "HI" : "EN");
+  if (testActive) renderQuestion();
+  if (document.getElementById("reviewScreen").classList.contains("active")) renderSolutionsList();
+}
+
+/* =========================================================
+   SUBMIT & SCORE CALCULATION
+   ========================================================= */
+function openSubmitConfirm() {
+  if (!testActive) return;
+  const att = answers.filter(a => a !== null).length;
+  document.getElementById("submitSummaryText").textContent =
+    `Answered: ${att} / 26 | Unattempted: ${26 - att} | Locked: ${qLocked.filter(Boolean).length}. Submit now to view results & 10-second visual SVG solutions?`;
+  openModal("submitModal");
+}
+
+function finalizeSubmit(auto = false) {
+  closeModal("submitModal");
+  stopMasterTicker();
+  testActive = false;
+
+  let correct = 0, wrong = 0, unattempted = 0;
+  QUESTIONS.forEach((q, i) => {
+    const u = answers[i];
+    if (u === null) unattempted++;
+    else if (u === q.ans) correct++;
+    else wrong++;
+  });
+
+  const attempted = correct + wrong;
+  const score = Number((correct * marking.pos - wrong * marking.neg).toFixed(2));
+  const maxScore = Number((QUESTIONS.length * marking.pos).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+  const timeTakenSec = qTimeSpent.reduce((a, b) => a + b, 0);
+
+  const list = getAttempts();
+  const today = new Date().toISOString().slice(0, 10);
+  const record = {
+    id: "att_" + Date.now(),
+    date: today,
+    timestamp: Date.now(),
+    attemptNo: list.length + 1,
+    testName: TEST_NAME,
+    totalQs: QUESTIONS.length,
+    attempted,
+    correct,
+    wrong,
+    unattempted,
+    score,
+    maxScore,
+    accuracy,
+    timeTakenSec,
+    notes: "",
+    analyzed: false
+  };
+  list.push(record);
+  saveAttempts(list);
+
+  showToast(auto ? "Time completed! Auto-submitted & saved to Tracker 📊" : `Attempt ${record.attemptNo} saved automatically! ✔`, "ok");
+  renderResults(record);
+}
+
+function renderResults(rec) {
+  document.getElementById("cbtShell").style.display = "none";
+  document.getElementById("btnTopSubmit").style.display = "none";
+  document.getElementById("reviewScreen").classList.add("active");
+  document.getElementById("revSub").textContent = `Candidate: Sk Attarul • Attempt ${rec.attemptNo} saved automatically! • Marking: ${marking.label}`;
+
+  document.getElementById("scoreGrid").innerHTML = `
+    <div class="score-card"><div class="sc-val">${rec.score} / ${rec.maxScore}</div><div class="sc-lbl">Total Score</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#4f46e5;">${rec.accuracy}%</div><div class="sc-lbl">Accuracy %</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#16a34a;">${rec.correct}</div><div class="sc-lbl">Correct</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#dc2626;">${rec.wrong}</div><div class="sc-lbl">Wrong</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#64748b;">${rec.unattempted}</div><div class="sc-lbl">Unattempted</div></div>
+    <div class="score-card"><div class="sc-val">${fmtMMSS(rec.timeTakenSec)}</div><div class="sc-lbl">Time Taken</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#0284c7;">#${rec.attemptNo}</div><div class="sc-lbl">Attempt Saved</div></div>
+  `;
+
+  reviewFilter = "all";
+  renderFilterPills();
+  renderSolutionsList();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderFilterPills() {
+  const pills = [
+    { id: "all", lbl: "All (26)" },
+    { id: "correct", lbl: "✔ Correct" },
+    { id: "wrong", lbl: "✘ Wrong" },
+    { id: "unattempted", lbl: "⚪ Unattempted" },
+    { id: "marked", lbl: "🟣 Marked" }
+  ];
+  document.getElementById("statusFilterPills").innerHTML = pills.map(p =>
+    `<button class="f-pill ${reviewFilter === p.id ? "active" : ""}" onclick="setRevFilter('${p.id}')">${p.lbl}</button>`
+  ).join("");
+}
+function setRevFilter(f) { reviewFilter = f; renderFilterPills(); renderSolutionsList(); }
+
+function renderSolutionsList() {
+  const isHi = lang === "HI";
+  const letters = ["A", "B", "C", "D"];
+  let html = "";
+
+  QUESTIONS.forEach((q, i) => {
+    const u = answers[i];
+    const isCorr = u === q.ans;
+    const isWrong = u !== null && u !== q.ans;
+    const isUnatt = u === null;
+
+    if (reviewFilter === "correct" && !isCorr) return;
+    if (reviewFilter === "wrong" && !isWrong) return;
+    if (reviewFilter === "unattempted" && !isUnatt) return;
+    if (reviewFilter === "marked" && !marked[i]) return;
+
+    const badge = isCorr
+      ? `<span style="background:#dcfce7;color:#166534;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;">✔ Correct (+${marking.pos})</span>`
+      : isWrong
+      ? `<span style="background:#fee2e2;color:#991b1b;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;">✘ Wrong (-${marking.neg})</span>`
+      : `<span style="background:#f1f5f9;color:#475569;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;">⚪ Unattempted (0)</span>`;
+
+    const opts = isHi ? q.optsHI : q.optsEN;
+    const optsHtml = opts.map((o, oi) => {
+      let cls = "sol-opt";
+      let lbl = "";
+      if (oi === q.ans) { cls += " correct"; lbl = "✔ Correct Answer"; }
+      else if (oi === u) { cls += " wrong-pick"; lbl = "✘ Your Answer"; }
+      return `<div class="${cls}"><span><strong>${letters[oi]}.</strong> ${escapeHTML(o)}</span><span style="font-size:11px;white-space:nowrap;">${lbl}</span></div>`;
+    }).join("");
+
+    const kws = isHi ? q.kwHI : q.kwEN;
+    const facts = isHi ? q.factsHI : q.factsEN;
+
+    html += `
+      <div class="sol-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <strong style="color:#1e3a8a;">Q${q.id}.</strong>
+            <span class="tag-badge">${escapeHTML(q.tag)}</span>
+            <span class="tag-badge">⏱ ${qTimeSpent[i]}s</span>
+          </div>
+          ${badge}
+        </div>
+        <div style="font-size:15.5px;font-weight:600;margin-bottom:10px;">${escapeHTML(isHi ? q.hi : q.en)}</div>
+        ${optsHtml}
+        <div class="exp-panel">
+          <div>
+            <div class="exp-kw-title">⚡ 10-Second Visual Explanation</div>
+            <ul class="exp-list">${kws.map(k => `<li>➡️ ${k}</li>`).join("")}</ul>
+            <div class="exp-facts">
+              <div class="exp-kw-title" style="color:#0369a1;">📌 Related Exam Facts</div>
+              <ul class="exp-list">${facts.map(f => `<li>📌 ${escapeHTML(f)}</li>`).join("")}</ul>
+            </div>
+            ${q.typo ? `<div class="typo-badge">⚠️ PDF Typo Note: ${escapeHTML(q.typo)}</div>` : ""}
+          </div>
+          <div class="exp-svg-box">${buildConceptSVG(q.svg)}</div>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById("solutionsList").innerHTML = html || `<div class="sol-card" style="text-align:center;color:#64748b;">No questions match this filter.</div>`;
+}
+
+/* =========================================================
+   INLINE SVG VISUAL CONCEPT DIAGRAMS (16 CATEGORIES)
+   ========================================================= */
+function buildConceptSVG(type) {
+  switch (type) {
+    case "translator_sys":
+      return `<svg viewBox="0 0 300 98"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">SYSTEM SOFTWARE TRANSLATORS</text><rect x="8" y="28" width="72" height="44" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="44" y="48" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0c4a6e">Source</text><text x="44" y="62" text-anchor="middle" font-size="8.5" fill="#0369a1">HLL / Asm</text><text x="90" y="54" font-size="13" font-weight="900">→</text><rect x="102" y="22" width="96" height="56" rx="8" fill="#4f46e5"/><text x="150" y="44" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">Compiler</text><text x="150" y="58" text-anchor="middle" font-size="8.5" fill="#fde047">Interpreter / Asm</text><text x="150" y="71" text-anchor="middle" font-size="8" fill="#e0e7ff">(System SW)</text><text x="208" y="54" font-size="13" font-weight="900">→</text><rect x="220" y="28" width="72" height="44" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="256" y="48" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">010110</text><text x="256" y="62" text-anchor="middle" font-size="8.5" fill="#15803d">Machine</text></svg>`;
+    case "gen_timeline":
+      return `<svg viewBox="0 0 300 98"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">COMPUTER GENERATIONS TIMELINE</text>${[["1st","Vacuum","ENIAC"],["2nd","Transistor","FORTRAN"],["3rd","IC Chip","C/OS"],["4th","VLSI","PC/GUI"],["5th","ULSI+AI","PROLOG"]].map((g,i)=>`<rect x="${6+i*58}" y="24" width="54" height="62" rx="6" fill="${i<=1?"#4f46e5":"#f1f5f9"}" stroke="${i<=1?"#312e81":"#cbd5e1"}"/><text x="${33+i*58}" y="41" text-anchor="middle" font-size="9.5" font-weight="800" fill="${i<=1?"#fff":"#0f172a"}">${g[0]}</text><text x="${33+i*58}" y="56" text-anchor="middle" font-size="8" fill="${i<=1?"#e0e7ff":"#475569"}">${g[1]}</text><text x="${33+i*58}" y="73" text-anchor="middle" font-size="8" font-weight="800" fill="${i<=1?"#fde047":"#1e3a8a"}">${g[2]}</text>`).join("")}</svg>`;
+    case "oop_pillars":
+      return `<svg viewBox="0 0 300 98"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">4 PILLARS OF OOP (C++ / JAVA)</text><rect x="10" y="24" width="134" height="30" rx="6" fill="#eef2ff" stroke="#4f46e5"/><text x="77" y="43" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3730a3">Encapsulation</text><rect x="156" y="24" width="134" height="30" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="223" y="43" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0c4a6e">Abstraction</text><rect x="10" y="60" width="134" height="30" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="77" y="79" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">Inheritance</text><rect x="156" y="60" width="134" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="223" y="79" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">Polymorphism</text></svg>`;
+    case "cpu_registers":
+      return `<svg viewBox="0 0 300 98"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">VON NEUMANN CPU REGISTERS</text><rect x="10" y="24" width="134" height="30" rx="6" fill="#4f46e5"/><text x="77" y="43" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">IBR: Delayed Instr.</text><rect x="156" y="24" width="134" height="30" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="223" y="43" text-anchor="middle" font-size="9" font-weight="700" fill="#0c4a6e">PC: Next Address</text><rect x="10" y="60" width="134" height="30" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="77" y="79" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">CIR: Current Instr.</text><rect x="156" y="60" width="134" height="30" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="223" y="79" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">MAR: Mem Address</text></svg>`;
+    case "lang_ladder":
+      return `<svg viewBox="0 0 300 100"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">PROGRAMMING LANGUAGE LEVELS</text><rect x="24" y="22" width="252" height="22" rx="5" fill="#dcfce7" stroke="#16a34a"/><text x="150" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">3GL High-Level: C, C++, Java, FORTRAN</text><rect x="44" y="48" width="212" height="22" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="150" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">2GL Assembly (Mnemonics: ADD, MOV)</text><rect x="64" y="74" width="172" height="22" rx="5" fill="#fee2e2" stroke="#dc2626"/><text x="150" y="88" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">1GL Machine Language (0 &amp; 1)</text></svg>`;
+    case "fortran_cobol":
+      return `<svg viewBox="0 0 300 96"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">CLASSIC 2ND GEN LANGUAGES</text><rect x="10" y="24" width="134" height="62" rx="8" fill="#4f46e5"/><text x="77" y="45" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fff">FORTRAN (1957)</text><text x="77" y="62" text-anchor="middle" font-size="8.8" fill="#fde047">Science &amp; Math</text><text x="77" y="76" text-anchor="middle" font-size="8" fill="#e0e7ff">John Backus (IBM)</text><rect x="156" y="24" width="134" height="62" rx="8" fill="#e0f2fe" stroke="#0284c7"/><text x="223" y="45" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0c4a6e">COBOL (1959)</text><text x="223" y="62" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0369a1">Business &amp; Finance</text><text x="223" y="76" text-anchor="middle" font-size="8" fill="#475569">Grace Hopper</text></svg>`;
+    case "compiler_vs_interp":
+      return `<svg viewBox="0 0 300 98"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">COMPILER vs INTERPRETER</text><rect x="10" y="24" width="134" height="64" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><text x="77" y="42" text-anchor="middle" font-size="10.5" font-weight="900" fill="#166534">COMPILER</text><text x="77" y="58" text-anchor="middle" font-size="8.8" fill="#14532d">• Whole Program at Once</text><text x="77" y="72" text-anchor="middle" font-size="8.8" fill="#14532d">• Fast Run (C, C++)</text><rect x="156" y="24" width="134" height="64" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/><text x="223" y="42" text-anchor="middle" font-size="10.5" font-weight="900" fill="#3730a3">INTERPRETER</text><text x="223" y="58" text-anchor="middle" font-size="8.8" fill="#1e1b4b">• Line-by-Line Exec</text><text x="223" y="72" text-anchor="middle" font-size="8.8" fill="#1e1b4b">• Easy Debug (Python)</text></svg>`;
+    case "sql_rdbms":
+      return `<svg viewBox="0 0 300 98"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">SQL &amp; RELATIONAL DATABASE (RDBMS)</text><rect x="10" y="24" width="84" height="62" rx="7" fill="#4f46e5"/><text x="52" y="48" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">SQL</text><text x="52" y="65" text-anchor="middle" font-size="8.5" fill="#fde047">SELECT *</text><text x="106" y="59" font-size="15" font-weight="900">⇄</text><rect x="122" y="24" width="168" height="62" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="206" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0c4a6e">RDBMS Tables (Rows × Cols)</text><text x="206" y="59" text-anchor="middle" font-size="8.5" fill="#0369a1">DDL: CREATE • DML: INSERT</text><text x="206" y="74" text-anchor="middle" font-size="8.5" fill="#0369a1">DQL: SELECT • DCL: GRANT</text></svg>`;
+    case "pioneers_card":
+      return `<svg viewBox="0 0 300 96"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">KEY LANGUAGE PIONEERS</text><rect x="8" y="24" width="90" height="62" rx="7" fill="#eef2ff" stroke="#4f46e5"/><text x="53" y="44" text-anchor="middle" font-size="10" font-weight="900" fill="#3730a3">C (1972)</text><text x="53" y="60" text-anchor="middle" font-size="8.5" fill="#1e293b">Dennis Ritchie</text><text x="53" y="74" text-anchor="middle" font-size="8" fill="#64748b">Bell Labs</text><rect x="105" y="24" width="90" height="62" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="150" y="44" text-anchor="middle" font-size="10" font-weight="900" fill="#166534">Java (1995)</text><text x="150" y="60" text-anchor="middle" font-size="8.5" fill="#1e293b">James Gosling</text><text x="150" y="74" text-anchor="middle" font-size="8" fill="#64748b">Android / OOP</text><rect x="202" y="24" width="90" height="62" rx="7" fill="#fef3c7" stroke="#d97706"/><text x="247" y="44" text-anchor="middle" font-size="10" font-weight="900" fill="#92400e">MULTICS</text><text x="247" y="60" text-anchor="middle" font-size="8.5" fill="#1e293b">Written in PL/I</text><text x="247" y="74" text-anchor="middle" font-size="8" fill="#64748b">1964 OS</text></svg>`;
+    case "software_classify":
+      return `<svg viewBox="0 0 300 96"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">SOFTWARE CLASSIFICATION</text><rect x="8" y="24" width="90" height="62" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="53" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0c4a6e">OS</text><text x="53" y="58" text-anchor="middle" font-size="8.5" fill="#1e293b">Ubuntu, UNIX</text><text x="53" y="72" text-anchor="middle" font-size="8.5" fill="#1e293b">BOSS, Linux</text><rect x="105" y="24" width="90" height="62" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="150" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">Spreadsheet</text><text x="150" y="58" text-anchor="middle" font-size="8.5" fill="#1e293b">Excel, Calc</text><text x="150" y="72" text-anchor="middle" font-size="8.5" fill="#1e293b">VisiCalc</text><rect x="202" y="24" width="90" height="62" rx="7" fill="#ede9fe" stroke="#7c3aed"/><text x="247" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#5b21b6">Language</text><text x="247" y="58" text-anchor="middle" font-size="8.5" fill="#1e293b">Scratch, C</text><text x="247" y="72" text-anchor="middle" font-size="8.5" fill="#1e293b">Java, Python</text></svg>`;
+    case "c_operators":
+      return `<svg viewBox="0 0 300 96"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">C RELATIONAL OPERATORS</text>${[["!=","Not Equal",true],["==","Equal To",false],["<=","Less/Eq",false],["=","Assign",false]].map((op,i)=>`<rect x="${8+i*73}" y="26" width="67" height="58" rx="7" fill="${op[2]?"#4f46e5":"#f1f5f9"}" stroke="${op[2]?"#312e81":"#cbd5e1"}"/><text x="${41+i*73}" y="52" text-anchor="middle" font-size="14" font-weight="900" fill="${op[2]?"#fff":"#0f172a"}">${op[0]}</text><text x="${41+i*73}" y="72" text-anchor="middle" font-size="8.5" font-weight="700" fill="${op[2]?"#fde047":"#475569"}">${op[1]}</text>`).join("")}</svg>`;
+    case "web_trio":
+      return `<svg viewBox="0 0 300 96"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">WEB FRONT-END TRIO</text><rect x="8" y="24" width="90" height="62" rx="7" fill="#4f46e5"/><text x="53" y="46" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fff">HTML</text><text x="53" y="64" text-anchor="middle" font-size="8.5" fill="#fde047">Structure/Tags</text><rect x="105" y="24" width="90" height="62" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="150" y="46" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0c4a6e">CSS</text><text x="150" y="64" text-anchor="middle" font-size="8.5" fill="#0369a1">Styling/Colors</text><rect x="202" y="24" width="90" height="62" rx="7" fill="#fef3c7" stroke="#d97706"/><text x="247" y="46" text-anchor="middle" font-size="11.5" font-weight="900" fill="#92400e">JS</text><text x="247" y="64" text-anchor="middle" font-size="8.5" fill="#b45309">Interactivity</text></svg>`;
+    case "mem_hierarchy":
+      return `<svg viewBox="0 0 300 100"><text x="150" y="13" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">MEMORY HIERARCHY (CACHE SPEED)</text><polygon points="150,18 118,35 182,35" fill="#0f172a"/><text x="150" y="32" text-anchor="middle" font-size="7.5" fill="#fff" font-weight="800">Reg</text><polygon points="114,38 186,38 204,56 96,56" fill="#4f46e5"/><text x="150" y="51" text-anchor="middle" font-size="9" fill="#fff" font-weight="800">CACHE (SRAM)</text><polygon points="92,59 208,59 226,76 74,76" fill="#0284c7"/><text x="150" y="71" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="700">Main RAM</text><polygon points="70,79 230,79 250,95 50,95" fill="#94a3b8"/><text x="150" y="91" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="700">Secondary (HDD/SSD)</text></svg>`;
+    case "lang_family":
+      return `<svg viewBox="0 0 300 94"><text x="150" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">VALID LANGUAGES vs INVALID</text><rect x="10" y="26" width="184" height="56" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="102" y="47" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">REAL LANGUAGES ✅</text><text x="102" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">C • C++ • C# • Python • Java • Swift</text><rect x="204" y="26" width="86" height="56" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="247" y="49" text-anchor="middle" font-size="12" font-weight="900" fill="#991b1b">C++++</text><text x="247" y="67" text-anchor="middle" font-size="9" font-weight="800" fill="#dc2626">INVALID ❌</text></svg>`;
+    case "email_protocols":
+      return `<svg viewBox="0 0 300 96"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">EMAIL PROTOCOLS (NOT LANGUAGES)</text><rect x="8" y="24" width="90" height="62" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="53" y="45" text-anchor="middle" font-size="11" font-weight="900" fill="#0c4a6e">SMTP</text><text x="53" y="61" text-anchor="middle" font-size="8.5" fill="#0369a1">Send Mail</text><text x="53" y="75" text-anchor="middle" font-size="8" font-weight="800">Port 25</text><rect x="105" y="24" width="90" height="62" rx="7" fill="#4f46e5"/><text x="150" y="45" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">POP3</text><text x="150" y="61" text-anchor="middle" font-size="8.5" fill="#fde047">Receive Mail</text><text x="150" y="75" text-anchor="middle" font-size="8" font-weight="800" fill="#e0e7ff">Port 110</text><rect x="202" y="24" width="90" height="62" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="247" y="45" text-anchor="middle" font-size="11" font-weight="900" fill="#166534">IMAP</text><text x="247" y="61" text-anchor="middle" font-size="8.5" fill="#15803d">Sync Mail</text><text x="247" y="75" text-anchor="middle" font-size="8" font-weight="800">Port 143</text></svg>`;
+    case "debug_cycle":
+      return `<svg viewBox="0 0 300 96"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">DEBUGGING CYCLE (GRACE HOPPER)</text>${[["Code","💻"],["Find Bug","🐞"],["Fix Error","🔧"],["Test OK","✅"]].map((s,i)=>`<rect x="${8+i*73}" y="28" width="64" height="48" rx="7" fill="${i===1?"#fee2e2":i===3?"#dcfce7":"#eef2ff"}" stroke="${i===1?"#dc2626":i===3?"#16a34a":"#4f46e5"}"/><text x="${40+i*73}" y="49" text-anchor="middle" font-size="14">${s[1]}</text><text x="${40+i*73}" y="68" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">${s[0]}</text>`).join("")}</svg>`;
+    default:
+      return "";
+  }
+}
+
+/* =========================================================
+   3-TAB AUTO-TRACKER (sk_attarul_cbt_master_tracker_v1)
+   ========================================================= */
+function openTracker() { openModal("trackerModal"); renderTrackerTab(); }
+function switchTrackerTab(t) {
+  activeTrackerTab = t;
+  [1, 2, 3].forEach(i => document.getElementById("tabBtn" + i).classList.toggle("active", i === t));
+  renderTrackerTab();
+}
+function renderTrackerTab() {
+  const box = document.getElementById("trackerTabContent");
+  const list = getAttempts();
+  if (activeTrackerTab === 1) renderTab1(box, list);
+  else if (activeTrackerTab === 2) renderTab2(box, list);
+  else renderTab3(box, list);
+}
+
+function renderTab1(box, list) {
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:30px;color:#64748b;">No attempts logged yet. Complete a test or click <strong>+ Log External Mock</strong>.</div>`;
+    return;
+  }
+  const rows = list.slice().reverse().map((r, revIdx) => {
+    const attNo = r.attemptNo || (list.length - revIdx);
+    const title = r.testName || r.testTitle || "CBT Mock";
+    const noteVal = r.notes !== undefined ? r.notes : (r.note || "");
+    const done = Boolean(r.analyzed || r.analyzedFlag);
+    return `<tr>
+      <td><strong>#${attNo}</strong></td>
+      <td>${r.date}</td>
+      <td>${escapeHTML(title)}</td>
+      <td><strong>${r.score}</strong> / ${r.maxScore}</td>
+      <td><strong>${r.accuracy}%</strong></td>
+      <td><span style="color:#16a34a">${r.correct}</span> / <span style="color:#dc2626">${r.wrong}</span> / ${r.unattempted}</td>
+      <td><input class="note-inp" value="${escapeAttr(noteVal)}" placeholder="Add note..." onchange="updateAttemptNote('${r.id}', this.value)"></td>
+      <td><button class="tr-util-btn" style="background:${done?"#dcfce7":"#fee2e2"};color:${done?"#166534":"#991b1b"};" onclick="toggleAnalyzed('${r.id}')">${done ? "✔" : "❌"}</button></td>
+      <td><button class="tr-util-btn" onclick="askDeleteAttempt('${r.id}')">🗑</button></td>
+    </tr>`;
+  }).join("");
+
+  box.innerHTML = `<div class="tr-table-wrap"><table class="tr-table">
+    <thead><tr><th>Attempt #</th><th>Date</th><th>Test</th><th>Score</th><th>Acc %</th><th>C / W / S</th><th>Notes</th><th>Analyzed</th><th>Del</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+function updateAttemptNote(id, val) {
+  const list = getAttempts();
+  const it = list.find(x => x.id === id);
+  if (it) { it.notes = val; it.note = val; saveAttempts(list); showToast("Note saved ✔", "ok"); }
+}
+function toggleAnalyzed(id) {
+  const list = getAttempts();
+  const it = list.find(x => x.id === id);
+  if (it) {
+    const next = !(it.analyzed || it.analyzedFlag);
+    it.analyzed = next; it.analyzedFlag = next;
+    saveAttempts(list); renderTrackerTab();
+  }
+}
+function askDeleteAttempt(id) {
+  pendingDeleteId = id;
+  document.getElementById("confirmDelBtn").onclick = () => {
+    saveAttempts(getAttempts().filter(x => x.id !== pendingDeleteId));
+    closeModal("deleteModal");
+    refreshStartBadge();
+    renderTrackerTab();
+    showToast("Attempt deleted", "warn");
+  };
+  openModal("deleteModal");
+}
+
+function calcStreak(list) {
+  const dates = Array.from(new Set(list.map(x => x.date))).sort().reverse();
+  if (!dates.length) return 0;
+  let streak = 1;
+  for (let i = 1; i < dates.length; i++) {
+    const diff = Math.round((new Date(dates[i - 1]) - new Date(dates[i])) / 86400000);
+    if (diff === 1) streak++; else break;
+  }
+  return streak;
+}
+
+function scorePct(r) {
+  const max = Number(r.maxScore || 26);
+  return max > 0 ? Math.max(0, Math.min(100, (Number(r.score) / max) * 100)) : 0;
+}
+
+function renderTab2(box, list) {
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:30px;color:#64748b;">Complete at least 1 attempt to unlock your 5 offline SVG charts &amp; Daily Streak.</div>`;
+    return;
+  }
+  const streak = calcStreak(list);
+  const bestPct = Math.max(...list.map(scorePct)).toFixed(1);
+  const avgAcc = (list.reduce((a, b) => a + Number(b.accuracy || 0), 0) / list.length).toFixed(1);
+
+  let totC = 0, totW = 0, totU = 0;
+  list.forEach(r => { totC += r.correct || 0; totW += r.wrong || 0; totU += r.unattempted || 0; });
+
+  box.innerHTML = `
+    <div class="score-grid">
+      <div class="score-card"><div class="sc-val">${list.length}</div><div class="sc-lbl">Total Attempts</div></div>
+      <div class="score-card"><div class="sc-val" style="color:#ea580c;">🔥 ${streak} Days</div><div class="sc-lbl">Daily Streak</div></div>
+      <div class="score-card"><div class="sc-val" style="color:#16a34a;">${bestPct}%</div><div class="sc-lbl">Best Score %</div></div>
+      <div class="score-card"><div class="sc-val" style="color:#4f46e5;">${avgAcc}%</div><div class="sc-lbl">Avg Accuracy %</div></div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card"><div class="chart-title">1. Score % Trend Line Chart (SVG)</div>${svgLineChart(list, scorePct, "#4f46e5")}</div>
+      <div class="chart-card"><div class="chart-title">2. Accuracy % Trend Line Chart (SVG)</div>${svgLineChart(list, r => Number(r.accuracy || 0), "#0284c7")}</div>
+      <div class="chart-card"><div class="chart-title">3. Correct / Wrong / Unattempted (Stacked Bar SVG)</div>${svgStackedBars(list)}</div>
+      <div class="chart-card"><div class="chart-title">4. Overall Accuracy Breakdown (Donut SVG)</div>${svgDonut(totC, totW, totU)}</div>
+      <div class="chart-card" style="grid-column:1 / -1;"><div class="chart-title">5. 21-Day Consistency Tracker Grid (SVG)</div>${svg21DayGrid(list.length)}</div>
+    </div>
+  `;
+}
+
+function svgLineChart(list, valFn, color) {
+  const rec = list.slice(-10);
+  const pts = rec.map((r, i) => {
+    const x = rec.length === 1 ? 140 : 24 + (i * 232) / (rec.length - 1);
+    const v = valFn(r);
+    const y = 102 - (Math.max(0, Math.min(100, v)) / 100) * 80;
+    return [x, y, v];
+  });
+  const line = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+  const dots = pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${color}"/><text x="${p[0]}" y="${p[1]-7}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">${Math.round(p[2])}%</text>`).join("");
+  return `<svg viewBox="0 0 280 116" style="width:100%;height:auto;"><line x1="20" y1="102" x2="262" y2="102" stroke="#cbd5e1"/><polyline fill="none" stroke="${color}" stroke-width="2.5" points="${line}"/>${dots}</svg>`;
+}
+function svgStackedBars(list) {
+  const rec = list.slice(-7);
+  const bw = Math.min(26, Math.floor(210 / rec.length));
+  const bars = rec.map((r, i) => {
+    const tot = Math.max(1, (r.correct||0) + (r.wrong||0) + (r.unattempted||0));
+    const hC = ((r.correct||0) / tot) * 80;
+    const hW = ((r.wrong||0) / tot) * 80;
+    const hU = ((r.unattempted||0) / tot) * 80;
+    const x = 22 + i * (bw + 10);
+    return `<rect x="${x}" y="${102-hC}" width="${bw}" height="${hC}" fill="#16a34a"/>
+      <rect x="${x}" y="${102-hC-hW}" width="${bw}" height="${hW}" fill="#dc2626"/>
+      <rect x="${x}" y="${102-hC-hW-hU}" width="${bw}" height="${hU}" fill="#cbd5e1"/>
+      <text x="${x+bw/2}" y="114" text-anchor="middle" font-size="8.5" fill="#475569">#${r.attemptNo || i+1}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 280 118" style="width:100%;height:auto;">${bars}</svg>`;
+}
+function svgDonut(c, w, u) {
+  const tot = Math.max(1, c + w + u);
+  const circ = 2 * Math.PI * 36;
+  const cLen = (c / tot) * circ;
+  const wLen = (w / tot) * circ;
+  const uLen = (u / tot) * circ;
+  return `<svg viewBox="0 0 280 115" style="width:100%;height:auto;">
+    <g transform="translate(75,58) rotate(-90)">
+      <circle r="36" fill="none" stroke="#e2e8f0" stroke-width="14"/>
+      <circle r="36" fill="none" stroke="#16a34a" stroke-width="14" stroke-dasharray="${cLen} ${circ}"/>
+      <circle r="36" fill="none" stroke="#dc2626" stroke-width="14" stroke-dasharray="${wLen} ${circ}" stroke-dashoffset="${-cLen}"/>
+      <circle r="36" fill="none" stroke="#94a3b8" stroke-width="14" stroke-dasharray="${uLen} ${circ}" stroke-dashoffset="${-(cLen+wLen)}"/>
+    </g>
+    <text x="145" y="42" font-size="11" font-weight="700" fill="#16a34a">● Correct: ${c}</text>
+    <text x="145" y="62" font-size="11" font-weight="700" fill="#dc2626">● Wrong: ${w}</text>
+    <text x="145" y="82" font-size="11" font-weight="700" fill="#64748b">● Skipped: ${u}</text>
+  </svg>`;
+}
+function svg21DayGrid(count) {
+  let cells = "";
+  for (let i = 0; i < 21; i++) {
+    const x = 8 + i * 28;
+    const done = i < count;
+    cells += `<rect x="${x}" y="12" width="22" height="28" rx="5" fill="${done?"#16a34a":"#e2e8f0"}" stroke="${done?"#15803d":"#cbd5e1"}"/>
+      <text x="${x+11}" y="30" text-anchor="middle" font-size="9.5" font-weight="800" fill="${done?"#fff":"#64748b"}">${i+1}</text>`;
+  }
+  return `<svg viewBox="0 0 604 52" style="width:100%;height:auto;">${cells}</svg>`;
+}
+
+function renderTab3(box, list) {
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:30px;color:#64748b;">Complete attempts to view Last 3 vs Last 5 analysis and smart insights.</div>`;
+    return;
+  }
+  const avg = (arr, fn) => arr.length ? arr.reduce((a, b) => a + fn(b), 0) / arr.length : 0;
+  const l3 = list.slice(-3);
+  const l5 = list.slice(-5);
+
+  const attRate = r => {
+    const tot = Number(r.totalQs || ((r.correct||0)+(r.wrong||0)+(r.unattempted||0)) || 26);
+    const att = Number(r.attempted !== undefined ? r.attempted : ((r.correct||0)+(r.wrong||0)));
+    return tot > 0 ? (att / tot) * 100 : 0;
+  };
+
+  const s3 = avg(l3, scorePct), s5 = avg(l5, scorePct);
+  const a3 = avg(l3, r => Number(r.accuracy || 0)), a5 = avg(l5, r => Number(r.accuracy || 0));
+  const r3 = avg(l3, attRate), r5 = avg(l5, attRate);
+  const w3 = avg(l3, r => Number(r.wrong || 0)), w5 = avg(l5, r => Number(r.wrong || 0));
+
+  const momentum = s3 > s5 + 1 ? "📈 Improving" : s3 < s5 - 1 ? "⚠️ Needs Focus" : "⚖️ Stable";
+
+  const cards = [
+    { lbl: "Avg Score %", v3: s3.toFixed(1) + "%", v5: s5.toFixed(1) + "%", d: (s3 - s5).toFixed(1) + "%", up: s3 >= s5 },
+    { lbl: "Avg Accuracy %", v3: a3.toFixed(1) + "%", v5: a5.toFixed(1) + "%", d: (a3 - a5).toFixed(1) + "%", up: a3 >= a5 },
+    { lbl: "Avg Attempt Rate", v3: r3.toFixed(1) + "%", v5: r5.toFixed(1) + "%", d: (r3 - r5).toFixed(1) + "%", up: r3 >= r5 },
+    { lbl: "Avg Wrong Qs", v3: w3.toFixed(1), v5: w5.toFixed(1), d: (w3 - w5).toFixed(1), up: w3 <= w5 }
+  ].map(c => `
+    <div class="comp-card">
+      <div style="font-size:12px;font-weight:800;color:#475569;margin-bottom:6px;">${c.lbl}</div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;">
+        <span style="color:#4f46e5;">Last 3: ${c.v3}</span>
+        <span style="color:#0284c7;">Last 5: ${c.v5}</span>
+      </div>
+      <div style="margin-top:6px;font-size:12px;font-weight:800;color:${c.up?"#16a34a":"#dc2626"};">Delta: ${Number(c.d)>0?"+":""}${c.d}</div>
+    </div>
+  `).join("");
+
+  const latest = list[list.length - 1];
+  const insights = [
+    `<strong>Momentum Status:</strong> ${momentum} — Last-3 Avg Score (${s3.toFixed(1)}%) vs Last-5 (${s5.toFixed(1)}%).`,
+    a3 >= 85
+      ? `🎯 <strong>High Accuracy Zone:</strong> Your Last-3 accuracy (${a3.toFixed(1)}%) is strong for RRB NTPC & SSC CBT.`
+      : `🎯 <strong>Accuracy Action Plan:</strong> Push Last-3 accuracy (${a3.toFixed(1)}%) above 85% by skipping unsure guesses.`,
+    `💸 <strong>Negative Marking Check:</strong> Latest attempt had ${latest.wrong} wrong answers (-${((latest.wrong||0)*marking.neg).toFixed(2)} marks).`,
+    `🔥 <strong>21-Day Repeat Goal for Sk Attarul:</strong> ${list.length} / 21 attempts logged (Daily Streak: ${calcStreak(list)} day(s)).`
+  ];
+
+  box.innerHTML = `
+    <div class="comp-grid">${cards}</div>
+    <div class="insight-box">
+      <div style="font-weight:800;color:#1e3a8a;margin-bottom:8px;">🤖 Auto-Written Smart Insights</div>
+      <ul>${insights.map(i => `<li>${i}</li>`).join("")}</ul>
+    </div>
+  `;
+}
+
+/* =========================================================
+   EXTERNAL MOCK, CSV EXPORT, JSON BACKUP / IMPORT (MERGE)
+   ========================================================= */
+function openExtMockModal() {
+  document.getElementById("extDate").value = new Date().toISOString().slice(0, 10);
+  openModal("extMockModal");
+}
+function saveExternalMock() {
+  const name = document.getElementById("extName").value.trim() || "External Mock";
+  const date = document.getElementById("extDate").value || new Date().toISOString().slice(0, 10);
+  const score = parseFloat(document.getElementById("extScore").value);
+  const maxScore = parseFloat(document.getElementById("extMax").value) || 26;
+  const accuracy = parseFloat(document.getElementById("extAcc").value) || 0;
+  const notes = document.getElementById("extNotes").value.trim();
+  if (isNaN(score)) { showToast("Enter a valid numeric score", "warn"); return; }
+
+  const list = getAttempts();
+  list.push({
+    id: "ext_" + Date.now(), date, timestamp: Date.now(),
+    attemptNo: list.length + 1, testName: name, totalQs: Math.round(maxScore),
+    attempted: Math.max(0, Math.round(score)), correct: Math.max(0, Math.round(score)),
+    wrong: 0, unattempted: 0, score, maxScore, accuracy, timeTakenSec: 0, notes, analyzed: false
+  });
+  saveAttempts(list);
+  closeModal("extMockModal");
+  refreshStartBadge();
+  renderTrackerTab();
+  showToast("External mock logged ✔", "ok");
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function exportCSV() {
+  const list = getAttempts();
+  if (!list.length) { showToast("No attempts to export", "warn"); return; }
+  const hdr = "Attempt,Date,TestName,Score,MaxScore,Accuracy,Correct,Wrong,Unattempted,TimeSec,Analyzed,Notes\n";
+  const body = list.map((r, i) => [
+    r.attemptNo || i + 1, r.date, `"${(r.testName||r.testTitle||"").replace(/"/g,'""')}"`, r.score, r.maxScore, r.accuracy, r.correct, r.wrong, r.unattempted, r.timeTakenSec||r.timeSec||r.timeTaken||0, (r.analyzed||r.analyzedFlag)?"Yes":"No", `"${(r.notes||r.note||"").replace(/"/g,'""')}"`
+  ].join(",")).join("\n");
+  downloadBlob(hdr + body, "sk_attarul_cbt_tracker.csv", "text/csv");
+  showToast("CSV Exported ⬇", "ok");
+}
+function backupJSON() {
+  downloadBlob(JSON.stringify(getAttempts(), null, 2), "sk_attarul_cbt_backup.json", "application/json");
+  showToast("JSON Backup Downloaded 💾", "ok");
+}
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const incoming = JSON.parse(reader.result);
+      if (!Array.isArray(incoming)) throw new Error("Invalid format");
+      const map = new Map(getAttempts().map(x => [x.id || String(x.timestamp), x]));
+      let added = 0;
+      incoming.forEach(item => {
+        const key = item && (item.id || String(item.timestamp));
+        if (key && !map.has(key)) { map.set(key, item); added++; }
+      });
+      const merged = Array.from(map.values()).map((x, idx) => ({ ...x, attemptNo: idx + 1 }));
+      saveAttempts(merged);
+      refreshStartBadge();
+      renderTrackerTab();
+      showToast(`Merged ${added} new attempts cleanly ✔`, "ok");
+    } catch (err) {
+      showToast("Invalid JSON backup file", "warn");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+}
+
+function escapeHTML(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function escapeAttr(s) { return escapeHTML(s).replace(/"/g,"&quot;"); }
+
+window.onload = () => {
+  refreshStartBadge();
+  initState();
+  renderAll();
+};
+</script>
+</body>
+</html>
