@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS Excel — Part 2 Complete PYQ Chapter Mock (62 Qs) | Sk Attarul</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --sky-bg: #e0f2fe;
+    --sky-light: #f0f9ff;
+    --sky-mid: #bae6fd;
+    --sky-border: #7dd3fc;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --amber: #f59e0b;
+    --amber-bg: #fef3c7;
+    --purple: #7c3aed;
+    --purple-bg: #ede9fe;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.48; cursor: not-allowed; }
+  input, select, textarea { font-family: inherit; }
+
+  /* Top Header Bar */
+  .top-header {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    color: #fff;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+    z-index: 30;
+  }
+  .brand-area { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand-badge {
+    background: #fbbf24;
+    color: #1e293b;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .exam-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 440px;
+  }
+  .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .hdr-btn {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.26);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .hdr-btn:hover { background: rgba(255,255,255,0.28); }
+  .hdr-btn.pause-btn { background: #f59e0b; color: #0f172a; border-color: #fde68a; }
+  .hdr-btn.submit-top { background: #ef4444; border-color: #fca5a5; }
+  .hdr-btn.submit-top:hover { background: #dc2626; }
+  .cand-pill {
+    background: rgba(15,23,42,0.38);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Toast */
+  .toast-container {
+    position: fixed;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    border: 1px solid #334155;
+    animation: toastIn 0.2s ease;
+  }
+  .toast.warn { background: #991b1b; border-color: #fca5a5; }
+  .toast.ok { background: #166534; border-color: #86efac; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CBT Shell */
+  .cbt-shell {
+    flex: 1;
+    display: flex;
+    position: relative;
+    min-height: calc(100vh - 54px);
+  }
+  .main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg);
+  }
+
+  /* Question Topbar & Progress */
+  .q-topbar {
+    background: var(--surface);
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .q-meta-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .q-num-badge { font-size: 15px; font-weight: 800; color: #1e3a8a; }
+  .tag-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+  .marks-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+  .q-timer-pill {
+    font-size: 14px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #3730a3;
+    border: 1.5px solid #818cf8;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 92px;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.amber { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .q-timer-pill.red { background: #fee2e2; color: #991b1b; border-color: #ef4444; animation: pulseTimer 0.7s infinite; }
+  @keyframes pulseTimer { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .progress-track { width: 100%; height: 7px; background: #e2e8f0; overflow: hidden; }
+  .progress-fill {
+    height: 100%;
+    width: 100%;
+    background: #4f46e5;
+    transition: width 0.9s linear, background-color 0.3s ease;
+  }
+  .progress-fill.amber { background: #f59e0b; }
+  .progress-fill.red { background: #ef4444; animation: pulseBar 0.7s infinite; }
+  @keyframes pulseBar { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+  /* Question Body */
+  .q-body-scroll { flex: 1; padding: 18px; overflow-y: auto; }
+  .q-card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .locked-banner {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .q-text {
+    font-size: 17px;
+    line-height: 1.58;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 18px;
+    white-space: pre-line;
+  }
+  .opts-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 15.5px;
+    line-height: 1.42;
+  }
+  .opt-card:hover:not(.disabled) { border-color: #6366f1; background: #f8fafc; }
+  .opt-card.selected { border-color: #4f46e5; background: #eef2ff; }
+  .opt-card.disabled { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border-radius: 50%;
+    border: 2px solid #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #475569;
+    margin-top: 1px;
+  }
+  .opt-card.selected .opt-radio { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+  .kbd-hint {
+    margin-top: 14px;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* Bottom Bar */
+  .sticky-bottom {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cbt-btn {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-mark { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+  .btn-mark:hover { background: #ddd6fe; }
+  .btn-clear { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+  .btn-clear:hover { background: #e2e8f0; }
+  .btn-prev { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+  .btn-prev:hover { background: #bae6fd; }
+  .btn-next { background: #4f46e5; color: #fff; }
+  .btn-next:hover { background: #4338ca; }
+  .btn-submit { background: #dc2626; color: #fff; }
+  .btn-submit:hover { background: #b91c1c; }
+
+  /* Sky-Blue Collapsible Right Sidebar (#e0f2fe / #bae6fd) */
+  .sidebar-wrap {
+    position: relative;
+    display: flex;
+    background: var(--sky-bg);
+    border-left: 2px solid var(--sky-border);
+    transition: width 0.25s ease;
+    width: 315px;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .sidebar-toggle {
+    position: absolute;
+    left: -26px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 54px;
+    background: #0284c7;
+    color: #fff;
+    border-radius: 8px 0 0 8px;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: -2px 2px 8px rgba(0,0,0,0.16);
+    z-index: 20;
+  }
+  .sidebar-inner {
+    width: 315px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 54px);
+    overflow: hidden;
+  }
+  .sb-cand-card {
+    background: var(--sky-light);
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--sky-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sb-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sb-cand-name { font-size: 14px; font-weight: 800; color: #0c4a6e; }
+  .sb-cand-sub { font-size: 11px; color: #0369a1; font-weight: 600; }
+  .sb-timer-box {
+    background: #0284c7;
+    color: #fff;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sb-timer-label { font-size: 12px; font-weight: 600; opacity: 0.94; }
+  .sb-timer-val { font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0.5px; }
+
+  /* Authentic TCS/RRB CBT Status Shapes */
+  .sb-legend {
+    padding: 10px 12px;
+    background: var(--sky-light);
+    border-bottom: 1px solid var(--sky-border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .shape {
+    width: 24px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .sh-ans {
+    background: #16a34a;
+    clip-path: polygon(0 25%, 25% 0, 75% 0, 100% 25%, 100% 100%, 0 100%);
+  }
+  .sh-notans {
+    background: #dc2626;
+    clip-path: polygon(0 0, 100% 0, 100% 75%, 75% 100%, 25% 100%, 0 75%);
+  }
+  .sh-notvis {
+    background: #e2e8f0;
+    color: #334155;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+  }
+  .sh-mark { background: #7c3aed; border-radius: 50%; }
+  .sh-ansmark { background: #7c3aed; border-radius: 50%; }
+  .sh-ansmark::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+  }
+
+  .sb-palette-title {
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0c4a6e;
+    background: var(--sky-mid);
+    border-bottom: 1px solid var(--sky-border);
+  }
+  .sb-palette {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    align-content: start;
+  }
+  .pal-btn {
+    height: 36px;
+    font-size: 12px;
+    font-weight: 800;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+  }
+  .pal-btn.current { outline: 3px solid #0284c7; outline-offset: 1px; }
+  .pal-lock {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    font-size: 9.5px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 1px;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+  }
+  .sb-footer { padding: 10px 12px; background: var(--sky-light); border-top: 1px solid var(--sky-border); }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.74);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 14px;
+  }
+  .modal-backdrop.hidden { display: none; }
+  .modal-box {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 650px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.32);
+    padding: 22px;
+  }
+  .modal-box.wide { max-width: 1060px; }
+  .modal-title { font-size: 19.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 5px; }
+  .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 13px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 9px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .seg-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg-btn {
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .seg-btn.active { background: #4f46e5; color: #fff; }
+  .primary-cta {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 800;
+    margin-top: 8px;
+  }
+  .primary-cta:hover { filter: brightness(1.06); }
+  .secondary-cta {
+    width: 100%;
+    padding: 11px;
+    border-radius: 10px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 8px;
+    border: 1px solid #7dd3fc;
+  }
+
+  /* Result & Solution Review Screen */
+  .review-screen {
+    display: none;
+    padding: 18px;
+    max-width: 1080px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .review-screen.active { display: block; }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 11px;
+    margin-bottom: 16px;
+  }
+  .score-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 13px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+  }
+  .sc-val { font-size: 22px; font-weight: 900; color: #1e3a8a; }
+  .sc-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .filter-bar {
+    background: #fff;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    box-shadow: var(--shadow);
+  }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .f-pill {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #334155;
+  }
+  .f-pill.active { background: #1e3a8a; color: #fff; }
+  .sol-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+  }
+  .sol-opt {
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #e2e8f0;
+    margin-bottom: 7px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .sol-opt.correct { background: #dcfce7; border-color: #16a34a; font-weight: 700; color: #14532d; }
+  .sol-opt.wrong-pick { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; font-weight: 700; }
+
+  .exp-panel {
+    margin-top: 12px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .exp-kw-title { font-size: 11.5px; font-weight: 800; color: #3730a3; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px; }
+  .exp-kw-chip {
+    background: #eef2ff;
+    color: #1e1b4b;
+    border: 1px solid #c7d2fe;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.48;
+  }
+  .exp-facts { margin-top: 9px; display: flex; flex-direction: column; gap: 4px; font-size: 12.6px; color: #0f172a; line-height: 1.45; }
+  .typo-badge {
+    display: inline-block;
+    margin-top: 8px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .exp-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .exp-svg-box svg { width: 100%; max-width: 320px; height: auto; display: block; }
+
+  /* Tracker Styles */
+  .tr-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .tr-utils { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tr-util-btn {
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+  }
+  .tr-util-btn:hover { background: #e2e8f0; }
+  .tr-util-btn.add { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  .tr-tabs { display: flex; gap: 6px; border-bottom: 2px solid #e2e8f0; margin-bottom: 14px; flex-wrap: wrap; }
+  .tr-tab {
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    background: transparent;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+  }
+  .tr-tab.active { color: #4f46e5; border-bottom-color: #4f46e5; }
+  .tr-table-wrap { overflow-x: auto; }
+  table.tr-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.tr-table th, table.tr-table td { padding: 8px 9px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  table.tr-table th { background: #f8fafc; font-weight: 800; color: #334155; white-space: nowrap; }
+  .note-inp { width: 150px; padding: 5px 7px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; }
+  .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 13px; margin-top: 12px; }
+  .chart-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+  .chart-title { font-size: 12.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 7px; }
+  .insight-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px; margin-top: 14px; }
+  .insight-box li { margin-left: 18px; margin-bottom: 6px; font-size: 13.5px; }
+
+  @media (max-width: 860px) {
+    .sidebar-wrap {
+      position: fixed;
+      right: 0;
+      top: 52px;
+      bottom: 0;
+      z-index: 40;
+      box-shadow: -4px 0 20px rgba(0,0,0,0.22);
+    }
+    .exp-panel { grid-template-columns: 1fr; }
+    .exam-title { max-width: 185px; font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Header Bar -->
+<header class="top-header">
+  <div class="brand-area">
+    <span class="brand-badge">62 PYQs</span>
+    <div class="exam-title">MS Excel — Part 2 Complete PYQ Chapter Mock (62 Qs)</div>
+  </div>
+  <div class="header-actions">
+    <button class="hdr-btn" id="btnLang" onclick="toggleLang()">🌐 EN ▾</button>
+    <button class="hdr-btn" id="btnSound" onclick="toggleSound()">🔊 Chime</button>
+    <button class="hdr-btn" onclick="openTracker()">📊 My Tracker</button>
+    <button class="hdr-btn pause-btn" id="btnPause" onclick="togglePause()">⏸ Pause</button>
+    <button class="hdr-btn submit-top" id="btnTopSubmit" onclick="openSubmitConfirm()">Submit Test</button>
+    <span class="cand-pill">👤 Sk Attarul</span>
+  </div>
+</header>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Live CBT Workspace -->
+<div class="cbt-shell" id="cbtShell">
+  <main class="main-area">
+    <div class="q-topbar">
+      <div class="q-meta-left">
+        <span class="q-num-badge" id="qNumLabel">Question No. 1 of 62</span>
+        <span class="tag-badge" id="qTagBadge">RRB NTPC (2025-26)</span>
+        <span class="marks-badge" id="qMarksBadge">+1.00 / -0.33</span>
+      </div>
+      <div class="q-timer-pill" id="qTimerPill">⏱ 00:30</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="qProgressFill"></div></div>
+
+    <div class="q-body-scroll">
+      <div class="q-card">
+        <div class="locked-banner" id="lockedBanner" style="display:none;">
+          🔒 Time Up — This question is locked (Read-Only).
+        </div>
+        <div class="q-text" id="qText">Loading question...</div>
+        <div class="opts-list" id="optsList"></div>
+        <div class="kbd-hint">
+          <span>⌨️ Shortcuts: <strong>1–5 / A–E</strong> Select Option</span>
+          <span><strong>Enter</strong> Save &amp; Next</span>
+          <span><strong>M</strong> Mark for Review</span>
+          <span><strong>C</strong> Clear Response</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sticky-bottom">
+      <div class="btn-group">
+        <button class="cbt-btn btn-mark" id="btnMark" onclick="markAndNext()">🟣 Mark for Review &amp; Next</button>
+        <button class="cbt-btn btn-clear" id="btnClear" onclick="clearResponse()">Clear Response</button>
+      </div>
+      <div class="btn-group">
+        <button class="cbt-btn btn-prev" id="btnPrev" onclick="goPrev()">◀ Previous</button>
+        <button class="cbt-btn btn-next" id="btnNext" onclick="saveAndNext()">Save &amp; Next ▶</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sky-Blue Collapsible Right Sidebar -->
+  <aside class="sidebar-wrap" id="sidebarWrap">
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" title="Collapse / Expand Sidebar">▶</button>
+    <div class="sidebar-inner">
+      <div class="sb-cand-card">
+        <div class="sb-avatar">SA</div>
+        <div>
+          <div class="sb-cand-name">Sk Attarul</div>
+          <div class="sb-cand-sub" id="sbAttemptLabel">Attempt #1 • 62 Questions</div>
+        </div>
+      </div>
+      <div class="sb-timer-box">
+        <span class="sb-timer-label" id="sbTimeLabel">Time Left</span>
+        <span class="sb-timer-val" id="sbTimeVal">31:00</span>
+      </div>
+      <div class="sb-legend">
+        <div class="leg-item"><span class="shape sh-ans" id="cntAns">0</span> <span id="lblAns">Answered</span></div>
+        <div class="leg-item"><span class="shape sh-notans" id="cntNotAns">0</span> <span id="lblNotAns">Not Answered</span></div>
+        <div class="leg-item"><span class="shape sh-notvis" id="cntNotVis">62</span> <span id="lblNotVis">Not Visited</span></div>
+        <div class="leg-item"><span class="shape sh-mark" id="cntMark">0</span> <span id="lblMark">Marked</span></div>
+        <div class="leg-item" style="grid-column:span 2;"><span class="shape sh-ansmark" id="cntAnsMark">0</span> <span id="lblAnsMark">Answered &amp; Marked</span> &nbsp;|&nbsp; 🔒 <span id="cntLock">0</span></div>
+      </div>
+      <div class="sb-palette-title">Question Palette (1–62)</div>
+      <div class="sb-palette" id="sbPalette"></div>
+      <div class="sb-footer">
+        <button class="cbt-btn btn-submit" style="width:100%;justify-content:center;" onclick="openSubmitConfirm()">Submit Test</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Result & 10-Second Visual Solution Review Screen -->
+<section class="review-screen" id="reviewScreen">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+    <div>
+      <h2 style="font-size:20px;color:#1e3a8a;">📊 Score Summary &amp; 10-Second Visual Solutions</h2>
+      <div style="font-size:13px;color:#475569;" id="revSub">Candidate: Sk Attarul</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="cbt-btn btn-next" onclick="reAttemptTest()">🔁 Re-Attempt Test</button>
+      <button class="cbt-btn btn-prev" onclick="openTracker()">📊 Open My Tracker</button>
+    </div>
+  </div>
+  <div class="score-grid" id="scoreGrid"></div>
+  <div class="filter-bar">
+    <div class="filter-pills" id="statusFilterPills"></div>
+  </div>
+  <div id="solutionsList"></div>
+</section>
+
+<!-- Start / Settings Modal -->
+<div class="modal-backdrop" id="startModal">
+  <div class="modal-box">
+    <div class="modal-title">📊 MS Excel — Part 2 Complete PYQ Chapter Mock (62 Qs)</div>
+    <div class="modal-sub">RRB NTPC 2021–2026 • SSC CGL/CHSL • Delhi Police • RRB JE • UPSSSC | 100% Offline</div>
+    <div class="setting-row">
+      <div><strong>Candidate:</strong> Sk Attarul &nbsp;|&nbsp; <strong>Questions:</strong> 62 (Q1–Q62)</div>
+      <div id="startAttemptBadge" style="font-weight:800;color:#4f46e5;">Attempt #1</div>
+    </div>
+    <div class="setting-row">
+      <div><strong>Marking Scheme</strong></div>
+      <div class="seg-group">
+        <button class="seg-btn active" id="mkRRB" onclick="setMarking('rrb')">+1.00 / -0.33 (RRB NTPC)</button>
+        <button class="seg-btn" id="mkSSC" onclick="setMarking('ssc')">+2.00 / -0.50 (SSC)</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div><strong>Per-Question Timer (Auto-Next)</strong></div>
+      <div class="seg-group">
+        <button class="seg-btn active" id="tm30" onclick="setTimerMode(30)">30s / Q (31:00 Total)</button>
+        <button class="seg-btn" id="tm60" onclick="setTimerMode(60)">60s / Q (62:00 Total)</button>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:#334155;margin:8px 0 12px;line-height:1.5;">
+      ⏱️ Drift-free 1000ms master ticker: Indigo → Amber (≤15s) → Pulsing Red (≤10s). At <code>00:00</code>, question locks (🔒) and auto-advances. Auto-saves offline to <code>sk_attarul_cbt_master_tracker_v1</code>.
+    </div>
+    <button class="primary-cta" onclick="startTest()">🚀 Start MS Excel Part 2 Mock (62 Qs)</button>
+    <button class="secondary-cta" onclick="openTracker()">📊 Open My Tracker</button>
+  </div>
+</div>
+
+<!-- Pause Modal -->
+<div class="modal-backdrop hidden" id="pauseModal">
+  <div class="modal-box" style="max-width:400px;text-align:center;">
+    <div class="modal-title">⏸ Test Paused</div>
+    <div class="modal-sub">All timers are safely frozen. Click Resume to continue.</div>
+    <button class="primary-cta" onclick="togglePause()">▶ Resume Test</button>
+  </div>
+</div>
+
+<!-- Submit Confirm Modal -->
+<div class="modal-backdrop hidden" id="submitModal">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-title">Submit CBT Mock Test?</div>
+    <div class="modal-sub" id="submitSummaryText">Submit now to view your score and 10-second SVG visual solutions?</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button class="cbt-btn btn-clear" onclick="closeModal('submitModal')">Cancel</button>
+      <button class="cbt-btn btn-submit" onclick="finalizeSubmit(false)">Yes, Submit Test</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Attempt Confirm Modal -->
+<div class="modal-backdrop hidden" id="deleteModal">
+  <div class="modal-box" style="max-width:390px;">
+    <div class="modal-title">Delete Attempt Record?</div>
+    <div class="modal-sub">This permanently removes the selected attempt from your offline tracker.</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="cbt-btn btn-clear" onclick="closeModal('deleteModal')">Cancel</button>
+      <button class="cbt-btn btn-submit" id="confirmDelBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Log External Mock Modal -->
+<div class="modal-backdrop hidden" id="extMockModal">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="modal-title">+ Log External Mock</div>
+    <div class="modal-sub">Manually log external mock scores into your unified 21-day tracker.</div>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <input id="extName" placeholder="Test Name (e.g., RRB NTPC Full Mock 30)" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input id="extDate" type="date" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+        <input id="extScore" type="number" step="0.01" placeholder="Score (e.g., 52.5)" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input id="extMax" type="number" step="1" placeholder="Max Score" value="62" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+        <input id="extAcc" type="number" step="0.1" placeholder="Accuracy %" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+      </div>
+      <input id="extNotes" placeholder="Notes / Weak areas..." style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="cbt-btn btn-clear" onclick="closeModal('extMockModal')">Cancel</button>
+      <button class="cbt-btn btn-next" onclick="saveExternalMock()">Save Mock</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3-Tab Auto-Tracker Modal -->
+<div class="modal-backdrop hidden" id="trackerModal">
+  <div class="modal-box wide">
+    <div class="tr-header">
+      <div>
+        <div class="modal-title" style="margin-bottom:2px;">📊 My Tracker — Sk Attarul (3-Tab Auto-Tracker)</div>
+        <div style="font-size:12px;color:#475569;">100% Offline • Shared Key: <code>sk_attarul_cbt_master_tracker_v1</code></div>
+      </div>
+      <div class="tr-utils">
+        <button class="tr-util-btn add" onclick="openExtMockModal()">+ Log External Mock</button>
+        <button class="tr-util-btn" onclick="exportCSV()">⬇ Export CSV</button>
+        <button class="tr-util-btn" onclick="backupJSON()">💾 Backup JSON</button>
+        <button class="tr-util-btn" onclick="document.getElementById('importFile').click()">📂 Import JSON (Merge)</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+        <button class="tr-util-btn" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;" onclick="closeModal('trackerModal')">✕ Close</button>
+      </div>
+    </div>
+    <div class="tr-tabs">
+      <button class="tr-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">Tab 1: Daily Attempt Log</button>
+      <button class="tr-tab" id="tabBtn2" onclick="switchTrackerTab(2)">Tab 2: Overall Tracker (5 SVG Charts)</button>
+      <button class="tr-tab" id="tabBtn3" onclick="switchTrackerTab(3)">Tab 3: Last 3 vs Last 5 Analysis</button>
+    </div>
+    <div id="trackerTabContent"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   ALL 62 VERBATIM QUESTIONS (Q1–Q62) — PARSER-SAFE STRINGS
+   ========================================================= */
+const QUESTIONS = [
+  {id:1,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:0,svg:"csv_table",note:null,
+   en:"Which file type is most suitable for storing structured data that can be imported into spreadsheet applications?",
+   hi:"स्प्रेडशीट एप्लिकेशन में इम्पोर्ट किए जा सकने वाले संरचित डेटा (structured data) को स्टोर करने के लिए कौन-सा फ़ाइल प्रकार सबसे उपयुक्त है?",
+   optsEN:[".CSV",".exe",".png",".mp4"],optsHI:[".CSV",".exe",".png",".mp4"],
+   kwEN:"[b]CSV[/b] = Comma-Separated Values; plain-text rows & columns; universal spreadsheet import.",
+   kwHI:"[b]CSV[/b] = कॉमा-सेपरेटेड वैल्यूज़; प्लेन-टेक्स्ट रो व कॉलम; यूनिवर्सल स्प्रेडशीट इम्पोर्ट।",
+   factsEN:["Default Excel format = [c].xlsx[/c] (XML-based).","[c].exe[/c] = executable, [c].png[/c] = image, [c].mp4[/c] = video."],
+   factsHI:["डिफ़ॉल्ट Excel फ़ॉर्मेट = [c].xlsx[/c]।","[c].exe[/c] = एग्जीक्यूटेबल, [c].png[/c] = इमेज, [c].mp4[/c] = वीडियो।"]},
+
+  {id:2,tag:"Delhi Police AWO TPO 2025",ans:1,svg:"trim_space",note:null,
+   en:"A workbook is designed to calculate totals automatically, yet some cells have been typed with spaces before numbers, causing them to be treated as text. What does this reveal about careful data entry in Excel?",
+   hi:"एक वर्कबुक स्वचालित रूप से योग निकालने के लिए बनाई गई है, लेकिन कुछ सेल में संख्याओं से पहले स्पेस टाइप होने से वे टेक्स्ट बन जाते हैं। यह क्या दर्शाता है?",
+   optsEN:["That spaces never matter","That extra characters such as leading spaces can change how Excel interprets an entry and affect results","Excel is unable to process or recognise any numeric values, this prevents calculations, formulas and numerical analysis from being performed","That formulas are not necessary"],
+   optsHI:["कि स्पेस से कोई फ़र्क नहीं पड़ता","कि अतिरिक्त अक्षर जैसे शुरुआती स्पेस बदल सकते हैं कि Excel प्रविष्टि को कैसे समझता है और परिणाम प्रभावित होते हैं","Excel किसी भी संख्यात्मक मान को पहचानने में असमर्थ है","कि फ़ॉर्मूले आवश्यक नहीं हैं"],
+   kwEN:"Leading space [c]\u0022 50\u0022[/c] ➡️ text string ➡️ ignored by [c]SUM()[/c]; clean numeric entry required.",
+   kwHI:"शुरुआती स्पेस [c]\u0022 50\u0022[/c] ➡️ टेक्स्ट स्ट्रिंग ➡️ [c]SUM()[/c] द्वारा अनदेखा; स्वच्छ संख्यात्मक प्रविष्टि आवश्यक।",
+   factsEN:["[c]TRIM()[/c] removes extra spaces.","[c]VALUE()[/c] converts numeric text back to numbers."],
+   factsHI:["[c]TRIM()[/c] अतिरिक्त स्पेस हटाता है।","[c]VALUE()[/c] संख्यात्मक टेक्स्ट को वापस संख्या में बदलता है।"]},
+
+  {id:3,tag:"Delhi Police AWO TPO 2025",ans:1,svg:"cell_grid",note:null,
+   en:"In the context of office productivity software which of the following best describes Microsoft Excel from the point of view of its main purpose?",
+   hi:"ऑफ़िस प्रोडक्टिविटी सॉफ़्टवेयर के संदर्भ में, मुख्य उद्देश्य की दृष्टि से Microsoft Excel का सबसे अच्छा वर्णन कौन करता है?",
+   optsEN:["It is a word processing program used mainly to create long documents","It is a spreadsheet program used to organise data in rows and columns","It is a graphics editor used only for drawing pictures and logos","It is an email client used for sending and receiving messages"],
+   optsHI:["यह लंबे दस्तावेज़ बनाने वाला वर्ड प्रोसेसिंग प्रोग्राम है","यह पंक्तियों और कॉलम में डेटा व्यवस्थित करने वाला स्प्रेडशीट प्रोग्राम है","यह केवल चित्र व लोगो बनाने वाला ग्राफ़िक्स एडिटर है","यह संदेश भेजने व प्राप्त करने वाला ईमेल क्लाइंट है"],
+   kwEN:"[b]Excel = Spreadsheet[/b] ➡️ Grid of Rows (1,2,3) × Columns (A,B,C) ➡️ calculations & analysis.",
+   kwHI:"[b]Excel = स्प्रेडशीट[/b] ➡️ पंक्तियाँ (1,2,3) × कॉलम (A,B,C) ➡️ गणना व डेटा विश्लेषण।",
+   factsEN:["Word = word processor; Outlook = email client.","PowerPoint = presentations."],
+   factsHI:["Word = वर्ड प्रोसेसर; Outlook = ईमेल क्लाइंट।","PowerPoint = प्रेज़ेंटेशन।"]},
+
+  {id:4,tag:"RRB NTPC Stage-II 13/06/2022 (Shift-II)",ans:3,svg:"vert_align",note:null,
+   en:"What is the default vertical alignment of texts in an Excel worksheet?",
+   hi:"Excel वर्कशीट में टेक्स्ट का डिफ़ॉल्ट वर्टिकल अलाइनमेंट (vertical alignment) क्या होता है?",
+   optsEN:["Justify","Top","Center","Bottom"],optsHI:["Justify","Top","Center","Bottom (नीचे)"],
+   kwEN:"Default [b]Vertical Alignment = Bottom[/b] (for both text & numbers).",
+   kwHI:"डिफ़ॉल्ट [b]वर्टिकल अलाइनमेंट = Bottom[/b] (टेक्स्ट और संख्या दोनों के लिए)।",
+   factsEN:["Default Horizontal Alignment ➡️ Text = [b]Left[/b], Numbers/Dates = [b]Right[/b].","3 Vertical alignments: Top, Middle, Bottom."],
+   factsHI:["डिफ़ॉल्ट हॉरिजॉन्टल अलाइनमेंट ➡️ टेक्स्ट = [b]Left[/b], संख्या/तारीख = [b]Right[/b]।","3 वर्टिकल अलाइनमेंट: Top, Middle, Bottom।"]},
+
+  {id:5,tag:"RRB NTPC Stage-II 17/06/2022 (Shift-II)",ans:2,svg:"cell_g6",note:null,
+   en:"What is the address of the cell in the seventh column of the sixth row in an MS-Excel worksheet?",
+   hi:"MS-Excel वर्कशीट में छठी पंक्ति (6th row) के सातवें कॉलम (7th column) के सेल का पता क्या है?",
+   optsEN:["F7","F6","G6","G7"],optsHI:["F7","F6","G6","G7"],
+   kwEN:"Cell Address = [b]Column Letter + Row Number[/b]; 7th Col = [b]G[/b] (A=1..G=7), 6th Row = [b]6[/b] ➡️ [b]G6[/b].",
+   kwHI:"सेल पता = [b]कॉलम अक्षर + रो संख्या[/b]; 7वाँ कॉलम = [b]G[/b], 6ठी रो = [b]6[/b] ➡️ [b]G6[/b]।",
+   factsEN:["First cell = [c]A1[/c]; Last cell (Excel 2007+) = [c]XFD1048576[/c].","Active cell address shows in the Name Box."],
+   factsHI:["पहला सेल = [c]A1[/c]; अंतिम सेल (Excel 2007+) = [c]XFD1048576[/c]।","सक्रिय सेल का पता Name Box में दिखता है।"]},
+
+  {id:6,tag:"RRB JE Stage-II 28/08/2019 (Shift-I)",ans:1,svg:"fmt_painter",note:null,
+   en:"In MS-Excel, how to use format painter multiple times?",
+   hi:"MS-Excel में Format Painter का कई बार उपयोग कैसे किया जाता है?",
+   optsEN:["By clicking on lock format painter Icon","By double clicking on the format painter Icon","By single clicking on the format painter Icon","Format painter cannot be used multiple times"],
+   optsHI:["लॉक फ़ॉर्मेट पेंटर आइकन पर क्लिक करके","फ़ॉर्मेट पेंटर आइकन पर डबल-क्लिक करके (Double clicking)","फ़ॉर्मेट पेंटर आइकन पर सिंगल-क्लिक करके","फ़ॉर्मेट पेंटर का कई बार उपयोग नहीं किया जा सकता"],
+   kwEN:"Single-click = 1 time | [b]Double-click[/b] = Lock & apply multiple times | [c]Esc[/c] = exit mode.",
+   kwHI:"सिंगल-क्लिक = 1 बार | [b]डबल-क्लिक[/b] = कई बार उपयोग के लिए लॉक | [c]Esc[/c] = बंद करें।",
+   factsEN:["Located in Home tab ➡️ Clipboard group.","Copies font, fill, borders & number format only."],
+   factsHI:["स्थान: Home टैब ➡️ Clipboard ग्रुप।","केवल फ़ॉन्ट, रंग, बॉर्डर और नंबर फ़ॉर्मेट कॉपी करता है।"]},
+
+  {id:7,tag:"RRB NTPC Stage-I 15/03/2021 (Shift-I)",ans:2,svg:"ribbon_align",
+   note:"PDF/Exam Key Note: RRB NTPC official key marked 'Justified' because Home Ribbon Alignment buttons only show Left, Center, Right; Justify exists only inside Format Cells dialog.",
+   en:"Which of the following is NOT an alignment option for text in a cell?",
+   hi:"निम्नलिखित में से कौन-सा सेल में टेक्स्ट के लिए अलाइनमेंट विकल्प नहीं है?",
+   optsEN:["Center","Right","Justified","Left"],optsHI:["Center","Right","Justified","Left"],
+   kwEN:"Home Ribbon Horizontal buttons = [b]Left, Center, Right[/b] only; [b]Justified[/b] absent from quick ribbon.",
+   kwHI:"Home रिबन हॉरिजॉन्टल बटन = केवल [b]Left, Center, Right[/b]; [b]Justified[/b] क्विक रिबन में नहीं होता।",
+   factsEN:["Default Text = Left-aligned; Default Number = Right-aligned.","Format Cells shortcut = [c]Ctrl + 1[/c]."],
+   factsHI:["डिफ़ॉल्ट टेक्स्ट = लेफ्ट-अलाइन; डिफ़ॉल्ट संख्या = राइट-अलाइन।","Format Cells शॉर्टकट = [c]Ctrl + 1[/c]।"]},
+
+  {id:8,tag:"RRB NTPC Stage-I 15/03/2021 (Shift-I)",ans:2,svg:"row_col_id",note:null,
+   en:"Rows in MS-Excel are identified by:",
+   hi:"MS-Excel में पंक्तियों (Rows) की पहचान किसके द्वारा की जाती है:",
+   optsEN:["letters","numbers with letters","numbers","timings"],
+   optsHI:["अक्षरों (letters) से","अक्षरों के साथ संख्याओं से","संख्याओं (numbers) से","समय से"],
+   kwEN:"[b]Rows[/b] (horizontal) = [b]Numbers[/b] ([c]1..1,048,576[/c]) | [b]Columns[/b] (vertical) = Letters ([c]A..XFD[/c]).",
+   kwHI:"[b]रो (Rows)[/b] (क्षैतिज) = [b]संख्याएँ[/b] ([c]1..1,048,576[/c]) | [b]कॉलम[/b] = अक्षर ([c]A..XFD[/c])।",
+   factsEN:["Total rows (Excel 2007+) = [b]1,048,576[/b].","Total columns = [b]16,384[/b] ([c]A[/c] to [c]XFD[/c])."],
+   factsHI:["कुल पंक्तियाँ (Excel 2007+) = [b]1,048,576[/b]।","कुल कॉलम = [b]16,384[/b] ([c]A[/c] से [c]XFD[/c])।"]},
+
+  {id:9,tag:"Delhi Police HCM 2025",ans:1,svg:"csv_table",note:null,
+   en:"Which arrangement best supports clear analysis when keeping sales data for different months in Excel?",
+   hi:"Excel में विभिन्न महीनों का बिक्री डेटा रखते समय कौन-सी व्यवस्था स्पष्ट विश्लेषण का सबसे अच्छा समर्थन करती है?",
+   optsEN:["All months are kept together in the same column without any separation or labels","Using one column for \u0022Month\u0022 and other columns for quantities and values, with each row representing one record","Storing each sale randomly in any empty cell","Using a separate workbook for each individual sale"],
+   optsHI:["सभी महीनों को बिना किसी लेबल के एक ही कॉलम में रखना","\u0022Month\u0022 के लिए एक कॉलम और मात्रा व मान के लिए अन्य कॉलम का उपयोग, जहाँ प्रत्येक रो एक रिकॉर्ड दर्शाए","प्रत्येक बिक्री को किसी भी खाली सेल में रैंडमली स्टोर करना","प्रत्येक बिक्री के लिए अलग वर्कबुक उपयोग करना"],
+   kwEN:"[b]Tabular Structure[/b] ➡️ Columns = Fields (Month, Qty, Value); Rows = Individual Records.",
+   kwHI:"[b]सारणीबद्ध संरचना[/b] ➡️ कॉलम = फ़ील्ड्स (Month, Qty, Value); रो = व्यक्तिगत रिकॉर्ड।",
+   factsEN:["Structured tables unlock Sort, Filter, PivotTables & Charts cleanly.","Convert range to Table shortcut: [c]Ctrl + T[/c]."],
+   factsHI:["संरचित टेबल से Sort, Filter, PivotTable व Charts आसानी से चलते हैं।","रेंज को टेबल में बदलने का शॉर्टकट: [c]Ctrl + T[/c]।"]},
+
+  {id:10,tag:"Delhi Police HCM 2025",ans:0,svg:"excel_errors",note:null,
+   en:"Which error is used when a lookup or reference function cannot find the requested value in its lookup range?",
+   hi:"जब कोई लुकअप या रेफ़रेंस फ़ंक्शन अपनी लुकअप रेंज में अनुरोधित मान नहीं खोज पाता, तो कौन-सी त्रुटि दिखती है?",
+   optsEN:["#N/A","#DIV/0!","#VALUE!","#REF!"],optsHI:["#N/A","#DIV/0!","#VALUE!","#REF!"],
+   kwEN:"[b]#N/A[/b] = Value [b]Not Available[/b] (VLOOKUP / MATCH miss).",
+   kwHI:"[b]#N/A[/b] = मान उपलब्ध नहीं (VLOOKUP / MATCH में न मिलने पर)।",
+   factsEN:["[c]#DIV/0![/c] = divide by 0 | [c]#VALUE![/c] = wrong data type.","[c]#REF![/c] = deleted/invalid cell reference."],
+   factsHI:["[c]#DIV/0![/c] = शून्य से भाग | [c]#VALUE![/c] = गलत डेटा प्रकार।","[c]#REF![/c] = डिलीट/अमान्य सेल रेफ़रेंस।"]},
+
+  {id:11,tag:"Delhi Police HCM 2025",ans:0,svg:"named_range",note:null,
+   en:"Why might converting a key input cell, such as a tax rate, into a named range like \u0022TaxRate\u0022 make future formula editing easier?",
+   hi:"टैक्स रेट जैसे मुख्य इनपुट सेल को \u0022TaxRate\u0022 जैसे नेम्ड रेंज में बदलने से भविष्य में फ़ॉर्मूला एडिट करना आसान क्यों हो जाता है?",
+   optsEN:["The name makes formulas more readable and allows the input to be moved without rewriting every formula","The name makes formulas unreadable and allows the input to be moved with rewriting every formula","The name deletes the original value","The name changes the workbook extension"],
+   optsHI:["नाम फ़ॉर्मूलों को अधिक पठनीय बनाता है और हर फ़ॉर्मूला दोबारा लिखे बिना इनपुट को मूव करने देता है","नाम फ़ॉर्मूलों को अपठनीय बनाता है","नाम मूल मान को डिलीट कर देता है","नाम वर्कबुक एक्सटेंशन बदल देता है"],
+   kwEN:"[c]=Price*TaxRate[/c] > [c]=B2*$F$1[/c]; self-documenting + auto-tracks moved cell.",
+   kwHI:"[c]=Price*TaxRate[/c] > [c]=B2*$F$1[/c]; अधिक पठनीय + सेल मूव होने पर स्वतः ट्रैक करता है।",
+   factsEN:["Manage Named Ranges via [b]Name Manager[/b] ([c]Ctrl + F3[/c]).","Named Ranges are absolute by default."],
+   factsHI:["नेम्ड रेंज प्रबंधन: [b]Name Manager[/b] ([c]Ctrl + F3[/c])।","नेम्ड रेंज डिफ़ॉल्ट रूप से एब्सोल्यूट होते हैं।"]},
+
+  {id:12,tag:"Delhi Police HCM 2025",ans:1,svg:"sheet_tabs",note:null,
+   en:"What is the main advantage of using multiple worksheets within one workbook instead of keeping each table in separate workbook files?",
+   hi:"प्रत्येक टेबल को अलग वर्कबुक फ़ाइलों में रखने के बजाय एक ही वर्कबुक में कई वर्कशीट उपयोग करने का मुख्य लाभ क्या है?",
+   optsEN:["It prevents the file from being saved","It groups related data in one file","It limits the number of rows available","It stops formulas from working across tables"],
+   optsHI:["यह फ़ाइल को सेव होने से रोकता है","यह संबंधित डेटा को एक ही फ़ाइल में समूहित करता है","यह उपलब्ध पंक्तियों की संख्या सीमित करता है","यह टेबलों के बीच फ़ॉर्मूले रोकता है"],
+   kwEN:"1 Workbook ([c].xlsx[/c]) = Multiple related Worksheets ([c]Jan[/c], [c]Feb[/c], [c]Summary[/c]) ➡️ easy cross-sheet formulas.",
+   kwHI:"1 वर्कबुक ([c].xlsx[/c]) = कई संबंधित वर्कशीट ([c]Jan[/c], [c]Feb[/c], [c]Summary[/c]) ➡️ आसान क्रॉस-शीट फ़ॉर्मूले।",
+   factsEN:["Cross-sheet syntax = [c]=Sheet2!A1[/c].","New worksheet shortcut = [c]Shift + F11[/c]."],
+   factsHI:["क्रॉस-शीट सिंटैक्स = [c]=Sheet2!A1[/c]।","नई वर्कशीट शॉर्टकट = [c]Shift + F11[/c]।"]},
+
+  {id:13,tag:"Delhi Police HCM 2025",ans:1,svg:"col_width",note:null,
+   en:"When a long number or text does not fully fit within the width of a column, which basic action can increase the visible width of that column?",
+   hi:"जब कोई लंबी संख्या या टेक्स्ट कॉलम की चौड़ाई में पूरी तरह फिट नहीं होता, तो उसकी चौड़ाई बढ़ाने के लिए कौन-सी बुनियादी क्रिया की जाती है?",
+   optsEN:["Pressing Backspace repeatedly","Dragging the column boundary to the right on the column header","Dragging the column boundary to the right on the column footer","Turning off the gridlines"],
+   optsHI:["बार-बार Backspace दबाना","कॉलम हेडर पर कॉलम की सीमा को दाईं ओर ड्रैग करना","कॉलम फ़ुटर पर सीमा को दाईं ओर ड्रैग करना","ग्रिडलाइन्स बंद करना"],
+   kwEN:"Column Header right border ([c]A | B[/c]) ➡️ [b]drag right[/b] to widen; double-click = [b]AutoFit[/b].",
+   kwHI:"कॉलम हेडर की दाईं सीमा ([c]A | B[/c]) ➡️ चौड़ा करने हेतु [b]दाईं ओर ड्रैग[/b] करें; डबल-क्लिक = [b]AutoFit[/b]।",
+   factsEN:["Narrow column shows [c]####[/c] for numbers/dates.","Default column width = [b]8.43[/b] characters (max [b]255[/b])."],
+   factsHI:["संकीर्ण कॉलम में संख्या/तारीख हेतु [c]####[/c] दिखता है।","डिफ़ॉल्ट कॉलम चौड़ाई = [b]8.43[/b] अक्षर (अधिकतम [b]255[/b])।"]},
+
+  {id:14,tag:"Delhi Police AWO TPO 2025",ans:1,svg:"sheet_tabs",note:null,
+   en:"Which part of the Excel window displays sheet tabs such as Sheet1, Sheet2 and allows switching between worksheets?",
+   hi:"Excel विंडो का कौन-सा भाग Sheet1, Sheet2 जैसे शीट टैब दिखाता है और वर्कशीट के बीच स्विच करने की अनुमति देता है?",
+   optsEN:["Status bar","Sheet tab bar","Title bar","Quick Access Toolbar"],
+   optsHI:["स्टेटस बार","शीट टैब बार (Sheet tab bar)","टाइटल बार","क्विक एक्सेस टूलबार"],
+   kwEN:"Bottom-left strip ➡️ [b]Sheet Tab Bar[/b] ([c]Sheet1 | Sheet2 | +[/c]) ➡️ switch/add/rename sheets.",
+   kwHI:"नीचे-बाएँ पट्टी ➡️ [b]शीट टैब बार[/b] ([c]Sheet1 | Sheet2 | +[/c]) ➡️ शीट बदलना/जोड़ना/नाम बदलना।",
+   factsEN:["Keyboard switch sheets ➡️ [c]Ctrl + Page Down[/c] (next), [c]Ctrl + Page Up[/c] (previous).","Max sheet tab name = 31 characters."],
+   factsHI:["कीबोर्ड से शीट बदलना ➡️ [c]Ctrl + Page Down[/c] (अगली), [c]Ctrl + Page Up[/c] (पिछली)।","शीट नाम की अधिकतम सीमा = 31 अक्षर।"]},
+
+  {id:15,tag:"Delhi Police AWO TPO 2025",ans:1,svg:"csv_table",note:null,
+   en:"A user wants to share structured data from Excel with another application that expects a plain text table. Which simple export or save approach is more suitable?",
+   hi:"एक उपयोगकर्ता Excel से संरचित डेटा ऐसे एप्लिकेशन के साथ साझा करना चाहता है जो प्लेन टेक्स्ट टेबल की अपेक्षा करता है। कौन-सा तरीका सबसे उपयुक्त है?",
+   optsEN:["Save as image","Save as.txt or.csv","Save as .pptx","Save as a macro-enabled workbook only"],
+   optsHI:["इमेज के रूप में सेव करें",".txt या .csv के रूप में सेव करें",".pptx के रूप में सेव करें","केवल मैक्रो-सक्षम वर्कबुक के रूप में सेव करें"],
+   kwEN:"Plain text structured export = [b].csv[/b] (comma-separated) or [b].txt[/b] (tab-delimited).",
+   kwHI:"प्लेन टेक्स्ट संरचित एक्सपोर्ट = [b].csv[/b] (कॉमा-सेपरेटेड) या [b].txt[/b] (टैब-डिलिमिटेड)।",
+   factsEN:["[c].csv[/c] saves only active sheet data (strips formulas/formatting).","[c].xlsm[/c] = macro-enabled workbook."],
+   factsHI:["[c].csv[/c] केवल सक्रिय शीट का डेटा सेव करता है (फ़ॉर्मूले हट जाते हैं)।","[c].xlsm[/c] = मैक्रो-सक्षम वर्कबुक।"]},
+
+  {id:16,tag:"Delhi Police AWO TPO 2025",ans:1,svg:"doc_notes",
+   note:"PDF Note: Option A in the PDF is a mismatched distractor pasted from another question.",
+   en:"A workbook is to be shared widely within an organisation. Why is documenting the purpose of key sheets and critical cells (for example, using comments or a separate documentation sheet) valuable?",
+   hi:"किसी संगठन में साझा की जाने वाली वर्कबुक में मुख्य शीट्स व महत्वपूर्ण सेल का उद्देश्य डॉक्यूमेंट करना (कमेंट्स या अलग शीट द्वारा) क्यों उपयोगी है?",
+   optsEN:["Using clear sheet names, structured tables with headings and regular backups in more than one location","It helps future users understand the structure and logic, reducing errors and misuse","It stops others from opening the workbook","It disables sorting and filtering"],
+   optsHI:["स्पष्ट शीट नाम, हेडिंग्स के साथ टेबल व नियमित बैकअप उपयोग करना","यह भविष्य के उपयोगकर्ताओं को संरचना और लॉजिक समझने में मदद करता है, जिससे त्रुटियाँ और दुरुपयोग कम होते हैं","यह दूसरों को वर्कबुक खोलने से रोकता है","यह सॉर्टिंग व फ़िल्टरिंग बंद करता है"],
+   kwEN:"Comments / Readme sheet ➡️ explains formulas & assumptions ➡️ [b]fewer team errors[/b].",
+   kwHI:"कमेंट्स / डॉक्यूमेंटेशन शीट ➡️ फ़ॉर्मूले व लॉजिक स्पष्ट करता है ➡️ [b]त्रुटियाँ कम होती हैं[/b]।",
+   factsEN:["Insert Note/Comment shortcut = [c]Shift + F2[/c].","Red/purple triangle in top-right corner marks notes/comments."],
+   factsHI:["नोट/कमेंट जोड़ने का शॉर्टकट = [c]Shift + F2[/c]।","ऊपरी-दाएँ कोने में लाल/बैंगनी त्रिकोण नोट/कमेंट दर्शाता है।"]},
+
+  {id:17,tag:"Delhi Police AWO TPO 2025",ans:1,svg:"dollar_lock",note:null,
+   en:"In an Excel formula, what is the function of the dollar sign when used in a reference like $A$1?",
+   hi:"Excel फ़ॉर्मूले में, [c]$A$1[/c] जैसे रेफ़रेंस में डॉलर चिह्न ($) का क्या कार्य होता है?",
+   optsEN:["It converts the cell into a text label","It locks both the column and row so that the reference does not change when the formula is copied","It does not lock both the column and row so that the reference will change when the formula is copied","It makes the formula calculate faster than normal"],
+   optsHI:["यह सेल को टेक्स्ट लेबल में बदलता है","यह कॉलम और रो दोनों को लॉक करता है ताकि फ़ॉर्मूला कॉपी करने पर रेफ़रेंस न बदले","यह कॉलम और रो को लॉक नहीं करता","यह फ़ॉर्मूले की गणना तेज़ करता है"],
+   kwEN:"[c]$A$1[/c] = [b]Absolute Reference[/b] ➡️ [c]$[/c] locks Column A & Row 1 during copy/fill.",
+   kwHI:"[c]$A$1[/c] = [b]एब्सोल्यूट रेफ़रेंस[/b] ➡️ [c]$[/c] कॉपी करते समय कॉलम A और रो 1 को लॉक करता है।",
+   factsEN:["Shortcut [c]F4[/c] cycles: [c]A1[/c] → [c]$A$1[/c] → [c]A$1[/c] → [c]$A1[/c].","Without [c]$[/c], reference is Relative."],
+   factsHI:["[c]F4[/c] शॉर्टकट क्रम बदलता है: [c]A1[/c] → [c]$A$1[/c] → [c]A$1[/c] → [c]$A1[/c]।","[c]$[/c] के बिना रेफ़रेंस रिलेटिव होता है।"]},
+
+  {id:18,tag:"Delhi Police AWO TPO 2025",ans:2,svg:"nest_sqrt",note:null,
+   en:"Which formula correctly nests a function to find the square root of the largest value in A1:A5?",
+   hi:"A1:A5 में सबसे बड़े मान का वर्गमूल (square root) निकालने के लिए कौन-सा फ़ॉर्मूला फ़ंक्शन को सही ढंग से नेस्ट करता है?",
+   optsEN:["=MAX(SQRT(A1:A5))","=MAX(SQRT A1:A5)","=SQRT(MAX(A1:A5))","=SQRT=MAX(A1:A5)"],
+   optsHI:["=MAX(SQRT(A1:A5))","=MAX(SQRT A1:A5)","=SQRT(MAX(A1:A5))","=SQRT=MAX(A1:A5)"],
+   kwEN:"Inner first [c]MAX(A1:A5)[/c] (largest) ➡️ Outer [c]SQRT(...)[/c] (square root); only ONE [c]=[/c] at start.",
+   kwHI:"पहले अंदर [c]MAX(A1:A5)[/c] (सबसे बड़ा) ➡️ बाहर [c]SQRT(...)[/c] (वर्गमूल); शुरुआत में केवल एक [c]=[/c]।",
+   factsEN:["Excel allows up to [b]64[/b] nested functions.","[c]SQRT(-4)[/c] returns [c]#NUM![/c]."],
+   factsHI:["Excel अधिकतम [b]64[/b] नेस्टेड फ़ंक्शन सपोर्ट करता है।","[c]SQRT(-4)[/c] त्रुटि [c]#NUM![/c] देता है।"]},
+
+  {id:19,tag:"Delhi Police AWO TPO 2025",ans:1,svg:"page_layout",note:null,
+   en:"In a large Excel worksheet you want to see how the data will be divided into pages when printed including margins and page breaks. Which view should you select from the View tab to get this page based overview?",
+   hi:"एक बड़ी Excel वर्कशीट में आप देखना चाहते हैं कि प्रिंट होने पर डेटा मार्जिन व पेज ब्रेक सहित पेजों में कैसे बंटेगा। View टैब से कौन-सा व्यू चुनेंगे?",
+   optsEN:["Normal view","Page Layout view","Custom view","Full Screen view"],
+   optsHI:["Normal view","Page Layout view (पेज लेआउट व्यू)","Custom view","Full Screen view"],
+   kwEN:"[b]Page Layout View[/b] ➡️ shows printed pages, margins, headers/footers & page breaks live.",
+   kwHI:"[b]Page Layout View[/b] ➡️ प्रिंटेड पेज, मार्जिन, हेडर/फ़ुटर व पेज ब्रेक लाइव दिखाता है।",
+   factsEN:["3 main Workbook Views: Normal (default), Page Break Preview, Page Layout.","Shortcut for Print Preview: [c]Ctrl + F2[/c]."],
+   factsHI:["3 मुख्य वर्कबुक व्यू: Normal (डिफ़ॉल्ट), Page Break Preview, Page Layout।","प्रिंट प्रीव्यू शॉर्टकट: [c]Ctrl + F2[/c]।"]},
+
+  {id:20,tag:"Delhi Police AWO TPO 2025",ans:1,svg:"sumif_box",note:null,
+   en:"Suppose A1:A10 contains numbers and B1:B10 contains corresponding status text. Which function adds values from A1:A10 only where B1:B10 equals \u0022YES\u0022?",
+   hi:"मान लें A1:A10 में संख्याएँ और B1:B10 में स्टेटस टेक्स्ट है। कौन-सा फ़ंक्शन A1:A10 के मान तभी जोड़ेगा जब B1:B10 में \u0022YES\u0022 हो?",
+   optsEN:["=SUM(A1:A10,\u0022YES\u0022)","=SUMIF(B1:B10,\u0022YES\u0022,A1:A10)","=SUMIF(A1:A10,\u0022YES\u0022,B1:B10)","=COUNTIF(B1:B10,\u0022YES\u0022,A1:A10)"],
+   optsHI:["=SUM(A1:A10,\u0022YES\u0022)","=SUMIF(B1:B10,\u0022YES\u0022,A1:A10)","=SUMIF(A1:A10,\u0022YES\u0022,B1:B10)","=COUNTIF(B1:B10,\u0022YES\u0022,A1:A10)"],
+   kwEN:"Syntax = [c]SUMIF(criteria_range, criteria, sum_range)[/c] ➡️ Check [c]B1:B10[/c] for [c]\u0022YES\u0022[/c], Sum [c]A1:A10[/c].",
+   kwHI:"सिंटैक्स = [c]SUMIF(criteria_range, criteria, sum_range)[/c] ➡️ [c]B1:B10[/c] में [c]\u0022YES\u0022[/c] जाँचें, [c]A1:A10[/c] जोड़ें।",
+   factsEN:["Multiple conditions use [c]SUMIFS(sum_range, range1, crit1, ...)[/c].","In [c]SUMIFS[/c], [b]sum_range comes FIRST[/b]!"],
+   factsHI:["अनेक शर्तों के लिए [c]SUMIFS[/c] उपयोग होता है।","[c]SUMIFS[/c] में [b]sum_range सबसे पहले[/b] आता है!"]},
+
+  {id:21,tag:"Delhi Police AWO TPO 2025",ans:1,svg:"file_naming",note:null,
+   en:"What best practice helps ensure clarity and easy identification when assigning names to Excel workbooks meant for long-term use?",
+   hi:"दीर्घकालिक उपयोग वाली Excel वर्कबुक को नाम देते समय स्पष्टता व आसान पहचान सुनिश्चित करने का सर्वोत्तम अभ्यास क्या है?",
+   optsEN:["Using very short, unclear names like \u0022x1\u0022 or \u0022file\u0022","Using names that briefly describe the content","Avoiding any naming at all","Using only random characters to make names difficult to read"],
+   optsHI:["\u0022x1\u0022 या \u0022file\u0022 जैसे अस्पष्ट छोटे नाम रखना","ऐसे नाम उपयोग करना जो सामग्री का संक्षिप्त वर्णन करें","कोई नाम न रखना","केवल रैंडम अक्षर उपयोग करना"],
+   kwEN:"[b]Descriptive filenames[/b] (e.g., [c]Sales_2026_Q1.xlsx[/c]) ➡️ fast search & clear version tracking.",
+   kwHI:"[b]वर्णनात्मक फ़ाइलनाम[/b] (जैसे [c]Sales_2026_Q1.xlsx[/c]) ➡️ तेज़ खोज व स्पष्ट संस्करण पहचान।",
+   factsEN:["Forbidden Windows filename chars: [c]\\ / : * ? \u0022 < > |[/c].","Default Excel name = [c]Book1.xlsx[/c]."],
+   factsHI:["Windows में निषिद्ध अक्षर: [c]\\ / : * ? \u0022 < > |[/c]।","डिफ़ॉल्ट Excel नाम = [c]Book1.xlsx[/c]।"]},
+
+  {id:22,tag:"Delhi Police AWO TPO 2025",ans:1,svg:"trim_space",note:null,
+   en:"A person regularly copies data from external sources into Excel. Sometimes values are interpreted as text instead of numbers, causing formulas to fail. Which underlying concept needs attention?",
+   hi:"एक व्यक्ति बाहरी स्रोतों से डेटा Excel में कॉपी करता है। कभी-कभी मान संख्या के बजाय टेक्स्ट बन जाते हैं और फ़ॉर्मूले विफल होते हैं। किस अवधारणा पर ध्यान चाहिए?",
+   optsEN:["Understanding of macros","Understanding of data types","Understanding of chart types only","Understanding of page margins only"],
+   optsHI:["मैक्रोज़ की समझ","डेटा प्रकारों (data types) की समझ","केवल चार्ट प्रकारों की समझ","केवल पेज मार्जिन की समझ"],
+   kwEN:"[b]Data Types[/b] ➡️ Numbers (right-aligned, calculable) vs Text (left-aligned, ignored by SUM).",
+   kwHI:"[b]डेटा प्रकार[/b] ➡️ संख्याएँ (दाएँ-संरेखित, गणना योग्य) बनाम टेक्स्ट (बाएँ-संरेखित, SUM में अनदेखा)।",
+   factsEN:["Text-stored numbers show a small green error triangle in top-left corner.","Fix via [c]VALUE()[/c] or Paste Special → Multiply by 1."],
+   factsHI:["टेक्स्ट बनी संख्याओं पर ऊपर-बाएँ हरा त्रिकोण दिखता है।","सुधार: [c]VALUE()[/c] या Paste Special → Multiply by 1।"]},
+
+  {id:23,tag:"Delhi Police AWO TPO 2025",ans:1,svg:"del_vs_ctrl",note:null,
+   en:"When a cell or a range is selected (but not in edit mode), what does pressing the Delete key do?",
+   hi:"जब कोई सेल या रेंज चयनित हो (पर एडिट मोड में न हो), तो Delete कुंजी दबाने से क्या होता है?",
+   optsEN:["Deletes the entire worksheet from the workbook","Clears the contents of the selected cells but leaves the cells and formatting in place","Clears the contents of the formatted cells but leaves the selected cells as it is","Closes the workbook without saving"],
+   optsHI:["पूरी वर्कशीट डिलीट कर देता है","चयनित सेल की सामग्री (contents) साफ़ करता है लेकिन सेल और फ़ॉर्मेटिंग को यथावत रखता है","केवल फ़ॉर्मेटेड सेल साफ़ करता है","बिना सेव किए वर्कबुक बंद करता है"],
+   kwEN:"[c]Delete[/c] key = [b]Clear Contents ONLY[/b] ➡️ keeps cell borders, fill color & font intact.",
+   kwHI:"[c]Delete[/c] कुंजी = [b]केवल Clear Contents[/b] ➡️ बॉर्डर, रंग व फ़ॉन्ट सुरक्षित रहते हैं।",
+   factsEN:["[c]Ctrl + -[/c] (minus) deletes the actual cell/row/column and shifts neighbors.","[c]Home → Clear → Clear All[/c] removes data + formatting."],
+   factsHI:["[c]Ctrl + -[/c] (माइनस) सेल/रो/कॉलम हटाकर पड़ोसी खिसकाता है।","[c]Clear All[/c] डेटा व फ़ॉर्मेटिंग दोनों हटाता है।"]},
+
+  {id:24,tag:"Delhi Police AWO TPO 2025",ans:1,svg:"sum_diff",note:null,
+   en:"A student enters the formula =SUM(B1:B5)-SUM(C1:C5) in Excel. What overall operation is this formula performing?",
+   hi:"एक छात्र Excel में [c]=SUM(B1:B5)-SUM(C1:C5)[/c] फ़ॉर्मूला दर्ज करता है। यह फ़ॉर्मूला कौन-सा समग्र कार्य कर रहा है?",
+   optsEN:["It adds all values in B1:B5 and C1:C5 together","It subtracts the sum of C1:C5 from the sum of B1:B5","It multiplies the sum of B1:B5 by the sum of C1:C5","It divides the sum of B1:B5 by the sum of C1:C5"],
+   optsHI:["यह B1:B5 और C1:C5 के सभी मान जोड़ता है","यह B1:B5 के योग में से C1:C5 का योग घटाता है","यह B1:B5 के योग को C1:C5 के योग से गुणा करता है","यह B1:B5 के योग को C1:C5 के योग से भाग देता है"],
+   kwEN:"[c]SUM(B1:B5)[/c] minus [c]SUM(C1:C5)[/c] = [b]Total B − Total C[/b] (e.g., Income − Expense = Profit).",
+   kwHI:"[c]SUM(B1:B5)[/c] घटाव [c]SUM(C1:C5)[/c] = [b]कुल B − कुल C[/b] (जैसे आय − व्यय = लाभ)।",
+   factsEN:["AutoSum shortcut = [c]Alt + =[/c].","[c]:[/c] colon denotes a continuous cell range."],
+   factsHI:["AutoSum शॉर्टकट = [c]Alt + =[/c]।","[c]:[/c] कोलन एक निरंतर सेल रेंज दर्शाता है।"]},
+
+  {id:25,tag:"Delhi Police AWO TPO 2025",ans:0,svg:"abs_fn",note:null,
+   en:"Which Excel function is used to return the absolute value of a number, meaning it removes any negative sign?",
+   hi:"किसी संख्या का निरपेक्ष मान (absolute value) लौटाने अर्थात् ऋण चिह्न हटाने के लिए किस Excel फ़ंक्शन का उपयोग किया जाता है?",
+   optsEN:["=ABS(number)","=NEG(number)","=SIGN(number)","=POS(number)"],
+   optsHI:["=ABS(number)","=NEG(number)","=SIGN(number)","=POS(number)"],
+   kwEN:"[c]=ABS(-25)[/c] ➡️ [b]25[/b] | [c]=ABS(25)[/c] ➡️ [b]25[/b]; strips minus sign.",
+   kwHI:"[c]=ABS(-25)[/c] ➡️ [b]25[/b] | [c]=ABS(25)[/c] ➡️ [b]25[/b]; ऋण चिह्न हटाता है।",
+   factsEN:["[c]=SIGN(-25)[/c] returns [c]-1[/c], [c]0[/c] for 0, [c]+1[/c] for positive.","[c]NEG()[/c] and [c]POS()[/c] do not exist in Excel."],
+   factsHI:["[c]=SIGN(-25)[/c] मान [c]-1[/c] लौटाता है।","Excel में [c]NEG()[/c] और [c]POS()[/c] नहीं होते।"]},
+
+  {id:26,tag:"Delhi Police AWO TPO 2025",ans:1,svg:"zoom_slider",note:null,
+   en:"When you want to zoom in or zoom out of the worksheet view without opening any dialog box which control on the status bar can you drag to change the zoom level?",
+   hi:"बिना कोई डायलॉग बॉक्स खोले वर्कशीट व्यू को ज़ूम इन/आउट करने के लिए स्टेटस बार पर किस नियंत्रण को ड्रैग किया जा सकता है?",
+   optsEN:["The page number indicator","The zoom slider","The Caps Lock indicator","The error checking icon"],
+   optsHI:["पेज नंबर संकेतक","ज़ूम स्लाइडर (The zoom slider)","Caps Lock संकेतक","एरर चेकिंग आइकन"],
+   kwEN:"Bottom-right Status Bar ➡️ [b]Zoom Slider[/b] ([c]- ───●─── +[/c]) ➡️ instant drag zoom.",
+   kwHI:"नीचे-दाएँ स्टेटस बार ➡️ [b]ज़ूम स्लाइडर[/b] ([c]- ───●─── +[/c]) ➡️ तुरंत ड्रैग ज़ूम।",
+   factsEN:["Excel Zoom range = [b]10% to 400%[/b] (Word is 10% to 500%).","Mouse shortcut = [c]Ctrl + Scroll Wheel[/c]."],
+   factsHI:["Excel ज़ूम सीमा = [b]10% से 400%[/b] (Word में 10% से 500%)।","माउस शॉर्टकट = [c]Ctrl + Scroll Wheel[/c]।"]},
+
+  {id:27,tag:"Delhi Police AWO TPO 2025",ans:2,svg:"sum_count_avg",note:null,
+   en:"How can you compute the average of numbers in A1:A10 using SUM and COUNT instead of AVERAGE?",
+   hi:"AVERAGE के बजाय SUM और COUNT का उपयोग करके आप A1:A10 की संख्याओं का औसत कैसे निकाल सकते हैं?",
+   optsEN:["=SUM(A1:A10)+COUNT(A1:A10)","=COUNT(A1:A10)/SUM(A1:A10)","=SUM(A1:A10)/COUNT(A1:A10)","=SUM(A1:A10)-COUNT(A1:A10)"],
+   optsHI:["=SUM(A1:A10)+COUNT(A1:A10)","=COUNT(A1:A10)/SUM(A1:A10)","=SUM(A1:A10)/COUNT(A1:A10)","=SUM(A1:A10)-COUNT(A1:A10)"],
+   kwEN:"Arithmetic Mean = [b]Total Sum ÷ Numeric Count[/b] = [c]=SUM(A1:A10)/COUNT(A1:A10)[/c].",
+   kwHI:"अंकगणितीय माध्य = [b]कुल योग ÷ संख्यात्मक गिनती[/b] = [c]=SUM(A1:A10)/COUNT(A1:A10)[/c]।",
+   factsEN:["Both [c]COUNT()[/c] and [c]AVERAGE()[/c] ignore text & blank cells.","Zero ([c]0[/c]) IS counted by both."],
+   factsHI:["[c]COUNT()[/c] और [c]AVERAGE()[/c] दोनों टेक्स्ट व खाली सेल अनदेखा करते हैं।","शून्य ([c]0[/c]) दोनों द्वारा गिना जाता है।"]},
+
+  {id:28,tag:"Delhi Police AWO TPO 2025",ans:1,svg:"sheet_tabs",note:null,
+   en:"A workbook with many sheets is becoming confusing. Which approach is most effective for improving navigation without changing the data?",
+   hi:"कई शीट्स वाली वर्कबुक भ्रमित करने वाली हो रही है। डेटा बदले बिना नेविगेशन सुधारने का सबसे प्रभावी तरीका क्या है?",
+   optsEN:["Deleting random sheets","Renaming sheets with descriptive titles","Turning off calculation completely","Reducing zoom to the smallest level"],
+   optsHI:["रैंडम शीट डिलीट करना","शीट्स को वर्णनात्मक शीर्षकों (descriptive titles) से रीनेम करना","गणना पूरी तरह बंद करना","ज़ूम को न्यूनतम स्तर पर लाना"],
+   kwEN:"Double-click sheet tab ➡️ rename [c]Sheet1[/c] to [c]Jan_Sales[/c], [c]Summary[/c] ➡️ zero data change.",
+   kwHI:"शीट टैब पर डबल-क्लिक ➡️ [c]Sheet1[/c] को [c]Jan_Sales[/c] नाम दें ➡️ डेटा बिना बदले आसान नेविगेशन।",
+   factsEN:["Max sheet tab name = [b]31[/b] characters; cannot contain [c]: \\ / ? * [ ][/c].","Sheet tabs can also be color-coded."],
+   factsHI:["अधिकतम शीट नाम = [b]31[/b] अक्षर; [c]: \\ / ? * [ ][/c] निषिद्ध हैं।","शीट टैब को रंग-कोड भी किया जा सकता है।"]},
+
+  {id:29,tag:"Delhi Police AWO TPO 2025",ans:0,svg:"f2_edit",note:null,
+   en:"Which method lets you modify part of the existing text or number in a cell without retyping the whole entry?",
+   hi:"कौन-सी विधि आपको पूरी प्रविष्टि दोबारा टाइप किए बिना सेल में मौजूद टेक्स्ट या संख्या का एक हिस्सा बदलने देती है?",
+   optsEN:["Select the cell, press F2 to enter edit mode","Select the cell and press Delete","Select the row number on the left edge","Select the column letter at the top"],
+   optsHI:["सेल चुनें, एडिट मोड में जाने के लिए F2 दबाएँ","सेल चुनकर Delete दबाएँ","बाएँ किनारे पर रो नंबर चुनें","शीर्ष पर कॉलम अक्षर चुनें"],
+   kwEN:"[b]F2[/b] (or double-click cell / Formula Bar) ➡️ enters [b]Edit Mode[/b] with blinking cursor.",
+   kwHI:"[b]F2[/b] (या डबल-क्लिक / फ़ॉर्मूला बार) ➡️ ब्लिंकिंग कर्सर के साथ [b]Edit Mode[/b] खोलता है।",
+   factsEN:["Typing directly on a selected cell overwrites it.","[c]Esc[/c] cancels edit without saving changes."],
+   factsHI:["चयनित सेल पर सीधे टाइप करने से पुराना मान ओवरराइट हो जाता है।","[c]Esc[/c] बिना सेव किए एडिट रद्द करता है।"]},
+
+  {id:30,tag:"Delhi Police AWO TPO 2025",ans:1,svg:"countif_box",note:null,
+   en:"Which Excel function can be used to count how many cells in the range A1 to A50 contain the word \u0022YES\u0022 exactly?",
+   hi:"रेंज A1 से A50 में कितने सेल में ठीक \u0022YES\u0022 शब्द है, यह गिनने के लिए किस Excel फ़ंक्शन का उपयोग किया जाता है?",
+   optsEN:["=COUNT(A1:A50,\u0022YES\u0022)","=COUNTIF(A1:A50,\u0022YES\u0022)","=COUNTA(A1:A50,\u0022YES\u0022)","=SUMIF(A1:A50,\u0022YES\u0022)"],
+   optsHI:["=COUNT(A1:A50,\u0022YES\u0022)","=COUNTIF(A1:A50,\u0022YES\u0022)","=COUNTA(A1:A50,\u0022YES\u0022)","=SUMIF(A1:A50,\u0022YES\u0022)"],
+   kwEN:"[c]COUNTIF(range, criteria)[/c] ➡️ counts cells matching [c]\u0022YES\u0022[/c] (case-insensitive).",
+   kwHI:"[c]COUNTIF(range, criteria)[/c] ➡️ [c]\u0022YES\u0022[/c] से मेल खाने वाले सेल गिनता है।",
+   factsEN:["[c]COUNT()[/c] = numbers only | [c]COUNTA()[/c] = all non-empty.","[c]COUNTBLANK()[/c] = empty cells."],
+   factsHI:["[c]COUNT()[/c] = केवल संख्याएँ | [c]COUNTA()[/c] = सभी गैर-खाली।","[c]COUNTBLANK()[/c] = खाली सेल।"]},
+
+  {id:31,tag:"Delhi Police AWO TPO 2025",ans:0,svg:"mod_rem",note:null,
+   en:"If cell A1 contains 10 and cell B1 contains 4, what output will the formula =MOD(A1,B1) generate?",
+   hi:"यदि सेल A1 में 10 और सेल B1 में 4 है, तो फ़ॉर्मूला [c]=MOD(A1,B1)[/c] क्या आउटपुट देगा?",
+   optsEN:["2","6","40","0"],optsHI:["2","6","40","0"],
+   kwEN:"[c]MOD(dividend, divisor)[/c] = [b]Remainder[/b]; [c]10 ÷ 4 = 2[/c] remainder [b]2[/b].",
+   kwHI:"[c]MOD(भाज्य, भाजक)[/c] = [b]शेषफल[/b]; [c]10 ÷ 4 = 2[/c] शेषफल [b]2[/b]।",
+   factsEN:["[c]=QUOTIENT(10,4)[/c] returns integer quotient [b]2[/b].","[c]MOD(n, 0)[/c] returns [c]#DIV/0![/c]."],
+   factsHI:["[c]=QUOTIENT(10,4)[/c] पूर्णांक भागफल [b]2[/b] लौटाता है।","[c]MOD(n, 0)[/c] त्रुटि [c]#DIV/0![/c] देता है।"]},
+
+  {id:32,tag:"RRB NTPC CBT-2 2025 (Graduation Level)",ans:0,svg:"bubble_chart",note:null,
+   en:"If you have three variables\u2014X, Y and Z\u2014and want to display X vs Y and represent Z through marker size on a chart, which chart type is most appropriate in MS Excel?",
+   hi:"यदि आपके पास तीन चर X, Y और Z हैं और आप X बनाम Y दिखाकर Z को मार्कर के आकार से दर्शाना चाहते हैं, तो कौन-सा चार्ट सबसे उपयुक्त है?",
+   optsEN:["Bubble Chart","Line Chart","Scatter Chart","Area Chart"],
+   optsHI:["बबल चार्ट (Bubble Chart)","लाइन चार्ट","स्कैटर चार्ट","एरिया चार्ट"],
+   kwEN:"[b]Bubble Chart[/b] = Scatter Plot ([b]X[/b] vs [b]Y[/b]) + 3rd dimension [b]Z[/b] shown as bubble size.",
+   kwHI:"[b]बबल चार्ट[/b] = स्कैटर प्लॉट ([b]X[/b] बनाम [b]Y[/b]) + तीसरा चर [b]Z[/b] बबल के आकार से।",
+   factsEN:["Scatter Chart plots 2 variables ([c]X, Y[/c]).","Pie Chart shows parts of a 100% whole (single series)."],
+   factsHI:["स्कैटर चार्ट 2 चर ([c]X, Y[/c]) प्लॉट करता है।","पाई चार्ट एकल सीरीज़ का 100% अनुपात दिखाता है।"]},
+
+  {id:33,tag:"SSC CGL 2025 Tier 2",ans:3,svg:"filter_funnel",note:null,
+   en:"A teacher wants to view only students who scored above 75 marks without deleting other records. Which Excel tool is best?",
+   hi:"एक शिक्षक अन्य रिकॉर्ड डिलीट किए बिना केवल 75 से अधिक अंक पाने वाले छात्रों को देखना चाहता है। कौन-सा Excel टूल सबसे अच्छा है?",
+   optsEN:["Freeze Panes","Sort","Remove Duplicates","Filter"],
+   optsHI:["Freeze Panes","Sort","Remove Duplicates","Filter (फ़िल्टर)"],
+   kwEN:"[b]Filter[/b] ([c]Ctrl + Shift + L[/c]) ➡️ temporarily hides non-matching rows ([c]≤75[/c]) without deleting data.",
+   kwHI:"[b]फ़िल्टर[/b] ([c]Ctrl + Shift + L[/c]) ➡️ डेटा डिलीट किए बिना अवांछित पंक्तियाँ अस्थायी रूप से छिपाता है।",
+   factsEN:["Found under [b]Data → Filter[/b] or [b]Home → Sort & Filter[/b].","[b]Freeze Panes[/b] locks header rows while scrolling."],
+   factsHI:["स्थान: [b]Data → Filter[/b] या [b]Home → Sort & Filter[/b]।","[b]Freeze Panes[/b] स्क्रॉल करते समय हेडर रो लॉक करता है।"]},
+
+  {id:34,tag:"SSC CGL 2025 Tier 2",ans:3,svg:"countif_box",note:null,
+   en:"In Excel, which function would you use to count the number of cells in a range that meet a specific condition?",
+   hi:"Excel में, किसी रेंज में विशिष्ट शर्त पूरी करने वाले सेल की संख्या गिनने के लिए आप किस फ़ंक्शन का उपयोग करेंगे?",
+   optsEN:["=SUMIF(A1:A10,\u0022>10\u0022)","=COUNTBLANK(A1:A10)","=COUNT(A1:A10)","=COUNTIF(A1:A10,\u0022>10\u0022)"],
+   optsHI:["=SUMIF(A1:A10,\u0022>10\u0022)","=COUNTBLANK(A1:A10)","=COUNT(A1:A10)","=COUNTIF(A1:A10,\u0022>10\u0022)"],
+   kwEN:"Conditional Count = [c]COUNTIF(range, \u0022>10\u0022)[/c]; comparison operators must be in double quotes.",
+   kwHI:"सशर्त गिनती = [c]COUNTIF(range, \u0022>10\u0022)[/c]; तुलना ऑपरेटर डबल कोट्स में होने चाहिए।",
+   factsEN:["Multiple criteria use [c]COUNTIFS(range1, crit1, range2, crit2)[/c].","[c]SUMIF[/c] adds values, whereas [c]COUNTIF[/c] counts cells."],
+   factsHI:["अनेक शर्तों के लिए [c]COUNTIFS[/c] उपयोग होता है।","[c]SUMIF[/c] मान जोड़ता है, जबकि [c]COUNTIF[/c] सेल गिनता है।"]},
+
+  {id:35,tag:"RRB NTPC CBT-1 2025 (Graduation Level)",ans:0,svg:"compat_mode",note:null,
+   en:"What happens if users try to open an MS Excel file created in a newer version (e.g., Excel 2021) in an older version (e.g., Excel 2010)?",
+   hi:"यदि उपयोगकर्ता नए संस्करण (जैसे Excel 2021) में बनी फ़ाइल को पुराने संस्करण (जैसे Excel 2010) में खोलते हैं, तो क्या होता है?",
+   optsEN:["It opens in Compatibility Mode with limited features","It is converted to PDF","Excel gives an error","It opens normally with all features"],
+   optsHI:["यह सीमित सुविधाओं के साथ Compatibility Mode में खुलती है","यह PDF में बदल जाती है","Excel त्रुटि देता है","यह सभी सुविधाओं के साथ सामान्य रूप से खुलती है"],
+   kwEN:"Newer features (e.g., [c]XLOOKUP[/c], dynamic arrays) disabled/limited ➡️ opens in [b]Compatibility Mode[/b].",
+   kwHI:"नई सुविधाएँ ([c]XLOOKUP[/c] आदि) सीमित हो जाती हैं ➡️ [b]Compatibility Mode[/b] में खुलती है।",
+   factsEN:["Excel 97–2003 used [c].xls[/c] (65,536 rows).","Excel 2007+ uses [c].xlsx[/c] (1,048,576 rows)."],
+   factsHI:["Excel 97–2003 में [c].xls[/c] (65,536 रो) था।","Excel 2007+ में [c].xlsx[/c] (1,048,576 रो) है।"]},
+
+  {id:36,tag:"RRB NTPC CBT-1 2025 (Graduation Level)",ans:1,svg:"formula_bar",note:null,
+   en:"What is the primary purpose of the 'Formula Bar' in MS Excel?",
+   hi:"MS Excel में 'Formula Bar' का प्राथमिक उद्देश्य क्या है?",
+   optsEN:["To insert charts and images","To display and edit the contents of a cell","To navigate between worksheets","To change the background color of cells"],
+   optsHI:["चार्ट और इमेज डालने के लिए","किसी सेल की सामग्री प्रदर्शित और संपादित (display and edit) करने के लिए","वर्कशीट के बीच नेविगेट करने के लिए","सेल का बैकग्राउंड रंग बदलने के लिए"],
+   kwEN:"[b]Formula Bar ([c]fx[/c])[/b] ➡️ shows & edits actual underlying formula/value of active cell.",
+   kwHI:"[b]फ़ॉर्मूला बार ([c]fx[/c])[/b] ➡️ सक्रिय सेल का वास्तविक फ़ॉर्मूला/मान दिखाता और एडिट करता है।",
+   factsEN:["Left of Formula Bar is the [b]Name Box[/b] (displays active cell address).","Expand Formula Bar shortcut = [c]Ctrl + Shift + U[/c]."],
+   factsHI:["फ़ॉर्मूला बार के बाईं ओर [b]Name Box[/b] होता है।","फ़ॉर्मूला बार विस्तार शॉर्टकट = [c]Ctrl + Shift + U[/c]।"]},
+
+  {id:37,tag:"RRB NTPC CBT-1 2025 (Graduation Level)",ans:3,svg:"file_print",
+   note:"PDF Typo Flagged: Option C prints 'Ctrl + Pt' instead of 'Ctrl + P'.",
+   en:"What is the proper way to print a spreadsheet in MS Excel?",
+   hi:"MS Excel में स्प्रेडशीट प्रिंट करने का सही तरीका क्या है?",
+   optsEN:["Click on the 'Home' tab and select 'Print'","Press Ctrl + S","Press Ctrl + Pt","Click on the 'File' tab and choose 'Print'"],
+   optsHI:["'Home' टैब पर क्लिक कर 'Print' चुनें","Ctrl + S दबाएँ","Ctrl + Pt दबाएँ","'File' टैब पर क्लिक कर 'Print' चुनें"],
+   kwEN:"[b]File → Print[/b] opens Backstage Print Preview & printer settings; valid shortcut = [c]Ctrl + P[/c].",
+   kwHI:"[b]File → Print[/b] से प्रिंट प्रीव्यू व सेटिंग्स खुलती हैं; सही शॉर्टकट = [c]Ctrl + P[/c]।",
+   factsEN:["[c]Ctrl + S[/c] = Save.","[c]Ctrl + F2[/c] = Print Preview directly."],
+   factsHI:["[c]Ctrl + S[/c] = सेव।","[c]Ctrl + F2[/c] = सीधे प्रिंट प्रीव्यू।"]},
+
+  {id:38,tag:"RRB NTPC CBT-1 2025 (Graduation Level)",ans:3,svg:"save_as_xl",note:null,
+   en:"What is the correct method to save a new workbook in MS Excel?",
+   hi:"MS Excel में नई वर्कबुक सेव करने का सही तरीका क्या है?",
+   optsEN:["Go to the 'Home' tab and click 'Save'","Press 'Ctrl + P'","Press 'Ctrl + Enter'","Click the 'File' tab and choose 'Save As'"],
+   optsHI:["'Home' टैब पर जाकर 'Save' क्लिक करें","'Ctrl + P' दबाएँ","'Ctrl + Enter' दबाएँ","'File' टैब क्लिक कर 'Save As' चुनें"],
+   kwEN:"New Workbook ➡️ [b]File → Save As[/b] (or [c]F12[/c] / [c]Ctrl + S[/c]) ➡️ sets filename, folder & type.",
+   kwHI:"नई वर्कबुक ➡️ [b]File → Save As[/b] (या [c]F12[/c]) ➡️ फ़ाइलनाम, फ़ोल्डर व प्रकार चुनना।",
+   factsEN:["[c]Save[/c] updates existing file; [c]Save As[/c] ([c]F12[/c]) saves a new copy/format.","[c]Ctrl + Enter[/c] fills all selected cells."],
+   factsHI:["[c]Save As[/c] ([c]F12[/c]) नई कॉपी/फ़ॉर्मेट सेव करता है।","[c]Ctrl + Enter[/c] सभी चयनित सेल भरता है।"]},
+
+  {id:39,tag:"RRB NTPC CBT-1 2025 (Graduation Level)",ans:0,svg:"named_range",note:null,
+   en:"What is the primary purpose of defining a 'Named Range' in MS Excel?",
+   hi:"MS Excel में 'Named Range' परिभाषित करने का प्राथमिक उद्देश्य क्या है?",
+   optsEN:["To refer to a cell or range of cells using a more descriptive and easier-to-understand name in formulas","To create a visual chart or graph from the selected data","To apply specific formatting to a group of cells","To encrypt the data within a selected range of cells"],
+   optsHI:["फ़ॉर्मूलों में अधिक वर्णनात्मक व समझने में आसान नाम से सेल/रेंज को संदर्भित करना","चयनित डेटा से चार्ट या ग्राफ़ बनाना","सेल के समूह पर विशेष फ़ॉर्मेटिंग लगाना","चयनित रेंज के डेटा को एन्क्रिप्ट करना"],
+   kwEN:"[b]Named Range[/b] = alias like [c]Sales_2025[/c] replacing [c]B2:B50[/c] ➡️ readable, error-free formulas.",
+   kwHI:"[b]नेम्ड रेंज[/b] = [c]B2:B50[/c] के स्थान पर [c]Sales_2025[/c] जैसा नाम ➡️ पठनीय व त्रुटि-मुक्त फ़ॉर्मूले।",
+   factsEN:["Names must start with a letter or [c]_[/c] (no spaces allowed).","Jump to Named Range via [c]Ctrl + G[/c] or Name Box."],
+   factsHI:["नाम अक्षर या [c]_[/c] से शुरू होना चाहिए (स्पेस निषिद्ध)।","[c]Ctrl + G[/c] या Name Box से तुरंत जा सकते हैं।"]},
+
+  {id:40,tag:"RRB NTPC Stage-II 17/06/2022 (Shift-III)",ans:0,svg:"cell_e10",note:null,
+   en:"What is the address of the cell in the tenth row of the fifth column in an MS-Excel worksheet?",
+   hi:"MS-Excel वर्कशीट में पाँचवें कॉलम (5th column) की दसवीं पंक्ति (10th row) के सेल का पता क्या है?",
+   optsEN:["E10","10E","5J","J5"],optsHI:["E10","10E","5J","J5"],
+   kwEN:"Always [b]Column Letter + Row Number[/b]: 5th Col = [b]E[/b] (A=1..E=5), 10th Row = [b]10[/b] ➡️ [b]E10[/b].",
+   kwHI:"हमेशा [b]कॉलम अक्षर + रो संख्या[/b]: 5वाँ कॉलम = [b]E[/b], 10वीं रो = [b]10[/b] ➡️ [b]E10[/b]।",
+   factsEN:["Never write Row before Column ([c]10E[/c] is invalid).","Active cell address appears in the Name Box."],
+   factsHI:["कभी भी रो को कॉलम से पहले न लिखें ([c]10E[/c] अमान्य है)।","सक्रिय सेल पता Name Box में दिखता है।"]},
+
+  {id:41,tag:"RRB NTPC Stage-I 17/01/2021 (Shift-II)",ans:0,svg:"cell_grid",
+   note:"PDF Note: In the PDF screenshot, the word 'is' shifted to the right margin.",
+   en:"The cell with dark boundary in _________ is called active cell.",
+   hi:"_________ में गहरे बॉर्डर (dark boundary) वाले सेल को सक्रिय सेल (active cell) कहा जाता है।",
+   optsEN:["MS Excel","MS DOS","MS Word","MS PowerPoint"],
+   optsHI:["MS Excel","MS DOS","MS Word","MS PowerPoint"],
+   kwEN:"[b]Active Cell[/b] = thick green/dark border around selected cell in [b]MS Excel[/b] ➡️ receives typed input.",
+   kwHI:"[b]सक्रिय सेल[/b] = [b]MS Excel[/b] में चयनित सेल के चारों ओर मोटा बॉर्डर ➡️ टाइप किया गया डेटा यहीं जाता है।",
+   factsEN:["Fill Handle = small square dot at bottom-right corner of active cell border.","Active cell address shows in Name Box."],
+   factsHI:["Fill Handle = सक्रिय सेल के निचले-दाएँ कोने पर छोटा वर्ग बिंदु।","सक्रिय सेल का पता Name Box में दिखता है।"]},
+
+  {id:42,tag:"CHSL Exam 2024 Tier I",ans:0,svg:"del_vs_ctrl",note:null,
+   en:"What will happen when you select the cell contents of a particular row in MS-Excel and then click the Delete button?",
+   hi:"जब आप MS-Excel में किसी विशेष पंक्ति के सेल की सामग्री चुनकर Delete बटन दबाते हैं, तो क्या होता है?",
+   optsEN:["Entries in all the selected cells will be deleted","Only first three cells will be deleted","Entire row will be deleted","First five cell entries will be deleted"],
+   optsHI:["सभी चयनित सेल की प्रविष्टियाँ (entries) डिलीट हो जाएँगी","केवल पहले तीन सेल डिलीट होंगे","पूरी पंक्ति डिलीट हो जाएगी","पहले पाँच सेल की प्रविष्टियाँ डिलीट होंगी"],
+   kwEN:"Keyboard [c]Delete[/c] button ➡️ clears [b]entries inside selected cells ONLY[/b] (row structure stays!).",
+   kwHI:"कीबोर्ड [c]Delete[/c] बटन ➡️ केवल [b]चयनित सेल की प्रविष्टियाँ[/b] हटाता है (रो संरचना बनी रहती है)।",
+   factsEN:["To delete entire row structure & shift up ➡️ [c]Ctrl + -[/c] (minus).","Right-click row header → Delete also removes entire row."],
+   factsHI:["पूरी रो हटाने हेतु ➡️ [c]Ctrl + -[/c] (माइनस)।","रो हेडर पर राइट-क्लिक → Delete से पूरी रो हटती है।"]},
+
+  {id:43,tag:"CHSL Exam 2024 Tier I",ans:1,svg:"custom_fmt",note:null,
+   en:"Which of the following steps is used to format a cell in an MS Excel Spreadsheet?",
+   hi:"MS Excel स्प्रेडशीट में किसी सेल को फ़ॉर्मेट करने के लिए निम्नलिखित में से किस चरण का उपयोग किया जाता है?",
+   optsEN:["Menu - Select cell - Format","Select cell - Right click - Format cell","Select cell - View - Format cell","View - Select cell - Format"],
+   optsHI:["Menu - Select cell - Format","Select cell - Right click - Format cell","Select cell - View - Format cell","View - Select cell - Format"],
+   kwEN:"[b]Select cell → Right-click → Format Cells[/b] (Number, Alignment, Font, Border, Fill, Protection).",
+   kwHI:"[b]सेल चुनें → राइट-क्लिक → Format Cells[/b] (नंबर, अलाइनमेंट, फ़ॉन्ट, बॉर्डर, फ़िल)।",
+   factsEN:["Direct keyboard shortcut for Format Cells dialog = [c]Ctrl + 1[/c].","6 tabs inside Format Cells dialog."],
+   factsHI:["Format Cells डायलॉग का सीधा शॉर्टकट = [c]Ctrl + 1[/c]।","Format Cells में 6 टैब होते हैं।"]},
+
+  {id:44,tag:"CHSL Exam 2024 Tier I",ans:0,svg:"coauthor",note:null,
+   en:"Which Excel feature allows you to simultaneously edit the same cell or range of cells with multiple users in real-time?",
+   hi:"कौन-सी Excel सुविधा कई उपयोगकर्ताओं को रियल-टाइम में एक साथ एक ही सेल या रेंज को संपादित (edit) करने की अनुमति देती है?",
+   optsEN:["co-authoring","Data Validation","Conditional Formatting","Track Changes"],
+   optsHI:["को-ऑथरिंग (co-authoring)","Data Validation","Conditional Formatting","Track Changes"],
+   kwEN:"[b]Co-authoring[/b] = live multi-user simultaneous editing via OneDrive / SharePoint (Excel 365).",
+   kwHI:"[b]को-ऑथरिंग[/b] = OneDrive / SharePoint पर कई उपयोगकर्ताओं द्वारा लाइव एक साथ एडिटिंग।",
+   factsEN:["Colored presence cursors show who is editing which cell.","[b]Data Validation[/b] restricts input values."],
+   factsHI:["रंगीन कर्सर दिखाते हैं कि कौन किस सेल को एडिट कर रहा है।","[b]Data Validation[/b] इनपुट मान सीमित करता है।"]},
+
+  {id:45,tag:"SSC Delhi Police Constable - 2023",ans:2,svg:"undo_redo",note:null,
+   en:"What is the purpose of the 'Undo' command in Microsoft Excel?",
+   hi:"Microsoft Excel में 'Undo' कमांड का क्या उद्देश्य है?",
+   optsEN:["It inserts a new worksheet.","It copies selected cells.","It reverses the last action performed.","It saves the current workbook."],
+   optsHI:["यह नई वर्कशीट जोड़ता है।","यह चयनित सेल कॉपी करता है।","यह की गई अंतिम क्रिया को पूर्ववत (reverses) करता है।","यह वर्तमान वर्कबुक सेव करता है।"],
+   kwEN:"[b]Undo ([c]Ctrl + Z[/c])[/b] = reverses last edit/action step-by-step.",
+   kwHI:"[b]Undo ([c]Ctrl + Z[/c])[/b] = अंतिम बदलाव/क्रिया को वापस करता है।",
+   factsEN:["[b]Redo ([c]Ctrl + Y[/c])[/b] restores an undone action.","Undo button sits on the Quick Access Toolbar (top-left)."],
+   factsHI:["[b]Redo ([c]Ctrl + Y[/c])[/b] अनडू की गई क्रिया वापस लाता है।","Undo बटन ऊपर-बाएँ QAT पर होता है।"]},
+
+  {id:46,tag:"SSC Delhi Police Constable - 2023",ans:3,svg:"del_vs_ctrl",
+   note:"PDF Typo Flagged: Option D omits the '-' symbol before '(minus)'.",
+   en:"How to quickly delete a row in Excel without using ribbon or menu?",
+   hi:"रिबन या मेनू का उपयोग किए बिना Excel में किसी पंक्ति (row) को जल्दी से कैसे डिलीट करें?",
+   optsEN:["Select the row and press Alt+Delete.","Select the row and press Shift+Delete.","Select the row and press the Delete key.","Select the row and press Ctrl and the (minus) key."],
+   optsHI:["रो चुनें और Alt+Delete दबाएँ।","रो चुनें और Shift+Delete दबाएँ।","रो चुनें और Delete कुंजी दबाएँ।","रो चुनें और Ctrl व - (माइनस) कुंजी दबाएँ।"],
+   kwEN:"[c]Shift + Spacebar[/c] (select row) ➡️ [b]Ctrl + - (minus)[/b] deletes entire row immediately.",
+   kwHI:"[c]Shift + Spacebar[/c] (रो चुनें) ➡️ [b]Ctrl + - (माइनस)[/b] पूरी पंक्ति तुरंत डिलीट करता है।",
+   factsEN:["[c]Ctrl + Shift + +[/c] (plus) inserts a new row/column.","[c]Delete[/c] key only clears cell contents."],
+   factsHI:["[c]Ctrl + Shift + +[/c] (प्लस) नई रो/कॉलम जोड़ता है।","[c]Delete[/c] कुंजी केवल सेल का डेटा साफ़ करती है।"]},
+
+  {id:47,tag:"SSC Delhi Police Constable - 2023",ans:3,svg:"row_col_id",note:null,
+   en:"Incorrect statement related to cell addressing in MS Excel?",
+   hi:"MS Excel में सेल एड्रेसिंग से संबंधित गलत (Incorrect) कथन कौन-सा है?",
+   optsEN:["The cell in the first column and first row is A1.","Rows in MS Excel are identified by numbers.","The cell in the second column and third row is B3.","Columns in MS Excel are identified by numbers."],
+   optsHI:["पहले कॉलम और पहली रो का सेल A1 है।","MS Excel में पंक्तियों की पहचान संख्याओं से होती है।","दूसरे कॉलम और तीसरी रो का सेल B3 है।","MS Excel में कॉलम की पहचान संख्याओं से होती है।"],
+   kwEN:"Columns = [b]Letters[/b] ([c]A, B, C... XFD[/c]), NOT numbers! (Rows = Numbers [c]1, 2, 3...[/c]).",
+   kwHI:"कॉलम = [b]अक्षर[/b] ([c]A, B, C... XFD[/c]), संख्याएँ नहीं! (रो = संख्याएँ [c]1, 2, 3...[/c])।",
+   factsEN:["Only in optional [c]R1C1[/c] reference style do columns use numbers.","Default [c]A1[/c] style uses letters for columns."],
+   factsHI:["केवल वैकल्पिक [c]R1C1[/c] शैली में कॉलम हेतु संख्याएँ होती हैं।","डिफ़ॉल्ट [c]A1[/c] शैली में कॉलम हेतु अक्षर होते हैं।"]},
+
+  {id:48,tag:"SSC Delhi Police Constable - 2023",ans:3,svg:"page_layout",note:null,
+   en:"Term for formatted data area in Excel for printing?",
+   hi:"प्रिंटिंग के लिए Excel में फ़ॉर्मेट किए गए डेटा क्षेत्र को क्या कहा जाता है?",
+   optsEN:["View","Print preview","Print margin","Print area"],
+   optsHI:["View","Print preview","Print margin","Print area (प्रिंट एरिया)"],
+   kwEN:"[b]Print Area[/b] = specific selected cell range marked to print ([c]Page Layout → Print Area → Set Print Area[/c]).",
+   kwHI:"[b]प्रिंट एरिया[/b] = प्रिंट करने के लिए चिह्नित विशेष सेल रेंज ([c]Page Layout → Print Area[/c])।",
+   factsEN:["Only cells inside the Print Area print.","Clear via [c]Page Layout → Print Area → Clear Print Area[/c]."],
+   factsHI:["केवल प्रिंट एरिया के भीतर के सेल ही प्रिंट होते हैं।","[c]Clear Print Area[/c] से इसे हटाया जा सकता है।"]},
+
+  {id:49,tag:"SSC Delhi Police Constable - 2023",ans:0,svg:"bubble_chart",note:null,
+   en:"Which is NOT a type of chart in Excel?",
+   hi:"निम्नलिखित में से कौन-सा Excel में चार्ट का प्रकार नहीं है?",
+   optsEN:["Space chart","Line chart","Bar chart","Pie chart"],
+   optsHI:["स्पेस चार्ट (Space chart)","लाइन चार्ट","बार चार्ट","पाई चार्ट"],
+   kwEN:"Valid Excel charts = Column, Line, Pie, Bar, Area, Scatter, Bubble, Radar; [b]Space chart[/b] does NOT exist.",
+   kwHI:"मान्य चार्ट = Column, Line, Pie, Bar, Area, Scatter, Bubble; [b]Space chart[/b] नहीं होता।",
+   factsEN:["Instant chart on new sheet = [c]F11[/c].","Embedded chart on same sheet = [c]Alt + F1[/c]."],
+   factsHI:["नई शीट पर तुरंत चार्ट = [c]F11[/c]।","उसी शीट पर एम्बेडेड चार्ट = [c]Alt + F1[/c]।"]},
+
+  {id:50,tag:"SSC Delhi Police Constable - 2023",ans:0,svg:"save_as_xl",note:null,
+   en:"Option to save workbook as macro-enabled with new name/location in Excel?",
+   hi:"Excel में नए नाम/स्थान के साथ वर्कबुक को मैक्रो-सक्षम (macro-enabled) रूप में सेव करने का विकल्प कौन-सा है?",
+   optsEN:["Save As","Save Workspace","Save a Copy","Save Excel"],
+   optsHI:["Save As","Save Workspace","Save a Copy","Save Excel"],
+   kwEN:"[b]File → Save As ([c]F12[/c])[/b] ➡️ change name, folder & type to [c]Excel Macro-Enabled Workbook (*.xlsm)[/c].",
+   kwHI:"[b]File → Save As ([c]F12[/c])[/b] ➡️ नया नाम, फ़ोल्डर व [c].xlsm[/c] प्रकार चुनें।",
+   factsEN:["Standard workbook = [c].xlsx[/c] (cannot store VBA macros).","Macro-enabled = [c].xlsm[/c]; Template = [c].xltx[/c]."],
+   factsHI:["मानक वर्कबुक = [c].xlsx[/c] (VBA मैक्रो स्टोर नहीं करता)।","मैक्रो-सक्षम = [c].xlsm[/c]; टेम्प्लेट = [c].xltx[/c]।"]},
+
+  {id:51,tag:"SSC Delhi Police Constable - 2023",ans:2,svg:"sort_asc",note:null,
+   en:"Correct way to sort range in ascending order in Excel?",
+   hi:"Excel में रेंज को आरोही क्रम (ascending order) में सॉर्ट करने का सही तरीका क्या है?",
+   optsEN:["Select the range of cells and press 'Ctrl + Shift + S'.","Click on the 'Review' tab and select 'Sort'.","In the 'Sort' dialog box, select the 'Ascending' option in the 'Order' section.","Click on the 'OK' button."],
+   optsHI:["सेल रेंज चुनकर 'Ctrl + Shift + S' दबाएँ।","'Review' टैब क्लिक कर 'Sort' चुनें।","'Sort' डायलॉग बॉक्स के 'Order' सेक्शन में 'Ascending' विकल्प चुनें।","'OK' बटन पर क्लिक करें।"],
+   kwEN:"[b]Data → Sort[/b] ➡️ choose [b]Ascending[/b] (A→Z / Smallest→Largest) in Order section ➡️ OK.",
+   kwHI:"[b]Data → Sort[/b] ➡️ Order सेक्शन में [b]Ascending[/b] (A→Z / छोटे से बड़ा) चुनें ➡️ OK।",
+   factsEN:["Sort lives in the [b]Data[/b] tab (and Home → Editing), NOT the Review tab.","Custom Sort allows multi-level sorting."],
+   factsHI:["Sort विकल्प [b]Data[/b] टैब (व Home → Editing) में होता है, Review टैब में नहीं।","Custom Sort से बहु-स्तरीय सॉर्टिंग होती है।"]},
+
+  {id:52,tag:"SSC Delhi Police Constable - 2023",ans:2,svg:"dollar_lock",note:null,
+   en:"What in Excel has a dollar sign ($) before row/column?",
+   hi:"Excel में रो/कॉलम से पहले डॉलर चिह्न ($) किसमें होता है?",
+   optsEN:["Only relative reference","Only absolute reference","Both absolute reference and mixed reference","Only mixed reference"],
+   optsHI:["केवल रिलेटिव रेफ़रेंस","केवल एब्सोल्यूट रेफ़रेंस","एब्सोल्यूट और मिक्स्ड रेफ़रेंस दोनों (Both absolute and mixed)","केवल मिक्स्ड रेफ़रेंस"],
+   kwEN:"[c]$[/c] appears in [b]Absolute[/b] ([c]$A$1[/c]) AND [b]Mixed[/b] ([c]$A1[/c] or [c]A$1[/c]) references; Relative ([c]A1[/c]) has no [c]$[/c].",
+   kwHI:"[c]$[/c] [b]एब्सोल्यूट[/b] ([c]$A$1[/c]) और [b]मिक्स्ड[/b] ([c]$A1[/c] या [c]A$1[/c]) दोनों में होता है।",
+   factsEN:["3 Cell Reference types: Relative ([c]A1[/c]), Absolute ([c]$A$1[/c]), Mixed ([c]$A1, A$1[/c]).","Toggle with [c]F4[/c]."],
+   factsHI:["3 रेफ़रेंस प्रकार: Relative ([c]A1[/c]), Absolute ([c]$A$1[/c]), Mixed ([c]$A1, A$1[/c])।","[c]F4[/c] से टॉगल करें।"]},
+
+  {id:53,tag:"RRB NTPC Stage-1 07/04/2021 (Shift-I)",ans:0,svg:"cell_grid",note:null,
+   en:"Which of the following is an example of a spreadsheet?",
+   hi:"निम्नलिखित में से कौन-सा एक स्प्रेडशीट (spreadsheet) का उदाहरण है?",
+   optsEN:["Microsoft Excel","Microsoft Outlook","Microsoft Power Point","Microsoft Word"],
+   optsHI:["Microsoft Excel","Microsoft Outlook","Microsoft Power Point","Microsoft Word"],
+   kwEN:"[b]Microsoft Excel[/b] = Spreadsheet software (rows, columns, formulas, charts).",
+   kwHI:"[b]Microsoft Excel[/b] = स्प्रेडशीट सॉफ़्टवेयर (रो, कॉलम, फ़ॉर्मूले, चार्ट्स)।",
+   factsEN:["Other spreadsheets: Google Sheets, LibreOffice Calc, Apple Numbers, Lotus 1-2-3.","First electronic spreadsheet = [b]VisiCalc (1979)[/b]."],
+   factsHI:["अन्य स्प्रेडशीट: Google Sheets, LibreOffice Calc, Apple Numbers, Lotus 1-2-3।","पहला इलेक्ट्रॉनिक स्प्रेडशीट = [b]VisiCalc (1979)[/b]।"]},
+
+  {id:54,tag:"UPSSSC ITI Instructor exam (25-02-2024)",ans:1,svg:"ctrl_space_col",note:null,
+   en:"What is the shortcut key to highlight the entire column in an MS-Excel Sheet?",
+   hi:"MS-Excel शीट में पूरे कॉलम को हाइलाइट (select) करने की शॉर्टकट कुंजी क्या है?",
+   optsEN:["Ctrl + C","Ctrl + Spacebar","Ctrl + Page Up","Ctrl + Enter"],
+   optsHI:["Ctrl + C","Ctrl + Spacebar","Ctrl + Page Up","Ctrl + Enter"],
+   kwEN:"[b]Ctrl + Spacebar[/b] = Select Entire [b]Column[/b] ([b]C[/b] for Column!).",
+   kwHI:"[b]Ctrl + Spacebar[/b] = पूरा [b]कॉलम[/b] चुनना ([b]C[/b] = Column)।",
+   factsEN:["[b]Shift + Spacebar[/b] = Select Entire [b]Row[/b].","[b]Ctrl + A[/b] = Select entire table / worksheet."],
+   factsHI:["[b]Shift + Spacebar[/b] = पूरी [b]रो (Row)[/b] चुनना।","[b]Ctrl + A[/b] = पूरी टेबल / वर्कशीट चुनना।"]},
+
+  {id:55,tag:"UPSSSC X-Ray Technician exam (15-12-2024)",ans:3,svg:"round_fn",
+   note:"PDF Note: 5-option UPSSSC exam pattern preserved verbatim.",
+   en:"What does the formula = ROUND(5.678, 2) return in MS Excel?",
+   hi:"MS Excel में फ़ॉर्मूला [c]= ROUND(5.678, 2)[/c] क्या मान लौटाता है?",
+   optsEN:["5.67","5.7","6","5.68","None of the above"],
+   optsHI:["5.67","5.7","6","5.68","उपरोक्त में से कोई नहीं"],
+   kwEN:"[c]ROUND(5.678, 2)[/c] ➡️ keep 2 decimal places ➡️ 3rd digit is [c]8[/c] ([c]≥5[/c]) ➡️ round up ➡️ [b]5.68[/b].",
+   kwHI:"[c]ROUND(5.678, 2)[/c] ➡️ 2 दशमलव स्थान ➡️ तीसरा अंक [c]8[/c] ([c]≥5[/c]) ➡️ [b]5.68[/b]।",
+   factsEN:["[c]=ROUNDDOWN(5.678, 2)[/c] ➡️ [b]5.67[/b].","[c]=ROUND(5.678, 0)[/c] ➡️ [b]6[/b]."],
+   factsHI:["[c]=ROUNDDOWN(5.678, 2)[/c] ➡️ [b]5.67[/b]।","[c]=ROUND(5.678, 0)[/c] ➡️ [b]6[/b]।"]},
+
+  {id:56,tag:"UPSSSC Supply Inspector Exam (17-07-2022)",ans:2,svg:"f2_edit",note:null,
+   en:"Which of the following function key is used to rename the selected item?",
+   hi:"चयनित आइटम का नाम बदलने (rename) के लिए किस फ़ंक्शन कुंजी का उपयोग किया जाता है?",
+   optsEN:["F1","F3","F2","F4"],optsHI:["F1","F3","F2","F4"],
+   kwEN:"[b]F2[/b] = Rename selected file/folder in Windows AND Edit active cell in MS Excel.",
+   kwHI:"[b]F2[/b] = Windows में फ़ाइल/फ़ोल्डर रीनेम करना तथा Excel में सक्रिय सेल एडिट करना।",
+   factsEN:["[c]F1[/c] = Help | [c]F3[/c] = Search (Windows) / Paste Name (Excel).","[c]F4[/c] = Repeat last action / toggle [c]$[/c] in Excel formula."],
+   factsHI:["[c]F1[/c] = हेल्प | [c]F3[/c] = सर्च / पेस्ट नेम।","[c]F4[/c] = अंतिम क्रिया दोहराना / [c]$[/c] टॉगल।"]},
+
+  {id:57,tag:"UPSSSC Supply Inspector Exam (17-07-2022)",ans:3,svg:"formula_bar",note:null,
+   en:"What is an easier way to set up complicated calculations in spreadsheet?",
+   hi:"स्प्रेडशीट में जटिल गणनाओं को सेट करने का आसान तरीका क्या है?",
+   optsEN:["Decimals","Fractions","Booleans","Functions"],
+   optsHI:["दशमलव","भिन्न","बूलियन","फ़ंक्शंस (Functions)"],
+   kwEN:"[b]Functions[/b] = pre-built named formulas ([c]SUM[/c], [c]AVERAGE[/c], [c]VLOOKUP[/c], [c]PMT[/c], [c]IF[/c]) ➡️ fast & error-free.",
+   kwHI:"[b]फ़ंक्शंस[/b] = पूर्व-निर्मित नामित फ़ॉर्मूले ([c]SUM, AVERAGE, VLOOKUP, IF[/c]) ➡️ तेज़ व त्रुटि-मुक्त।",
+   factsEN:["Every formula/function starts with [c]=[/c].","Insert Function shortcut = [c]Shift + F3[/c]."],
+   factsHI:["प्रत्येक फ़ॉर्मूला/फ़ंक्शन [c]=[/c] से शुरू होता है।","Insert Function शॉर्टकट = [c]Shift + F3[/c]।"]},
+
+  {id:58,tag:"UPSSSC JE 2018 Exam (16-04-2022)",ans:1,svg:"merge_across",note:null,
+   en:"In MS Excel, what does the option 'Merge Across' do?",
+   hi:"MS Excel में, 'Merge Across' विकल्प क्या करता है?",
+   optsEN:["When a multi-row range is selected, this command creates multiple merged cells, one for each column.","When a multi-row range is selected, this command creates multiple merged cells, one for each row.","When a multi-row range is selected, this command creates one merged cell for all the rows.","When a multi-row range is selected, this command creates multiple merged cells, five for each row."],
+   optsHI:["मल्टी-रो रेंज चुनने पर प्रत्येक कॉलम के लिए एक मर्ज सेल बनाता है।","मल्टी-रो रेंज चुनने पर प्रत्येक पंक्ति (row) के लिए अलग-अलग मर्ज सेल बनाता है।","सभी पंक्तियों के लिए केवल एक मर्ज सेल बनाता है।","प्रत्येक पंक्ति के लिए पाँच मर्ज सेल बनाता है।"],
+   kwEN:"[b]Merge Across[/b] = merges horizontally across columns [b]separately for each row[/b] (3 rows × 4 cols ➡️ 3 merged rows).",
+   kwHI:"[b]Merge Across[/b] = प्रत्येक पंक्ति के लिए क्षैतिज रूप से [b]अलग-अलग मर्ज[/b] करता है (3 रो × 4 कॉलम ➡️ 3 मर्ज रो)।",
+   factsEN:["[b]Merge & Center[/b] / [b]Merge Cells[/b] combines entire selection into ONE single cell.","Keeps only the top-left value when merging."],
+   factsHI:["[b]Merge & Center[/b] पूरी रेंज को एकल सेल में बदल देता है।","मर्ज करने पर केवल ऊपरी-बाएँ सेल का मान सुरक्षित रहता है।"]},
+
+  {id:59,tag:"UPSSSC JE 2018 Exam (16-04-2022)",ans:1,svg:"app_sw",note:null,
+   en:"Excel sheets, Word processors, Web browsers are examples of?",
+   hi:"Excel शीट्स, वर्ड प्रोसेसर और वेब ब्राउज़र किसके उदाहरण हैं?",
+   optsEN:["System software","Application software","Software manual","Programming language"],
+   optsHI:["सिस्टम सॉफ़्टवेयर","एप्लिकेशन सॉफ़्टवेयर (Application software)","सॉफ़्टवेयर मैनुअल","प्रोग्रामिंग भाषा"],
+   kwEN:"[b]Application Software[/b] = user-task programs (Excel, Word, Chrome, Photoshop).",
+   kwHI:"[b]एप्लिकेशन सॉफ़्टवेयर[/b] = उपयोगकर्ता-कार्य प्रोग्राम (Excel, Word, Chrome, Photoshop)।",
+   factsEN:["System Software = OS (Windows, Linux), Device Drivers, BIOS, Compilers.","Application software runs on top of System Software."],
+   factsHI:["सिस्टम सॉफ़्टवेयर = OS (Windows, Linux), ड्राइवर, BIOS, कंपाइलर।","एप्लिकेशन सॉफ़्टवेयर सिस्टम सॉफ़्टवेयर के ऊपर चलता है।"]},
+
+  {id:60,tag:"UPSSSC ITI Instructor exam (25-02-2024)",ans:3,svg:"col_width",note:null,
+   en:"In Excel sometimes (####) sign is displayed in a cell instead of actual data. What does it mean?",
+   hi:"Excel में कभी-कभी वास्तविक डेटा के बजाय सेल में [c](####)[/c] चिह्न दिखता है। इसका क्या अर्थ है?",
+   optsEN:["There is some error","There is some hidden content","Numbers are entered in place of text","The column is not wide enough to display cell content"],
+   optsHI:["कोई त्रुटि है","कुछ छिपी हुई सामग्री है","टेक्स्ट के स्थान पर संख्या दर्ज की गई है","सेल की सामग्री प्रदर्शित करने के लिए कॉलम पर्याप्त चौड़ा नहीं है"],
+   kwEN:"[c]####[/c] = [b]Column too narrow[/b] to display a number/date (or negative date/time).",
+   kwHI:"[c]####[/c] = संख्या/तारीख दिखाने के लिए [b]कॉलम पर्याप्त चौड़ा नहीं है[/b]।",
+   factsEN:["Fix ➡️ double-click column header right border to [b]AutoFit[/b].","Text overflows into blank right cell instead of showing [c]####[/c]."],
+   factsHI:["समाधान ➡️ कॉलम हेडर की दाईं सीमा पर डबल-क्लिक ([b]AutoFit[/b])।","टेक्स्ट [c]####[/c] नहीं दिखाता, बल्कि खाली दाएँ सेल में फैल जाता है।"]},
+
+  {id:61,tag:"UPSSSC ITI Instructor exam (25-02-2024)",ans:2,svg:"ctrl_click",note:null,
+   en:"To select random multiple cells, hold down _____ key as you click on each cell.",
+   hi:"रैंडम (गैर-संलग्न) कई सेल चुनने के लिए, प्रत्येक सेल पर क्लिक करते समय _____ कुंजी दबाए रखें।",
+   optsEN:["Alt","Windows","Ctrl","Shift"],optsHI:["Alt","Windows","Ctrl","Shift"],
+   kwEN:"[b]Ctrl + Click[/b] = select [b]non-adjacent (random)[/b] cells/ranges.",
+   kwHI:"[b]Ctrl + Click[/b] = [b]गैर-संलग्न (रैंडम)[/b] सेल/रेंज चुनना।",
+   factsEN:["[b]Shift + Click[/b] = select continuous (adjacent) range from first click to last click.","[c]Ctrl + Spacebar[/c] = entire column; [c]Shift + Spacebar[/c] = entire row."],
+   factsHI:["[b]Shift + Click[/b] = पहले से अंतिम क्लिक तक निरंतर रेंज चुनना।","[c]Ctrl + Spacebar[/c] = पूरा कॉलम; [c]Shift + Spacebar[/c] = पूरी रो।"]},
+
+  {id:62,tag:"UPSSSC ITI Instructor exm (25-02-2024)",ans:0,svg:"count_family",
+   note:"PDF Typo Flagged: Exam label prints 'exm' instead of 'exam'.",
+   en:"The _______ Function counts the number of cells that contain numbers, and counts numbers within the list of arguments in an Excel worksheet.",
+   hi:"_______ फ़ंक्शन उन सेल की संख्या गिनता है जिनमें संख्याएँ होती हैं, और Excel वर्कशीट में आर्ग्युमेंट्स की सूची में संख्याएँ गिनता है।",
+   optsEN:["COUNT()","COUNTING()","CALCULATE()","NUMBER()"],
+   optsHI:["COUNT()","COUNTING()","CALCULATE()","NUMBER()"],
+   kwEN:"[b]COUNT()[/b] = counts [b]ONLY numeric cells/arguments[/b] (ignores text & blanks).",
+   kwHI:"[b]COUNT()[/b] = केवल [b]संख्यात्मक सेल/आर्ग्युमेंट्स[/b] गिनता है (टेक्स्ट व खाली अनदेखा)।",
+   factsEN:["[c]COUNTA()[/c] = counts all non-empty cells (numbers + text).","[c]COUNTBLANK()[/c] = counts empty cells."],
+   factsHI:["[c]COUNTA()[/c] = सभी गैर-खाली सेल गिनता है।","[c]COUNTBLANK()[/c] = खाली सेल गिनता है।"]}
+];
+
+/* =========================================================
+   STATE & CONFIG
+   ========================================================= */
+const STORAGE_KEY = "sk_attarul_cbt_master_tracker_v1";
+const TEST_NAME = "MS Excel — Part 2 Complete PYQ Mock (62 Qs)";
+let lang = "EN";
+let soundOn = true;
+let isPaused = false;
+let secPerQ = 30;
+let marking = { pos: 1, neg: 0.33, label: "+1.00 / -0.33" };
+
+let testActive = false;
+let currentIdx = 0;
+let answers = [];
+let visited = [];
+let marked = [];
+let locked = [];
+let qRemaining = [];
+let qTimeSpent = [];
+
+let masterTicker = null;
+let isAdvancing = false; // mutex lock
+
+let reviewFilter = "all";
+let activeTrackerTab = 1;
+let pendingDeleteId = null;
+
+/* =========================================================
+   WEB AUDIO CHIME (100% OFFLINE)
+   ========================================================= */
+let audioCtx = null;
+function playChime() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(860, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(520, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.25);
+  } catch (e) {}
+}
+
+/* =========================================================
+   TOAST & MODAL HELPERS
+   ========================================================= */
+function showToast(msg, type) {
+  const c = document.getElementById("toastContainer");
+  const d = document.createElement("div");
+  d.className = "toast " + (type || "");
+  d.textContent = msg;
+  c.appendChild(d);
+  setTimeout(function() { d.style.opacity = "0"; setTimeout(function() { d.remove(); }, 220); }, 2500);
+}
+function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+function getAttempts() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch (e) { return []; }
+}
+function saveAttempts(arr) { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }
+
+function refreshStartBadge() {
+  const n = getAttempts().length + 1;
+  document.getElementById("startAttemptBadge").textContent = "Attempt #" + n;
+  document.getElementById("sbAttemptLabel").textContent = "Attempt #" + n + " • 62 Questions";
+}
+
+function setMarking(mode) {
+  document.getElementById("mkRRB").classList.toggle("active", mode === "rrb");
+  document.getElementById("mkSSC").classList.toggle("active", mode === "ssc");
+  marking = mode === "rrb" ? { pos: 1, neg: 0.33, label: "+1.00 / -0.33" } : { pos: 2, neg: 0.5, label: "+2.00 / -0.50" };
+}
+function setTimerMode(sec) {
+  secPerQ = sec;
+  document.getElementById("tm30").classList.toggle("active", sec === 30);
+  document.getElementById("tm60").classList.toggle("active", sec === 60);
+}
+
+function initState() {
+  const n = QUESTIONS.length;
+  answers = new Array(n).fill(null);
+  visited = new Array(n).fill(false);
+  marked = new Array(n).fill(false);
+  locked = new Array(n).fill(false);
+  qRemaining = new Array(n).fill(secPerQ);
+  qTimeSpent = new Array(n).fill(0);
+  currentIdx = 0;
+  isPaused = false;
+  isAdvancing = false;
+  visited[0] = true;
+}
+
+function startTest() {
+  closeModal("startModal");
+  document.getElementById("reviewScreen").classList.remove("active");
+  document.getElementById("cbtShell").style.display = "flex";
+  document.getElementById("btnTopSubmit").style.display = "inline-flex";
+  document.getElementById("btnPause").style.display = "inline-flex";
+  initState();
+  testActive = true;
+  refreshStartBadge();
+  renderAll();
+  startMasterTicker();
+  showToast("MS Excel Part 2 Mock Started! Good luck Sk Attarul 🚀", "ok");
+}
+
+function reAttemptTest() {
+  refreshStartBadge();
+  openModal("startModal");
+}
+
+/* =========================================================
+   DRIFT-FREE SINGLE 1000ms MASTER TICKER WITH MUTEX LOCK
+   ========================================================= */
+function stopMasterTicker() {
+  if (masterTicker) { clearInterval(masterTicker); masterTicker = null; }
+}
+function startMasterTicker() {
+  stopMasterTicker();
+  masterTicker = setInterval(function() {
+    if (!testActive || isPaused || isAdvancing) return;
+    if (locked[currentIdx]) { advanceToNextUnlocked(); return; }
+
+    if (qRemaining[currentIdx] > 0) {
+      qRemaining[currentIdx]--;
+      qTimeSpent[currentIdx]++;
+    }
+    updateTimersUI();
+
+    if (qRemaining[currentIdx] <= 0) {
+      handleTimeout(currentIdx);
+    }
+  }, 1000);
+}
+
+function handleTimeout(idx) {
+  if (isAdvancing) return;
+  isAdvancing = true;
+  locked[idx] = true;
+  qRemaining[idx] = 0;
+  playChime();
+  showToast("Time up for Q" + (idx + 1) + " — Locked 🔒 & Moving Next", "warn");
+  renderPalette();
+  updateLegendCounts();
+
+  const nxt = findNextUnlocked(idx);
+  if (nxt === -1 || idx === QUESTIONS.length - 1) {
+    setTimeout(function() { isAdvancing = false; finalizeSubmit(true); }, 320);
+    return;
+  }
+
+  setTimeout(function() {
+    currentIdx = nxt;
+    visited[currentIdx] = true;
+    isAdvancing = false;
+    renderAll();
+  }, 280);
+}
+
+function findNextUnlocked(fromIdx) {
+  for (let i = fromIdx + 1; i < QUESTIONS.length; i++) {
+    if (!locked[i]) return i;
+  }
+  for (let i = 0; i < fromIdx; i++) {
+    if (!locked[i]) return i;
+  }
+  return -1;
+}
+
+function advanceToNextUnlocked() {
+  if (isAdvancing) return;
+  isAdvancing = true;
+  const nxt = findNextUnlocked(currentIdx);
+  if (nxt === -1) {
+    isAdvancing = false;
+    finalizeSubmit(true);
+  } else {
+    currentIdx = nxt;
+    visited[currentIdx] = true;
+    isAdvancing = false;
+    renderAll();
+  }
+}
+
+function togglePause() {
+  if (!testActive) return;
+  isPaused = !isPaused;
+  document.getElementById("btnPause").textContent = isPaused ? "▶ Resume" : "⏸ Pause";
+  if (isPaused) openModal("pauseModal");
+  else closeModal("pauseModal");
+}
+
+/* =========================================================
+   UI RENDERING & KEYBOARD SHORTCUTS (4 OR 5 OPTIONS)
+   ========================================================= */
+function fmtMMSS(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function updateTimersUI() {
+  const rem = qRemaining[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const fill = document.getElementById("qProgressFill");
+  pill.textContent = (locked[currentIdx] ? "🔒 " : "⏱ ") + fmtMMSS(rem);
+
+  pill.classList.remove("amber", "red");
+  fill.classList.remove("amber", "red");
+  if (rem <= 10) { pill.classList.add("red"); fill.classList.add("red"); }
+  else if (rem <= 15) { pill.classList.add("amber"); fill.classList.add("amber"); }
+
+  fill.style.width = Math.max(0, (rem / secPerQ) * 100) + "%";
+  let totalRem = 0;
+  for (let i = 0; i < qRemaining.length; i++) totalRem += qRemaining[i];
+  document.getElementById("sbTimeVal").textContent = fmtMMSS(totalRem);
+}
+
+function renderQuestion() {
+  const qObj = QUESTIONS[currentIdx];
+  const isHi = lang === "HI";
+  document.getElementById("qNumLabel").textContent = (isHi ? "प्रश्न सं. " : "Question No. ") + (currentIdx + 1) + (isHi ? " / " : " of ") + QUESTIONS.length;
+  document.getElementById("qTagBadge").textContent = qObj.tag;
+  document.getElementById("qMarksBadge").textContent = marking.label;
+
+  const isLocked = locked[currentIdx];
+  document.getElementById("lockedBanner").style.display = isLocked ? "flex" : "none";
+  document.getElementById("qText").textContent = isHi ? qObj.hi : qObj.en;
+
+  const opts = isHi ? qObj.optsHI : qObj.optsEN;
+  const list = document.getElementById("optsList");
+  list.innerHTML = "";
+  const letters = ["A", "B", "C", "D", "E"];
+  opts.forEach(function(optText, i) {
+    const card = document.createElement("div");
+    card.className = "opt-card" + (answers[currentIdx] === i ? " selected" : "") + (isLocked ? " disabled" : "");
+    card.innerHTML = "<span class=\"opt-radio\">" + letters[i] + "</span><span>" + escapeHTML(optText) + "</span>";
+    if (!isLocked) card.onclick = function() { selectOption(i); };
+    list.appendChild(card);
+  });
+
+  document.getElementById("btnPrev").disabled = currentIdx === 0;
+  document.getElementById("btnClear").disabled = isLocked;
+  document.getElementById("btnMark").disabled = isLocked;
+  updateTimersUI();
+}
+
+function selectOption(i) {
+  if (locked[currentIdx]) return;
+  if (i >= QUESTIONS[currentIdx].optsEN.length) return;
+  answers[currentIdx] = i;
+  renderQuestion(); renderPalette(); updateLegendCounts();
+}
+function clearResponse() {
+  if (locked[currentIdx]) return;
+  answers[currentIdx] = null;
+  renderQuestion(); renderPalette(); updateLegendCounts();
+}
+function markAndNext() {
+  if (locked[currentIdx]) return;
+  marked[currentIdx] = true;
+  if (currentIdx < QUESTIONS.length - 1) { currentIdx++; visited[currentIdx] = true; }
+  renderAll();
+}
+function saveAndNext() {
+  if (currentIdx < QUESTIONS.length - 1) { currentIdx++; visited[currentIdx] = true; renderAll(); }
+  else openSubmitConfirm();
+}
+function goPrev() {
+  if (currentIdx > 0) { currentIdx--; visited[currentIdx] = true; renderAll(); }
+}
+function jumpTo(i) {
+  currentIdx = i; visited[i] = true; renderAll();
+}
+
+function getStatusClass(i) {
+  if (!visited[i]) return "sh-notvis";
+  if (marked[i] && answers[i] !== null) return "sh-ansmark";
+  if (marked[i]) return "sh-mark";
+  if (answers[i] !== null) return "sh-ans";
+  return "sh-notans";
+}
+
+function renderPalette() {
+  const pal = document.getElementById("sbPalette");
+  pal.innerHTML = "";
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const b = document.createElement("button");
+    b.className = "pal-btn shape " + getStatusClass(i) + (i === currentIdx ? " current" : "");
+    b.innerHTML = String(i + 1) + (locked[i] ? "<span class=\"pal-lock\">🔒</span>" : "");
+    b.onclick = (function(idx) { return function() { jumpTo(idx); }; })(i);
+    pal.appendChild(b);
+  }
+}
+
+function updateLegendCounts() {
+  let ans = 0, notAns = 0, notVis = 0, mk = 0, ansMk = 0, lk = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (locked[i]) lk++;
+    if (!visited[i]) notVis++;
+    else if (marked[i] && answers[i] !== null) ansMk++;
+    else if (marked[i]) mk++;
+    else if (answers[i] !== null) ans++;
+    else notAns++;
+  }
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntNotAns").textContent = notAns;
+  document.getElementById("cntNotVis").textContent = notVis;
+  document.getElementById("cntMark").textContent = mk;
+  document.getElementById("cntAnsMark").textContent = ansMk;
+  document.getElementById("cntLock").textContent = lk;
+}
+
+function renderAll() { renderQuestion(); renderPalette(); updateLegendCounts(); }
+
+function toggleSidebar() {
+  const w = document.getElementById("sidebarWrap");
+  w.classList.toggle("collapsed");
+  document.getElementById("sidebarToggle").textContent = w.classList.contains("collapsed") ? "◀" : "▶";
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById("btnSound").textContent = soundOn ? "🔊 Chime" : "🔇 Muted";
+  showToast(soundOn ? "Chime Enabled 🔊" : "Chime Muted 🔇");
+}
+function toggleLang() {
+  lang = lang === "EN" ? "HI" : "EN";
+  document.getElementById("btnLang").textContent = lang === "EN" ? "🌐 EN ▾" : "🌐 HI ▾";
+  if (testActive) renderQuestion();
+  if (document.getElementById("reviewScreen").classList.contains("active")) renderSolutionsList();
+}
+
+document.addEventListener("keydown", function(e) {
+  if (!testActive || isPaused) return;
+  if (document.querySelector(".modal-backdrop:not(.hidden)")) return;
+  const k = e.key.toLowerCase();
+  if (k === "1" || k === "a") selectOption(0);
+  else if (k === "2" || k === "b") selectOption(1);
+  else if (k === "3" || k === "c") selectOption(2);
+  else if (k === "4" || k === "d") selectOption(3);
+  else if (k === "5" || k === "e") selectOption(4);
+  else if (k === "enter") { e.preventDefault(); saveAndNext(); }
+  else if (k === "m") { e.preventDefault(); markAndNext(); }
+  else if (k === "c") { e.preventDefault(); clearResponse(); }
+});
+
+/* =========================================================
+   SUBMIT & SCORE CALCULATION
+   ========================================================= */
+function openSubmitConfirm() {
+  if (!testActive) return;
+  const att = answers.filter(function(a) { return a !== null; }).length;
+  const lk = locked.filter(Boolean).length;
+  document.getElementById("submitSummaryText").textContent =
+    "Answered: " + att + " / 62 | Unattempted: " + (62 - att) + " | Locked: " + lk + ". Submit now to view results & 10-second SVG solutions?";
+  openModal("submitModal");
+}
+
+function finalizeSubmit(auto) {
+  closeModal("submitModal");
+  closeModal("pauseModal");
+  stopMasterTicker();
+  testActive = false;
+
+  let correct = 0, wrong = 0, unattempted = 0;
+  QUESTIONS.forEach(function(q, i) {
+    const u = answers[i];
+    if (u === null) unattempted++;
+    else if (u === q.ans) correct++;
+    else wrong++;
+  });
+
+  const score = Number((correct * marking.pos - wrong * marking.neg).toFixed(2));
+  const maxScore = Number((QUESTIONS.length * marking.pos).toFixed(2));
+  const attempted = correct + wrong;
+  const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+  let timeSec = 0;
+  for (let i = 0; i < qTimeSpent.length; i++) timeSec += qTimeSpent[i];
+
+  const list = getAttempts();
+  const today = new Date().toISOString().slice(0, 10);
+  const record = {
+    id: "att_" + Date.now(),
+    date: today,
+    timestamp: Date.now(),
+    attemptNo: list.length + 1,
+    testName: TEST_NAME,
+    totalQs: QUESTIONS.length,
+    score: score,
+    maxScore: maxScore,
+    correct: correct,
+    wrong: wrong,
+    unattempted: unattempted,
+    skipped: unattempted,
+    accuracy: accuracy,
+    timeSec: timeSec,
+    analyzed: false,
+    notes: ""
+  };
+  list.push(record);
+  saveAttempts(list);
+
+  showToast(auto ? "Time completed! Auto-submitted & saved to Tracker 📊" : "Test Submitted & Saved to My Tracker ✔", "ok");
+  renderResults(record);
+}
+
+function renderResults(rec) {
+  document.getElementById("cbtShell").style.display = "none";
+  document.getElementById("btnTopSubmit").style.display = "none";
+  document.getElementById("btnPause").style.display = "none";
+  document.getElementById("reviewScreen").classList.add("active");
+  document.getElementById("revSub").textContent = "Candidate: Sk Attarul • Attempt #" + rec.attemptNo + " • Marking: " + marking.label;
+
+  document.getElementById("scoreGrid").innerHTML =
+    "<div class=\"score-card\"><div class=\"sc-val\">" + rec.score + " / " + rec.maxScore + "</div><div class=\"sc-lbl\">Score</div></div>" +
+    "<div class=\"score-card\"><div class=\"sc-val\" style=\"color:#4f46e5;\">" + rec.accuracy + "%</div><div class=\"sc-lbl\">Accuracy %</div></div>" +
+    "<div class=\"score-card\"><div class=\"sc-val\" style=\"color:#16a34a;\">" + rec.correct + "</div><div class=\"sc-lbl\">Correct</div></div>" +
+    "<div class=\"score-card\"><div class=\"sc-val\" style=\"color:#dc2626;\">" + rec.wrong + "</div><div class=\"sc-lbl\">Wrong</div></div>" +
+    "<div class=\"score-card\"><div class=\"sc-val\" style=\"color:#64748b;\">" + rec.unattempted + "</div><div class=\"sc-lbl\">Unattempted</div></div>" +
+    "<div class=\"score-card\"><div class=\"sc-val\">" + fmtMMSS(rec.timeSec) + "</div><div class=\"sc-lbl\">Time Taken</div></div>";
+
+  reviewFilter = "all";
+  renderFilterPills();
+  renderSolutionsList();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderFilterPills() {
+  const noteCnt = QUESTIONS.filter(function(q) { return Boolean(q.note); }).length;
+  const pills = [
+    { id: "all", lbl: "All (62)" },
+    { id: "correct", lbl: "✔ Correct" },
+    { id: "wrong", lbl: "✘ Wrong" },
+    { id: "unattempted", lbl: "⚪ Skipped" },
+    { id: "marked", lbl: "🟣 Marked" },
+    { id: "flagged", lbl: "⚠️ PDF Notes (" + noteCnt + ")" }
+  ];
+  document.getElementById("statusFilterPills").innerHTML = pills.map(function(p) {
+    return "<button class=\"f-pill " + (reviewFilter === p.id ? "active" : "") + "\" onclick=\"setRevFilter('" + p.id + "')\">" + p.lbl + "</button>";
+  }).join("");
+}
+function setRevFilter(f) { reviewFilter = f; renderFilterPills(); renderSolutionsList(); }
+
+function renderSolutionsList() {
+  const isHi = lang === "HI";
+  const letters = ["A", "B", "C", "D", "E"];
+  let html = "";
+
+  QUESTIONS.forEach(function(q, i) {
+    const u = answers[i];
+    const isCorr = u === q.ans;
+    const isWrong = u !== null && u !== q.ans;
+    const isUnatt = u === null;
+
+    if (reviewFilter === "correct" && !isCorr) return;
+    if (reviewFilter === "wrong" && !isWrong) return;
+    if (reviewFilter === "unattempted" && !isUnatt) return;
+    if (reviewFilter === "marked" && !marked[i]) return;
+    if (reviewFilter === "flagged" && !q.note) return;
+
+    const badge = isCorr
+      ? "<span style=\"background:#dcfce7;color:#166534;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;\">✔ Correct (+" + marking.pos + ")</span>"
+      : isWrong
+      ? "<span style=\"background:#fee2e2;color:#991b1b;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;\">✘ Wrong (-" + marking.neg + ")</span>"
+      : "<span style=\"background:#f1f5f9;color:#475569;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;\">⚪ Skipped (0)</span>";
+
+    const opts = isHi ? q.optsHI : q.optsEN;
+    const optsHtml = opts.map(function(o, oi) {
+      let cls = "sol-opt";
+      let lbl = "";
+      if (oi === q.ans) { cls += " correct"; lbl = "✔ Right Answer"; }
+      else if (oi === u) { cls += " wrong-pick"; lbl = "✘ Your Pick"; }
+      return "<div class=\"" + cls + "\"><span><strong>" + letters[oi] + ".</strong> " + escapeHTML(o) + "</span><span style=\"font-size:11px;white-space:nowrap;\">" + lbl + "</span></div>";
+    }).join("");
+
+    const kw = isHi ? q.kwHI : q.kwEN;
+    const facts = isHi ? q.factsHI : q.factsEN;
+
+    html +=
+      "<div class=\"sol-card\">" +
+        "<div style=\"display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;\">" +
+          "<div style=\"display:flex;gap:6px;align-items:center;flex-wrap:wrap;\">" +
+            "<strong style=\"color:#1e3a8a;\">Q" + q.id + ".</strong>" +
+            "<span class=\"tag-badge\">" + escapeHTML(q.tag) + "</span>" +
+            "<span class=\"tag-badge\">⏱ " + qTimeSpent[i] + "s</span>" +
+          "</div>" + badge +
+        "</div>" +
+        "<div style=\"font-size:15.5px;font-weight:600;margin-bottom:10px;\">" + escapeHTML(isHi ? q.hi : q.en) + "</div>" +
+        optsHtml +
+        "<div class=\"exp-panel\">" +
+          "<div>" +
+            "<div class=\"exp-kw-title\">⚡ 10-Second Visual Explanation</div>" +
+            "<div class=\"exp-kw-chip\">" + formatRich(kw) + "</div>" +
+            "<div class=\"exp-facts\">" + facts.map(function(f) { return "<div>📌 " + formatRich(f) + "</div>"; }).join("") + "</div>" +
+            (q.note ? "<div class=\"typo-badge\">⚠️ " + escapeHTML(q.note) + "</div>" : "") +
+          "</div>" +
+          "<div class=\"exp-svg-box\">" + buildConceptSVG(q.svg) + "</div>" +
+        "</div>" +
+      "</div>";
+  });
+
+  document.getElementById("solutionsList").innerHTML = html || "<div class=\"sol-card\" style=\"text-align:center;color:#64748b;\">No questions match this filter.</div>";
+}
+
+/* =========================================================
+   INLINE SVG VISUAL CONCEPT GRAPHICS
+   ========================================================= */
+function buildConceptSVG(type) {
+  switch (type) {
+    case "csv_table":
+      return "<svg viewBox=\"0 0 300 94\"><text x=\"150\" y=\"14\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\" fill=\"#1e3a8a\">CSV = COMMA-SEPARATED STRUCTURED TABLE</text><rect x=\"12\" y=\"26\" width=\"116\" height=\"52\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#d97706\"/><text x=\"70\" y=\"46\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"800\" fill=\"#92400e\">Month,Qty,Val</text><text x=\"70\" y=\"63\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#b45309\">Jan,10,500</text><text x=\"148\" y=\"56\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"900\">→</text><rect x=\"168\" y=\"26\" width=\"120\" height=\"52\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#16a34a\"/><text x=\"228\" y=\"46\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"900\" fill=\"#166534\">Excel Rows × Cols</text><text x=\"228\" y=\"63\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#15803d\">.csv / .txt Import ✔</text></svg>";
+    case "trim_space":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"12\" y=\"20\" width=\"124\" height=\"56\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"74\" y=\"43\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"900\" fill=\"#991b1b\">\u0022 50\u0022 (Text)</text><text x=\"74\" y=\"62\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#b91c1c\">SUM ignores ❌</text><rect x=\"164\" y=\"20\" width=\"124\" height=\"56\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\"/><text x=\"226\" y=\"43\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"900\" fill=\"#166534\">50 (Number)</text><text x=\"226\" y=\"62\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#15803d\">Fix: TRIM() / VALUE()</text></svg>";
+    case "cell_grid":
+      return "<svg viewBox=\"0 0 300 94\"><text x=\"150\" y=\"14\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\" fill=\"#1e3a8a\">MS EXCEL SPREADSHEET GRID</text><rect x=\"44\" y=\"22\" width=\"212\" height=\"62\" rx=\"4\" fill=\"#fff\" stroke=\"#94a3b8\"/><rect x=\"44\" y=\"22\" width=\"212\" height=\"18\" fill=\"#e0f2fe\"/><text x=\"106\" y=\"34\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"800\">A</text><text x=\"166\" y=\"34\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"800\" fill=\"#166534\">B</text><text x=\"226\" y=\"34\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"800\">C</text><rect x=\"136\" y=\"40\" width=\"60\" height=\"22\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.2\"/><text x=\"166\" y=\"55\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"900\" fill=\"#166534\">Active B2</text></svg>";
+    case "vert_align":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"24\" y=\"14\" width=\"116\" height=\"66\" rx=\"6\" fill=\"#fff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><text x=\"34\" y=\"71\" font-size=\"11\" font-weight=\"900\" fill=\"#4f46e5\">Text (Bottom)</text><text x=\"218\" y=\"42\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"900\" fill=\"#1e3a8a\">Default Vertical:</text><text x=\"218\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"900\" fill=\"#16a34a\">BOTTOM ✔</text></svg>";
+    case "cell_g6":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"18\" y=\"14\" width=\"264\" height=\"66\" rx=\"10\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><text x=\"150\" y=\"40\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"900\" fill=\"#312e81\">7th Col (G) + 6th Row (6) ➔ G6</text><text x=\"150\" y=\"62\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#4338ca\">A=1, B=2, C=3, D=4, E=5, F=6, G=7</text></svg>";
+    case "cell_e10":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"18\" y=\"14\" width=\"264\" height=\"66\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"150\" y=\"40\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"900\" fill=\"#166534\">5th Col (E) + 10th Row (10) ➔ E10</text><text x=\"150\" y=\"62\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#15803d\">Always Column Letter First, Then Row Number</text></svg>";
+    case "fmt_painter":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"16\" y=\"16\" width=\"268\" height=\"62\" rx=\"10\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><text x=\"150\" y=\"41\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"900\" fill=\"#312e81\">🖌️ Double-Click Format Painter</text><text x=\"150\" y=\"62\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#4338ca\">Locks for multiple uses • Press Esc to exit</text></svg>";
+    case "ribbon_align":
+      return "<svg viewBox=\"0 0 300 94\"><text x=\"150\" y=\"14\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\" fill=\"#1e3a8a\">HOME RIBBON ALIGNMENT BUTTONS</text><rect x=\"10\" y=\"26\" width=\"64\" height=\"52\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#16a34a\"/><text x=\"42\" y=\"56\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"800\" fill=\"#166534\">Left ✔</text><rect x=\"82\" y=\"26\" width=\"64\" height=\"52\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#16a34a\"/><text x=\"114\" y=\"56\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"800\" fill=\"#166534\">Center ✔</text><rect x=\"154\" y=\"26\" width=\"64\" height=\"52\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#16a34a\"/><text x=\"186\" y=\"56\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"800\" fill=\"#166534\">Right ✔</text><rect x=\"226\" y=\"26\" width=\"64\" height=\"52\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"258\" y=\"56\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"900\" fill=\"#991b1b\">Justify ❌</text></svg>";
+    case "row_col_id":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"10\" y=\"16\" width=\"136\" height=\"62\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\"/><text x=\"78\" y=\"39\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"900\" fill=\"#166534\">ROWS = NUMBERS</text><text x=\"78\" y=\"59\" text-anchor=\"middle\" font-size=\"9\" fill=\"#14532d\">1, 2, 3 ... 1,048,576</text><rect x=\"154\" y=\"16\" width=\"136\" height=\"62\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#0284c7\"/><text x=\"222\" y=\"39\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"900\" fill=\"#0c4a6e\">COLS = LETTERS</text><text x=\"222\" y=\"59\" text-anchor=\"middle\" font-size=\"9\" fill=\"#0369a1\">A, B, C ... XFD (16,384)</text></svg>";
+    case "excel_errors":
+      return "<svg viewBox=\"0 0 300 96\"><text x=\"150\" y=\"14\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\" fill=\"#991b1b\">COMMON EXCEL ERRORS</text><rect x=\"8\" y=\"24\" width=\"68\" height=\"58\" rx=\"6\" fill=\"#dc2626\"/><text x=\"42\" y=\"48\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"900\" fill=\"#fde047\">#N/A</text><text x=\"42\" y=\"67\" text-anchor=\"middle\" font-size=\"8\" fill=\"#fff\">Not Found</text><rect x=\"81\" y=\"24\" width=\"68\" height=\"58\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\"/><text x=\"115\" y=\"48\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\">#DIV/0!</text><text x=\"115\" y=\"67\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">÷ by 0</text><rect x=\"154\" y=\"24\" width=\"68\" height=\"58\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\"/><text x=\"188\" y=\"48\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"800\">#VALUE!</text><text x=\"188\" y=\"67\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">Bad Type</text><rect x=\"227\" y=\"24\" width=\"65\" height=\"58\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\"/><text x=\"259\" y=\"48\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\">#REF!</text><text x=\"259\" y=\"67\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">Bad Ref</text></svg>";
+    case "named_range":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"14\" y=\"14\" width=\"272\" height=\"66\" rx=\"10\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><text x=\"150\" y=\"39\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"900\" fill=\"#312e81\">=Price * TaxRate  (Named Range)</text><text x=\"150\" y=\"60\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#166534\">Readable • Absolute by Default • Ctrl + F3</text></svg>";
+    case "sheet_tabs":
+      return "<svg viewBox=\"0 0 300 92\"><text x=\"150\" y=\"16\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\" fill=\"#1e3a8a\">WORKBOOK SHEET TAB BAR</text><rect x=\"12\" y=\"34\" width=\"276\" height=\"32\" rx=\"6\" fill=\"#e2e8f0\"/><rect x=\"18\" y=\"38\" width=\"72\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"1.8\"/><text x=\"54\" y=\"54\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"900\" fill=\"#166534\">Jan_Sales</text><rect x=\"96\" y=\"38\" width=\"72\" height=\"24\" rx=\"4\" fill=\"#f1f5f9\"/><text x=\"132\" y=\"54\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\">Feb_Sales</text><rect x=\"174\" y=\"38\" width=\"72\" height=\"24\" rx=\"4\" fill=\"#f1f5f9\"/><text x=\"210\" y=\"54\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\">Summary</text><circle cx=\"266\" cy=\"50\" r=\"10\" fill=\"#4f46e5\"/><text x=\"266\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"900\" fill=\"#fff\">+</text></svg>";
+    case "col_width":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"12\" y=\"20\" width=\"118\" height=\"56\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"71\" y=\"44\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"900\" fill=\"#991b1b\">######</text><text x=\"71\" y=\"62\" text-anchor=\"middle\" font-size=\"8\" fill=\"#b91c1c\">Column Too Narrow</text><text x=\"150\" y=\"52\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"900\">→</text><rect x=\"170\" y=\"20\" width=\"118\" height=\"56\" rx=\"7\" fill=\"#dcfce7\" stroke=\"#16a34a\"/><text x=\"229\" y=\"44\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"900\" fill=\"#166534\">12,34,567</text><text x=\"229\" y=\"62\" text-anchor=\"middle\" font-size=\"8\" fill=\"#15803d\">Drag Header / AutoFit</text></svg>";
+    case "doc_notes":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"18\" y=\"16\" width=\"264\" height=\"62\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"150\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"900\" fill=\"#92400e\">💬 Comments / Documentation Sheet</text><text x=\"150\" y=\"61\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#b45309\">Explains Logic • Reduces Team Errors (Shift+F2)</text></svg>";
+    case "dollar_lock":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"16\" y=\"14\" width=\"268\" height=\"66\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"150\" y=\"41\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"900\" fill=\"#92400e\">🔒 $A$1 (Absolute) • $A1 / A$1 (Mixed)</text><text x=\"150\" y=\"63\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#b45309\">Press F4 to toggle reference locks</text></svg>";
+    case "nest_sqrt":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"14\" y=\"16\" width=\"272\" height=\"62\" rx=\"10\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><text x=\"150\" y=\"42\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"900\" fill=\"#312e81\">=SQRT( MAX(A1:A5) ) ✔</text><text x=\"150\" y=\"62\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#4338ca\">Inner MAX runs 1st ➔ Outer SQRT runs 2nd</text></svg>";
+    case "page_layout":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"16\" y=\"14\" width=\"268\" height=\"66\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"150\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"900\" fill=\"#0c4a6e\">📄 Page Layout View &amp; Print Area</text><text x=\"150\" y=\"61\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#0369a1\">Shows Margins, Page Breaks &amp; Headers Live</text></svg>";
+    case "sumif_box":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"10\" y=\"16\" width=\"280\" height=\"62\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"150\" y=\"41\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"900\" fill=\"#166534\">=SUMIF(B1:B10, \u0022YES\u0022, A1:A10)</text><text x=\"150\" y=\"62\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#15803d\">(criteria_range, criteria, sum_range)</text></svg>";
+    case "file_naming":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"10\" y=\"16\" width=\"118\" height=\"62\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"69\" y=\"38\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"900\" fill=\"#991b1b\">❌ Unclear</text><text x=\"69\" y=\"58\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#7f1d1d\">x1.xlsx</text><rect x=\"138\" y=\"16\" width=\"152\" height=\"62\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\"/><text x=\"214\" y=\"38\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"900\" fill=\"#166534\">✅ Descriptive</text><text x=\"214\" y=\"58\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"800\" fill=\"#14532d\">Sales_2026_Q1.xlsx</text></svg>";
+    case "del_vs_ctrl":
+      return "<svg viewBox=\"0 0 300 96\"><rect x=\"10\" y=\"14\" width=\"136\" height=\"68\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#0284c7\"/><text x=\"78\" y=\"36\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"900\" fill=\"#0c4a6e\">[Delete] Key</text><text x=\"78\" y=\"55\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#0369a1\">Clears Contents Only</text><text x=\"78\" y=\"70\" text-anchor=\"middle\" font-size=\"8\" fill=\"#475569\">Formatting Kept ✔</text><rect x=\"154\" y=\"14\" width=\"136\" height=\"68\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#dc2626\"/><text x=\"222\" y=\"36\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"900\" fill=\"#991b1b\">[Ctrl + -] Minus</text><text x=\"222\" y=\"55\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#b91c1c\">Deletes Entire Row</text><text x=\"222\" y=\"70\" text-anchor=\"middle\" font-size=\"8\" fill=\"#7f1d1d\">Shifts Cells Up</text></svg>";
+    case "sum_diff":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"14\" y=\"16\" width=\"272\" height=\"62\" rx=\"10\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><text x=\"150\" y=\"41\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"900\" fill=\"#312e81\">=SUM(B1:B5) − SUM(C1:C5)</text><text x=\"150\" y=\"62\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#4338ca\">Subtracts Total C from Total B (Alt+= AutoSum)</text></svg>";
+    case "abs_fn":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"16\" y=\"16\" width=\"268\" height=\"62\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"150\" y=\"42\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"900\" fill=\"#166534\">=ABS(-25)  ➔  25</text><text x=\"150\" y=\"62\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#15803d\">Removes negative sign • Returns absolute value</text></svg>";
+    case "zoom_slider":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"16\" y=\"16\" width=\"268\" height=\"62\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"150\" y=\"41\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"900\" fill=\"#0c4a6e\">−  ━━━━●━━━━  +   100%</text><text x=\"150\" y=\"62\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#0369a1\">Status Bar Zoom Slider (Excel: 10% to 400%)</text></svg>";
+    case "sum_count_avg":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"14\" y=\"16\" width=\"272\" height=\"62\" rx=\"10\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><text x=\"150\" y=\"41\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"900\" fill=\"#312e81\">=SUM(A1:A10) / COUNT(A1:A10)</text><text x=\"150\" y=\"62\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#4338ca\">Mean = Sum ÷ Count (Same as AVERAGE)</text></svg>";
+    case "f2_edit":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"16\" y=\"16\" width=\"268\" height=\"62\" rx=\"10\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><rect x=\"32\" y=\"29\" width=\"50\" height=\"36\" rx=\"7\" fill=\"#4f46e5\"/><text x=\"57\" y=\"52\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"900\" fill=\"#fde047\">F2</text><text x=\"182\" y=\"44\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"900\" fill=\"#312e81\">Edit Cell (Excel)</text><text x=\"182\" y=\"62\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#166534\">Rename Item (Windows)</text></svg>";
+    case "countif_box":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"14\" y=\"16\" width=\"272\" height=\"62\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"150\" y=\"41\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"900\" fill=\"#166534\">=COUNTIF(range, criteria)</text><text x=\"150\" y=\"62\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#15803d\">Counts cells matching \u0022YES\u0022 or \u0022>10\u0022</text></svg>";
+    case "mod_rem":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"16\" y=\"16\" width=\"268\" height=\"62\" rx=\"10\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><text x=\"150\" y=\"41\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"900\" fill=\"#312e81\">=MOD(10, 4)  ➔  2</text><text x=\"150\" y=\"62\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#4338ca\">10 ÷ 4 = 2 with Remainder 2</text></svg>";
+    case "bubble_chart":
+      return "<svg viewBox=\"0 0 300 96\"><text x=\"150\" y=\"14\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\" fill=\"#1e3a8a\">BUBBLE CHART (3 VARIABLES: X, Y, Z)</text><line x1=\"32\" y1=\"80\" x2=\"268\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"32\" y1=\"22\" x2=\"32\" y2=\"80\" stroke=\"#64748b\" stroke-width=\"1.5\"/><circle cx=\"84\" cy=\"62\" r=\"9\" fill=\"#38bdf8\" opacity=\"0.85\"/><circle cx=\"150\" cy=\"46\" r=\"16\" fill=\"#4f46e5\" opacity=\"0.85\"/><circle cx=\"224\" cy=\"36\" r=\"12\" fill=\"#16a34a\" opacity=\"0.85\"/><text x=\"150\" y=\"50\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"900\" fill=\"#fff\">Z</text></svg>";
+    case "filter_funnel":
+      return "<svg viewBox=\"0 0 300 94\"><polygon points=\"28,22 104,22 76,52 76,76 56,76 56,52\" fill=\"#4f46e5\"/><text x=\"196\" y=\"40\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"900\" fill=\"#1e3a8a\">Filter (Ctrl+Shift+L)</text><text x=\"196\" y=\"59\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#166534\">Hides rows ≤75 • No Data Deleted</text></svg>";
+    case "compat_mode":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"14\" y=\"16\" width=\"272\" height=\"62\" rx=\"10\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"150\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"900\" fill=\"#92400e\">Excel 2021 ➔ Opened in Excel 2010</text><text x=\"150\" y=\"61\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"800\" fill=\"#b45309\">Compatibility Mode (Limited Features)</text></svg>";
+    case "formula_bar":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"14\" y=\"16\" width=\"272\" height=\"32\" rx=\"6\" fill=\"#fff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><text x=\"28\" y=\"36\" font-size=\"11\" font-weight=\"900\" fill=\"#4f46e5\">fx | =SUM(A1:A10)</text><text x=\"150\" y=\"68\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"800\" fill=\"#166534\">Display &amp; Edit Cell Contents • Functions (Shift+F3)</text></svg>";
+    case "file_print":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"16\" y=\"16\" width=\"268\" height=\"62\" rx=\"10\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"150\" y=\"41\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"900\" fill=\"#0c4a6e\">🖨️ File → Print (Ctrl + P)</text><text x=\"150\" y=\"61\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#0369a1\">Print Preview Shortcut: Ctrl + F2</text></svg>";
+    case "save_as_xl":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"16\" y=\"16\" width=\"268\" height=\"62\" rx=\"10\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><text x=\"150\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"900\" fill=\"#312e81\">💾 File → Save As (F12)</text><text x=\"150\" y=\"61\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#4338ca\">New Name • Location • .xlsx / .xlsm (Macro)</text></svg>";
+    case "custom_fmt":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"14\" y=\"16\" width=\"272\" height=\"62\" rx=\"10\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><text x=\"150\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"900\" fill=\"#312e81\">Select Cell → Right-Click → Format Cells</text><text x=\"150\" y=\"61\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"800\" fill=\"#166534\">Direct Shortcut: Ctrl + 1</text></svg>";
+    case "coauthor":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"16\" y=\"16\" width=\"268\" height=\"62\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"150\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"900\" fill=\"#166534\">👥 Co-Authoring (Real-Time)</text><text x=\"150\" y=\"61\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#15803d\">Multiple Users Edit Simultaneously (OneDrive)</text></svg>";
+    case "undo_redo":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"14\" y=\"18\" width=\"126\" height=\"58\" rx=\"9\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.8\"/><text x=\"77\" y=\"43\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"900\" fill=\"#0c4a6e\">↩ Ctrl + Z</text><text x=\"77\" y=\"62\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#0369a1\">UNDO</text><rect x=\"160\" y=\"18\" width=\"126\" height=\"58\" rx=\"9\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.8\"/><text x=\"223\" y=\"43\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"900\" fill=\"#166534\">↪ Ctrl + Y</text><text x=\"223\" y=\"62\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#15803d\">REDO</text></svg>";
+    case "sort_asc":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"16\" y=\"16\" width=\"268\" height=\"62\" rx=\"10\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><text x=\"150\" y=\"40\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"900\" fill=\"#312e81\">🔼 Data → Sort → Ascending (A→Z)</text><text x=\"150\" y=\"61\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#4338ca\">Order Section: Smallest to Largest / A to Z</text></svg>";
+    case "ctrl_space_col":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"12\" y=\"16\" width=\"132\" height=\"62\" rx=\"8\" fill=\"#4f46e5\"/><text x=\"78\" y=\"41\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"900\" fill=\"#fde047\">Ctrl + Spacebar</text><text x=\"78\" y=\"61\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#fff\">Entire COLUMN ✔</text><rect x=\"156\" y=\"16\" width=\"132\" height=\"62\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#0284c7\"/><text x=\"222\" y=\"41\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"900\" fill=\"#0c4a6e\">Shift + Spacebar</text><text x=\"222\" y=\"61\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#0369a1\">Entire ROW</text></svg>";
+    case "round_fn":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"16\" y=\"16\" width=\"268\" height=\"62\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"150\" y=\"41\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"900\" fill=\"#166534\">=ROUND(5.678, 2) ➔ 5.68</text><text x=\"150\" y=\"62\" text-anchor=\"middle\" font-size=\"8.8\" font-weight=\"700\" fill=\"#15803d\">3rd digit 8 ≥ 5 rounds 7 up to 8</text></svg>";
+    case "merge_across":
+      return "<svg viewBox=\"0 0 300 96\"><text x=\"150\" y=\"14\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\" fill=\"#1e3a8a\">MERGE ACROSS = 1 MERGED CELL PER ROW</text><rect x=\"24\" y=\"22\" width=\"252\" height=\"18\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#16a34a\"/><text x=\"150\" y=\"35\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"800\" fill=\"#166534\">Row 1 (Merged Horizontally)</text><rect x=\"24\" y=\"44\" width=\"252\" height=\"18\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#16a34a\"/><text x=\"150\" y=\"57\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"800\" fill=\"#166534\">Row 2 (Merged Horizontally)</text><rect x=\"24\" y=\"66\" width=\"252\" height=\"18\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#16a34a\"/><text x=\"150\" y=\"79\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"800\" fill=\"#166534\">Row 3 (Merged Horizontally)</text></svg>";
+    case "app_sw":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"14\" y=\"16\" width=\"272\" height=\"62\" rx=\"10\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><text x=\"150\" y=\"40\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"900\" fill=\"#312e81\">📱 Application Software</text><text x=\"150\" y=\"61\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"#4338ca\">Excel • Word • Browsers (Runs on System OS)</text></svg>";
+    case "ctrl_click":
+      return "<svg viewBox=\"0 0 300 94\"><rect x=\"12\" y=\"16\" width=\"132\" height=\"62\" rx=\"8\" fill=\"#4f46e5\"/><text x=\"78\" y=\"41\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"900\" fill=\"#fde047\">Ctrl + Click</text><text x=\"78\" y=\"61\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#fff\">Random / Non-Adjacent</text><rect x=\"156\" y=\"16\" width=\"132\" height=\"62\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#0284c7\"/><text x=\"222\" y=\"41\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"900\" fill=\"#0c4a6e\">Shift + Click</text><text x=\"222\" y=\"61\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#0369a1\">Continuous Range</text></svg>";
+    case "count_family":
+      return "<svg viewBox=\"0 0 300 96\"><text x=\"150\" y=\"14\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\" fill=\"#1e3a8a\">COUNT() vs COUNTA() vs COUNTBLANK()</text><rect x=\"8\" y=\"24\" width=\"90\" height=\"60\" rx=\"7\" fill=\"#4f46e5\"/><text x=\"53\" y=\"47\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"900\" fill=\"#fde047\">COUNT()</text><text x=\"53\" y=\"66\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#fff\">Numbers Only</text><rect x=\"105\" y=\"24\" width=\"90\" height=\"60\" rx=\"7\" fill=\"#e0f2fe\" stroke=\"#0284c7\"/><text x=\"150\" y=\"47\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"900\" fill=\"#0c4a6e\">COUNTA()</text><text x=\"150\" y=\"66\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#0369a1\">All Non-Empty</text><rect x=\"202\" y=\"24\" width=\"90\" height=\"60\" rx=\"7\" fill=\"#f1f5f9\" stroke=\"#64748b\"/><text x=\"247\" y=\"47\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"900\" fill=\"#334155\">COUNTBLANK</text><text x=\"247\" y=\"66\" text-anchor=\"middle\" font-size=\"8.2\" fill=\"#475569\">Empty Cells</text></svg>";
+    default:
+      return "";
+  }
+}
+
+/* =========================================================
+   3-TAB AUTO-TRACKER (sk_attarul_cbt_master_tracker_v1)
+   ========================================================= */
+function openTracker() { openModal("trackerModal"); renderTrackerTab(); }
+function switchTrackerTab(t) {
+  activeTrackerTab = t;
+  [1, 2, 3].forEach(function(i) { document.getElementById("tabBtn" + i).classList.toggle("active", i === t); });
+  renderTrackerTab();
+}
+function renderTrackerTab() {
+  const box = document.getElementById("trackerTabContent");
+  const list = getAttempts();
+  if (activeTrackerTab === 1) renderTab1(box, list);
+  else if (activeTrackerTab === 2) renderTab2(box, list);
+  else renderTab3(box, list);
+}
+
+function renderTab1(box, list) {
+  if (!list.length) {
+    box.innerHTML = "<div style=\"text-align:center;padding:30px;color:#64748b;\">No attempts logged yet. Complete a test or click <strong>+ Log External Mock</strong>.</div>";
+    return;
+  }
+  const rows = list.slice().reverse().map(function(r, idx) {
+    const title = r.testName || r.testTitle || "CBT Mock";
+    const sk = r.unattempted !== undefined ? r.unattempted : (r.skipped || 0);
+    const done = Boolean(r.analyzed || r.analyzedFlag);
+    const noteVal = r.notes !== undefined ? r.notes : (r.note || "");
+    const tSec = r.timeSec || r.timeTakenSec || r.timeTaken || 0;
+    return "<tr>" +
+      "<td><strong>#" + (r.attemptNo || (list.length - idx)) + "</strong></td>" +
+      "<td>" + r.date + "</td>" +
+      "<td>" + escapeHTML(title) + "</td>" +
+      "<td><strong>" + r.score + "</strong> / " + r.maxScore + "</td>" +
+      "<td><strong>" + r.accuracy + "%</strong></td>" +
+      "<td><span style=\"color:#16a34a\">" + r.correct + "</span> / <span style=\"color:#dc2626\">" + r.wrong + "</span> / " + sk + "</td>" +
+      "<td>" + fmtMMSS(tSec) + "</td>" +
+      "<td><input class=\"note-inp\" value=\"" + escapeAttr(noteVal) + "\" placeholder=\"Add note...\" onchange=\"updateAttemptNote('" + r.id + "', this.value)\"></td>" +
+      "<td><button class=\"tr-util-btn\" style=\"background:" + (done ? "#dcfce7" : "#fee2e2") + ";color:" + (done ? "#166534" : "#991b1b") + ";\" onclick=\"toggleAnalyzed('" + r.id + "')\">" + (done ? "✔" : "❌") + "</button></td>" +
+      "<td><button class=\"tr-util-btn\" onclick=\"askDeleteAttempt('" + r.id + "')\">🗑</button></td>" +
+    "</tr>";
+  }).join("");
+  box.innerHTML = "<div class=\"tr-table-wrap\"><table class=\"tr-table\">" +
+    "<thead><tr><th>Att #</th><th>Date</th><th>Test Name</th><th>Score</th><th>Acc %</th><th>C / W / S</th><th>Time</th><th>Notes</th><th>Analysis</th><th>Del</th></tr></thead>" +
+    "<tbody>" + rows + "</tbody></table></div>";
+}
+
+function updateAttemptNote(id, val) {
+  const list = getAttempts();
+  const it = list.find(function(x) { return x.id === id; });
+  if (it) { it.notes = val; it.note = val; saveAttempts(list); showToast("Note saved ✔", "ok"); }
+}
+function toggleAnalyzed(id) {
+  const list = getAttempts();
+  const it = list.find(function(x) { return x.id === id; });
+  if (it) {
+    const next = !(it.analyzed || it.analyzedFlag);
+    it.analyzed = next; it.analyzedFlag = next;
+    saveAttempts(list); renderTrackerTab();
+  }
+}
+function askDeleteAttempt(id) {
+  pendingDeleteId = id;
+  document.getElementById("confirmDelBtn").onclick = function() {
+    saveAttempts(getAttempts().filter(function(x) { return x.id !== pendingDeleteId; }));
+    closeModal("deleteModal");
+    refreshStartBadge();
+    renderTrackerTab();
+    showToast("Attempt deleted", "warn");
+  };
+  openModal("deleteModal");
+}
+
+function calcStreak(list) {
+  const dates = Array.from(new Set(list.map(function(x) { return x.date; }))).sort().reverse();
+  if (!dates.length) return 0;
+  let streak = 1;
+  for (let i = 1; i < dates.length; i++) {
+    const diff = Math.round((new Date(dates[i - 1]) - new Date(dates[i])) / 86400000);
+    if (diff === 1) streak++; else break;
+  }
+  return streak;
+}
+
+function renderTab2(box, list) {
+  if (!list.length) {
+    box.innerHTML = "<div style=\"text-align:center;padding:30px;color:#64748b;\">Complete at least 1 attempt to unlock your 5 offline SVG charts &amp; Daily Streak.</div>";
+    return;
+  }
+  const streak = calcStreak(list);
+  const scores = list.map(function(x) { return Number(x.score || 0); });
+  const best = Math.max.apply(null, scores);
+  let accSum = 0, totC = 0, totW = 0, totU = 0;
+  list.forEach(function(r) {
+    accSum += Number(r.accuracy || 0);
+    totC += r.correct || 0;
+    totW += r.wrong || 0;
+    totU += r.unattempted !== undefined ? r.unattempted : (r.skipped || 0);
+  });
+  const avgAcc = (accSum / list.length).toFixed(1);
+
+  box.innerHTML =
+    "<div class=\"score-grid\">" +
+      "<div class=\"score-card\"><div class=\"sc-val\">" + list.length + "</div><div class=\"sc-lbl\">Total Attempts</div></div>" +
+      "<div class=\"score-card\"><div class=\"sc-val\" style=\"color:#ea580c;\">🔥 " + streak + " Days</div><div class=\"sc-lbl\">Daily Streak</div></div>" +
+      "<div class=\"score-card\"><div class=\"sc-val\" style=\"color:#16a34a;\">" + best + "</div><div class=\"sc-lbl\">Best Score</div></div>" +
+      "<div class=\"score-card\"><div class=\"sc-val\" style=\"color:#4f46e5;\">" + avgAcc + "%</div><div class=\"sc-lbl\">Avg Accuracy %</div></div>" +
+    "</div>" +
+    "<div class=\"charts-grid\">" +
+      "<div class=\"chart-card\"><div class=\"chart-title\">1. Score Trend Line Chart (SVG)</div>" + svgScoreLine(list) + "</div>" +
+      "<div class=\"chart-card\"><div class=\"chart-title\">2. Accuracy % Bar Chart (SVG)</div>" + svgAccBar(list) + "</div>" +
+      "<div class=\"chart-card\"><div class=\"chart-title\">3. Correct / Wrong / Skipped Donut (SVG)</div>" + svgDonut(totC, totW, totU) + "</div>" +
+      "<div class=\"chart-card\"><div class=\"chart-title\">4. Time Efficiency (Avg Sec / Q) (SVG)</div>" + svgSpeedLine(list) + "</div>" +
+      "<div class=\"chart-card\" style=\"grid-column:1 / -1;\"><div class=\"chart-title\">5. 21-Day Consistency Tracker Grid (SVG)</div>" + svg21DayGrid(list.length) + "</div>" +
+    "</div>";
+}
+
+function svgScoreLine(list) {
+  const rec = list.slice(-10);
+  const maxS = Math.max.apply(null, [10].concat(rec.map(function(r) { return Number(r.maxScore || 62); })));
+  const pts = rec.map(function(r, i) {
+    const x = rec.length === 1 ? 140 : 24 + (i * 232) / (rec.length - 1);
+    const y = 102 - (Math.max(0, Number(r.score)) / maxS) * 80;
+    return [x, y, r.score];
+  });
+  const line = pts.map(function(p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+  const dots = pts.map(function(p) {
+    return "<circle cx=\"" + p[0] + "\" cy=\"" + p[1] + "\" r=\"4\" fill=\"#4f46e5\"/><text x=\"" + p[0] + "\" y=\"" + (p[1] - 7) + "\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#1e3a8a\">" + p[2] + "</text>";
+  }).join("");
+  return "<svg viewBox=\"0 0 280 116\" style=\"width:100%;height:auto;\"><line x1=\"20\" y1=\"102\" x2=\"262\" y2=\"102\" stroke=\"#cbd5e1\"/><polyline fill=\"none\" stroke=\"#4f46e5\" stroke-width=\"2.5\" points=\"" + line + "\"/>" + dots + "</svg>";
+}
+function svgAccBar(list) {
+  const rec = list.slice(-8);
+  const bw = Math.min(26, Math.floor(210 / rec.length));
+  const bars = rec.map(function(r, i) {
+    const x = 22 + i * (bw + 8);
+    const h = (Number(r.accuracy || 0) / 100) * 80;
+    return "<rect x=\"" + x + "\" y=\"" + (102 - h) + "\" width=\"" + bw + "\" height=\"" + h + "\" rx=\"4\" fill=\"#0284c7\"/>" +
+      "<text x=\"" + (x + bw / 2) + "\" y=\"" + (98 - h) + "\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#0c4a6e\">" + Math.round(r.accuracy) + "%</text>" +
+      "<text x=\"" + (x + bw / 2) + "\" y=\"114\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#64748b\">#" + (r.attemptNo || i + 1) + "</text>";
+  }).join("");
+  return "<svg viewBox=\"0 0 280 118\" style=\"width:100%;height:auto;\">" + bars + "</svg>";
+}
+function svgDonut(c, w, u) {
+  const tot = Math.max(1, c + w + u);
+  const circ = 2 * Math.PI * 36;
+  const cLen = (c / tot) * circ;
+  const wLen = (w / tot) * circ;
+  const uLen = (u / tot) * circ;
+  return "<svg viewBox=\"0 0 280 115\" style=\"width:100%;height:auto;\">" +
+    "<g transform=\"translate(75,58) rotate(-90)\">" +
+      "<circle r=\"36\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"14\"/>" +
+      "<circle r=\"36\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"14\" stroke-dasharray=\"" + cLen + " " + circ + "\"/>" +
+      "<circle r=\"36\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"14\" stroke-dasharray=\"" + wLen + " " + circ + "\" stroke-dashoffset=\"" + (-cLen) + "\"/>" +
+      "<circle r=\"36\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"14\" stroke-dasharray=\"" + uLen + " " + circ + "\" stroke-dashoffset=\"" + (-(cLen + wLen)) + "\"/>" +
+    "</g>" +
+    "<text x=\"145\" y=\"42\" font-size=\"11\" font-weight=\"700\" fill=\"#16a34a\">● Correct: " + c + "</text>" +
+    "<text x=\"145\" y=\"62\" font-size=\"11\" font-weight=\"700\" fill=\"#dc2626\">● Wrong: " + w + "</text>" +
+    "<text x=\"145\" y=\"82\" font-size=\"11\" font-weight=\"700\" fill=\"#64748b\">● Skipped: " + u + "</text>" +
+  "</svg>";
+}
+function svgSpeedLine(list) {
+  const rec = list.slice(-10);
+  const vals = rec.map(function(r) {
+    const t = Number(r.timeSec || r.timeTakenSec || r.timeTaken || 0);
+    const q = Number(r.totalQs || ((r.correct || 0) + (r.wrong || 0) + (r.unattempted || r.skipped || 0)) || 62);
+    return q > 0 ? t / q : 0;
+  });
+  const maxV = Math.max.apply(null, [30].concat(vals));
+  const pts = vals.map(function(v, i) {
+    const x = rec.length === 1 ? 140 : 24 + (i * 232) / (rec.length - 1);
+    const y = 102 - (v / maxV) * 80;
+    return [x, y, v];
+  });
+  const line = pts.map(function(p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+  const dots = pts.map(function(p) {
+    return "<circle cx=\"" + p[0] + "\" cy=\"" + p[1] + "\" r=\"4\" fill=\"#d97706\"/><text x=\"" + p[0] + "\" y=\"" + (p[1] - 7) + "\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"700\" fill=\"#92400e\">" + p[2].toFixed(0) + "s</text>";
+  }).join("");
+  return "<svg viewBox=\"0 0 280 116\" style=\"width:100%;height:auto;\"><line x1=\"20\" y1=\"102\" x2=\"262\" y2=\"102\" stroke=\"#cbd5e1\"/><polyline fill=\"none\" stroke=\"#d97706\" stroke-width=\"2.5\" points=\"" + line + "\"/>" + dots + "</svg>";
+}
+function svg21DayGrid(count) {
+  let cells = "";
+  for (let i = 0; i < 21; i++) {
+    const x = 8 + i * 28;
+    const done = i < count;
+    cells += "<rect x=\"" + x + "\" y=\"12\" width=\"22\" height=\"28\" rx=\"5\" fill=\"" + (done ? "#16a34a" : "#e2e8f0") + "\" stroke=\"" + (done ? "#15803d" : "#cbd5e1") + "\"/>" +
+      "<text x=\"" + (x + 11) + "\" y=\"30\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"800\" fill=\"" + (done ? "#fff" : "#64748b") + "\">" + (i + 1) + "</text>";
+  }
+  return "<svg viewBox=\"0 0 604 52\" style=\"width:100%;height:auto;\">" + cells + "</svg>";
+}
+
+function renderTab3(box, list) {
+  if (!list.length) {
+    box.innerHTML = "<div style=\"text-align:center;padding:30px;color:#64748b;\">Complete attempts to view Last 3 vs Last 5 comparison and auto-written insights.</div>";
+    return;
+  }
+  function avg(arr, fn) {
+    if (!arr.length) return 0;
+    let s = 0;
+    for (let i = 0; i < arr.length; i++) s += fn(arr[i]);
+    return s / arr.length;
+  }
+  const l3 = list.slice(-3);
+  const l5 = list.slice(-5);
+  const allBestScore = Math.max.apply(null, list.map(function(x) { return Number(x.score || 0); }));
+  const allBestAcc = Math.max.apply(null, list.map(function(x) { return Number(x.accuracy || 0); }));
+
+  function speedFn(r) {
+    const t = Number(r.timeSec || r.timeTakenSec || r.timeTaken || 0);
+    const q = Number(r.totalQs || ((r.correct || 0) + (r.wrong || 0) + (r.unattempted || r.skipped || 0)) || 62);
+    return q > 0 ? t / q : 0;
+  }
+
+  const metrics = [
+    { lbl: "Avg Score", v3: avg(l3, function(x) { return Number(x.score || 0); }), v5: avg(l5, function(x) { return Number(x.score || 0); }), best: allBestScore.toFixed(1), goodUp: true, unit: "" },
+    { lbl: "Avg Accuracy %", v3: avg(l3, function(x) { return Number(x.accuracy || 0); }), v5: avg(l5, function(x) { return Number(x.accuracy || 0); }), best: allBestAcc.toFixed(1) + "%", goodUp: true, unit: "%" },
+    { lbl: "Avg Speed (sec/Q)", v3: avg(l3, speedFn), v5: avg(l5, speedFn), best: "—", goodUp: false, unit: "s" },
+    { lbl: "Avg Wrong Qs", v3: avg(l3, function(x) { return Number(x.wrong || 0); }), v5: avg(l5, function(x) { return Number(x.wrong || 0); }), best: "—", goodUp: false, unit: "" }
+  ];
+
+  const rows = metrics.map(function(m) {
+    const diff = m.v3 - m.v5;
+    const good = m.goodUp ? diff >= 0 : diff <= 0;
+    const col = Math.abs(diff) < 0.05 ? "#64748b" : good ? "#16a34a" : "#dc2626";
+    const arrow = diff > 0.05 ? "▲" : diff < -0.05 ? "▼" : "•";
+    return "<tr><td><strong>" + m.lbl + "</strong></td><td>" + m.v3.toFixed(1) + m.unit + "</td><td>" + m.v5.toFixed(1) + m.unit + "</td><td>" + m.best + "</td><td style=\"color:" + col + ";font-weight:800;\">" + arrow + " " + Math.abs(diff).toFixed(1) + m.unit + "</td></tr>";
+  }).join("");
+
+  const latest = list[list.length - 1];
+  const insights = [
+    metrics[0].v3 >= metrics[0].v5
+      ? "📈 <strong>Positive Score Momentum:</strong> Last-3 Avg Score (" + metrics[0].v3.toFixed(1) + ") beats Last-5 (" + metrics[0].v5.toFixed(1) + ")."
+      : "⚠️ <strong>Score Dip Notice:</strong> Last-3 Avg Score (" + metrics[0].v3.toFixed(1) + ") dipped below Last-5 (" + metrics[0].v5.toFixed(1) + "). Review flagged wrong questions.",
+    latest.accuracy >= 85
+      ? "🎯 <strong>High Accuracy Control:</strong> Latest accuracy (" + latest.accuracy + "%) is exam-ready for RRB NTPC &amp; SSC!"
+      : "🎯 <strong>Accuracy Target:</strong> Push accuracy above 85% (latest: " + latest.accuracy + "%) by skipping uncertain guesses.",
+    "💸 <strong>Negative Marking Audit:</strong> Latest attempt lost <strong>-" + ((latest.wrong || 0) * marking.neg).toFixed(2) + " marks</strong> across " + latest.wrong + " wrong answers.",
+    "🔥 <strong>21-Day Consistency:</strong> Daily streak is <strong>" + calcStreak(list) + " day(s)</strong> (" + list.length + "/21 drills logged)."
+  ];
+
+  box.innerHTML =
+    "<div class=\"tr-table-wrap\"><table class=\"tr-table\">" +
+      "<thead><tr><th>Metric</th><th>Last 3 Avg</th><th>Last 5 Avg</th><th>All-Time Best</th><th>Delta</th></tr></thead>" +
+      "<tbody>" + rows + "</tbody>" +
+    "</table></div>" +
+    "<div class=\"insight-box\">" +
+      "<div style=\"font-weight:800;color:#1e3a8a;margin-bottom:8px;\">🤖 Auto-Written Coaching Insights</div>" +
+      "<ul>" + insights.map(function(i) { return "<li>" + i + "</li>"; }).join("") + "</ul>" +
+    "</div>";
+}
+
+/* =========================================================
+   EXTERNAL MOCK, CSV EXPORT, JSON BACKUP / IMPORT (MERGE)
+   ========================================================= */
+function openExtMockModal() {
+  document.getElementById("extDate").value = new Date().toISOString().slice(0, 10);
+  openModal("extMockModal");
+}
+function saveExternalMock() {
+  const name = document.getElementById("extName").value.trim() || "External Mock";
+  const date = document.getElementById("extDate").value || new Date().toISOString().slice(0, 10);
+  const score = parseFloat(document.getElementById("extScore").value);
+  const maxScore = parseFloat(document.getElementById("extMax").value) || 62;
+  const accuracy = parseFloat(document.getElementById("extAcc").value) || 0;
+  const notes = document.getElementById("extNotes").value.trim();
+  if (isNaN(score)) { showToast("Enter a valid numeric score", "warn"); return; }
+
+  const list = getAttempts();
+  list.push({
+    id: "ext_" + Date.now(), date: date, timestamp: Date.now(), attemptNo: list.length + 1,
+    testName: name, totalQs: Math.round(maxScore), score: score, maxScore: maxScore,
+    correct: Math.max(0, Math.round(score)), wrong: 0, unattempted: 0, skipped: 0,
+    accuracy: accuracy, timeSec: 0, analyzed: false, notes: notes
+  });
+  saveAttempts(list);
+  closeModal("extMockModal");
+  refreshStartBadge();
+  renderTrackerTab();
+  showToast("External mock logged ✔", "ok");
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type: type });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function exportCSV() {
+  const list = getAttempts();
+  if (!list.length) { showToast("No attempts to export", "warn"); return; }
+  const hdr = "Attempt,Date,TestName,Score,MaxScore,Accuracy,Correct,Wrong,Unattempted,TimeSec,Analyzed,Notes\n";
+  const body = list.map(function(r, i) {
+    const sk = r.unattempted !== undefined ? r.unattempted : (r.skipped || 0);
+    const tSec = r.timeSec || r.timeTakenSec || r.timeTaken || 0;
+    const tName = (r.testName || r.testTitle || "").replace(/"/g, "\"\"");
+    const nTxt = (r.notes || r.note || "").replace(/"/g, "\"\"");
+    return [r.attemptNo || i + 1, r.date, "\"" + tName + "\"", r.score, r.maxScore, r.accuracy, r.correct, r.wrong, sk, tSec, (r.analyzed || r.analyzedFlag) ? "Yes" : "No", "\"" + nTxt + "\""].join(",");
+  }).join("\n");
+  downloadBlob(hdr + body, "sk_attarul_cbt_tracker.csv", "text/csv");
+  showToast("CSV Exported ⬇", "ok");
+}
+function backupJSON() {
+  downloadBlob(JSON.stringify(getAttempts(), null, 2), "sk_attarul_cbt_backup.json", "application/json");
+  showToast("JSON Backup Downloaded 💾", "ok");
+}
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function() {
+    try {
+      const incoming = JSON.parse(reader.result);
+      if (!Array.isArray(incoming)) throw new Error("Invalid format");
+      const map = new Map();
+      getAttempts().forEach(function(x) { map.set(x.id || String(x.timestamp), x); });
+      let added = 0;
+      incoming.forEach(function(item) {
+        const key = item && (item.id || String(item.timestamp));
+        if (key && !map.has(key)) { map.set(key, item); added++; }
+      });
+      const merged = Array.from(map.values()).map(function(x, idx) {
+        x.attemptNo = idx + 1;
+        return x;
+      });
+      saveAttempts(merged);
+      refreshStartBadge();
+      renderTrackerTab();
+      showToast("Merged " + added + " new attempts cleanly ✔", "ok");
+    } catch (err) {
+      showToast("Invalid JSON backup file", "warn");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function escapeAttr(s) {
+  return escapeHTML(s).replace(/"/g, "&quot;");
+}
+function formatRich(s) {
+  return escapeHTML(s)
+    .replace(/\[b\](.*?)\[\/b\]/g, "<strong>$1</strong>")
+    .replace(/\[c\](.*?)\[\/c\]/g, "<code style=\"background:#e2e8f0;padding:1px 4px;border-radius:4px;font-size:12px;\">$1</code>");
+}
+
+window.onload = function() {
+  refreshStartBadge();
+  initState();
+  renderAll();
+};
+</script>
+</body>
+</html>
