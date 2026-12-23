@@ -1,0 +1,2685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Knowledge — I/O Devices, Ports & Hardware (79 PYQs) — Sk Attarul</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --sky-bg: #e0f2fe;
+    --sky-light: #f0f9ff;
+    --sky-mid: #bae6fd;
+    --sky-border: #7dd3fc;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --amber: #f59e0b;
+    --amber-bg: #fef3c7;
+    --purple: #7c3aed;
+    --purple-bg: #ede9fe;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.48; cursor: not-allowed; }
+  input, select, textarea { font-family: inherit; }
+
+  /* Header */
+  .top-header {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+    z-index: 30;
+  }
+  .brand-area { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-badge {
+    background: #fbbf24;
+    color: #1e293b;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .exam-title {
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 470px;
+  }
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hdr-btn {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.26);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .hdr-btn:hover { background: rgba(255,255,255,0.28); }
+  .hdr-btn.submit-top { background: #ef4444; border-color: #fca5a5; }
+  .hdr-btn.submit-top:hover { background: #dc2626; }
+  .cand-pill {
+    background: rgba(15,23,42,0.35);
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Toast */
+  .toast-container {
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    border: 1px solid #334155;
+    animation: toastIn 0.25s ease;
+  }
+  .toast.warn { background: #991b1b; border-color: #fca5a5; }
+  .toast.ok { background: #166534; border-color: #86efac; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CBT Shell */
+  .cbt-shell {
+    flex: 1;
+    display: flex;
+    position: relative;
+    min-height: calc(100vh - 58px);
+  }
+  .main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg);
+  }
+
+  /* Question Top Bar & Countdown */
+  .q-topbar {
+    background: var(--surface);
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .q-meta-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .q-num-badge { font-size: 15px; font-weight: 800; color: #1e3a8a; }
+  .chap-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: #e0e7ff;
+    color: #3730a3;
+  }
+  .tag-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+  .marks-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+  .q-timer-pill {
+    font-size: 14px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #3730a3;
+    border: 1.5px solid #818cf8;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 94px;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.amber { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .q-timer-pill.red { background: #fee2e2; color: #991b1b; border-color: #ef4444; animation: pulseTimer 0.7s infinite; }
+  @keyframes pulseTimer { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .progress-track { width: 100%; height: 7px; background: #e2e8f0; overflow: hidden; }
+  .progress-fill {
+    height: 100%;
+    width: 100%;
+    background: #4f46e5;
+    transition: width 0.9s linear, background-color 0.3s ease;
+  }
+  .progress-fill.amber { background: #f59e0b; }
+  .progress-fill.red { background: #ef4444; animation: pulseBar 0.7s infinite; }
+  @keyframes pulseBar { 0%,100% { opacity: 1; } 50% { opacity: 0.52; } }
+
+  /* Question Card */
+  .q-body-scroll { flex: 1; padding: 18px; overflow-y: auto; }
+  .q-card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .locked-banner {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .q-text {
+    font-size: 17px;
+    line-height: 1.55;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 18px;
+    white-space: pre-line;
+  }
+  .opts-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .opt-card:hover:not(.disabled) { border-color: #6366f1; background: #f8fafc; }
+  .opt-card.selected { border-color: #4f46e5; background: #eef2ff; }
+  .opt-card.disabled { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 50%;
+    border: 2px solid #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #475569;
+    margin-top: 1px;
+  }
+  .opt-card.selected .opt-radio { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+
+  /* Sticky Bottom Bar */
+  .sticky-bottom {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cbt-btn {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-mark { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+  .btn-mark:hover { background: #ddd6fe; }
+  .btn-clear { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+  .btn-clear:hover { background: #e2e8f0; }
+  .btn-prev { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+  .btn-prev:hover { background: #bae6fd; }
+  .btn-next { background: #16a34a; color: #fff; }
+  .btn-next:hover { background: #15803d; }
+  .btn-submit { background: #dc2626; color: #fff; }
+  .btn-submit:hover { background: #b91c1c; }
+
+  /* Sky-Blue Collapsible Right Sidebar */
+  .sidebar-wrap {
+    position: relative;
+    display: flex;
+    background: var(--sky-bg);
+    border-left: 2px solid var(--sky-border);
+    transition: width 0.25s ease;
+    width: 315px;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .sidebar-toggle {
+    position: absolute;
+    left: -26px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 54px;
+    background: #0284c7;
+    color: #fff;
+    border-radius: 8px 0 0 8px;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: -2px 2px 8px rgba(0,0,0,0.15);
+    z-index: 20;
+  }
+  .sidebar-inner {
+    width: 315px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 58px);
+    overflow: hidden;
+  }
+  .sb-cand-card {
+    background: var(--sky-light);
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--sky-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sb-cand-name { font-size: 14px; font-weight: 800; color: #0c4a6e; }
+  .sb-cand-sub { font-size: 11px; color: #0369a1; font-weight: 600; }
+  .sb-timer-box {
+    background: #0284c7;
+    color: #fff;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sb-timer-label { font-size: 12px; font-weight: 600; opacity: 0.92; }
+  .sb-timer-val { font-size: 20px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0.5px; }
+
+  /* Authentic CBT Status Shapes */
+  .sb-legend {
+    padding: 10px 12px;
+    background: #f0f9ff;
+    border-bottom: 1px solid var(--sky-border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .shape {
+    width: 24px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .sh-ans { background: #16a34a; border-radius: 10px 10px 2px 2px; }
+  .sh-notans { background: #dc2626; border-radius: 2px 2px 10px 10px; }
+  .sh-notvis { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 4px; }
+  .sh-mark { background: #7c3aed; border-radius: 50%; }
+  .sh-ansmark { background: #7c3aed; border-radius: 50%; }
+  .sh-ansmark::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+  }
+
+  .sb-palette-title {
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0c4a6e;
+    background: var(--sky-mid);
+    border-bottom: 1px solid var(--sky-border);
+  }
+  .sb-palette {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    align-content: start;
+  }
+  .pal-btn {
+    height: 36px;
+    font-size: 12px;
+    font-weight: 800;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+  }
+  .pal-btn.current { outline: 3px solid #0284c7; outline-offset: 1px; }
+  .pal-lock {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    font-size: 10px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 1px;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+  }
+  .modal-backdrop.hidden { display: none; }
+  .modal-box {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    padding: 22px;
+  }
+  .modal-box.wide { max-width: 1040px; }
+  .modal-title { font-size: 20px; font-weight: 800; color: #1e3a8a; margin-bottom: 6px; }
+  .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .seg-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg-btn {
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .seg-btn.active { background: #4f46e5; color: #fff; }
+  .primary-cta {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    margin-top: 8px;
+  }
+  .primary-cta:hover { filter: brightness(1.06); }
+  .secondary-cta {
+    width: 100%;
+    padding: 11px;
+    border-radius: 10px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 8px;
+    border: 1px solid #7dd3fc;
+  }
+
+  /* Solution Review Screen */
+  .review-screen {
+    display: none;
+    padding: 18px;
+    max-width: 1080px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .review-screen.active { display: block; }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .score-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+  }
+  .sc-val { font-size: 23px; font-weight: 900; color: #1e3a8a; }
+  .sc-lbl { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .filter-bar {
+    background: #fff;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .f-pill {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #334155;
+  }
+  .f-pill.active { background: #1e3a8a; color: #fff; }
+  .sol-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+  }
+  .sol-opt {
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #e2e8f0;
+    margin-bottom: 7px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .sol-opt.correct { background: #dcfce7; border-color: #16a34a; font-weight: 700; color: #14532d; }
+  .sol-opt.wrong-pick { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; font-weight: 700; }
+
+  /* 10-Second Visual Explanation Panel */
+  .exp-panel {
+    margin-top: 12px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .exp-kw-title { font-size: 12px; font-weight: 800; color: #3730a3; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px; }
+  .exp-line { font-size: 13.5px; line-height: 1.48; color: #0f172a; }
+  .exp-facts { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; }
+  .typo-badge {
+    display: inline-block;
+    margin-top: 9px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .exp-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .exp-svg-box svg { width: 100%; max-width: 310px; height: auto; display: block; }
+
+  /* Tracker Styles */
+  .tr-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .tr-utils { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tr-util-btn {
+    padding: 7px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+  }
+  .tr-util-btn:hover { background: #e2e8f0; }
+  .tr-util-btn.add { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  .tr-tabs { display: flex; gap: 6px; border-bottom: 2px solid #e2e8f0; margin-bottom: 14px; flex-wrap: wrap; }
+  .tr-tab {
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    background: transparent;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+  }
+  .tr-tab.active { color: #4f46e5; border-bottom-color: #4f46e5; }
+  .tr-table-wrap { overflow-x: auto; }
+  table.tr-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.tr-table th, table.tr-table td { padding: 8px 9px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  table.tr-table th { background: #f8fafc; font-weight: 800; color: #334155; white-space: nowrap; }
+  .note-inp { width: 150px; padding: 5px 7px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; }
+  .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 12px; }
+  .chart-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+  .chart-title { font-size: 13px; font-weight: 800; color: #1e3a8a; margin-bottom: 8px; }
+  .insight-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px; margin-top: 14px; }
+  .insight-box li { margin-left: 18px; margin-bottom: 6px; font-size: 13.5px; }
+
+  @media (max-width: 860px) {
+    .sidebar-wrap {
+      position: fixed;
+      right: 0;
+      top: 56px;
+      bottom: 0;
+      z-index: 40;
+      box-shadow: -4px 0 20px rgba(0,0,0,0.2);
+    }
+    .exp-panel { grid-template-columns: 1fr; }
+    .exam-title { max-width: 210px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Header -->
+<header class="top-header">
+  <div class="brand-area">
+    <span class="brand-badge">CBT 79 PYQs</span>
+    <div class="exam-title" id="hdrTitle">Computer Knowledge — I/O Devices, Ports &amp; Hardware (79 PYQs)</div>
+  </div>
+  <div class="header-actions">
+    <button class="hdr-btn" id="btnLang" onclick="toggleLang()">🌐 EN ▾</button>
+    <button class="hdr-btn" id="btnSound" onclick="toggleSound()">🔊 Chime</button>
+    <button class="hdr-btn" onclick="openTracker()">📊 My Tracker</button>
+    <button class="hdr-btn submit-top" id="btnTopSubmit" onclick="openSubmitConfirm()">Submit Test</button>
+    <span class="cand-pill">👤 Sk Attarul</span>
+  </div>
+</header>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Main CBT Workspace -->
+<div class="cbt-shell" id="cbtShell">
+  <main class="main-area">
+    <div class="q-topbar">
+      <div class="q-meta-left">
+        <span class="q-num-badge" id="qNumLabel">Question No.: 1 / 79</span>
+        <span class="chap-badge" id="qChapBadge">Scanners &amp; Output</span>
+        <span class="tag-badge" id="qTagBadge">RRB NTPC</span>
+        <span class="marks-badge" id="qMarksBadge">+1.00 / -0.33</span>
+      </div>
+      <div class="q-timer-pill" id="qTimerPill">⏱ 00:30</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="qProgressFill"></div></div>
+
+    <div class="q-body-scroll">
+      <div class="q-card">
+        <div class="locked-banner" id="lockedBanner" style="display:none;">
+          🔒 Time's up for this question — Locked (Read-Only).
+        </div>
+        <div class="q-text" id="qText">Loading question...</div>
+        <div class="opts-list" id="optsList"></div>
+      </div>
+    </div>
+
+    <div class="sticky-bottom">
+      <div class="btn-group">
+        <button class="cbt-btn btn-mark" id="btnMark" onclick="markAndNext()">🟣 Mark for Review &amp; Next</button>
+        <button class="cbt-btn btn-clear" id="btnClear" onclick="clearResponse()">Clear Response</button>
+      </div>
+      <div class="btn-group">
+        <button class="cbt-btn btn-prev" id="btnPrev" onclick="goPrev()">◀ Previous</button>
+        <button class="cbt-btn btn-next" id="btnNext" onclick="saveAndNext()">Save &amp; Next ▶</button>
+        <button class="cbt-btn btn-submit" id="btnBotSubmit" onclick="openSubmitConfirm()">Submit Test</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sky-Blue Collapsible Right Sidebar -->
+  <aside class="sidebar-wrap" id="sidebarWrap">
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" title="Toggle Sidebar">❯</button>
+    <div class="sidebar-inner">
+      <div class="sb-cand-card">
+        <div>
+          <div class="sb-cand-name">Sk Attarul</div>
+          <div class="sb-cand-sub" id="sbAttemptLabel">Attempt #1 • 79 Questions</div>
+        </div>
+        <div style="font-size:22px;">🎯</div>
+      </div>
+      <div class="sb-timer-box">
+        <span class="sb-timer-label" id="sbTimeLabel">Time Left</span>
+        <span class="sb-timer-val" id="sbTimeVal">39:30</span>
+      </div>
+      <div class="sb-legend">
+        <div class="leg-item"><span class="shape sh-ans" id="cntAns">0</span> <span id="lblAns">Answered</span></div>
+        <div class="leg-item"><span class="shape sh-notans" id="cntNotAns">0</span> <span id="lblNotAns">Not Answered</span></div>
+        <div class="leg-item"><span class="shape sh-notvis" id="cntNotVis">79</span> <span id="lblNotVis">Not Visited</span></div>
+        <div class="leg-item"><span class="shape sh-mark" id="cntMark">0</span> <span id="lblMark">Marked</span></div>
+        <div class="leg-item" style="grid-column:span 2;"><span class="shape sh-ansmark" id="cntAnsMark">0</span> <span id="lblAnsMark">Answered &amp; Marked</span> &nbsp;|&nbsp; 🔒 <span id="cntLock">0</span></div>
+      </div>
+      <div class="sb-palette-title" id="sbPalTitle">Question Palette (1–79)</div>
+      <div class="sb-palette" id="sbPalette"></div>
+    </div>
+  </aside>
+</div>
+
+<!-- Solution Review Screen -->
+<section class="review-screen" id="reviewScreen">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+    <div>
+      <h2 style="font-size:20px;color:#1e3a8a;">📊 Test Summary &amp; 10-Second Visual Solutions</h2>
+      <div style="font-size:13px;color:#475569;" id="revSub">Candidate: Sk Attarul</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="cbt-btn btn-prev" onclick="openTracker()">📊 Open My Tracker</button>
+      <button class="cbt-btn btn-next" onclick="reAttemptTest()">🔁 Re-Attempt (Next Attempt)</button>
+    </div>
+  </div>
+  <div class="score-grid" id="scoreGrid"></div>
+  <div class="filter-bar">
+    <div class="filter-pills" id="statusFilterPills"></div>
+    <div class="filter-pills" id="chapFilterPills"></div>
+  </div>
+  <div id="solutionsList"></div>
+</section>
+
+<!-- Start / Instructions Modal -->
+<div class="modal-backdrop" id="startModal">
+  <div class="modal-box">
+    <div class="modal-title">💻 Computer Knowledge — I/O Devices, Ports &amp; Hardware</div>
+    <div class="modal-sub">All 79 Verbatim PYQs Combined (RRB NTPC • SSC CGL/CHSL • RRB JE/ALP • UPSSSC)</div>
+    <div class="setting-row">
+      <div><strong>Candidate:</strong> Sk Attarul</div>
+      <div id="startAttemptBadge" style="font-weight:800;color:#4f46e5;">Attempt #1</div>
+    </div>
+    <div class="setting-row">
+      <div><strong>Marking Scheme</strong></div>
+      <div class="seg-group">
+        <button class="seg-btn active" id="mkRRB" onclick="setMarking('rrb')">RRB NTPC (+1.00 / -0.33)</button>
+        <button class="seg-btn" id="mkSSC" onclick="setMarking('ssc')">SSC (+2.00 / -0.50)</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div><strong>Per-Question Timer (Auto-Next)</strong></div>
+      <div class="seg-group">
+        <button class="seg-btn active" id="tm30" onclick="setTimerMode(30)">30 sec / Q</button>
+        <button class="seg-btn" id="tm60" onclick="setTimerMode(60)">60 sec / Q</button>
+      </div>
+    </div>
+    <ul style="font-size:12.5px;color:#334155;margin:10px 0 12px 18px;line-height:1.55;">
+      <li>Drift-free per-question countdown bar: Indigo → Amber (≤15s) → Pulsing Red (≤10s).</li>
+      <li>At <code>00:00</code>, the question locks (🔒) and auto-advances. Sidebar <strong>Time Left</strong> equals the exact sum of remaining seconds.</li>
+      <li>100% Offline: Every attempt auto-saves to <strong>📊 My Tracker</strong> (<code>sk_attarul_cbt_master_tracker_v1</code>).</li>
+    </ul>
+    <button class="primary-cta" onclick="startTest()">🚀 Start CBT Mock Test (79 Qs)</button>
+    <button class="secondary-cta" onclick="openTracker()">📊 Open My Tracker</button>
+  </div>
+</div>
+
+<!-- Submit Confirm Modal -->
+<div class="modal-backdrop hidden" id="submitModal">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-title">Submit CBT Mock Test?</div>
+    <div class="modal-sub" id="submitSummaryText">Are you sure you want to submit your test now?</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button class="cbt-btn btn-clear" onclick="closeModal('submitModal')">Cancel</button>
+      <button class="cbt-btn btn-submit" onclick="finalizeSubmit(false)">Yes, Submit Test</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Attempt Confirm Modal -->
+<div class="modal-backdrop hidden" id="deleteModal">
+  <div class="modal-box" style="max-width:400px;">
+    <div class="modal-title">Delete Attempt Record?</div>
+    <div class="modal-sub">This will permanently remove this attempt from your offline tracker.</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button class="cbt-btn btn-clear" onclick="closeModal('deleteModal')">Cancel</button>
+      <button class="cbt-btn btn-submit" id="confirmDelBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Log External Mock Modal -->
+<div class="modal-backdrop hidden" id="extMockModal">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="modal-title">+ Log External Mock</div>
+    <div class="modal-sub">Add any external mock test score into your unified 21-day tracker.</div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <input id="extName" placeholder="Test Name (e.g., RRB NTPC Full Mock 15)" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input id="extDate" type="date" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+        <input id="extScore" type="number" step="0.01" placeholder="Score (e.g., 64.5)" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input id="extMax" type="number" step="1" placeholder="Max Score (e.g., 79)" value="79" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+        <input id="extAcc" type="number" step="0.1" placeholder="Accuracy % (e.g., 88)" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+      </div>
+      <input id="extNotes" placeholder="Notes / Weak areas..." style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="cbt-btn btn-clear" onclick="closeModal('extMockModal')">Cancel</button>
+      <button class="cbt-btn btn-next" onclick="saveExternalMock()">Save Mock</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3-Tab Auto-Tracker Modal -->
+<div class="modal-backdrop hidden" id="trackerModal">
+  <div class="modal-box wide">
+    <div class="tr-header">
+      <div>
+        <div class="modal-title" style="margin-bottom:2px;">📊 My Tracker — Sk Attarul (21-Day Auto-Tracker)</div>
+        <div style="font-size:12px;color:#475569;">100% Offline • Key: <code>sk_attarul_cbt_master_tracker_v1</code></div>
+      </div>
+      <div class="tr-utils">
+        <button class="tr-util-btn add" onclick="openExtMockModal()">+ Log External Mock</button>
+        <button class="tr-util-btn" onclick="exportCSV()">⬇ Export CSV</button>
+        <button class="tr-util-btn" onclick="backupJSON()">💾 Backup JSON</button>
+        <button class="tr-util-btn" onclick="document.getElementById('importFile').click()">📂 Import JSON (Merge)</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+        <button class="tr-util-btn" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;" onclick="closeModal('trackerModal')">✕ Close</button>
+      </div>
+    </div>
+
+    <div class="tr-tabs">
+      <button class="tr-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">Tab 1: Daily Attempt Log</button>
+      <button class="tr-tab" id="tabBtn2" onclick="switchTrackerTab(2)">Tab 2: Overall Tracker (5 SVG Charts)</button>
+      <button class="tr-tab" id="tabBtn3" onclick="switchTrackerTab(3)">Tab 3: Last 3 vs Last 5 Analysis</button>
+    </div>
+
+    <div id="trackerTabContent"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   ALL 79 VERBATIM QUESTIONS (EN + HI + SVG + TYPO FLAGS)
+   ========================================================= */
+const QUESTIONS = [
+  {id:1,chap:"Scanners & Output",tag:"RRB NTPC (2025-26) (Mar 2026)",
+   q:"_____ is the sophisticated technology used by high-speed scanners (like those in commercial settings or advanced libraries) to capture a very accurate and detailed digital image from a physical document, often used for archival purposes.",
+   q_hi:"_____ वह उन्नत तकनीक है जिसका उपयोग हाई-स्पीड स्कैनर (जैसे वाणिज्यिक या उन्नत पुस्तकालयों में) किसी भौतिक दस्तावेज़ से सटीक और विस्तृत डिजिटल छवि कैप्चर करने के लिए करते हैं, जिसका उपयोग अक्सर संग्रहण (archival) के लिए किया जाता है।",
+   opts:["Thermal Printing","Magnetic Ink Character Recognition (MICR)","Optical Character Recognition (OCR)","Electrostatic Plotting"],
+   opts_hi:["थर्मल प्रिंटिंग","मैग्नेटिक इंक कैरेक्टर रिकग्निशन (MICR)","ऑप्टिकल कैरेक्टर रिकग्निशन (OCR)","इलेक्ट्रोस्टैटिक प्लॉटिंग"],
+   ans:2, kw:"📄 Physical Doc ➡️ 🔍 Optical Scan ➡️ 💾 Editable Digital Text (<b>OCR</b>); Thermal/Plotting = Output, MICR = Bank Cheques.",
+   facts:"📌 <b>OCR</b> = Converts printed/handwritten text to digital text • 📌 <b>Archival scanning</b> uses high-DPI optical sensors + OCR.",
+   svg:"ocr_scan", typo:null},
+
+  {id:2,chap:"Input Devices",tag:"RRB NTPC (2025-26) (Mar 2026)",
+   q:"Which of the following devices functions as both an input and an output device?",
+   q_hi:"निम्नलिखित में से कौन-सा उपकरण इनपुट और आउटपुट दोनों उपकरण के रूप में कार्य करता है?",
+   opts:["Printer","Speaker","Touchscreen","Keyboard"],
+   opts_hi:["प्रिंटर","स्पीकर","टचस्क्रीन","कीबोर्ड"],
+   ans:2, kw:"👆 Touch = <b>Input</b> + 🖥️ Display = <b>Output</b> ➡️ <b>Touchscreen (Dual I/O)</b>.",
+   facts:"📌 Other Dual I/O: <b>Modem, Headset, Fax, Network Card (NIC)</b> • 📌 Printer/Speaker = Output only; Keyboard = Input only.",
+   svg:"dual_io", typo:null},
+
+  {id:3,chap:"Scanners & Output",tag:"RRB NTPC (2025-26) (Mar 2026)",
+   q:"A printer receives information from the computer and produces a hard copy on paper. This behavior makes the printer a/an/the:",
+   q_hi:"एक प्रिंटर कंप्यूटर से जानकारी प्राप्त करता है और कागज़ पर हार्ड कॉपी तैयार करता है। यह व्यवहार प्रिंटर को क्या बनाता है?",
+   opts:["Input device","Network device","Primary memory","Output device"],
+   opts_hi:["इनपुट डिवाइस","नेटवर्क डिवाइस","प्राइमरी मेमोरी","आउटपुट डिवाइस"],
+   ans:3, kw:"💻 Digital Data ➡️ 🖨️ Printer ➡️ 📄 <b>Hard Copy</b> = <b>Output Device</b>.",
+   facts:"📌 <b>Monitor</b> = Soft Copy Output • 📌 <b>Printer &amp; Plotter</b> = Hard Copy Output.",
+   svg:"io_flow", typo:null},
+
+  {id:4,chap:"Scanners & Output",tag:"RRB NTPC (2025-26) (Mar 2026)",
+   q:"Under which of the following categories do headphones fall?",
+   q_hi:"हेडफ़ोन निम्नलिखित में से किस श्रेणी के अंतर्गत आते हैं?",
+   opts:["Output Device","Storage Device","Input Device","Calculator Device"],
+   opts_hi:["आउटपुट डिवाइस","स्टोरेज डिवाइस","इनपुट डिवाइस","कैलकुलेटर डिवाइस"],
+   ans:0, kw:"💻 Digital Audio ➡️ 🎧 Headphones ➡️ 🔊 Sound to Ears = <b>Output Device</b>.",
+   facts:"📌 <b>Headset</b> (Headphones + Mic) = Both Input &amp; Output • 📌 <b>Speaker &amp; Headphones</b> = Audio Output.",
+   svg:"audio_out", typo:null},
+
+  {id:5,chap:"Ports & Hardware",tag:"RRB NTPC Stage-I 27/04/2016 (Shift-II)",
+   q:"A serial port can do-",
+   q_hi:"एक सीरियल पोर्ट (Serial Port) क्या कर सकता है?",
+   opts:["Transfer information from hard drive only","Transfer information to hard drive only","Both a and b","None of these"],
+   opts_hi:["केवल हार्ड ड्राइव से जानकारी ट्रांसफर करना","केवल हार्ड ड्राइव में जानकारी ट्रांसफर करना","a और b दोनों","इनमें से कोई नहीं"],
+   ans:2, kw:"🔌 <b>Serial Port</b> = Bi-directional (Send ⇄ Receive) ➡️ transfers <b>to AND from</b> hard drive (<b>Both a and b</b>).",
+   facts:"📌 Serial port transmits <b>1 bit at a time</b> • 📌 <b>RS-232 / COM port</b> = classic serial port.",
+   svg:"serial_parallel", typo:null},
+
+  {id:6,chap:"Input Devices",tag:"CHSL Exam 2022 Tier I",
+   q:"Neeti wants to use an input device that works by sensing the user's finger movement and downward pressure. Which among the following should she use?",
+   q_hi:"नीति एक ऐसे इनपुट डिवाइस का उपयोग करना चाहती है जो उपयोगकर्ता की उंगली की गति और नीचे की ओर दबाव को महसूस करके काम करता है। उसे निम्नलिखित में से किसका उपयोग करना चाहिए?",
+   opts:["Touchpad","Scanner","Light pen","Keyboard"],
+   opts_hi:["टचपैड","स्कैनर","लाइट पेन","कीबोर्ड"],
+   ans:0, kw:"👆 Finger Motion + 👇 Downward Pressure ➡️ Laptop <b>Touchpad</b> (Trackpad).",
+   facts:"📌 <b>Touchpad</b> = Pointing input device (replaces mouse in laptops) • 📌 Works via <b>capacitive/pressure sensing</b>.",
+   svg:"touch_layers", typo:null},
+
+  {id:7,chap:"Input Devices",tag:"RRB NTPC CBT-1 2025 (Graduation Level)",
+   q:"When navigating through options in a dialog box or menu using the keyboard, what is the primary function of the Tab key?",
+   q_hi:"कीबोर्ड का उपयोग करके डायलॉग बॉक्स या मेनू में विकल्पों के बीच नेविगेट करते समय, Tab कुंजी का प्राथमिक कार्य क्या है?",
+   opts:["To move the focus to the next available option or control","To select the currently highlighted option","To go back to the previous option or control","To close the current dialog box or menu"],
+   opts_hi:["फ़ोकस को अगले उपलब्ध विकल्प या नियंत्रण पर ले जाना","वर्तमान में हाइलाइट किए गए विकल्प का चयन करना","पिछले विकल्प या नियंत्रण पर वापस जाना","वर्तमान डायलॉग बॉक्स या मेनू को बंद करना"],
+   ans:0, kw:"↹ <b>Tab Key</b> ➡️ Moves focus to <b>Next</b> option/control.",
+   facts:"📌 <b>Shift + Tab</b> ➡️ Move to <b>Previous</b> option • 📌 <b>Enter</b> = Select; <b>Esc</b> = Close dialog.",
+   svg:"keyboard_map", typo:null},
+
+  {id:8,chap:"Input Devices",tag:"RRB NTPC CBT-1 2025 (Graduation Level)",
+   q:"Which of the following is an example of an input device that allows users to interact with a computer by typing text?",
+   q_hi:"निम्नलिखित में से कौन-सा एक इनपुट डिवाइस का उदाहरण है जो उपयोगकर्ताओं को टेक्स्ट टाइप करके कंप्यूटर के साथ इंटरैक्ट करने की अनुमति देता है?",
+   opts:["Keyboard","Monitor","Speaker","Printer"],
+   opts_hi:["कीबोर्ड","मॉनिटर","स्पीकर","प्रिंटर"],
+   ans:0, kw:"⌨️ Pressing Keys ➡️ Text Entry ➡️ <b>Keyboard</b> (Primary Input Device).",
+   facts:"📌 <b>Standard QWERTY</b> = 104 keys • 📌 Monitor, Speaker, Printer = Output devices.",
+   svg:"keyboard_map", typo:null},
+
+  {id:9,chap:"Ports & Hardware",tag:"SSC CGL 2025 Tier 2",
+   q:"When comparing HDMI and DisplayPort, which feature is unique to the DisplayPort architecture?",
+   q_hi:"HDMI और DisplayPort की तुलना करते समय, कौन-सी विशेषता DisplayPort आर्किटेक्चर के लिए अद्वितीय है?",
+   opts:["Ethernet over cable","TMDS signaling","Uncompressed audio","Daisy Chaining (MST)"],
+   opts_hi:["केबल पर ईथरनेट","TMDS सिग्नलिंग","अनकंप्रेस्ड ऑडियो","डेज़ी चेनिंग (MST)"],
+   ans:3, kw:"🖥️➡️🖥️➡️🖥️ <b>DisplayPort MST</b> (Multi-Stream Transport) = <b>Daisy Chaining</b> multiple monitors on 1 port!",
+   facts:"📌 <b>Ethernet over cable &amp; TMDS</b> = HDMI features • 📌 DisplayPort uses <b>packetized data</b> (like PCIe/USB).",
+   svg:"dp_mst", typo:null},
+
+  {id:10,chap:"Input Devices",tag:"CHSL Exam 2022 Tier I",
+   q:"Rishu wants to input data to the computer by pressing keys. Which input device should he use?",
+   q_hi:"ऋषु कुंजियाँ दबाकर कंप्यूटर में डेटा इनपुट करना चाहता है। उसे किस इनपुट डिवाइस का उपयोग करना चाहिए?",
+   opts:["Keyboard","Scanner","Joystick","Light Pen"],
+   opts_hi:["कीबोर्ड","स्कैनर","जॉयस्टिक","लाइट पेन"],
+   ans:0, kw:"⌨️ Key Press ➡️ Character Input ➡️ <b>Keyboard</b>.",
+   facts:"📌 <b>Joystick</b> = Gaming pointing device • 📌 <b>Light Pen</b> = CRT screen pointing/drawing device.",
+   svg:"keyboard_map", typo:null},
+
+  {id:11,chap:"Scanners & Output",tag:"CHSL Exam 2022 Tier I",
+   q:"What is an output device that transforms the signal from the computer's sound card into audio?",
+   q_hi:"वह कौन-सा आउटपुट डिवाइस है जो कंप्यूटर के साउंड कार्ड से सिग्नल को ऑडियो में बदलता है?",
+   opts:["Speaker","Graphics card","Plotter","Monitor"],
+   opts_hi:["स्पीकर","ग्राफिक्स कार्ड","प्लॉटर","मॉनिटर"],
+   ans:0, kw:"🎛️ Sound Card (Electrical Signal) ➡️ 🔊 <b>Speaker</b> ➡️ Audible Sound Waves.",
+   facts:"📌 <b>Speaker</b> = Electrical ➡️ Sound Energy • 📌 <b>Microphone</b> = Opposite (Sound ➡️ Electrical).",
+   svg:"audio_out", typo:null},
+
+  {id:12,chap:"Ports & Hardware",tag:"RRB NTPC Stage-I 23/02/2021 (Shift-l)",
+   q:"What are the peripheral devices?",
+   q_hi:"पेरिफेरल डिवाइस (Peripheral Devices) क्या हैं?",
+   opts:["Those that connect computer to the internet","Those that help in calculation","These devices help in storing and analyzing data","These are internal or external device that connect directly to a computer but do not contribute to the computer's primary functions"],
+   opts_hi:["वे जो कंप्यूटर को इंटरनेट से जोड़ते हैं","वे जो गणना में मदद करते हैं","ये उपकरण डेटा संग्रहीत और विश्लेषित करने में मदद करते हैं","ये आंतरिक या बाहरी उपकरण हैं जो सीधे कंप्यूटर से जुड़ते हैं लेकिन कंप्यूटर के प्राथमिक कार्यों में योगदान नहीं करते"],
+   ans:3, kw:"🔌 <b>Peripherals</b> = Auxiliary devices connected to PC that add I/O or storage, NOT core CPU/Motherboard computation.",
+   facts:"📌 3 Types: <b>Input</b> (Mouse), <b>Output</b> (Printer), <b>Storage</b> (External HDD) • 📌 <b>CPU, RAM, Motherboard</b> ≠ Peripherals.",
+   svg:"io_flow", typo:null},
+
+  {id:13,chap:"Input Devices",tag:"RRB NTPC CBT-1 2025 (Graduation Level)",
+   q:"Consider a scenario where a user interacts with a touch-sensitive display. Which of the following best describes the functional duality of this component within a computer system?",
+   q_hi:"एक ऐसे परिदृश्य पर विचार करें जहाँ उपयोगकर्ता टच-सेंसिटिव डिस्प्ले के साथ इंटरैक्ट करता है। निम्नलिखित में से कौन इस घटक के दोहरे कार्य (functional duality) का सबसे अच्छा वर्णन करता है?",
+   opts:["It functions exclusively as an input device, capturing the user's touch gestures and commands","It acts solely as an output device, displaying visual feedback to the user's actions","It serves as both an input device, detecting touch input, and an output device, displaying information and visual responses","Its primary role is data storage, retaining user interactions for later processing"],
+   opts_hi:["यह विशेष रूप से इनपुट डिवाइस के रूप में कार्य करता है","यह केवल आउटपुट डिवाइस के रूप में कार्य करता है","यह इनपुट डिवाइस (टच का पता लगाना) और आउटपुट डिवाइस (जानकारी प्रदर्शित करना) दोनों के रूप में कार्य करता है","इसकी प्राथमिक भूमिका डेटा स्टोरेज है"],
+   ans:2, kw:"👆 Detects Touch (<b>Input</b>) + 🖥️ Shows Visuals (<b>Output</b>) = <b>Functional Duality</b>.",
+   facts:"📌 Used in <b>ATMs, Smartphones, POS Kiosks</b> • 📌 Main types: <b>Capacitive</b> &amp; <b>Resistive</b>.",
+   svg:"dual_io", typo:null},
+
+  {id:14,chap:"Input Devices",tag:"CGL 2022 Tier II Paper I",
+   q:"Which among the following statements is incorrect for input devices?",
+   q_hi:"इनपुट डिवाइस के लिए निम्नलिखित में से कौन-सा कथन गलत है?",
+   opts:["Input devices accepts user data.","Input devices are also called as peripheral device.","Optical Mark Reader is an input device.","Input devices helps computer in receiving data."],
+   opts_hi:["इनपुट डिवाइस उपयोगकर्ता का डेटा स्वीकार करते हैं।","इनपुट डिवाइस को पेरिफेरल डिवाइस भी कहा जाता है।","ऑप्टिकल मार्क रीडर एक इनपुट डिवाइस है।","इनपुट डिवाइस डेटा प्राप्त करने में कंप्यूटर की मदद करते हैं।"],
+   ans:1, kw:"⚠️ <b>SSC Official Key Anomaly:</b> All 4 printed options are factually TRUE! SSC official key marked <b>Option B</b> (some sources mistyped 'output' as 'input' in Option C).",
+   facts:"📌 Factually: Input devices <b>ARE peripherals</b>, accept user data, and <b>OMR IS an input device</b> • 📌 Remember this exact SSC CGL 2022 Tier-II disputed PYQ!",
+   svg:"io_flow", typo:"PDF/Exam Key Anomaly: All 4 printed statements are factually true (SSC key marked Option B; original variant had a negated word)."},
+
+  {id:15,chap:"Ports & Hardware",tag:"CGL 2022 Tier II Paper I",
+   q:"Which among the following ports is also called as mouse port?",
+   q_hi:"निम्नलिखित में से किस पोर्ट को माउस पोर्ट (Mouse Port) भी कहा जाता है?",
+   opts:["High Definition Media Interface","Firewire","PS/2","Video Graphic Array"],
+   opts_hi:["हाई डेफिनिशन मीडिया इंटरफ़ेस (HDMI)","फायरवायर (Firewire)","PS/2","वीडियो ग्राफिक ऐरे (VGA)"],
+   ans:2, kw:"🟢 <b>PS/2 Port</b> (6-pin Mini-DIN) = Classic <b>Mouse (Green)</b> &amp; <b>Keyboard (Purple)</b> port.",
+   facts:"📌 <b>PS/2</b> = Personal System/2 (IBM, 1987) • 📌 <b>HDMI &amp; VGA</b> = Video ports; <b>Firewire</b> = IEEE 1394.",
+   svg:"ports_grid", typo:null},
+
+  {id:16,chap:"Scanners & Output",tag:"RRB NTPC Stage-l 16/04/2016 (Shift-II)",
+   q:"What is called a station model of digits and parallel lines of different width, provided by machine readable code?",
+   q_hi:"मशीन द्वारा पढ़े जाने योग्य कोड द्वारा प्रदान किए गए अंकों और विभिन्न चौड़ाई की समानांतर रेखाओं के मॉडल को क्या कहा जाता है?",
+   opts:["Morse code","Pass code","Bar code","Pin code"],
+   opts_hi:["मोर्स कोड","पास कोड","बार कोड","पिन कोड"],
+   ans:2, kw:"|||▌|| <b>Parallel Lines of Varying Width + Digits</b> = <b>Bar Code</b> (Machine-readable).",
+   facts:"📌 Read by <b>BCR</b> (Barcode Reader) using laser/LED • 📌 <b>QR Code</b> = 2D Matrix Barcode.",
+   svg:"ocr_scan", typo:null},
+
+  {id:17,chap:"Ports & Hardware",tag:"RRB JE CBT-II 29/08/2019 (Evening)",
+   q:"Which of the following devices performs signal conversion?",
+   q_hi:"निम्नलिखित में से कौन-सा उपकरण सिग्नल रूपांतरण (signal conversion) करता है?",
+   opts:["Plotter","Mouse","Modulator","Keyboard"],
+   opts_hi:["प्लॉटर","माउस","मॉड्यूलेटर","कीबोर्ड"],
+   ans:2, kw:"〰️ <b>Modulator</b> = Converts Digital ➡️ Analog carrier signal (Signal Conversion).",
+   facts:"📌 <b>MODEM</b> = <b>MO</b>dulator + <b>DEM</b>odulator • 📌 Modulates (D→A) &amp; Demodulates (A→D).",
+   svg:"modem_wave", typo:null},
+
+  {id:18,chap:"Ports & Hardware",tag:"RRB NTPC Stage-I 12/03/2021 (Shift-l)",
+   q:"Which of the following is not used for storage in Computer System?",
+   q_hi:"निम्नलिखित में से किसका उपयोग कंप्यूटर सिस्टम में स्टोरेज के लिए नहीं किया जाता है?",
+   opts:["Latch","Adder","Flip-flop","Register"],
+   opts_hi:["लैच (Latch)","ऐडर (Adder)","फ़्लिप-फ़्लॉप (Flip-flop)","रजिस्टर (Register)"],
+   ans:1, kw:"➕ <b>Adder</b> = ALU Arithmetic Circuit (Adds bits, <b>NO storage</b>).",
+   facts:"📌 <b>Flip-Flop &amp; Latch</b> = Store <b>1 bit</b> • 📌 <b>Register</b> = Group of Flip-Flops (Fastest CPU memory).",
+   svg:"alu_storage", typo:null},
+
+  {id:19,chap:"Scanners & Output",tag:"RRB NTPC Stage-l 11/03/2021 (Shift-II)",
+   q:"Which of the following devices is used for applications like Computer Aided Design (CAD)?",
+   q_hi:"कंप्यूटर एडेड डिज़ाइन (CAD) जैसे अनुप्रयोगों के लिए निम्नलिखित में से किस उपकरण का उपयोग किया जाता है?",
+   opts:["Speaker","Pantograph","Scanner","Plotter"],
+   opts_hi:["स्पीकर","पैंटोग्राफ","स्कैनर","प्लॉटर"],
+   ans:3, kw:"📐 <b>CAD / Blueprints / Vector Graphics</b> ➡️ High-precision <b>Plotter</b>.",
+   facts:"📌 <b>Plotter</b> uses pens/inkjets for large architectural maps • 📌 Types: <b>Drum Plotter</b> &amp; <b>Flatbed Plotter</b>.",
+   svg:"io_flow", typo:null},
+
+  {id:20,chap:"Input Devices",tag:"RRB NTPC Stage- 08/03/2021 (Shift-l)",
+   q:"Normally, A QWERTY keyboard has _____ keys.",
+   q_hi:"सामान्यतः एक QWERTY कीबोर्ड में _____ कुंजियाँ होती हैं।",
+   opts:["120","98","104","100"],
+   opts_hi:["120","98","104","100"],
+   ans:2, kw:"⌨️ Standard Windows <b>QWERTY Keyboard</b> = <b>104 Keys</b>.",
+   facts:"📌 <b>12 Function keys</b> (F1–F12) + <b>26 Alphabet keys</b> (A–Z) • 📌 Named after top-left 6 letters: <b>Q-W-E-R-T-Y</b>.",
+   svg:"keyboard_map", typo:null},
+
+  {id:21,chap:"Scanners & Output",tag:"RRB NTPC Stage-I 31/07/2021 (Shift-II)",
+   q:"A pixel is",
+   q_hi:"एक पिक्सेल (Pixel) क्या है?",
+   opts:["A computer program","The smaller resolvable part of a picture","A picture stored in secondary memory","A programming language"],
+   opts_hi:["एक कंप्यूटर प्रोग्राम","किसी चित्र का सबसे छोटा वियोज्य (resolvable) भाग","सेकेंडरी मेमोरी में संग्रहीत चित्र","एक प्रोग्रामिंग भाषा"],
+   ans:1, kw:"🟦 <b>Pixel</b> = <b>Pic</b>ture + <b>El</b>ement = Smallest resolvable dot/part of a digital image.",
+   facts:"📌 More Pixels = Higher <b>Resolution</b> (Clarity) • 📌 Measured in <b>PPI</b> (Pixels Per Inch) / <b>DPI</b>.",
+   svg:"pixel_grid", typo:null},
+
+  {id:22,chap:"Ports & Hardware",tag:"RRB ALP Stage-II 23/01/2019 (Shift-II)",
+   q:"A/An _____ is an interface on a computer to which you can connect device.",
+   q_hi:"एक _____ कंप्यूटर पर एक इंटरफ़ेस है जिससे आप कोई उपकरण जोड़ सकते हैं।",
+   opts:["Array","Anime","Port","Dongle"],
+   opts_hi:["ऐरे (Array)","एनीमे (Anime)","पोर्ट (Port)","डोंगल (Dongle)"],
+   ans:2, kw:"🔌 <b>Port</b> = Physical/Logical docking interface to connect peripherals (USB, HDMI, Ethernet).",
+   facts:"📌 <b>Physical Ports:</b> USB, VGA, RJ-45, PS/2 • 📌 <b>Logical Ports:</b> HTTP (80), HTTPS (443).",
+   svg:"ports_grid", typo:null},
+
+  {id:23,chap:"Scanners & Output",tag:"RRB NTPC Stage-I 02/02/2021 (Shift-l)",
+   q:"In recognition technology OMR is used, what does M stand for?",
+   q_hi:"पहचान तकनीक में OMR का उपयोग होता है, इसमें M का क्या अर्थ है?",
+   opts:["Manipulator","Mirroring","Magnetic","Mark"],
+   opts_hi:["मैनिपुलेटर","मिररिंग","मैग्नेटिक","मार्क (Mark)"],
+   ans:3, kw:"⭕ <b>O M R</b> = <b>Optical Mark Recognition / Reader</b> ➡️ <b>M = Mark</b>.",
+   facts:"📌 Used to evaluate <b>MCQ bubble sheets</b> • 📌 <b>MICR</b> = <b>M</b>agnetic Ink Character Recognition.",
+   svg:"ocr_scan", typo:null},
+
+  {id:24,chap:"Scanners & Output",tag:"RRB NTPC Stage-I 02/02/2021 (Shift-l)",
+   q:"Which among the following units is used to count the speed of modern printers?",
+   q_hi:"आधुनिक प्रिंटर की गति मापने के लिए निम्नलिखित में से किस इकाई का उपयोग किया जाता है?",
+   opts:["CPM","PPM","LPM","BIT"],
+   opts_hi:["CPM","PPM","LPM","BIT"],
+   ans:1, kw:"🖨️ Modern Printers (Laser/Inkjet) Speed = <b>PPM</b> (<b>Pages Per Minute</b>).",
+   facts:"📌 <b>CPS/CPM</b> = Character printers (Dot Matrix) • 📌 <b>LPM</b> = Line printers (Drum/Chain).",
+   svg:"io_flow", typo:null},
+
+  {id:25,chap:"Input Devices",tag:"RRB NTPC Stage-I 27/04/2016 (Shift-II)",
+   q:"Esc key does not use in windows keyboard for-",
+   q_hi:"विंडोज़ कीबोर्ड में Esc कुंजी का उपयोग किसके लिए नहीं किया जाता है?",
+   opts:["Switch off the dialogue box","Select command","Cancel command","Switch off a selected drop down list"],
+   opts_hi:["डायलॉग बॉक्स बंद करने के लिए","कमांड चुनने (Select command) के लिए","कमांड रद्द करने के लिए","चयनित ड्रॉप-डाउन सूची बंद करने के लिए"],
+   ans:1, kw:"⎋ <b>Esc (Escape)</b> = Cancel / Close / Exit ❌ ➡️ NEVER used to <b>Select command</b> (that's Enter!).",
+   facts:"📌 <b>Esc</b> closes dialog boxes, menus, &amp; fullscreen • 📌 <b>Enter</b> selects/executes commands.",
+   svg:"keyboard_map", typo:null},
+
+  {id:26,chap:"Input Devices",tag:"RRB NTPC Stage-I 26/04/2016 (Shift-l)",
+   q:"Which key is used for selecting command is windows keyboard?",
+   q_hi:"विंडोज़ कीबोर्ड में कमांड चुनने के लिए किस कुंजी का उपयोग किया जाता है?",
+   opts:["Tab","Enter","End","Space bar"],
+   opts_hi:["Tab","Enter","End","Space bar"],
+   ans:1, kw:"↵ <b>Enter Key</b> (Return Key) = Execute / <b>Select Command</b>.",
+   facts:"📌 <b>Tab</b> = Next field; <b>End</b> = End of line • 📌 <b>Spacebar</b> = Longest key on keyboard.",
+   svg:"keyboard_map", typo:"PDF Typo: 'is windows' should be 'in windows' (kept verbatim)."},
+
+  {id:27,chap:"Input Devices",tag:"RRB NTPC Stage-I 26/04/2016 (Shift-l)",
+   q:"Which is not true about swift key?",
+   q_hi:"स्विफ्ट की (SwiftKey) के बारे में क्या सत्य नहीं है?",
+   opts:["It is an add on app","It is an intelligent keyboard","It is used in the place of normal android keyboard","It does not support voice typing"],
+   opts_hi:["यह एक ऐड-ऑन ऐप है","यह एक इंटेलिजेंट कीबोर्ड है","इसका उपयोग सामान्य एंड्रॉइड कीबोर्ड के स्थान पर किया जाता है","यह वॉइस टाइपिंग का समर्थन नहीं करता"],
+   ans:3, kw:"📱 <b>Microsoft SwiftKey</b> = AI predictive Android/iOS keyboard — it <b>DOES support Voice Typing</b> ➡️ Option D is FALSE!",
+   facts:"📌 Features: <b>Swipe/Flow typing</b>, autocorrect, voice-to-text • 📌 Acquired by <b>Microsoft</b> (2016).",
+   svg:"keyboard_map", typo:null},
+
+  {id:28,chap:"Input Devices",tag:"RRB NTPC Stage-l 11/04/2016 (Shift-II)",
+   q:"Which of the following phone is not related to touch panel sensing patterns?",
+   q_hi:"निम्नलिखित में से कौन-सा टच पैनल सेंसिंग पैटर्न से संबंधित नहीं है?",
+   opts:["Finger touch","Voice recognition","Gloved touch","Light transmittance"],
+   opts_hi:["फ़िंगर टच","वॉइस रिकग्निशन","ग्लव्ड टच","लाइट ट्रांसमिटेंस"],
+   ans:1, kw:"🎙️ <b>Voice Recognition</b> = Audio/Mic input ❌ ➡️ NOT a touch panel sensing pattern!",
+   facts:"📌 Finger touch (Capacitive), Gloved touch (Resistive/High-sensitivity), Light transmittance (Optical/IR touch).",
+   svg:"touch_layers", typo:null},
+
+  {id:29,chap:"Scanners & Output",tag:"RRB NTPC Stage-I 13/04/2016 (Shift-III)",
+   q:"Which of the following options represents the number of pixels per inch printed on a page?",
+   q_hi:"निम्नलिखित में से कौन-सा विकल्प एक पृष्ठ पर मुद्रित प्रति इंच पिक्सेल की संख्या को दर्शाता है?",
+   opts:["Print margin","Resolution","Filter","Colour mode"],
+   opts_hi:["प्रिंट मार्जिन","रिज़ॉल्यूशन (Resolution)","फ़िल्टर","कलर मोड"],
+   ans:1, kw:"🖼️ <b>Pixels/Dots Per Inch (PPI / DPI)</b> = <b>Resolution</b> (Sharpness).",
+   facts:"📌 Higher <b>DPI</b> = Sharper printout • 📌 Standard print quality = <b>300 DPI</b>.",
+   svg:"pixel_grid", typo:null},
+
+  {id:30,chap:"Ports & Hardware",tag:"RRB NTPC Stage-I 18/04/2016 (Shift-II)",
+   q:"In which instrument the gyroscope is used?",
+   q_hi:"गाइरोस्कोप (Gyroscope) का उपयोग किस उपकरण में किया जाता है?",
+   opts:["Keyboard","Mouse","Telephone","Television"],
+   opts_hi:["कीबोर्ड","माउस","टेलीफोन","टेलीविजन"],
+   ans:1, kw:"🖱️ <b>Gyroscopic / Air Mouse</b> uses a <b>Gyroscope</b> sensor to track 3D hand tilt &amp; cursor movement!",
+   facts:"📌 Official RRB NTPC 2016 Key = <b>Mouse</b> (landline telephone lacks gyro; modern <b>smartphones</b> also use MEMS gyroscopes).",
+   svg:"io_flow", typo:null},
+
+  {id:31,chap:"Ports & Hardware",tag:"RRB NTPC Stage-I 29/12/2020 (Shift-II)",
+   q:"Intel Core i9 is a kind of _____",
+   q_hi:"Intel Core i9 एक प्रकार का _____ है।",
+   opts:["Anti-Virus","Processor","Mother Board","Hard-disk"],
+   opts_hi:["एंटी-वायरस","प्रोसेसर","मदरबोर्ड","हार्ड-डिस्क"],
+   ans:1, kw:"🧠 <b>Intel Core i9</b> = High-performance <b>Microprocessor (CPU)</b> series by Intel.",
+   facts:"📌 Intel Core family: <b>i3, i5, i7, i9</b> (now Core Ultra) • 📌 Competitors: <b>AMD Ryzen 9, Apple M-series</b>.",
+   svg:"alu_storage", typo:null},
+
+  {id:32,chap:"Ports & Hardware",tag:"RRB NTPC Stage-I 24/07/2021 (Shift-l)",
+   q:"A hardware device is usually located on the motherboard of a computer and severs as the internal memory of the CPU.",
+   q_hi:"एक हार्डवेयर डिवाइस आमतौर पर कंप्यूटर के मदरबोर्ड पर स्थित होता है और CPU की आंतरिक मेमोरी के रूप में कार्य करता है।",
+   opts:["CD-ROM","Floppy","RAM","DVD-ROM"],
+   opts_hi:["CD-ROM","फ़्लॉपी","RAM","DVD-ROM"],
+   ans:2, kw:"💾 Mounted on <b>Motherboard</b> + CPU Internal Primary Memory = <b>RAM</b> (Random Access Memory).",
+   facts:"📌 <b>RAM</b> = Volatile (loses data on power off) • 📌 CD-ROM, DVD-ROM, Floppy = External/Secondary storage.",
+   svg:"alu_storage", typo:"PDF Typo: 'severs' should be 'serves' (kept verbatim)."},
+
+  {id:33,chap:"Scanners & Output",tag:"RRB NTPC CBT-1 2025 (UG)",
+   q:"Which of the following devices is primarily used to convert digital signals into sound for audio output?",
+   q_hi:"ऑडियो आउटपुट के लिए डिजिटल सिग्नल को ध्वनि में बदलने के लिए मुख्य रूप से निम्नलिखित में से किस उपकरण का उपयोग किया जाता है?",
+   opts:["Microphone","Monitor","Printer","Speaker"],
+   opts_hi:["माइक्रोफोन","मॉनिटर","प्रिंटर","स्पीकर"],
+   ans:3, kw:"💻 Digital Signal ➡️ DAC ➡️ 🔊 <b>Speaker</b> ➡️ Sound Output.",
+   facts:"📌 <b>Speaker</b> = Audio Output • 📌 <b>Microphone</b> = Audio Input (Sound → Digital/Electrical).",
+   svg:"audio_out", typo:null},
+
+  {id:34,chap:"Scanners & Output",tag:"RRB NTPC CBT-1 2025 (UG)",
+   q:"Which of the following devices performs optical character recognition (OCR)?",
+   q_hi:"निम्नलिखित में से कौन-सा उपकरण ऑप्टिकल कैरेक्टर रिकग्निशन (OCR) करता है?",
+   opts:["OMR Scanner","OCR Scanner","Flatbed Scanner","Barcode Reader"],
+   opts_hi:["OMR स्कैनर","OCR स्कैनर","फ़्लैटबेड स्कैनर","बारकोड रीडर"],
+   ans:1, kw:"🔤 Printed Characters ➡️ <b>OCR Scanner</b> ➡️ Editable Digital Text.",
+   facts:"📌 <b>OMR</b> = Marks/Bubbles • 📌 <b>OCR</b> = Characters/Text • 📌 <b>BCR</b> = Barcodes.",
+   svg:"ocr_scan", typo:null},
+
+  {id:35,chap:"Ports & Hardware",tag:"CGL 2023 Tier II Paper I",
+   q:"Which backup device provides a convenient way to create system images and complete backups, but may require a lengthy restoration process?",
+   q_hi:"कौन-सा बैकअप डिवाइस सिस्टम इमेज और पूर्ण बैकअप बनाने का सुविधाजनक तरीका प्रदान करता है, लेकिन इसकी पुनर्स्थापना प्रक्रिया लंबी हो सकती है?",
+   opts:["Network-attached storage (NAS)","Solid-state drive (SSD)","DVD-RW disc","Tape Drive"],
+   opts_hi:["नेटवर्क-अटैच्ड स्टोरेज (NAS)","सॉलिड-स्टेट ड्राइव (SSD)","DVD-RW डिस्क","टेप ड्राइव (Tape Drive)"],
+   ans:3, kw:"📼 <b>Magnetic Tape Drive</b> = <b>Sequential Access</b> ➡️ Cheap bulk backups, but <b>slow/lengthy restoration</b>!",
+   facts:"📌 <b>Sequential Access</b> = Must wind tape linearly • 📌 <b>SSD / HDD</b> = Direct/Random Access (fast).",
+   svg:"alu_storage", typo:null},
+
+  {id:36,chap:"Ports & Hardware",tag:"CGL 2022 Tier II Paper I",
+   q:"Which among the following ports is also known as Line Printer Port?",
+   q_hi:"निम्नलिखित में से किस पोर्ट को लाइन प्रिंटर पोर्ट (Line Printer Port) के नाम से भी जाना जाता है?",
+   opts:["Parallel","Video Graphic Array","High Definition Media Interface","Display"],
+   opts_hi:["पैरेलल (Parallel)","वीडियो ग्राफिक ऐरे (VGA)","हाई डेफिनिशन मीडिया इंटरफ़ेस (HDMI)","डिस्प्ले (Display)"],
+   ans:0, kw:"🖨️ <b>LPT (Line Print Terminal)</b> = <b>Parallel Port</b> (25-pin DB-25 female connector).",
+   facts:"📌 Sends <b>8 bits (1 byte) simultaneously</b> • 📌 Replaced today by <b>USB</b>.",
+   svg:"serial_parallel", typo:null},
+
+  {id:37,chap:"Scanners & Output",tag:"RRB NTPC Stage-I 21/01/2021 (Shift-II)",
+   q:"A microphone converts-",
+   q_hi:"एक माइक्रोफोन परिवर्तित करता है—",
+   opts:["Mechanical energy into sound energy","Sound energy into mechanical energy","Electrical energy into sound energy","Sound energy into electrical energy"],
+   opts_hi:["यांत्रिक ऊर्जा को ध्वनि ऊर्जा में","ध्वनि ऊर्जा को यांत्रिक ऊर्जा में","विद्युत ऊर्जा को ध्वनि ऊर्जा में","ध्वनि ऊर्जा को विद्युत ऊर्जा में"],
+   ans:3, kw:"🗣️ <b>Sound Energy</b> ➡️ 🎙️ <b>Microphone</b> ➡️ ⚡ <b>Electrical Energy</b>.",
+   facts:"📌 <b>Speaker</b> = Reverse (Electrical ➡️ Sound) • 📌 Both are <b>Electro-acoustic Transducers</b>.",
+   svg:"audio_out", typo:null},
+
+  {id:38,chap:"Scanners & Output",tag:"CGL 2022 Tier II Paper I",
+   q:"_____ is a reading device that reads printed text by scanning it character by character.",
+   q_hi:"_____ एक रीडिंग डिवाइस है जो मुद्रित टेक्स्ट को अक्षर-दर-अक्षर स्कैन करके पढ़ता है।",
+   opts:["Digitizer","Magnetic Ink Card Reader (MICR)","Optical Character Reader (OMR)ss","Track Ball"],
+   opts_hi:["डिजिटाइज़र","मैग्नेटिक इंक कार्ड रीडर (MICR)","ऑप्टिकल कैरेक्टर रीडर (OMR)ss","ट्रैक बॉल"],
+   ans:2, kw:"🔤 Reads printed text <b>character by character</b> = <b>Optical Character Reader (OCR)</b>.",
+   facts:"📌 <b>Digitizer</b> = Graphics tablet (stylus input) • 📌 <b>Trackball</b> = Stationary pointing mouse.",
+   svg:"ocr_scan", typo:"PDF Typo: Option C prints '(OMR)ss' instead of '(OCR)' (kept verbatim)."},
+
+  {id:39,chap:"Ports & Hardware",tag:"RRB NTPC Stage-I 10/01/2021 (Shift-l)",
+   q:"The port that is a protocol for transferring data to and from digital devices is known as:",
+   q_hi:"वह पोर्ट जो डिजिटल उपकरणों से डेटा स्थानांतरित करने के लिए एक प्रोटोकॉल है, कहलाता है:",
+   opts:["VGA","USB","Parallel port","PS/2"],
+   opts_hi:["VGA","USB","पैरेलल पोर्ट","PS/2"],
+   ans:1, kw:"🔌 <b>USB (Universal Serial Bus)</b> = Universal standard protocol for <b>bidirectional data + power</b> to digital devices.",
+   facts:"📌 <b>Hot-swappable &amp; Plug-and-Play</b> • 📌 Co-invented by <b>Ajay Bhatt</b> (Intel, 1996).",
+   svg:"ports_grid", typo:null},
+
+  {id:40,chap:"Input Devices",tag:"RRB NTPC CBT-1 2025 (Graduation Level)",
+   q:"Consider a scenario where a user is interacting with a virtual reality (VR) environment. Which of the following input devices is least likely to be the primary means of navigation and interaction within this immersive environment?",
+   q_hi:"एक वर्चुअल रियलिटी (VR) वातावरण में उपयोगकर्ता के इंटरैक्शन के लिए निम्नलिखित में से किस इनपुट डिवाइस के प्राथमिक माध्यम होने की संभावना सबसे कम है?",
+   opts:["Handheld controllers with positional tracking","Optical mouse connected to the computer","Haptic gloves providing tactile feedback","Head-mounted display with integrated motion tracking"],
+   opts_hi:["पोजिशनल ट्रैकिंग वाले हैंडहेल्ड कंट्रोलर","कंप्यूटर से जुड़ा ऑप्टिकल माउस","स्पर्श फ़ीडबैक देने वाले हैप्टिक दस्ताने","मोशन ट्रैकिंग वाला हेड-माउंटेड डिस्प्ले"],
+   ans:1, kw:"🥽 <b>VR = 3D Immersive</b> ➡️ Needs Motion/Haptic/6DoF tracking; 2D flat <b>Optical Mouse</b> is least suited!",
+   facts:"📌 <b>HMD</b> (Head-Mounted Display) + <b>Haptic Gloves</b> + <b>6DoF Controllers</b> = Core VR hardware.",
+   svg:"io_flow", typo:null},
+
+  {id:41,chap:"Scanners & Output",tag:"RRB NTPC Stage-I 05/04/2021 (Shift-l)",
+   q:"What is a visual display unit (VDU)?",
+   q_hi:"विजुअल डिस्प्ले यूनिट (VDU) क्या है?",
+   opts:["System Memory","Storage Unit","Server","Monitor"],
+   opts_hi:["सिस्टम मेमोरी","स्टोरेज यूनिट","सर्वर","मॉनिटर"],
+   ans:3, kw:"🖥️ <b>VDU (Visual Display Unit)</b> = Another name for <b>Computer Monitor</b>.",
+   facts:"📌 Monitor types: <b>CRT, LCD, LED, OLED</b> • 📌 Output type: <b>Soft Copy</b>.",
+   svg:"crt_laser", typo:null},
+
+  {id:42,chap:"Input Devices",tag:"RRB NTPC CBT-1 2025 (UG)",
+   q:"Which of the following is a small hand-held pointing device that controls the two-dimensional movement of the cursor on a screen?",
+   q_hi:"निम्नलिखित में से कौन-सा एक छोटा हाथ से पकड़ा जाने वाला पॉइंटिंग डिवाइस है जो स्क्रीन पर कर्सर की द्वि-आयामी गति को नियंत्रित करता है?",
+   opts:["Mouse","Keyboard","Scanner","Touchscreen"],
+   opts_hi:["माउस","कीबोर्ड","स्कैनर","टचस्क्रीन"],
+   ans:0, kw:"🖱️ Hand-held <b>2D Cursor Pointing Device</b> = <b>Mouse</b>.",
+   facts:"📌 Invented by <b>Douglas Engelbart</b> (1964) • 📌 Types: Mechanical, Optical, Laser, Wireless.",
+   svg:"io_flow", typo:null},
+
+  {id:43,chap:"Ports & Hardware",tag:"व्यायाम प्रशिक्षक परीक्षा (16 sep 2018)",
+   q:"Which of the following is not a peripheral device connected to a computer system to add functionality?",
+   q_hi:"निम्नलिखित में से कौन-सा कार्यक्षमता जोड़ने के लिए कंप्यूटर सिस्टम से जुड़ा पेरिफेरल डिवाइस नहीं है?",
+   opts:["Mouse","Scanner","Printer","Motherboard"],
+   opts_hi:["माउस","स्कैनर","प्रिंटर","मदरबोर्ड"],
+   ans:3, kw:"🧩 <b>Motherboard</b> = Core internal main circuit board (backbone) ❌ NOT a peripheral!",
+   facts:"📌 <b>Mouse, Scanner, Printer</b> = External Peripherals • 📌 Motherboard houses <b>CPU, RAM, BIOS, Buses</b>.",
+   svg:"ports_grid", typo:null},
+
+  {id:44,chap:"Ports & Hardware",tag:"Computer Knowledge",
+   q:"Assertion (A): IPv6 was introduced to replace IPv4.\nReason (R): IPv4 could not provide enough IP addresses to accommodate the growth of the Internet.",
+   q_hi:"कथन (A): IPv4 को बदलने के लिए IPv6 पेश किया गया था।\nकारण (R): IPv4 इंटरनेट के विकास को समायोजित करने के लिए पर्याप्त IP पते प्रदान नहीं कर सका।",
+   opts:["Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).","Assertion (A) is true, but Reason (R) is false.ss","Assertion (A) is true, but Reason (R) is false.","Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A)."],
+   opts_hi:["कथन (A) और कारण (R) दोनों सत्य हैं, लेकिन कारण (R) सही व्याख्या नहीं है।","कथन (A) सत्य है, लेकिन कारण (R) असत्य है.ss","कथन (A) सत्य है, लेकिन कारण (R) असत्य है।","कथन (A) और कारण (R) दोनों सत्य हैं और कारण (R) कथन (A) की सही व्याख्या है।"],
+   ans:3, kw:"🌐 <b>IPv4 = 32-bit</b> (~4.3B IPs exhausted) ➡️ Replaced by <b>IPv6 = 128-bit</b> ➡️ Both A &amp; R True, R explains A!",
+   facts:"📌 <b>IPv4</b> = Dotted decimal (4 octets) • 📌 <b>IPv6</b> = Hexadecimal (8 groups separated by colons).",
+   svg:"ipv4_ipv6", typo:"PDF Typo: Option B has 'false.ss' and duplicates Option C (kept verbatim)."},
+
+  {id:45,chap:"Ports & Hardware",tag:"जूनियर इंजीनियर/तकनीक परीक्षा (27 dec 2015)",
+   q:"Who checks all the hardware of a computer system?",
+   q_hi:"कंप्यूटर सिस्टम के सभी हार्डवेयर की जाँच कौन करता है?",
+   opts:["BIOS","Hard Disk","Processor","CD"],
+   opts_hi:["BIOS","हार्ड डिस्क","प्रोसेसर","CD"],
+   ans:0, kw:"⚡ Boot Up ➡️ <b>BIOS</b> runs <b>POST (Power-On Self-Test)</b> ➡️ Checks all hardware (RAM, Keyboard, Drives).",
+   facts:"📌 <b>BIOS</b> = Basic Input Output System (stored in <b>ROM/EEPROM</b>) • 📌 Modern successor = <b>UEFI</b>.",
+   svg:"alu_storage", typo:null},
+
+  {id:46,chap:"Input Devices",tag:"आबकारी सिपाही परीक्षा (25-09-2016)",
+   q:"Which of the following is not an example of an Input Device in a computer system?",
+   q_hi:"निम्नलिखित में से कौन-सा कंप्यूटर सिस्टम में इनपुट डिवाइस का उदाहरण नहीं है?",
+   opts:["Keyboard","Printer","Scanner","Mouse"],
+   opts_hi:["कीबोर्ड","प्रिंटर","स्कैनर","माउस"],
+   ans:1, kw:"🖨️ <b>Printer</b> = <b>Output Device</b> (Hard Copy) ❌ NOT Input!",
+   facts:"📌 <b>Keyboard, Scanner, Mouse</b> = Input Devices • 📌 Impact Printers (Dot Matrix) vs Non-Impact (Laser, Inkjet).",
+   svg:"io_flow", typo:null},
+
+  {id:47,chap:"Ports & Hardware",tag:"CHSL MAINS 2025",
+   q:"Which computer port provides high-speed serial transfer, power supply, plug-and-play support and connects devices like keyboards, printers and storage?",
+   q_hi:"कौन-सा कंप्यूटर पोर्ट हाई-स्पीड सीरियल ट्रांसफर, पावर सप्लाई, प्लग-एंड-प्ले सपोर्ट प्रदान करता है और कीबोर्ड, प्रिंटर व स्टोरेज को जोड़ता है?",
+   opts:["Parallel Port","Serial Port","USB Port","PS/2 Port"],
+   opts_hi:["पैरेलल पोर्ट","सीरियल पोर्ट","USB पोर्ट","PS/2 पोर्ट"],
+   ans:2, kw:"🔌 High-Speed Serial + Power Supply + Plug-and-Play = <b>USB Port</b>.",
+   facts:"📌 Supports up to <b>127 devices</b> via hubs • 📌 <b>USB-C</b> = Reversible + up to 40 Gbps (USB4) &amp; 240W PD.",
+   svg:"ports_grid", typo:null},
+
+  {id:48,chap:"Input Devices",tag:"UPSSSC Forest Guard exam (28-11-2025)",
+   q:"The term \"Point and Click\" refers to actions primarily performed by which device?",
+   q_hi:"\"पॉइंट एंड क्लिक\" (Point and Click) शब्द मुख्य रूप से किस उपकरण द्वारा किए गए कार्यों को संदर्भित करता है?",
+   opts:["Keyboard","Mouse","Printer","Scanner"],
+   opts_hi:["कीबोर्ड","माउस","प्रिंटर","स्कैनर"],
+   ans:1, kw:"🖱️ <b>Point &amp; Click</b> (plus Double-click, Drag &amp; Drop, Right-click) = <b>Mouse</b>.",
+   facts:"📌 <b>GUI</b> (Graphical User Interface) popularized Point &amp; Click • 📌 <b>Scroll wheel</b> moves pages vertically.",
+   svg:"io_flow", typo:null},
+
+  {id:49,chap:"Input Devices",tag:"विधान भवन रक्षक परीक्षा (02-12-2018)",
+   q:"Who invented the QWERTY keyboard layout used for computers and typewriters?",
+   q_hi:"कंप्यूटर और टाइपराइटर के लिए उपयोग किए जाने वाले QWERTY कीबोर्ड लेआउट का आविष्कार किसने किया?",
+   opts:["Michael Bloomberg","William Sangster","Edward Johnson","Christopher Latham Sholes"],
+   opts_hi:["माइकल ब्लूमबर्ग","विलियम सैंगस्टर","एडवर्ड जॉनसन","क्रिस्टोफर लैथम शोल्स"],
+   ans:3, kw:"⌨️ <b>QWERTY Layout (1873)</b> ➡️ Invented by <b>Christopher Latham Sholes</b>.",
+   facts:"📌 Designed to <b>prevent typewriter key jamming</b> • 📌 <b>Douglas Engelbart</b> = Invented Computer Mouse.",
+   svg:"keyboard_map", typo:null},
+
+  {id:50,chap:"Input Devices",tag:"जूनियर इंजीनियर/तकनीक परीक्षा (27-12-2015)",
+   q:"How many alphabet keys are there on a computer keyboard?",
+   q_hi:"कंप्यूटर कीबोर्ड पर कितनी वर्णमाला (alphabet) कुंजियाँ होती हैं?",
+   opts:["24","25","26","27"],
+   opts_hi:["24","25","26","27"],
+   ans:2, kw:"🔤 English Alphabets <b>A to Z</b> = <b>26 Alphabet Keys</b>.",
+   facts:"📌 <b>Function keys</b> = 12 (F1–F12) • 📌 <b>Number keys</b> = 10 (0–9) in top row + Numpad.",
+   svg:"keyboard_map", typo:null},
+
+  {id:51,chap:"Input Devices",tag:"जूनियर इंजीनियर/तकनीक परीक्षा (27-12-2015)",
+   q:"What type of device is a computer mouse?",
+   q_hi:"कंप्यूटर माउस किस प्रकार का उपकरण है?",
+   opts:["Input","Output","Software","Storage"],
+   opts_hi:["इनपुट","आउटपुट","सॉफ्टवेयर","स्टोरेज"],
+   ans:0, kw:"🖱️ <b>Mouse</b> = Handheld Pointing <b>Input Device</b>.",
+   facts:"📌 <b>Optical Mouse</b> uses LED/Laser sensor • 📌 Sends <b>X-Y coordinates</b> to CPU.",
+   svg:"io_flow", typo:null},
+
+  {id:52,chap:"Scanners & Output",tag:"ग्राम विकास अधिकारी परीक्षा (23-12-2018)",
+   q:"Which of the following input devices is widely used in competitive exams like aptitude tests?",
+   q_hi:"योग्यता परीक्षण जैसी प्रतियोगी परीक्षाओं में निम्नलिखित में से किस इनपुट डिवाइस का व्यापक रूप से उपयोग किया जाता है?",
+   opts:["Barcode Reader","Optical Mark Recognition","Magnetic Ink Character Recognition","Touchpad"],
+   opts_hi:["बारकोड रीडर","ऑप्टिकल मार्क रिकग्निशन (OMR)","मैग्नेटिक इंक कैरेक्टर रिकग्निशन (MICR)","टचपैड"],
+   ans:1, kw:"⭕ Competitive Exam Bubble Sheets ➡️ Checked by <b>Optical Mark Recognition (OMR)</b>.",
+   facts:"📌 Detects <b>reflected light</b> from darkened pencil/pen circles • 📌 Ultra-fast &amp; 99%+ accurate for MCQs.",
+   svg:"ocr_scan", typo:null},
+
+  {id:53,chap:"Scanners & Output",tag:"UPSSSC Computer Operator exam (10-01-2020)",
+   q:"Which of the following techniques is used by banks to process cheques?",
+   q_hi:"बैंकों द्वारा चेक प्रोसेस करने के लिए निम्नलिखित में से किस तकनीक का उपयोग किया जाता है?",
+   opts:["OCR","MICR","OMR","Pixels"],
+   opts_hi:["OCR","MICR","OMR","पिक्सेल्स"],
+   ans:1, kw:"🏦 Bank Cheques (9-digit code at bottom) ➡️ <b>MICR</b> (Magnetic Ink Character Recognition).",
+   facts:"📌 Uses <b>Iron Oxide</b> magnetic ink (anti-fraud) • 📌 9-digit MICR: <b>3 City + 3 Bank + 3 Branch</b>.",
+   svg:"ocr_scan", typo:null},
+
+  {id:54,chap:"Scanners & Output",tag:"UPSSSC JE exam (16-04-2022)",
+   q:"Which of the following function is done by a Microphone device?",
+   q_hi:"माइक्रोफोन डिवाइस द्वारा निम्नलिखित में से कौन-सा कार्य किया जाता है?",
+   opts:["Converts sound waves into electrical signals","Draws lines or figures on a computer screen","Detects alphanumeric characters printed or written on a paper","Reads bar codes and converts them into electrical pulses"],
+   opts_hi:["ध्वनि तरंगों को विद्युत संकेतों में परिवर्तित करता है","कंप्यूटर स्क्रीन पर रेखाएँ या आकृतियाँ खींचता है","कागज़ पर मुद्रित या लिखित अक्षरांकीय वर्णों का पता लगाता है","बार कोड पढ़ता है और उन्हें विद्युत स्पंदों में बदलता है"],
+   ans:0, kw:"🎙️ <b>Microphone</b> = <b>Sound Waves ➡️ Electrical Signals</b>.",
+   facts:"📌 Option B = <b>Light Pen</b> • 📌 Option C = <b>OCR</b>; Option D = <b>Barcode Reader</b>.",
+   svg:"audio_out", typo:null},
+
+  {id:55,chap:"Input Devices",tag:"Junior Analyst Drug exam (02-02-2025)",
+   q:"Which of the following statements is incorrect?",
+   q_hi:"निम्नलिखित में से कौन-सा कथन गलत है?",
+   opts:["Keyboard is a part of the System Unit","Resource refers to any computer component that is required to perform a task","Caps Lock is an example of a Toggle Key","Ctrl and Shift are modifier keys"],
+   opts_hi:["कीबोर्ड सिस्टम यूनिट का एक हिस्सा है","संसाधन (Resource) किसी भी कंप्यूटर घटक को संदर्भित करता है जो कार्य के लिए आवश्यक है","Caps Lock एक टॉगल कुंजी का उदाहरण है","Ctrl और Shift मॉडिफ़ायर कुंजियाँ हैं"],
+   ans:0, kw:"❌ <b>Keyboard</b> is an EXTERNAL Input Peripheral — <b>NOT</b> inside the System Unit (CPU Cabinet)!",
+   facts:"📌 <b>Toggle Keys:</b> Caps Lock, Num Lock, Scroll Lock • 📌 <b>Modifier Keys:</b> Ctrl, Alt, Shift.",
+   svg:"keyboard_map", typo:null},
+
+  {id:56,chap:"Ports & Hardware",tag:"Eye Testing Officer exam (19-01-2025)",
+   q:"What does the acronym USB stand for?",
+   q_hi:"USB का पूर्ण रूप क्या है?",
+   opts:["Universal System Board","Universal Serial Bus","Unified Storage Base","User System Backup"],
+   opts_hi:["यूनिवर्सल सिस्टम बोर्ड","यूनिवर्सल सीरियल बस","यूनिफाइड स्टोरेज बेस","यूज़र सिस्टम बैकअप"],
+   ans:1, kw:"🔌 <b>U S B</b> = <b>Universal Serial Bus</b>.",
+   facts:"📌 Replaced Serial, Parallel &amp; PS/2 ports • 📌 Versions: <b>USB 2.0 (480 Mbps), USB 3.0 (5 Gbps), USB4 (40 Gbps)</b>.",
+   svg:"ports_grid", typo:null},
+
+  {id:57,chap:"Ports & Hardware",tag:"Assistant Accountant and Auditor exam (16-02-2025)",
+   q:"How many bits of data are sent in a parallel port?",
+   q_hi:"एक पैरेलल पोर्ट में कितने बिट डेटा भेजे जाते हैं?",
+   opts:["4 bits","2 bits","1 bit","8 bits"],
+   opts_hi:["4 बिट्स","2 बिट्स","1 बिट","8 बिट्स"],
+   ans:3, kw:"🛣️ <b>Parallel Port</b> = 8 parallel data lanes ➡️ Sends <b>8 bits (1 Byte)</b> simultaneously!",
+   facts:"📌 <b>Serial Port</b> = <b>1 bit</b> at a time • 📌 Parallel = faster over short cables, prone to crosstalk on long cables.",
+   svg:"serial_parallel", typo:null},
+
+  {id:58,chap:"Scanners & Output",tag:"UPSSSC Lower Mains exam (21-10-2021)",
+   q:"What is the full form of CRT?",
+   q_hi:"CRT का पूर्ण रूप क्या है?",
+   opts:["Circuit Ray Transmission","Cathode Ray Transmission","Circuit Ray Tube","Cathode Ray Tube"],
+   opts_hi:["सर्किट रे ट्रांसमिशन","कैथोड रे ट्रांसमिशन","सर्किट रे ट्यूब","कैथोड रे ट्यूब"],
+   ans:3, kw:"📺 <b>C R T</b> = <b>Cathode Ray Tube</b> (Old bulky glass monitors &amp; TVs).",
+   facts:"📌 Uses <b>Electron Gun</b> firing onto Phosphor screen • 📌 Replaced by <b>LCD / LED / OLED</b> flat panels.",
+   svg:"crt_laser", typo:null},
+
+  {id:59,chap:"Scanners & Output",tag:"राज्य मंडी परिषद परीक्षा (30-05-2019)",
+   q:"What is the process used to remove magnetism from a CRT computer monitor called?",
+   q_hi:"CRT कंप्यूटर मॉनिटर से चुंबकत्व हटाने की प्रक्रिया को क्या कहा जाता है?",
+   opts:["Deform","Dope","Degauss","Disuse"],
+   opts_hi:["डीफ़ॉर्म","डोप","डीगॉस (Degauss)","डिसयूज़"],
+   ans:2, kw:"🧲❌ <b>Degauss</b> = Demagnetizing a CRT monitor (fixes color distortion caused by stray magnetic fields).",
+   facts:"📌 Named after physicist <b>Carl Friedrich Gauss</b> • 📌 Built-in <b>Degaussing Coil</b> runs on startup.",
+   svg:"crt_laser", typo:null},
+
+  {id:60,chap:"Scanners & Output",tag:"राज्य मंडी परिषद परीक्षा (30-05-2019)",
+   q:"What is the extension of a Windows sound file?",
+   q_hi:"विंडोज़ साउंड फ़ाइल का एक्सटेंशन क्या है?",
+   opts:[".wav",".sit",".wpd",".dif"],
+   opts_hi:[".wav",".sit",".wpd",".dif"],
+   ans:0, kw:"🎵 <b>.wav</b> (Waveform Audio File Format) = Standard uncompressed <b>Windows Sound File</b> (Microsoft + IBM).",
+   facts:"📌 Other audio extensions: <b>.mp3, .wma, .aac, .midi</b> • 📌 .wpd = WordPerfect; .sit = StuffIt archive.",
+   svg:"audio_out", typo:null},
+
+  {id:61,chap:"Scanners & Output",tag:"UPSSSC Draftsman emax (16-11-2025)",
+   q:"With respect to printing, which of the following devices gives the paper a positive charge?",
+   q_hi:"प्रिंटिंग के संदर्भ में, निम्नलिखित में से कौन-सा उपकरण कागज़ को धनात्मक आवेश (positive charge) देता है?",
+   opts:["Photoreceptor","Fuser Unit","Corona Wire","Toner Cartridge"],
+   opts_hi:["फ़ोटोरिसेप्टर","फ़्यूज़र यूनिट","कोरोना वायर (Corona Wire)","टोनर कार्ट्रिज"],
+   ans:2, kw:"⚡ <b>Transfer Corona Wire</b> imparts <b>Positive (+)</b> charge to paper ➡️ attracts <b>Negative (-)</b> toner powder from drum!",
+   facts:"📌 <b>Fuser Unit</b> = Melts/bonds toner permanently with heat + pressure • 📌 Used in <b>Laser Printers</b> (Xerography).",
+   svg:"crt_laser", typo:"PDF Typo: 'emax' should be 'exam' (kept verbatim)."},
+
+  {id:62,chap:"Scanners & Output",tag:"विधान भवन रक्षक परीक्षा (02-12-2018)",
+   q:"Which computer peripheral allows you to create a copy of a physical image or document and save it as a digital image on your computer?",
+   q_hi:"कौन-सा कंप्यूटर पेरिफेरल आपको भौतिक छवि या दस्तावेज़ की प्रति बनाकर उसे कंप्यूटर पर डिजिटल छवि के रूप में सहेजने की अनुमति देता है?",
+   opts:["Modem","Printer","Scanner","USB Drive"],
+   opts_hi:["मॉडेम","प्रिंटर","स्कैनर","USB ड्राइव"],
+   ans:2, kw:"📄 Physical Doc ➡️ <b>Scanner</b> ➡️ 🖼️ Digital Image File on PC.",
+   facts:"📌 <b>Scanner</b> = Input Device (Hard copy → Soft copy) • 📌 <b>Printer</b> = Opposite (Soft copy → Hard copy).",
+   svg:"ocr_scan", typo:null},
+
+  {id:63,chap:"Scanners & Output",tag:"UPSSSC JE exam (19-12-2021)",
+   q:"Which type of device converts digital signals into a form that is convenient for the user?",
+   q_hi:"किस प्रकार का उपकरण डिजिटल सिग्नल को उपयोगकर्ता के लिए सुविधाजनक रूप में परिवर्तित करता है?",
+   opts:["Storage Device","Keyboard","Input Device","Output Device"],
+   opts_hi:["स्टोरेज डिवाइस","कीबोर्ड","इनपुट डिवाइस","आउटपुट डिवाइस"],
+   ans:3, kw:"💻 Binary/Digital Signals ➡️ <b>Output Device</b> ➡️ 👀👂 Human-Convenient Form (Text/Image/Audio).",
+   facts:"📌 <b>Input</b> = Human → Machine (Binary) • 📌 <b>Output</b> = Machine (Binary) → Human.",
+   svg:"io_flow", typo:null},
+
+  {id:64,chap:"Scanners & Output",tag:"UPSSSC ITI Instructor exam (25-02-2024)",
+   q:"Which device is used to provide a hardcopy?",
+   q_hi:"हार्डकॉपी प्रदान करने के लिए किस उपकरण का उपयोग किया जाता है?",
+   opts:["Computer","Screen","Printer","CPU"],
+   opts_hi:["कंप्यूटर","स्क्रीन","प्रिंटर","CPU"],
+   ans:2, kw:"📄 Tangible Paper Printout (<b>Hardcopy</b>) ➡️ <b>Printer</b>.",
+   facts:"📌 <b>Screen/Monitor</b> = Softcopy • 📌 <b>Plotter</b> = Large-format vector hardcopy.",
+   svg:"io_flow", typo:null},
+
+  {id:65,chap:"Scanners & Output",tag:"UPSSSC प्रवर्तन कांस्टेबल परीक्षा (11-05-2025)",
+   q:"Which output device is essential for viewing information visually?",
+   q_hi:"जानकारी को दृश्य रूप से देखने के लिए कौन-सा आउटपुट डिवाइस आवश्यक है?",
+   opts:["Speaker","Monitor","Plotter","Printer"],
+   opts_hi:["स्पीकर","मॉनिटर","प्लॉटर","प्रिंटर"],
+   ans:1, kw:"👀 Visual Real-Time Display = <b>Monitor (VDU)</b>.",
+   facts:"📌 Primary visual output device • 📌 Display tech: <b>LCD</b> (Liquid Crystal), <b>LED</b> (Light Emitting Diode).",
+   svg:"crt_laser", typo:null},
+
+  {id:66,chap:"Scanners & Output",tag:"UPSSSC प्रवर्तन कांस्टेबल परीक्षा (11-05-2025)",
+   q:"Which device converts data into human-readable form?",
+   q_hi:"कौन-सा उपकरण डेटा को मानव-पठनीय (human-readable) रूप में परिवर्तित करता है?",
+   opts:["Output device","Central Processing Unit","Memory","Input device"],
+   opts_hi:["आउटपुट डिवाइस","सेंट्रल प्रोसेसिंग यूनिट","मेमोरी","इनपुट डिवाइस"],
+   ans:0, kw:"💻 Machine Code (0s &amp; 1s) ➡️ <b>Output Device</b> ➡️ 👤 Human-Readable Form.",
+   facts:"📌 Examples: <b>Monitor, Printer, Speaker, Projector</b> • 📌 <b>CPU</b> processes data; <b>Input</b> encodes data.",
+   svg:"io_flow", typo:null},
+
+  {id:67,chap:"Input Devices",tag:"RRB NTPC (2025-26) (Mar 2026)",
+   q:"Which type of touchscreen functions by pressing two flexible layers together, allowing it to detect input from a non-conductive object like a fingernail or plastic stylus?",
+   q_hi:"किस प्रकार की टचस्क्रीन दो लचीली परतों को एक साथ दबाकर काम करती है, जिससे यह नाखून या प्लास्टिक स्टाइलस जैसी गैर-चालक वस्तु से भी इनपुट का पता लगा सकती है?",
+   opts:["Capacitive touch","Surface acoustic wave","Resistive touch","Infrared grid touch"],
+   opts_hi:["कैपेसिटिव टच","सरफ़ेस एकॉस्टिक वेव","रेसिस्टिव टच (Resistive touch)","इन्फ्रारेड ग्रिड टच"],
+   ans:2, kw:"👇 Pressure presses <b>2 Flexible Conductive Layers</b> together ➡️ <b>Resistive Touch</b> (Works with fingernail, gloves, plastic stylus!).",
+   facts:"📌 <b>Capacitive Touch</b> (Smartphones) = Needs conductive finger/stylus (supports multi-touch) • 📌 <b>Resistive</b> = ATMs, POS, industrial panels.",
+   svg:"touch_layers", typo:"PDF OCR Line-Wrap: 'stylus?' wrapped one line early in original screenshot."},
+
+  {id:68,chap:"Input Devices",tag:"CGL 2023 Tier II Paper I",
+   q:"Which of the following is an example of the input device in a computer?",
+   q_hi:"निम्नलिखित में से कौन-सा कंप्यूटर में इनपुट डिवाइस का उदाहरण है?",
+   opts:["Printer","Speaker","Touchscreen","Monitor"],
+   opts_hi:["प्रिंटर","स्पीकर","टचस्क्रीन","मॉनिटर"],
+   ans:2, kw:"👆 <b>Touchscreen</b> accepts touch input (acts as Input + Output), whereas Printer, Speaker, Monitor are <b>Output ONLY</b>!",
+   facts:"📌 Classic elimination trick: 3 pure Output devices ➡️ <b>Touchscreen</b> is the only Input-capable option.",
+   svg:"dual_io", typo:null},
+
+  {id:69,chap:"Ports & Hardware",tag:"RRB NTPC Stage-I 23/01/2021 (Shift-II)",
+   q:"Which of the following is NOT a part of the hardware of a computer?",
+   q_hi:"निम्नलिखित में से कौन-सा कंप्यूटर के हार्डवेयर का हिस्सा नहीं है?",
+   opts:["Monitor","Keyboard","CPU","Microsoft Office"],
+   opts_hi:["मॉनिटर","कीबोर्ड","CPU","माइक्रोसॉफ्ट ऑफिस"],
+   ans:3, kw:"💻 <b>Microsoft Office</b> = Application <b>Software</b> (Intangible) ❌ NOT Hardware!",
+   facts:"📌 <b>Hardware</b> = Tangible physical parts (Monitor, Keyboard, CPU) • 📌 <b>Software</b> = Programs/Instructions (OS, MS Office).",
+   svg:"io_flow", typo:null},
+
+  {id:70,chap:"Ports & Hardware",tag:"RRB NTPC Stage-I 23/01/2021 (Shift-II)",
+   q:"A modem is connected to a:",
+   q_hi:"एक मॉडेम (Modem) किससे जुड़ा होता है?",
+   opts:["Mouse","Mother Board","Phone Line","Monitor"],
+   opts_hi:["माउस","मदरबोर्ड","फ़ोन लाइन","मॉनिटर"],
+   ans:2, kw:"📞 <b>Phone Line / Cable Line</b> ⇄ <b>Modem</b> ⇄ 💻 Computer.",
+   facts:"📌 <b>Modem</b> converts Digital PC data ↔ Analog telephone signals • 📌 Used in <b>Dial-up &amp; DSL</b> broadband.",
+   svg:"modem_wave", typo:null},
+
+  {id:71,chap:"Ports & Hardware",tag:"RRB NTPC Stage-I 26/04/2016 (Shift-II)",
+   q:"Which of the following is not a storage device?",
+   q_hi:"निम्नलिखित में से कौन-सा स्टोरेज डिवाइस नहीं है?",
+   opts:["Hard disk","CD-ROM","Flash drive","Modem"],
+   opts_hi:["हार्ड डिस्क","CD-ROM","फ़्लैश ड्राइव","मॉडेम"],
+   ans:3, kw:"📡 <b>Modem</b> = Networking/Communication Device ❌ NOT a Storage Device!",
+   facts:"📌 <b>Hard Disk</b> (Magnetic), <b>CD-ROM</b> (Optical), <b>Flash Drive</b> (Solid-State/EEPROM) = Storage Devices.",
+   svg:"modem_wave", typo:null},
+
+  {id:72,chap:"Ports & Hardware",tag:"RRB NTPC Stage-I 10/02/2021 (Shift-I)",
+   q:"What is Nomophobia?",
+   q_hi:"नोमोफ़ोबिया (Nomophobia) क्या है?",
+   opts:["Fear of being out of television contact","Fear of being out of home contact","Fear of being out of computer contact","Fear of being out of cellular phone contact"],
+   opts_hi:["टेलीविजन संपर्क से बाहर होने का डर","घर के संपर्क से बाहर होने का डर","कंप्यूटर संपर्क से बाहर होने का डर","सेलुलर फ़ोन संपर्क से बाहर होने का डर"],
+   ans:3, kw:"📵 <b>NO-MO-Phobia</b> = <b>NO MObile phone Phobia</b> ➡️ Fear of being without cellular phone contact!",
+   facts:"📌 Coined in <b>2008</b> (UK Post Office study) • 📌 Includes anxiety from dead battery or no network signal.",
+   svg:"dual_io", typo:null},
+
+  {id:73,chap:"Input Devices",tag:"RRB JE Stage-II 31/08/2019 (Shift-I)",
+   q:"What type of keyboard is used in fast food store, restaurants and shops?",
+   q_hi:"फ़ास्ट फ़ूड स्टोर, रेस्तरां और दुकानों में किस प्रकार के कीबोर्ड का उपयोग किया जाता है?",
+   opts:["Numeric Keypads","Numeric Keyboard","Concept Keyboard","Concise Keyboard"],
+   opts_hi:["न्यूमेरिक कीपैड","न्यूमेरिक कीबोर्ड","कॉन्सेप्ट कीबोर्ड (Concept Keyboard)","कंसाइज़ कीबोर्ड"],
+   ans:2, kw:"🍔 <b>Concept Keyboard</b> = Flat, spill-proof POS keyboard where each key has a <b>menu item picture/icon</b> (e.g., Burger, Fries)!",
+   facts:"📌 Speeds up billing &amp; reduces typing errors • 📌 Common in <b>McDonald's, KFC, Retail POS</b>.",
+   svg:"keyboard_map", typo:null},
+
+  {id:74,chap:"Input Devices",tag:"RRB NTPC Stage-1 04/04/2016 (Shift-I)",
+   q:"Which pointing device in a computer works by detecting two-dimensional motion related to its supporting surface?",
+   q_hi:"कंप्यूटर में कौन-सा पॉइंटिंग डिवाइस अपनी सहायक सतह के सापेक्ष द्वि-आयामी (2D) गति का पता लगाकर काम करता है?",
+   opts:["Pointer","Tracker","Mouse","Keyboard"],
+   opts_hi:["पॉइंटर","ट्रैकर","माउस","कीबोर्ड"],
+   ans:2, kw:"🖱️ Detects <b>2D Motion (X &amp; Y axes)</b> across desk surface ➡️ <b>Mouse</b>.",
+   facts:"📌 Translates physical surface motion into <b>cursor movement</b> • 📌 First prototype was made of <b>wood</b> (1964).",
+   svg:"io_flow", typo:null},
+
+  {id:75,chap:"Scanners & Output",tag:"RRB JE 14/12/2014",
+   q:"What is pixel?",
+   q_hi:"पिक्सेल (Pixel) क्या है?",
+   opts:["A computer program which make pictures","Storing the picture in secondary memory","The smallest part of picture resolution","None of the above"],
+   opts_hi:["एक कंप्यूटर प्रोग्राम जो चित्र बनाता है","चित्र को सेकेंडरी मेमोरी में संग्रहीत करना","चित्र रिज़ॉल्यूशन का सबसे छोटा भाग","उपरोक्त में से कोई नहीं"],
+   ans:2, kw:"🟦 <b>Pixel</b> (Picture Element) = <b>Smallest addressable dot/part of picture resolution</b>.",
+   facts:"📌 Each pixel combines <b>RGB</b> (Red, Green, Blue) sub-pixels • 📌 Full HD = <b>1920 × 1080 pixels</b> (~2.07 MP).",
+   svg:"pixel_grid", typo:null},
+
+  {id:76,chap:"Input Devices",tag:"RRB JE CBT-II 28/08/2019 (Evening)",
+   q:"Which of the following is an input device which can sense light, and is used to point at spots on a video screen?",
+   q_hi:"निम्नलिखित में से कौन-सा एक इनपुट डिवाइस है जो प्रकाश को महसूस कर सकता है और वीडियो स्क्रीन पर बिंदुओं को इंगित करने के लिए उपयोग किया जाता है?",
+   opts:["Joystick","Mouse","Plotter","Light pen"],
+   opts_hi:["जॉयस्टिक","माउस","प्लॉटर","लाइट पेन"],
+   ans:3, kw:"✏️💡 <b>Light Pen</b> = Light-sensitive wand/stylus that detects CRT screen light to select/draw directly on screen.",
+   facts:"📌 Contains a <b>photocell/photodiode</b> sensor • 📌 Works mainly with <b>CRT</b> displays (not standard LCDs).",
+   svg:"crt_laser", typo:null},
+
+  {id:77,chap:"Input Devices",tag:"RRB JE 30/08/2019 (Shift-I)",
+   q:"_____ keys are present on the top row of the keyboard.",
+   q_hi:"कीबोर्ड की सबसे ऊपरी पंक्ति में _____ कुंजियाँ होती हैं।",
+   opts:["Function","Navigation","Arrow","Numeric"],
+   opts_hi:["फ़ंक्शन (Function)","नेविगेशन (Navigation)","एरो (Arrow)","न्यूमेरिक (Numeric)"],
+   ans:0, kw:"⌨️ Top Row (<b>F1 to F12</b>) = <b>Function Keys</b> (12 keys).",
+   facts:"📌 <b>F1</b> = Help • <b>F2</b> = Rename • <b>F5</b> = Refresh • <b>F11</b> = Fullscreen.",
+   svg:"keyboard_map", typo:null},
+
+  {id:78,chap:"Ports & Hardware",tag:"RRB NTPC Stage-I 19/03/2021 (Shift-I)",
+   q:"What is the device or Program called, which enables a computer to transmit data over telephone and cable lines?",
+   q_hi:"उस उपकरण या प्रोग्राम को क्या कहा जाता है, जो कंप्यूटर को टेलीफोन और केबल लाइनों पर डेटा प्रसारित करने में सक्षम बनाता है?",
+   opts:["Monitor","Mouse","Modem","Motherboard"],
+   opts_hi:["मॉनिटर","माउस","मॉडेम","मदरबोर्ड"],
+   ans:2, kw:"📞 <b>Telephone / Cable Lines</b> Data Transmission ➡️ <b>Modem</b> (Modulator-Demodulator).",
+   facts:"📌 Acts as both <b>Input &amp; Output</b> device • 📌 Speed measured in <b>bps / Mbps</b>.",
+   svg:"modem_wave", typo:null},
+
+  {id:79,chap:"Scanners & Output",tag:"RRB JE CBT-II 28/08/2019 (Evening)",
+   q:"Which of the following output devices is used for translating information from a computer into pictorial form on paper?",
+   q_hi:"कंप्यूटर से जानकारी को कागज़ पर चित्रात्मक (pictorial) रूप में अनुवादित करने के लिए निम्नलिखित में से किस आउटपुट डिवाइस का उपयोग किया जाता है?",
+   opts:["Plotter","Touch panel","Keyboard","Card punch"],
+   opts_hi:["प्लॉटर","टच पैनल","कीबोर्ड","कार्ड पंच"],
+   ans:0, kw:"📐 Vector/Pictorial Graphics on Paper ➡️ <b>Plotter</b> (Output Device).",
+   facts:"📌 Ideal for <b>engineering CAD drawings, maps, banners</b> • 📌 Touch panel = I/O; Keyboard &amp; Card Punch = Input.",
+   svg:"io_flow", typo:null}
+];
+
+/* =========================================================
+   STATE & CONFIG
+   ========================================================= */
+const STORAGE_KEY = "sk_attarul_cbt_master_tracker_v1";
+let lang = "EN";
+let soundOn = true;
+let marking = { pos: 1, neg: 0.33, label: "+1.00 / -0.33" };
+let secPerQ = 30;
+
+let testActive = false;
+let currentIdx = 0;
+let answers = [];
+let visited = [];
+let marked = [];
+let locked = [];
+let qRemaining = [];
+let totalTimeSpent = 0;
+
+let masterTicker = null;
+let isAdvancing = false; // mutex lock
+
+let reviewStatusFilter = "all";
+let reviewChapFilter = "all";
+let activeTrackerTab = 1;
+let pendingDeleteId = null;
+
+/* =========================================================
+   WEB AUDIO CHIME (100% OFFLINE)
+   ========================================================= */
+let audioCtx = null;
+function playChime() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(520, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.25);
+  } catch (e) {}
+}
+
+/* =========================================================
+   TOAST & MODAL HELPERS
+   ========================================================= */
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const d = document.createElement("div");
+  d.className = "toast " + type;
+  d.textContent = msg;
+  c.appendChild(d);
+  setTimeout(() => { d.style.opacity = "0"; setTimeout(() => d.remove(), 250); }, 2500);
+}
+function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+/* =========================================================
+   SETTINGS & START
+   ========================================================= */
+function setMarking(mode) {
+  document.getElementById("mkRRB").classList.toggle("active", mode === "rrb");
+  document.getElementById("mkSSC").classList.toggle("active", mode === "ssc");
+  marking = mode === "rrb" ? { pos: 1, neg: 0.33, label: "+1.00 / -0.33" } : { pos: 2, neg: 0.5, label: "+2.00 / -0.50" };
+}
+function setTimerMode(sec) {
+  secPerQ = sec;
+  document.getElementById("tm30").classList.toggle("active", sec === 30);
+  document.getElementById("tm60").classList.toggle("active", sec === 60);
+}
+function getAttempts() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch (e) { return []; }
+}
+function saveAttempts(arr) { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }
+
+function refreshStartBadge() {
+  const n = getAttempts().length + 1;
+  document.getElementById("startAttemptBadge").textContent = "Attempt #" + n;
+  document.getElementById("sbAttemptLabel").textContent = "Attempt #" + n + " • 79 Questions";
+}
+
+function initState() {
+  const n = QUESTIONS.length;
+  answers = new Array(n).fill(null);
+  visited = new Array(n).fill(false);
+  marked = new Array(n).fill(false);
+  locked = new Array(n).fill(false);
+  qRemaining = new Array(n).fill(secPerQ);
+  totalTimeSpent = 0;
+  currentIdx = 0;
+  isAdvancing = false;
+  visited[0] = true;
+}
+
+function startTest() {
+  closeModal("startModal");
+  document.getElementById("reviewScreen").classList.remove("active");
+  document.getElementById("cbtShell").style.display = "flex";
+  document.getElementById("btnTopSubmit").style.display = "inline-flex";
+  initState();
+  testActive = true;
+  refreshStartBadge();
+  renderAll();
+  startMasterTicker();
+  showToast("Test Started! Good luck Sk Attarul 🚀", "ok");
+}
+
+function reAttemptTest() {
+  refreshStartBadge();
+  openModal("startModal");
+}
+
+/* =========================================================
+   DRIFT-FREE MASTER TICKER WITH MUTEX LOCK
+   ========================================================= */
+function stopMasterTicker() {
+  if (masterTicker) { clearInterval(masterTicker); masterTicker = null; }
+}
+function startMasterTicker() {
+  stopMasterTicker();
+  masterTicker = setInterval(() => {
+    if (!testActive || isAdvancing) return;
+    if (locked[currentIdx]) {
+      advanceToNextUnlocked();
+      return;
+    }
+    if (qRemaining[currentIdx] > 0) {
+      qRemaining[currentIdx]--;
+      totalTimeSpent++;
+    }
+    updateTimersUI();
+    if (qRemaining[currentIdx] <= 0) {
+      handleQuestionTimeout(currentIdx);
+    }
+  }, 1000);
+}
+
+function handleQuestionTimeout(idx) {
+  if (isAdvancing) return;
+  isAdvancing = true;
+  locked[idx] = true;
+  qRemaining[idx] = 0;
+  playChime();
+  showToast(`Time's up for Q${idx + 1} — Locked 🔒`, "warn");
+  renderPalette();
+  updateLegendCounts();
+
+  const allLocked = locked.every(Boolean);
+  if (allLocked || idx === QUESTIONS.length - 1) {
+    setTimeout(() => { isAdvancing = false; finalizeSubmit(true); }, 350);
+    return;
+  }
+
+  setTimeout(() => {
+    let nextIdx = -1;
+    for (let i = idx + 1; i < QUESTIONS.length; i++) {
+      if (!locked[i]) { nextIdx = i; break; }
+    }
+    if (nextIdx === -1) {
+      for (let i = 0; i < idx; i++) {
+        if (!locked[i]) { nextIdx = i; break; }
+      }
+    }
+    if (nextIdx === -1) {
+      isAdvancing = false;
+      finalizeSubmit(true);
+    } else {
+      currentIdx = nextIdx;
+      visited[currentIdx] = true;
+      isAdvancing = false;
+      renderAll();
+    }
+  }, 300);
+}
+
+function advanceToNextUnlocked() {
+  if (isAdvancing) return;
+  isAdvancing = true;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < QUESTIONS.length; i++) {
+    if (!locked[i]) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!locked[i]) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx === -1) {
+    isAdvancing = false;
+    finalizeSubmit(true);
+  } else {
+    currentIdx = nextIdx;
+    visited[currentIdx] = true;
+    isAdvancing = false;
+    renderAll();
+  }
+}
+
+/* =========================================================
+   UI RENDERING
+   ========================================================= */
+function fmtMMSS(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function updateTimersUI() {
+  const rem = qRemaining[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const fill = document.getElementById("qProgressFill");
+  pill.textContent = (locked[currentIdx] ? "🔒 " : "⏱ ") + fmtMMSS(rem);
+
+  pill.classList.remove("amber", "red");
+  fill.classList.remove("amber", "red");
+  if (rem <= 10) { pill.classList.add("red"); fill.classList.add("red"); }
+  else if (rem <= 15) { pill.classList.add("amber"); fill.classList.add("amber"); }
+
+  fill.style.width = Math.max(0, (rem / secPerQ) * 100) + "%";
+  const totalRem = qRemaining.reduce((a, b) => a + b, 0);
+  document.getElementById("sbTimeVal").textContent = fmtMMSS(totalRem);
+}
+
+function renderQuestion() {
+  const qObj = QUESTIONS[currentIdx];
+  const isHi = lang === "HI";
+  document.getElementById("qNumLabel").textContent = (isHi ? "प्रश्न सं.: " : "Question No.: ") + `${currentIdx + 1} / ${QUESTIONS.length}`;
+  document.getElementById("qChapBadge").textContent = qObj.chap;
+  document.getElementById("qTagBadge").textContent = qObj.tag;
+  document.getElementById("qMarksBadge").textContent = marking.label;
+
+  const isLocked = locked[currentIdx];
+  document.getElementById("lockedBanner").style.display = isLocked ? "flex" : "none";
+  document.getElementById("qText").textContent = isHi ? qObj.q_hi : qObj.q;
+
+  const opts = isHi ? qObj.opts_hi : qObj.opts;
+  const list = document.getElementById("optsList");
+  list.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  opts.forEach((optText, i) => {
+    const card = document.createElement("div");
+    card.className = "opt-card" + (answers[currentIdx] === i ? " selected" : "") + (isLocked ? " disabled" : "");
+    card.innerHTML = `<span class="opt-radio">${letters[i]}</span><span>${escapeHTML(optText)}</span>`;
+    if (!isLocked) card.onclick = () => selectOption(i);
+    list.appendChild(card);
+  });
+
+  document.getElementById("btnPrev").disabled = currentIdx === 0;
+  document.getElementById("btnClear").disabled = isLocked;
+  document.getElementById("btnMark").disabled = isLocked;
+  updateTimersUI();
+}
+
+function selectOption(optIdx) {
+  if (locked[currentIdx]) return;
+  answers[currentIdx] = optIdx;
+  renderQuestion();
+  renderPalette();
+  updateLegendCounts();
+}
+function clearResponse() {
+  if (locked[currentIdx]) return;
+  answers[currentIdx] = null;
+  renderQuestion();
+  renderPalette();
+  updateLegendCounts();
+}
+function markAndNext() {
+  if (locked[currentIdx]) return;
+  marked[currentIdx] = !marked[currentIdx];
+  if (currentIdx < QUESTIONS.length - 1) { currentIdx++; visited[currentIdx] = true; }
+  renderAll();
+}
+function saveAndNext() {
+  if (currentIdx < QUESTIONS.length - 1) { currentIdx++; visited[currentIdx] = true; renderAll(); }
+  else openSubmitConfirm();
+}
+function goPrev() {
+  if (currentIdx > 0) { currentIdx--; visited[currentIdx] = true; renderAll(); }
+}
+function jumpTo(idx) {
+  currentIdx = idx;
+  visited[idx] = true;
+  renderAll();
+}
+
+function getStatusClass(i) {
+  if (!visited[i]) return "sh-notvis";
+  if (marked[i] && answers[i] !== null) return "sh-ansmark";
+  if (marked[i]) return "sh-mark";
+  if (answers[i] !== null) return "sh-ans";
+  return "sh-notans";
+}
+
+function renderPalette() {
+  const pal = document.getElementById("sbPalette");
+  pal.innerHTML = "";
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const b = document.createElement("button");
+    b.className = `pal-btn shape ${getStatusClass(i)}` + (i === currentIdx ? " current" : "");
+    b.innerHTML = `${i + 1}${locked[i] ? '<span class="pal-lock">🔒</span>' : ""}`;
+    b.onclick = () => jumpTo(i);
+    pal.appendChild(b);
+  }
+}
+
+function updateLegendCounts() {
+  let ans = 0, notAns = 0, notVis = 0, mk = 0, ansMk = 0, lk = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (locked[i]) lk++;
+    if (!visited[i]) notVis++;
+    else if (marked[i] && answers[i] !== null) ansMk++;
+    else if (marked[i]) mk++;
+    else if (answers[i] !== null) ans++;
+    else notAns++;
+  }
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntNotAns").textContent = notAns;
+  document.getElementById("cntNotVis").textContent = notVis;
+  document.getElementById("cntMark").textContent = mk;
+  document.getElementById("cntAnsMark").textContent = ansMk;
+  document.getElementById("cntLock").textContent = lk;
+}
+
+function renderAll() { renderQuestion(); renderPalette(); updateLegendCounts(); }
+
+function toggleSidebar() {
+  const w = document.getElementById("sidebarWrap");
+  w.classList.toggle("collapsed");
+  document.getElementById("sidebarToggle").textContent = w.classList.contains("collapsed") ? "❮" : "❯";
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById("btnSound").textContent = soundOn ? "🔊 Chime" : "🔇 Muted";
+  showToast(soundOn ? "Chime Enabled 🔊" : "Chime Muted 🔇");
+}
+function toggleLang() {
+  lang = lang === "EN" ? "HI" : "EN";
+  document.getElementById("btnLang").textContent = lang === "EN" ? "🌐 EN ▾" : "🌐 HI ▾";
+  applyUILang();
+  if (testActive) renderQuestion();
+  if (document.getElementById("reviewScreen").classList.contains("active")) renderSolutionsList();
+}
+function applyUILang() {
+  const hi = lang === "HI";
+  document.getElementById("btnMark").textContent = hi ? "🟣 समीक्षा हेतु चिह्नित व अगला" : "🟣 Mark for Review & Next";
+  document.getElementById("btnClear").textContent = hi ? "उत्तर हटाएँ" : "Clear Response";
+  document.getElementById("btnPrev").textContent = hi ? "◀ पिछला" : "◀ Previous";
+  document.getElementById("btnNext").textContent = hi ? "सहेजें व अगला ▶" : "Save & Next ▶";
+  document.getElementById("btnBotSubmit").textContent = hi ? "टेस्ट सबमिट करें" : "Submit Test";
+  document.getElementById("btnTopSubmit").textContent = hi ? "सबमिट करें" : "Submit Test";
+  document.getElementById("sbTimeLabel").textContent = hi ? "शेष समय" : "Time Left";
+  document.getElementById("lblAns").textContent = hi ? "उत्तरित" : "Answered";
+  document.getElementById("lblNotAns").textContent = hi ? "अनुत्तरित" : "Not Answered";
+  document.getElementById("lblNotVis").textContent = hi ? "नहीं देखा" : "Not Visited";
+  document.getElementById("lblMark").textContent = hi ? "चिह्नित" : "Marked";
+  document.getElementById("lblAnsMark").textContent = hi ? "उत्तरित व चिह्नित" : "Answered & Marked";
+}
+
+/* =========================================================
+   SUBMIT & SCORE CALCULATION
+   ========================================================= */
+function openSubmitConfirm() {
+  if (!testActive) return;
+  const attempted = answers.filter(a => a !== null).length;
+  document.getElementById("submitSummaryText").textContent =
+    `Answered: ${attempted} / ${QUESTIONS.length} | Unattempted: ${QUESTIONS.length - attempted}. Submit now to view 10-second visual solutions and save to My Tracker?`;
+  openModal("submitModal");
+}
+
+function finalizeSubmit(auto = false) {
+  closeModal("submitModal");
+  stopMasterTicker();
+  testActive = false;
+
+  let correct = 0, wrong = 0, unattempted = 0;
+  const chapStats = {
+    "Input Devices": { c: 0, w: 0, u: 0 },
+    "Scanners & Output": { c: 0, w: 0, u: 0 },
+    "Ports & Hardware": { c: 0, w: 0, u: 0 }
+  };
+
+  QUESTIONS.forEach((q, i) => {
+    const u = answers[i];
+    if (u === null) { unattempted++; chapStats[q.chap].u++; }
+    else if (u === q.ans) { correct++; chapStats[q.chap].c++; }
+    else { wrong++; chapStats[q.chap].w++; }
+  });
+
+  const score = Number((correct * marking.pos - wrong * marking.neg).toFixed(2));
+  const maxScore = Number((QUESTIONS.length * marking.pos).toFixed(2));
+  const attempted = correct + wrong;
+  const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+
+  const list = getAttempts();
+  const today = new Date().toISOString().slice(0, 10);
+  const uniqueDays = new Set(list.map(x => x.date));
+  uniqueDays.add(today);
+
+  const record = {
+    id: "att_" + Date.now(),
+    date: today,
+    attemptNo: list.length + 1,
+    dayNo: uniqueDays.size,
+    testName: "I/O Devices, Ports & Hardware (79 Qs)",
+    score,
+    maxScore,
+    correct,
+    wrong,
+    unattempted,
+    accuracy,
+    timeSpentSec: totalTimeSpent,
+    chapterStats: chapStats,
+    analyzed: false,
+    notes: ""
+  };
+  list.push(record);
+  saveAttempts(list);
+
+  showToast(auto ? "Time completed! Auto-submitted & saved to Tracker 📊" : "Test Submitted & Saved to My Tracker ✔", "ok");
+  renderReviewScreen(record);
+}
+
+/* =========================================================
+   SOLUTION REVIEW SCREEN + 14 CUSTOM INLINE SVGs
+   ========================================================= */
+function renderReviewScreen(rec) {
+  document.getElementById("cbtShell").style.display = "none";
+  document.getElementById("btnTopSubmit").style.display = "none";
+  document.getElementById("reviewScreen").classList.add("active");
+  document.getElementById("revSub").textContent = `Candidate: Sk Attarul • Attempt #${rec.attemptNo} • Marking: ${marking.label}`;
+
+  document.getElementById("scoreGrid").innerHTML = `
+    <div class="score-card"><div class="sc-val">${rec.score} / ${rec.maxScore}</div><div class="sc-lbl">Final Score</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#4f46e5;">${rec.accuracy}%</div><div class="sc-lbl">Accuracy</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#16a34a;">${rec.correct}</div><div class="sc-lbl">Correct</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#dc2626;">${rec.wrong}</div><div class="sc-lbl">Incorrect</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#64748b;">${rec.unattempted}</div><div class="sc-lbl">Unattempted</div></div>
+    <div class="score-card"><div class="sc-val">${fmtMMSS(rec.timeSpentSec)}</div><div class="sc-lbl">Time Taken</div></div>
+  `;
+
+  reviewStatusFilter = "all";
+  reviewChapFilter = "all";
+  renderFilterPills();
+  renderSolutionsList();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderFilterPills() {
+  const typoCount = QUESTIONS.filter(q => q.typo).length;
+  const sf = [
+    { id: "all", lbl: `All (${QUESTIONS.length})` },
+    { id: "correct", lbl: "✔ Correct" },
+    { id: "wrong", lbl: "✘ Incorrect" },
+    { id: "unattempted", lbl: "⚪ Unattempted" },
+    { id: "typos", lbl: `⚠️ Flagged Typos (${typoCount})` }
+  ];
+  document.getElementById("statusFilterPills").innerHTML = sf.map(f =>
+    `<button class="f-pill ${reviewStatusFilter === f.id ? "active" : ""}" onclick="setRevStatus('${f.id}')">${f.lbl}</button>`
+  ).join("");
+
+  const cf = ["all", "Input Devices", "Scanners & Output", "Ports & Hardware"];
+  document.getElementById("chapFilterPills").innerHTML = cf.map(c =>
+    `<button class="f-pill ${reviewChapFilter === c ? "active" : ""}" onclick="setRevChap('${c}')">${c === "all" ? "All Sub-Topics" : c}</button>`
+  ).join("");
+}
+
+function setRevStatus(s) { reviewStatusFilter = s; renderFilterPills(); renderSolutionsList(); }
+function setRevChap(c) { reviewChapFilter = c; renderFilterPills(); renderSolutionsList(); }
+
+function renderSolutionsList() {
+  const isHi = lang === "HI";
+  const letters = ["A", "B", "C", "D"];
+  const container = document.getElementById("solutionsList");
+  let html = "";
+
+  QUESTIONS.forEach((q, i) => {
+    const u = answers[i];
+    const isCorr = u === q.ans;
+    const isWrong = u !== null && u !== q.ans;
+    const isUnatt = u === null;
+
+    if (reviewStatusFilter === "correct" && !isCorr) return;
+    if (reviewStatusFilter === "wrong" && !isWrong) return;
+    if (reviewStatusFilter === "unattempted" && !isUnatt) return;
+    if (reviewStatusFilter === "typos" && !q.typo) return;
+    if (reviewChapFilter !== "all" && q.chap !== reviewChapFilter) return;
+
+    const statusBadge = isCorr
+      ? `<span style="background:#dcfce7;color:#166534;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;">✔ Correct (+${marking.pos})</span>`
+      : isWrong
+      ? `<span style="background:#fee2e2;color:#991b1b;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;">✘ Incorrect (-${marking.neg})</span>`
+      : `<span style="background:#f1f5f9;color:#475569;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;">⚪ Unattempted (0)</span>`;
+
+    const opts = isHi ? q.opts_hi : q.opts;
+    const optsHtml = opts.map((o, oi) => {
+      let cls = "sol-opt";
+      let badge = "";
+      if (oi === q.ans) { cls += " correct"; badge = "✔ Right Answer"; }
+      else if (oi === u) { cls += " wrong-pick"; badge = "✘ Your Pick"; }
+      return `<div class="${cls}"><span><strong>${letters[oi]}.</strong> ${escapeHTML(o)}</span><span style="font-size:11px;white-space:nowrap;">${badge}</span></div>`;
+    }).join("");
+
+    html += `
+      <div class="sol-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <strong style="color:#1e3a8a;">Q${q.id}.</strong>
+            <span class="chap-badge">${q.chap}</span>
+            <span class="tag-badge">${escapeHTML(q.tag)}</span>
+          </div>
+          ${statusBadge}
+        </div>
+        <div style="font-size:15.5px;font-weight:600;margin-bottom:10px;white-space:pre-line;">${escapeHTML(isHi ? q.q_hi : q.q)}</div>
+        ${optsHtml}
+        <div class="exp-panel">
+          <div>
+            <div class="exp-kw-title">⚡ 10-Sec Keyword Explanation</div>
+            <div class="exp-line">${q.kw}</div>
+            <div class="exp-facts">
+              <div class="exp-kw-title" style="color:#0369a1;">📌 Related Exam Facts</div>
+              <div class="exp-line">${q.facts}</div>
+            </div>
+            ${q.typo ? `<div class="typo-badge">⚠️ ${escapeHTML(q.typo)}</div>` : ""}
+          </div>
+          <div class="exp-svg-box">${buildConceptSVG(q.svg)}</div>
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html || `<div class="sol-card" style="text-align:center;color:#64748b;">No questions match this filter.</div>`;
+}
+
+function buildConceptSVG(type) {
+  switch (type) {
+    case "io_flow":
+      return `<svg viewBox="0 0 280 105" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">INPUT → CPU → OUTPUT FLOW</text>
+        <rect x="8" y="32" width="72" height="48" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+        <text x="44" y="53" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c4a6e">INPUT</text>
+        <text x="44" y="68" text-anchor="middle" font-size="8.5" fill="#0369a1">Mouse • KB</text>
+        <text x="90" y="60" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">→</text>
+        <rect x="102" y="28" width="76" height="56" rx="8" fill="#4f46e5"/>
+        <text x="140" y="53" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">CPU</text>
+        <text x="140" y="69" text-anchor="middle" font-size="8.5" fill="#e0e7ff">Process (0/1)</text>
+        <text x="189" y="60" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">→</text>
+        <rect x="200" y="32" width="72" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="236" y="53" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">OUTPUT</text>
+        <text x="236" y="68" text-anchor="middle" font-size="8.5" fill="#15803d">Print • VDU</text>
+      </svg>`;
+    case "dual_io":
+      return `<svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">DUAL I/O: TOUCHSCREEN</text>
+        <rect x="92" y="26" width="96" height="68" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+        <text x="140" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#4c1d95">TOUCHSCREEN</text>
+        <text x="140" y="72" text-anchor="middle" font-size="9" font-weight="700" fill="#6d28d9">Input ⇄ Output</text>
+        <text x="44" y="55" text-anchor="middle" font-size="10" font-weight="800" fill="#0284c7">👆 Touch</text>
+        <text x="44" y="69" text-anchor="middle" font-size="9" fill="#0369a1">(Input) →</text>
+        <text x="236" y="55" text-anchor="middle" font-size="10" font-weight="800" fill="#16a34a">🖥️ Display</text>
+        <text x="236" y="69" text-anchor="middle" font-size="9" fill="#15803d">← (Output)</text>
+      </svg>`;
+    case "ocr_scan":
+      return `<svg viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">OPTICAL / MAGNETIC READERS</text>
+        <rect x="8" y="24" width="60" height="74" rx="7" fill="#e0e7ff" stroke="#4f46e5"/>
+        <text x="38" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#3730a3">OCR</text>
+        <text x="38" y="64" text-anchor="middle" font-size="8.5" fill="#334155">Printed</text>
+        <text x="38" y="77" text-anchor="middle" font-size="8.5" fill="#334155">Text/Chars</text>
+        <rect x="76" y="24" width="60" height="74" rx="7" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="106" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">OMR</text>
+        <text x="106" y="64" text-anchor="middle" font-size="8.5" fill="#334155">Exam MCQ</text>
+        <text x="106" y="77" text-anchor="middle" font-size="8.5" fill="#334155">Bubbles</text>
+        <rect x="144" y="24" width="60" height="74" rx="7" fill="#fef3c7" stroke="#f59e0b"/>
+        <text x="174" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">MICR</text>
+        <text x="174" y="64" text-anchor="middle" font-size="8.5" fill="#334155">Bank</text>
+        <text x="174" y="77" text-anchor="middle" font-size="8.5" fill="#334155">Cheques</text>
+        <rect x="212" y="24" width="60" height="74" rx="7" fill="#f1f5f9" stroke="#64748b"/>
+        <text x="242" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">BCR</text>
+        <text x="242" y="64" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">|||▌||</text>
+        <text x="242" y="79" text-anchor="middle" font-size="8.5" fill="#334155">Barcodes</text>
+      </svg>`;
+    case "serial_parallel":
+      return `<svg viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">SERIAL (1-BIT) vs PARALLEL (8-BIT)</text>
+        <rect x="10" y="24" width="260" height="34" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+        <text x="20" y="45" font-size="10" font-weight="800" fill="#0c4a6e">Serial:</text>
+        <line x1="72" y1="41" x2="255" y2="41" stroke="#0284c7" stroke-width="3" stroke-dasharray="6 4"/>
+        <text x="165" y="36" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">1 bit at a time (Send ⇄ Recv)</text>
+        <rect x="10" y="66" width="260" height="38" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="20" y="88" font-size="10" font-weight="800" fill="#166534">Parallel:</text>
+        <line x1="78" y1="76" x2="255" y2="76" stroke="#16a34a" stroke-width="1.8"/>
+        <line x1="78" y1="82" x2="255" y2="82" stroke="#16a34a" stroke-width="1.8"/>
+        <line x1="78" y1="88" x2="255" y2="88" stroke="#16a34a" stroke-width="1.8"/>
+        <line x1="78" y1="94" x2="255" y2="94" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="165" y="73" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803d">8 bits (1 Byte) simultaneously (LPT)</text>
+      </svg>`;
+    case "audio_out":
+      return `<svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">AUDIO TRANSDUCERS</text>
+        <rect x="10" y="26" width="260" height="34" rx="7" fill="#e0f2fe" stroke="#0284c7"/>
+        <text x="140" y="47" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c4a6e">🎙️ Mic (Input): Sound Waves → Electrical ⚡</text>
+        <rect x="10" y="68" width="260" height="34" rx="7" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="140" y="89" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">🔊 Speaker/HP (Out): Electrical ⚡ → Sound 🎵</text>
+      </svg>`;
+    case "touch_layers":
+      return `<svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">RESISTIVE 2-LAYER TOUCH</text>
+        <text x="140" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">👇 Finger / Stylus / Glove</text>
+        <rect x="30" y="42" width="220" height="16" rx="4" fill="#bae6fd" stroke="#0284c7"/>
+        <text x="140" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="#0c4a6e">Flexible Top Layer</text>
+        <rect x="30" y="66" width="220" height="16" rx="4" fill="#c7d2fe" stroke="#4f46e5"/>
+        <text x="140" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#312e81">Bottom Conductive Layer</text>
+        <text x="140" y="100" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Pressure Contact → X/Y Coordinates</text>
+      </svg>`;
+    case "keyboard_map":
+      return `<svg viewBox="0 0 280 112" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">STANDARD 104-KEY QWERTY MAP</text>
+        <rect x="10" y="22" width="32" height="18" rx="3" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="26" y="34" text-anchor="middle" font-size="8.5" font-weight="800" fill="#991b1b">Esc</text>
+        <rect x="48" y="22" width="222" height="18" rx="3" fill="#e0e7ff" stroke="#4f46e5"/>
+        <text x="159" y="34" text-anchor="middle" font-size="9" font-weight="800" fill="#3730a3">Function Keys (F1 – F12)</text>
+        <rect x="10" y="45" width="38" height="22" rx="3" fill="#fef3c7" stroke="#f59e0b"/>
+        <text x="29" y="59" text-anchor="middle" font-size="8.5" font-weight="800" fill="#92400e">Tab ↹</text>
+        <rect x="52" y="45" width="166" height="22" rx="3" fill="#f1f5f9" stroke="#64748b"/>
+        <text x="135" y="59" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">26 Alphabet Keys (A–Z)</text>
+        <rect x="222" y="45" width="48" height="22" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="246" y="59" text-anchor="middle" font-size="8.5" font-weight="800" fill="#166534">Enter ↵</text>
+        <rect x="10" y="72" width="84" height="20" rx="3" fill="#ede9fe" stroke="#7c3aed"/>
+        <text x="52" y="85" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5b21b6">Ctrl / Alt / Shift</text>
+        <rect x="98" y="72" width="172" height="20" rx="3" fill="#e0f2fe" stroke="#0284c7"/>
+        <text x="184" y="85" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0c4a6e">Spacebar • Toggle (Caps/Num)</text>
+      </svg>`;
+    case "dp_mst":
+      return `<svg viewBox="0 0 280 105" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">DISPLAYPORT MST DAISY-CHAINING</text>
+        <rect x="8" y="34" width="52" height="44" rx="6" fill="#1e293b"/>
+        <text x="34" y="60" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">PC DP</text>
+        <text x="72" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="#4f46e5">→</text>
+        <rect x="84" y="34" width="56" height="44" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+        <text x="112" y="59" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3730a3">Mon 1</text>
+        <text x="152" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="#4f46e5">→</text>
+        <rect x="164" y="34" width="56" height="44" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+        <text x="192" y="59" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3730a3">Mon 2</text>
+        <text x="232" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="#4f46e5">→</text>
+        <rect x="242" y="34" width="32" height="44" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="258" y="59" text-anchor="middle" font-size="9" font-weight="800" fill="#166534">M3</text>
+      </svg>`;
+    case "ports_grid":
+      return `<svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">COMPUTER PORTS QUICK MAP</text>
+        <rect x="10" y="24" width="124" height="36" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="72" y="40" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">USB (Serial Bus)</text>
+        <text x="72" y="53" text-anchor="middle" font-size="8.5" fill="#15803d">Plug-n-Play + Power</text>
+        <rect x="146" y="24" width="124" height="36" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+        <text x="208" y="40" text-anchor="middle" font-size="10" font-weight="800" fill="#5b21b6">PS/2 Port</text>
+        <text x="208" y="53" text-anchor="middle" font-size="8.5" fill="#6d28d9">Green=Mouse • Purp=KB</text>
+        <rect x="10" y="66" width="124" height="36" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+        <text x="72" y="82" text-anchor="middle" font-size="10" font-weight="800" fill="#0c4a6e">HDMI / VGA / DP</text>
+        <text x="72" y="95" text-anchor="middle" font-size="8.5" fill="#0369a1">Video Display Ports</text>
+        <rect x="146" y="66" width="124" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+        <text x="208" y="82" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">LPT / COM</text>
+        <text x="208" y="95" text-anchor="middle" font-size="8.5" fill="#b45309">Parallel / Serial</text>
+      </svg>`;
+    case "modem_wave":
+      return `<svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">MODEM: DIGITAL ⇄ ANALOG</text>
+        <path d="M12 70 H28 V44 H44 V70 H60 V44 H76" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="44" y="88" text-anchor="middle" font-size="9" font-weight="700" fill="#166534">Digital (PC)</text>
+        <rect x="94" y="34" width="92" height="44" rx="8" fill="#4f46e5"/>
+        <text x="140" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">MODEM</text>
+        <text x="140" y="68" text-anchor="middle" font-size="8.5" fill="#e0e7ff">Mod + Demod</text>
+        <path d="M200 58 Q216 32 232 58 T264 58" fill="none" stroke="#f59e0b" stroke-width="2.8"/>
+        <text x="232" y="88" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">Phone Line</text>
+      </svg>`;
+    case "alu_storage":
+      return `<svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">CPU LOGIC vs STORAGE</text>
+        <rect x="10" y="24" width="124" height="76" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="72" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">STORAGE ✔</text>
+        <text x="72" y="59" text-anchor="middle" font-size="9" fill="#1e293b">• Flip-Flop / Latch (1b)</text>
+        <text x="72" y="73" text-anchor="middle" font-size="9" fill="#1e293b">• Register / RAM</text>
+        <text x="72" y="87" text-anchor="middle" font-size="9" fill="#1e293b">• Tape (Sequential)</text>
+        <rect x="146" y="24" width="124" height="76" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+        <text x="208" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">PROCESSING / BIOS</text>
+        <text x="208" y="59" text-anchor="middle" font-size="9" fill="#1e293b">• Adder (No Storage)</text>
+        <text x="208" y="73" text-anchor="middle" font-size="9" fill="#1e293b">• Intel Core i9 (CPU)</text>
+        <text x="208" y="87" text-anchor="middle" font-size="9" fill="#1e293b">• BIOS (POST Check)</text>
+      </svg>`;
+    case "pixel_grid":
+      return `<svg viewBox="0 0 280 108" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">PIXEL = SMALLEST IMAGE DOT</text>
+        <rect x="24" y="26" width="22" height="22" fill="#ef4444" stroke="#fff"/>
+        <rect x="46" y="26" width="22" height="22" fill="#22c55e" stroke="#fff"/>
+        <rect x="68" y="26" width="22" height="22" fill="#3b82f6" stroke="#fff"/>
+        <rect x="24" y="48" width="22" height="22" fill="#f59e0b" stroke="#fff"/>
+        <rect x="46" y="48" width="22" height="22" fill="#6366f1" stroke="#fff"/>
+        <rect x="68" y="48" width="22" height="22" fill="#14b8a6" stroke="#fff"/>
+        <rect x="24" y="70" width="22" height="22" fill="#8b5cf6" stroke="#fff"/>
+        <rect x="46" y="70" width="22" height="22" fill="#ec4899" stroke="#fff"/>
+        <rect x="68" y="70" width="22" height="22" fill="#0ea5e9" stroke="#fff"/>
+        <text x="184" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">PPI / DPI = Resolution</text>
+        <text x="184" y="64" text-anchor="middle" font-size="9.5" fill="#475569">More Pixels = Sharper</text>
+        <text x="184" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4f46e5">RGB Sub-Pixels</text>
+      </svg>`;
+    case "crt_laser":
+      return `<svg viewBox="0 0 280 110" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">CRT VDU &amp; LASER PRINTER</text>
+        <rect x="10" y="24" width="124" height="76" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+        <text x="72" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#0c4a6e">CRT / Monitor</text>
+        <text x="72" y="59" text-anchor="middle" font-size="8.8" fill="#1e293b">• Cathode Ray Tube</text>
+        <text x="72" y="73" text-anchor="middle" font-size="8.8" fill="#1e293b">• Degauss = Demagnetize</text>
+        <text x="72" y="87" text-anchor="middle" font-size="8.8" fill="#1e293b">• Light Pen (CRT)</text>
+        <rect x="146" y="24" width="124" height="76" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+        <text x="208" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">Laser Printing</text>
+        <text x="208" y="59" text-anchor="middle" font-size="8.8" fill="#1e293b">• Corona Wire (+)</text>
+        <text x="208" y="73" text-anchor="middle" font-size="8.8" fill="#1e293b">• Toner Powder (-)</text>
+        <text x="208" y="87" text-anchor="middle" font-size="8.8" fill="#1e293b">• Fuser = Heat Bond</text>
+      </svg>`;
+    case "ipv4_ipv6":
+      return `<svg viewBox="0 0 280 108" xmlns="http://www.w3.org/2000/svg">
+        <text x="140" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">IPv4 (32-BIT) vs IPv6 (128-BIT)</text>
+        <text x="12" y="42" font-size="10" font-weight="800" fill="#dc2626">IPv4</text>
+        <rect x="48" y="30" width="58" height="18" rx="4" fill="#ef4444"/>
+        <text x="114" y="43" font-size="9.5" font-weight="700" fill="#991b1b">32-bit (~4.3B IPs Exhausted)</text>
+        <text x="12" y="76" font-size="10" font-weight="800" fill="#16a34a">IPv6</text>
+        <rect x="48" y="64" width="218" height="18" rx="4" fill="#16a34a"/>
+        <text x="157" y="77" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">128-bit (3.4 × 10³⁸ Addresses)</text>
+      </svg>`;
+    default:
+      return "";
+  }
+}
+
+/* =========================================================
+   3-TAB AUTO-TRACKER (100% OFFLINE)
+   ========================================================= */
+function openTracker() { openModal("trackerModal"); renderTrackerTab(); }
+function switchTrackerTab(t) {
+  activeTrackerTab = t;
+  [1, 2, 3].forEach(i => document.getElementById("tabBtn" + i).classList.toggle("active", i === t));
+  renderTrackerTab();
+}
+function renderTrackerTab() {
+  const box = document.getElementById("trackerTabContent");
+  const list = getAttempts();
+  if (activeTrackerTab === 1) renderTab1(box, list);
+  else if (activeTrackerTab === 2) renderTab2(box, list);
+  else renderTab3(box, list);
+}
+
+function renderTab1(box, list) {
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:30px;color:#64748b;">No attempts logged yet. Complete a test or click <strong>+ Log External Mock</strong>.</div>`;
+    return;
+  }
+  const rows = list.slice().reverse().map(r => `
+    <tr>
+      <td><strong>#${r.attemptNo}</strong></td>
+      <td>${r.date}</td>
+      <td>${escapeHTML(r.testName)}</td>
+      <td><strong>${r.score}</strong> / ${r.maxScore}</td>
+      <td><strong>${r.accuracy}%</strong></td>
+      <td><span style="color:#16a34a">${r.correct}</span> / <span style="color:#dc2626">${r.wrong}</span> / ${r.unattempted}</td>
+      <td>${fmtMMSS(r.timeSpentSec || 0)}</td>
+      <td><input class="note-inp" value="${escapeAttr(r.notes || "")}" placeholder="Add note..." onchange="updateAttemptNote('${r.id}', this.value)"></td>
+      <td><button class="tr-util-btn" style="background:${r.analyzed?"#dcfce7":"#fee2e2"};color:${r.analyzed?"#166534":"#991b1b"};" onclick="toggleAnalyzed('${r.id}')">${r.analyzed ? "✔" : "❌"}</button></td>
+      <td><button class="tr-util-btn" onclick="askDeleteAttempt('${r.id}')">🗑</button></td>
+    </tr>
+  `).join("");
+  box.innerHTML = `<div class="tr-table-wrap"><table class="tr-table">
+    <thead><tr><th>Att #</th><th>Date</th><th>Test</th><th>Score</th><th>Acc %</th><th>C / W / U</th><th>Time</th><th>Notes</th><th>Analyzed</th><th>Del</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+function updateAttemptNote(id, val) {
+  const list = getAttempts();
+  const item = list.find(x => x.id === id);
+  if (item) { item.notes = val; saveAttempts(list); showToast("Note saved ✔", "ok"); }
+}
+function toggleAnalyzed(id) {
+  const list = getAttempts();
+  const item = list.find(x => x.id === id);
+  if (item) { item.analyzed = !item.analyzed; saveAttempts(list); renderTrackerTab(); }
+}
+function askDeleteAttempt(id) {
+  pendingDeleteId = id;
+  document.getElementById("confirmDelBtn").onclick = () => {
+    const list = getAttempts().filter(x => x.id !== pendingDeleteId);
+    saveAttempts(list);
+    closeModal("deleteModal");
+    refreshStartBadge();
+    renderTrackerTab();
+    showToast("Attempt deleted", "warn");
+  };
+  openModal("deleteModal");
+}
+
+function calcStreak(list) {
+  const dates = Array.from(new Set(list.map(x => x.date))).sort().reverse();
+  if (!dates.length) return 0;
+  let streak = 1;
+  for (let i = 1; i < dates.length; i++) {
+    const diff = Math.round((new Date(dates[i - 1]) - new Date(dates[i])) / 86400000);
+    if (diff === 1) streak++; else break;
+  }
+  return streak;
+}
+
+function renderTab2(box, list) {
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:30px;color:#64748b;">Complete at least 1 attempt to unlock your 5 offline SVG charts &amp; Daily Streak.</div>`;
+    return;
+  }
+  const streak = calcStreak(list);
+  const best = Math.max(...list.map(x => Number(x.score)));
+  const avgAcc = (list.reduce((a, b) => a + Number(b.accuracy), 0) / list.length).toFixed(1);
+
+  let totC = 0, totW = 0, totU = 0;
+  const chAgg = {
+    "Input Devices": { c: 0, t: 0 },
+    "Scanners & Output": { c: 0, t: 0 },
+    "Ports & Hardware": { c: 0, t: 0 }
+  };
+  list.forEach(r => {
+    totC += r.correct || 0; totW += r.wrong || 0; totU += r.unattempted || 0;
+    if (r.chapterStats) {
+      Object.keys(chAgg).forEach(k => {
+        if (r.chapterStats[k]) {
+          chAgg[k].c += r.chapterStats[k].c || 0;
+          chAgg[k].t += (r.chapterStats[k].c || 0) + (r.chapterStats[k].w || 0);
+        }
+      });
+    }
+  });
+
+  box.innerHTML = `
+    <div class="score-grid">
+      <div class="score-card"><div class="sc-val">${list.length}</div><div class="sc-lbl">Total Attempts</div></div>
+      <div class="score-card"><div class="sc-val" style="color:#ea580c;">🔥 ${streak} Days</div><div class="sc-lbl">Daily Streak</div></div>
+      <div class="score-card"><div class="sc-val" style="color:#16a34a;">${best}</div><div class="sc-lbl">Best Score</div></div>
+      <div class="score-card"><div class="sc-val" style="color:#4f46e5;">${avgAcc}%</div><div class="sc-lbl">Avg Accuracy</div></div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card"><div class="chart-title">1. Score Trend Line Chart (SVG)</div>${svgLineChart(list)}</div>
+      <div class="chart-card"><div class="chart-title">2. Accuracy % Bar Chart (SVG)</div>${svgAccBarChart(list)}</div>
+      <div class="chart-card"><div class="chart-title">3. Correct vs Wrong vs Skipped (Donut SVG)</div>${svgDonutChart(totC, totW, totU)}</div>
+      <div class="chart-card"><div class="chart-title">4. Sub-Topic Accuracy (Horizontal Bars SVG)</div>${svgChapBarChart(chAgg)}</div>
+      <div class="chart-card" style="grid-column:1 / -1;"><div class="chart-title">5. 21-Day Practice Consistency Heatmap Grid (SVG)</div>${svg21DayGrid(list.length)}</div>
+    </div>
+  `;
+}
+
+function svgLineChart(list) {
+  const recent = list.slice(-10);
+  const maxS = Math.max(10, ...recent.map(r => Number(r.maxScore || 79)));
+  const pts = recent.map((r, i) => {
+    const x = recent.length === 1 ? 140 : 24 + (i * 232) / (recent.length - 1);
+    const y = 104 - (Math.max(0, Number(r.score)) / maxS) * 84;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(" ");
+  const dots = recent.map((r, i) => {
+    const x = recent.length === 1 ? 140 : 24 + (i * 232) / (recent.length - 1);
+    const y = 104 - (Math.max(0, Number(r.score)) / maxS) * 84;
+    return `<circle cx="${x}" cy="${y}" r="4" fill="#4f46e5"/><text x="${x}" y="${y-7}" text-anchor="middle" font-size="9" font-weight="700" fill="#1e3a8a">${r.score}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 280 120" style="width:100%;height:auto;"><line x1="20" y1="104" x2="264" y2="104" stroke="#cbd5e1"/><polyline fill="none" stroke="#4f46e5" stroke-width="2.5" points="${pts}"/>${dots}</svg>`;
+}
+function svgAccBarChart(list) {
+  const recent = list.slice(-8);
+  const bw = Math.min(26, Math.floor(220 / recent.length));
+  const bars = recent.map((r, i) => {
+    const x = 22 + i * (bw + 8);
+    const h = (Number(r.accuracy) / 100) * 82;
+    const y = 102 - h;
+    return `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="4" fill="#0284c7"/>
+      <text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0c4a6e">${Math.round(r.accuracy)}%</text>
+      <text x="${x+bw/2}" y="114" text-anchor="middle" font-size="8.5" fill="#64748b">#${r.attemptNo}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 280 120" style="width:100%;height:auto;">${bars}</svg>`;
+}
+function svgDonutChart(c, w, u) {
+  const tot = Math.max(1, c + w + u);
+  const circ = 2 * Math.PI * 36;
+  const cLen = (c / tot) * circ;
+  const wLen = (w / tot) * circ;
+  const uLen = (u / tot) * circ;
+  return `<svg viewBox="0 0 280 115" style="width:100%;height:auto;">
+    <g transform="translate(75,58) rotate(-90)">
+      <circle r="36" fill="none" stroke="#e2e8f0" stroke-width="14"/>
+      <circle r="36" fill="none" stroke="#16a34a" stroke-width="14" stroke-dasharray="${cLen} ${circ}"/>
+      <circle r="36" fill="none" stroke="#dc2626" stroke-width="14" stroke-dasharray="${wLen} ${circ}" stroke-dashoffset="${-cLen}"/>
+      <circle r="36" fill="none" stroke="#94a3b8" stroke-width="14" stroke-dasharray="${uLen} ${circ}" stroke-dashoffset="${-(cLen+wLen)}"/>
+    </g>
+    <text x="145" y="42" font-size="11" font-weight="700" fill="#16a34a">● Correct: ${c}</text>
+    <text x="145" y="62" font-size="11" font-weight="700" fill="#dc2626">● Wrong: ${w}</text>
+    <text x="145" y="82" font-size="11" font-weight="700" fill="#64748b">● Skipped: ${u}</text>
+  </svg>`;
+}
+function svgChapBarChart(chAgg) {
+  const keys = Object.keys(chAgg);
+  const rows = keys.map((k, i) => {
+    const pct = chAgg[k].t > 0 ? Math.round((chAgg[k].c / chAgg[k].t) * 100) : 0;
+    const y = 18 + i * 32;
+    return `<text x="6" y="${y}" font-size="10" font-weight="700" fill="#334155">${k}</text>
+      <rect x="6" y="${y+5}" width="210" height="12" rx="6" fill="#e2e8f0"/>
+      <rect x="6" y="${y+5}" width="${(pct/100)*210}" height="12" rx="6" fill="#7c3aed"/>
+      <text x="224" y="${y+15}" font-size="10" font-weight="800" fill="#5b21b6">${pct}%</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 280 115" style="width:100%;height:auto;">${rows}</svg>`;
+}
+function svg21DayGrid(count) {
+  let cells = "";
+  for (let i = 0; i < 21; i++) {
+    const x = 8 + i * 28;
+    const done = i < count;
+    cells += `<rect x="${x}" y="12" width="22" height="28" rx="5" fill="${done?"#16a34a":"#e2e8f0"}" stroke="${done?"#15803d":"#cbd5e1"}"/>
+      <text x="${x+11}" y="30" text-anchor="middle" font-size="9.5" font-weight="800" fill="${done?"#fff":"#64748b"}">${i+1}</text>`;
+  }
+  return `<svg viewBox="0 0 604 52" style="width:100%;height:auto;">${cells}</svg>`;
+}
+
+function renderTab3(box, list) {
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:30px;color:#64748b;">Complete attempts to view Last 3 vs Last 5 comparison and auto-written insights.</div>`;
+    return;
+  }
+  const avgOf = (arr, fn) => arr.length ? arr.reduce((a, b) => a + fn(b), 0) / arr.length : 0;
+  const l3 = list.slice(-3);
+  const l5 = list.slice(-5);
+
+  const metrics = [
+    { lbl: "Avg Score", v3: avgOf(l3, x => Number(x.score)), v5: avgOf(l5, x => Number(x.score)), goodUp: true, unit: "" },
+    { lbl: "Avg Accuracy %", v3: avgOf(l3, x => Number(x.accuracy)), v5: avgOf(l5, x => Number(x.accuracy)), goodUp: true, unit: "%" },
+    { lbl: "Avg Wrong Qs", v3: avgOf(l3, x => Number(x.wrong || 0)), v5: avgOf(l5, x => Number(x.wrong || 0)), goodUp: false, unit: "" },
+    { lbl: "Avg Speed (sec/test)", v3: avgOf(l3, x => Number(x.timeSpentSec || 0)), v5: avgOf(l5, x => Number(x.timeSpentSec || 0)), goodUp: false, unit: "s" }
+  ];
+
+  const rows = metrics.map(m => {
+    const diff = m.v3 - m.v5;
+    const isGood = m.goodUp ? diff >= 0 : diff <= 0;
+    const arrow = diff > 0.01 ? "▲" : diff < -0.01 ? "▼" : "•";
+    const col = Math.abs(diff) < 0.01 ? "#64748b" : isGood ? "#16a34a" : "#dc2626";
+    return `<tr>
+      <td><strong>${m.lbl}</strong></td>
+      <td>${m.v3.toFixed(1)}${m.unit}</td>
+      <td>${m.v5.toFixed(1)}${m.unit}</td>
+      <td style="color:${col};font-weight:800;">${arrow} ${Math.abs(diff).toFixed(1)}${m.unit}</td>
+    </tr>`;
+  }).join("");
+
+  const latest = list[list.length - 1];
+  const insights = [];
+  if (metrics[1].v3 >= metrics[1].v5) insights.push(`📈 <strong>Positive Accuracy Momentum:</strong> Last-3 accuracy (${metrics[1].v3.toFixed(1)}%) beats your Last-5 average (${metrics[1].v5.toFixed(1)}%).`);
+  else insights.push(`⚠️ <strong>Accuracy Dip Alert:</strong> Last-3 accuracy (${metrics[1].v3.toFixed(1)}%) is below Last-5 (${metrics[1].v5.toFixed(1)}%). Review flagged mistakes.`);
+  const negLeak = ((latest.wrong || 0) * marking.neg).toFixed(2);
+  insights.push(`🎯 <strong>Negative Marking Audit:</strong> Latest attempt lost <strong>-${negLeak} marks</strong> across ${latest.wrong} wrong answers.`);
+  insights.push(`🗓️ <strong>21-Day Repeat Goal:</strong> Completed <strong>${list.length} / 21</strong> attempts (${Math.min(100, Math.round((list.length / 21) * 100))}%).`);
+
+  box.innerHTML = `
+    <div class="tr-table-wrap"><table class="tr-table">
+      <thead><tr><th>Metric</th><th>Last 3 Attempts</th><th>Last 5 Attempts</th><th>Delta</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <div class="insight-box">
+      <div style="font-weight:800;color:#1e3a8a;margin-bottom:8px;">🤖 Auto-Written Performance Insights</div>
+      <ul>${insights.map(i => `<li>${i}</li>`).join("")}</ul>
+    </div>
+  `;
+}
+
+/* =========================================================
+   EXTERNAL MOCK, CSV EXPORT, JSON BACKUP / MERGE
+   ========================================================= */
+function openExtMockModal() {
+  document.getElementById("extDate").value = new Date().toISOString().slice(0, 10);
+  openModal("extMockModal");
+}
+function saveExternalMock() {
+  const name = document.getElementById("extName").value.trim() || "External Mock";
+  const date = document.getElementById("extDate").value || new Date().toISOString().slice(0, 10);
+  const score = parseFloat(document.getElementById("extScore").value);
+  const maxScore = parseFloat(document.getElementById("extMax").value) || 79;
+  const accuracy = parseFloat(document.getElementById("extAcc").value) || 0;
+  const notes = document.getElementById("extNotes").value.trim();
+  if (isNaN(score)) { showToast("Please enter a valid numeric score", "warn"); return; }
+
+  const list = getAttempts();
+  list.push({
+    id: "ext_" + Date.now(),
+    date,
+    attemptNo: list.length + 1,
+    dayNo: new Set([...list.map(x => x.date), date]).size,
+    testName: name,
+    score,
+    maxScore,
+    correct: Math.max(0, Math.round(score)),
+    wrong: 0,
+    unattempted: 0,
+    accuracy,
+    timeSpentSec: 0,
+    analyzed: false,
+    notes
+  });
+  saveAttempts(list);
+  closeModal("extMockModal");
+  refreshStartBadge();
+  renderTrackerTab();
+  showToast("External mock logged ✔", "ok");
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function exportCSV() {
+  const list = getAttempts();
+  if (!list.length) { showToast("No attempts to export", "warn"); return; }
+  const hdr = "Attempt,Date,TestName,Score,MaxScore,Accuracy,Correct,Wrong,Unattempted,TimeSec,Analyzed,Notes\n";
+  const body = list.map(r => [
+    r.attemptNo, r.date, `"${(r.testName||"").replace(/"/g,'""')}"`, r.score, r.maxScore, r.accuracy, r.correct, r.wrong, r.unattempted, r.timeSpentSec||0, r.analyzed?"Yes":"No", `"${(r.notes||"").replace(/"/g,'""')}"`
+  ].join(",")).join("\n");
+  downloadBlob(hdr + body, "sk_attarul_cbt_tracker.csv", "text/csv");
+  showToast("CSV Exported ⬇", "ok");
+}
+function backupJSON() {
+  downloadBlob(JSON.stringify(getAttempts(), null, 2), "sk_attarul_cbt_backup.json", "application/json");
+  showToast("JSON Backup Downloaded 💾", "ok");
+}
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const incoming = JSON.parse(reader.result);
+      if (!Array.isArray(incoming)) throw new Error("Invalid format");
+      const existing = getAttempts();
+      const map = new Map(existing.map(x => [x.id, x]));
+      let added = 0;
+      incoming.forEach(item => {
+        if (item && item.id && !map.has(item.id)) { map.set(item.id, item); added++; }
+      });
+      const merged = Array.from(map.values()).map((x, idx) => ({ ...x, attemptNo: idx + 1 }));
+      saveAttempts(merged);
+      refreshStartBadge();
+      renderTrackerTab();
+      showToast(`Merged ${added} new attempts cleanly ✔`, "ok");
+    } catch (err) {
+      showToast("Invalid JSON backup file", "warn");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+}
+
+function escapeHTML(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function escapeAttr(s) { return escapeHTML(s).replace(/"/g,"&quot;"); }
+
+window.onload = () => {
+  refreshStartBadge();
+  initState();
+  renderAll();
+};
+</script>
+</body>
+</html>
