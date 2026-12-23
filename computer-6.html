@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Knowledge — Software, OS &amp; Extensions (46 PYQs) | Sk Attarul</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --sky-bg: #e0f2fe;
+    --sky-light: #f0f9ff;
+    --sky-mid: #bae6fd;
+    --sky-border: #7dd3fc;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --amber: #f59e0b;
+    --amber-bg: #fef3c7;
+    --purple: #7c3aed;
+    --purple-bg: #ede9fe;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.48; cursor: not-allowed; }
+  input, select, textarea { font-family: inherit; }
+
+  /* Top Header Bar */
+  .top-header {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    color: #fff;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+    z-index: 30;
+  }
+  .brand-area { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand-badge {
+    background: #fbbf24;
+    color: #1e293b;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .exam-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 460px;
+  }
+  .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .hdr-btn {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.26);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .hdr-btn:hover { background: rgba(255,255,255,0.28); }
+  .hdr-btn.submit-top { background: #ef4444; border-color: #fca5a5; }
+  .hdr-btn.submit-top:hover { background: #dc2626; }
+  .cand-pill {
+    background: rgba(15,23,42,0.38);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Toast Notification */
+  .toast-container {
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    border: 1px solid #334155;
+    animation: toastIn 0.2s ease;
+  }
+  .toast.warn { background: #991b1b; border-color: #fca5a5; }
+  .toast.ok { background: #166534; border-color: #86efac; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Main 2-Column CBT Shell */
+  .cbt-shell {
+    flex: 1;
+    display: flex;
+    position: relative;
+    min-height: calc(100vh - 56px);
+  }
+  .main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg);
+  }
+
+  /* Question Topbar & Countdown */
+  .q-topbar {
+    background: var(--surface);
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .q-meta-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .q-num-badge { font-size: 15px; font-weight: 800; color: #1e3a8a; }
+  .tag-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+  .marks-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+  .q-timer-pill {
+    font-size: 14px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #3730a3;
+    border: 1.5px solid #818cf8;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 92px;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.amber { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .q-timer-pill.red { background: #fee2e2; color: #991b1b; border-color: #ef4444; animation: pulseTimer 0.7s infinite; }
+  @keyframes pulseTimer { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .progress-track { width: 100%; height: 7px; background: #e2e8f0; overflow: hidden; }
+  .progress-fill {
+    height: 100%;
+    width: 100%;
+    background: #4f46e5;
+    transition: width 0.9s linear, background-color 0.3s ease;
+  }
+  .progress-fill.amber { background: #f59e0b; }
+  .progress-fill.red { background: #ef4444; animation: pulseBar 0.7s infinite; }
+  @keyframes pulseBar { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+  /* Question Body */
+  .q-body-scroll { flex: 1; padding: 18px; overflow-y: auto; }
+  .q-card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .locked-banner {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .q-text {
+    font-size: 17px;
+    line-height: 1.58;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 18px;
+  }
+  .opts-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 15.5px;
+    line-height: 1.42;
+  }
+  .opt-card:hover:not(.disabled) { border-color: #6366f1; background: #f8fafc; }
+  .opt-card.selected { border-color: #4f46e5; background: #eef2ff; }
+  .opt-card.disabled { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border-radius: 50%;
+    border: 2px solid #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #475569;
+    margin-top: 1px;
+  }
+  .opt-card.selected .opt-radio { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+  .kbd-hint {
+    margin-top: 14px;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* Bottom Action Bar */
+  .sticky-bottom {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cbt-btn {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-mark { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+  .btn-mark:hover { background: #ddd6fe; }
+  .btn-clear { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+  .btn-clear:hover { background: #e2e8f0; }
+  .btn-prev { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+  .btn-prev:hover { background: #bae6fd; }
+  .btn-next { background: #4f46e5; color: #fff; }
+  .btn-next:hover { background: #4338ca; }
+  .btn-submit { background: #dc2626; color: #fff; }
+  .btn-submit:hover { background: #b91c1c; }
+
+  /* Sky-Blue Collapsible Right Sidebar */
+  .sidebar-wrap {
+    position: relative;
+    display: flex;
+    background: var(--sky-bg);
+    border-left: 2px solid var(--sky-border);
+    transition: width 0.25s ease;
+    width: 315px;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .sidebar-toggle {
+    position: absolute;
+    left: -26px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 54px;
+    background: #0284c7;
+    color: #fff;
+    border-radius: 8px 0 0 8px;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: -2px 2px 8px rgba(0,0,0,0.16);
+    z-index: 20;
+  }
+  .sidebar-inner {
+    width: 315px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 56px);
+    overflow: hidden;
+  }
+  .sb-cand-card {
+    background: var(--sky-light);
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--sky-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sb-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sb-cand-name { font-size: 14px; font-weight: 800; color: #0c4a6e; }
+  .sb-cand-sub { font-size: 11px; color: #0369a1; font-weight: 600; }
+  .sb-timer-box {
+    background: #0284c7;
+    color: #fff;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sb-timer-label { font-size: 12px; font-weight: 600; opacity: 0.94; }
+  .sb-timer-val { font-size: 19px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0.5px; }
+
+  /* Authentic CBT Status Shapes */
+  .sb-legend {
+    padding: 10px 12px;
+    background: #f0f9ff;
+    border-bottom: 1px solid var(--sky-border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .shape {
+    width: 24px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .sh-ans { background: #16a34a; border-radius: 10px 10px 2px 2px; }
+  .sh-notans { background: #dc2626; border-radius: 2px 2px 10px 10px; }
+  .sh-notvis { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 4px; }
+  .sh-mark { background: #7c3aed; border-radius: 50%; }
+  .sh-ansmark { background: #7c3aed; border-radius: 50%; }
+  .sh-ansmark::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+  }
+
+  .sb-palette-title {
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0c4a6e;
+    background: var(--sky-mid);
+    border-bottom: 1px solid var(--sky-border);
+  }
+  .sb-palette {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    align-content: start;
+  }
+  .pal-btn {
+    height: 36px;
+    font-size: 12px;
+    font-weight: 800;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+  }
+  .pal-btn.current { outline: 3px solid #0284c7; outline-offset: 1px; }
+  .pal-lock {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    font-size: 9.5px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 1px;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+  }
+  .sb-footer { padding: 10px 12px; background: var(--sky-light); border-top: 1px solid var(--sky-border); }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.74);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 14px;
+  }
+  .modal-backdrop.hidden { display: none; }
+  .modal-box {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 650px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.32);
+    padding: 22px;
+  }
+  .modal-box.wide { max-width: 1060px; }
+  .modal-title { font-size: 20px; font-weight: 800; color: #1e3a8a; margin-bottom: 5px; }
+  .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 13px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 9px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .seg-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg-btn {
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .seg-btn.active { background: #4f46e5; color: #fff; }
+  .start-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+    gap: 7px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin: 10px 0 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .primary-cta {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 800;
+    margin-top: 8px;
+  }
+  .primary-cta:hover { filter: brightness(1.06); }
+  .secondary-cta {
+    width: 100%;
+    padding: 11px;
+    border-radius: 10px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 8px;
+    border: 1px solid #7dd3fc;
+  }
+
+  /* Results & Solution Review Screen */
+  .review-screen {
+    display: none;
+    padding: 18px;
+    max-width: 1080px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .review-screen.active { display: block; }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 11px;
+    margin-bottom: 16px;
+  }
+  .score-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 13px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+  }
+  .sc-val { font-size: 22px; font-weight: 900; color: #1e3a8a; }
+  .sc-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .filter-bar {
+    background: #fff;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    box-shadow: var(--shadow);
+  }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .f-pill {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #334155;
+  }
+  .f-pill.active { background: #1e3a8a; color: #fff; }
+  .sol-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+  }
+  .sol-opt {
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #e2e8f0;
+    margin-bottom: 7px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .sol-opt.correct { background: #dcfce7; border-color: #16a34a; font-weight: 700; color: #14532d; }
+  .sol-opt.wrong-pick { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; font-weight: 700; }
+
+  /* 10-Second Visual Explanation Panel */
+  .exp-panel {
+    margin-top: 12px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .exp-kw-title { font-size: 11.5px; font-weight: 800; color: #3730a3; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px; }
+  .exp-kw-chip {
+    background: #eef2ff;
+    color: #1e1b4b;
+    border: 1px solid #c7d2fe;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.48;
+  }
+  .exp-facts { margin-top: 9px; display: flex; flex-direction: column; gap: 4px; font-size: 12.6px; color: #0f172a; line-height: 1.45; }
+  .typo-badge {
+    display: inline-block;
+    margin-top: 8px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .exp-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .exp-svg-box svg { width: 100%; max-width: 320px; height: auto; display: block; }
+
+  /* Tracker Styles */
+  .tr-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .tr-utils { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tr-util-btn {
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+  }
+  .tr-util-btn:hover { background: #e2e8f0; }
+  .tr-util-btn.add { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  .tr-tabs { display: flex; gap: 6px; border-bottom: 2px solid #e2e8f0; margin-bottom: 14px; flex-wrap: wrap; }
+  .tr-tab {
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    background: transparent;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+  }
+  .tr-tab.active { color: #4f46e5; border-bottom-color: #4f46e5; }
+  .tr-table-wrap { overflow-x: auto; }
+  table.tr-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.tr-table th, table.tr-table td { padding: 8px 9px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  table.tr-table th { background: #f8fafc; font-weight: 800; color: #334155; white-space: nowrap; }
+  .note-inp { width: 150px; padding: 5px 7px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; }
+  .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 13px; margin-top: 12px; }
+  .chart-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+  .chart-title { font-size: 12.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 7px; }
+  .insight-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px; margin-top: 14px; }
+  .insight-box li { margin-left: 18px; margin-bottom: 6px; font-size: 13.5px; }
+
+  @media (max-width: 860px) {
+    .sidebar-wrap {
+      position: fixed;
+      right: 0;
+      top: 54px;
+      bottom: 0;
+      z-index: 40;
+      box-shadow: -4px 0 20px rgba(0,0,0,0.22);
+    }
+    .exp-panel { grid-template-columns: 1fr; }
+    .exam-title { max-width: 190px; font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Header Bar -->
+<header class="top-header">
+  <div class="brand-area">
+    <span class="brand-badge">46 PYQs</span>
+    <div class="exam-title">Computer Knowledge — Software, OS &amp; Extensions (46 PYQs)</div>
+  </div>
+  <div class="header-actions">
+    <button class="hdr-btn" id="btnLang" onclick="toggleLang()">🌐 EN ▾</button>
+    <button class="hdr-btn" id="btnSound" onclick="toggleSound()">🔊 Chime</button>
+    <button class="hdr-btn" onclick="openTracker()">📊 My Tracker</button>
+    <button class="hdr-btn" onclick="toggleSidebar()">☰ Palette</button>
+    <button class="hdr-btn submit-top" id="btnTopSubmit" onclick="openSubmitConfirm()">Submit Test</button>
+    <span class="cand-pill">👤 Sk Attarul</span>
+  </div>
+</header>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Main 2-Column CBT Workspace -->
+<div class="cbt-shell" id="cbtShell">
+  <main class="main-area">
+    <div class="q-topbar">
+      <div class="q-meta-left">
+        <span class="q-num-badge" id="qNumLabel">Question No. 1 of 46</span>
+        <span class="tag-badge" id="qTagBadge">RRB NTPC</span>
+        <span class="marks-badge" id="qMarksBadge">+1 / -0.33</span>
+      </div>
+      <div class="q-timer-pill" id="qTimerPill">⏱ 00:30</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="qProgressFill"></div></div>
+
+    <div class="q-body-scroll">
+      <div class="q-card">
+        <div class="locked-banner" id="lockedBanner" style="display:none;">
+          🔒 Time's up! This question is locked (read-only).
+        </div>
+        <div class="q-text" id="qText">Loading question...</div>
+        <div class="opts-list" id="optsList"></div>
+        <div class="kbd-hint">
+          <span>⌨️ Shortcuts: <strong>1–4</strong> or <strong>A–D</strong> select option</span>
+          <span><strong>Enter</strong> Save &amp; Next</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sticky-bottom">
+      <div class="btn-group">
+        <button class="cbt-btn btn-mark" id="btnMark" onclick="markAndNext()">🟣 Mark for Review &amp; Next</button>
+        <button class="cbt-btn btn-clear" id="btnClear" onclick="clearResponse()">Clear Response</button>
+      </div>
+      <div class="btn-group">
+        <button class="cbt-btn btn-prev" id="btnPrev" onclick="goPrev()">◀ Previous</button>
+        <button class="cbt-btn btn-next" id="btnNext" onclick="saveAndNext()">Save &amp; Next ▶</button>
+        <button class="cbt-btn btn-submit" id="btnBotSubmit" onclick="openSubmitConfirm()">Submit Test</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sky-Blue Collapsible Right Sidebar -->
+  <aside class="sidebar-wrap" id="sidebarWrap">
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" title="Collapse / Expand Sidebar">❯</button>
+    <div class="sidebar-inner">
+      <div class="sb-cand-card">
+        <div class="sb-avatar">SA</div>
+        <div>
+          <div class="sb-cand-name">Sk Attarul</div>
+          <div class="sb-cand-sub" id="sbAttemptLabel">Attempt #1 • 46 Questions</div>
+        </div>
+      </div>
+      <div class="sb-timer-box">
+        <span class="sb-timer-label" id="sbTimeLabel">Time Left</span>
+        <span class="sb-timer-val" id="sbTimeVal">23:00</span>
+      </div>
+      <div class="sb-legend">
+        <div class="leg-item"><span class="shape sh-ans" id="cntAns">0</span> <span id="lblAns">Answered</span></div>
+        <div class="leg-item"><span class="shape sh-notans" id="cntNotAns">0</span> <span id="lblNotAns">Not Answered</span></div>
+        <div class="leg-item"><span class="shape sh-notvis" id="cntNotVis">46</span> <span id="lblNotVis">Not Visited</span></div>
+        <div class="leg-item"><span class="shape sh-mark" id="cntMark">0</span> <span id="lblMark">Marked</span></div>
+        <div class="leg-item" style="grid-column:span 2;"><span class="shape sh-ansmark" id="cntAnsMark">0</span> <span id="lblAnsMark">Answered &amp; Marked</span> &nbsp;|&nbsp; 🔒 <span id="cntLock">0</span></div>
+      </div>
+      <div class="sb-palette-title">Question Palette (1–46)</div>
+      <div class="sb-palette" id="sbPalette"></div>
+      <div class="sb-footer">
+        <button class="cbt-btn btn-submit" style="width:100%;justify-content:center;" onclick="openSubmitConfirm()">Submit Test</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Result Summary + 10-Second Visual Solution Review Screen -->
+<section class="review-screen" id="reviewScreen">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+    <div>
+      <h2 style="font-size:20px;color:#1e3a8a;">📊 Result Summary &amp; 10-Second Visual Solutions</h2>
+      <div style="font-size:13px;color:#475569;" id="revSub">Candidate: Sk Attarul</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="cbt-btn btn-prev" onclick="openTracker()">📊 Open My Tracker</button>
+      <button class="cbt-btn btn-next" onclick="reAttemptTest()">🔁 Re-Attempt Test</button>
+    </div>
+  </div>
+  <div class="score-grid" id="scoreGrid"></div>
+  <div class="filter-bar">
+    <div class="filter-pills" id="statusFilterPills"></div>
+  </div>
+  <div id="solutionsList"></div>
+</section>
+
+<!-- Start Instructions Modal -->
+<div class="modal-backdrop" id="startModal">
+  <div class="modal-box">
+    <div class="modal-title">💻 Computer Software, OS, Licenses &amp; File Extensions</div>
+    <div class="modal-sub">All 46 Verbatim PYQs Combined (RRB NTPC • SSC CGL/CHSL/DP • RRB JE/SSE • UPSSSC &amp; UP LEKHPAL)</div>
+    <div class="setting-row">
+      <div><strong>Candidate:</strong> Sk Attarul</div>
+      <div id="startAttemptBadge" style="font-weight:800;color:#4f46e5;">Attempt #1</div>
+    </div>
+    <div class="setting-row">
+      <div><strong>Marking Scheme</strong></div>
+      <div class="seg-group">
+        <button class="seg-btn active" id="mkRRB" onclick="setMarking('rrb')">+1 / -0.33 (RRB NTPC)</button>
+        <button class="seg-btn" id="mkSSC" onclick="setMarking('ssc')">+2 / -0.50 (SSC)</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div><strong>Per-Question Timer (Auto-Next)</strong></div>
+      <div class="seg-group">
+        <button class="seg-btn active" id="tm30" onclick="setTimerMode(30)">30s / Q (23:00 Total)</button>
+        <button class="seg-btn" id="tm60" onclick="setTimerMode(60)">60s / Q (01:00 — 46:00 Total)</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div><strong>Sound Chime</strong></div>
+      <div class="seg-group">
+        <button class="seg-btn active" id="stSoundOn" onclick="setSound(true)">🔊 ON</button>
+        <button class="seg-btn" id="stSoundOff" onclick="setSound(false)">🔇 OFF</button>
+      </div>
+    </div>
+    <div class="start-legend">
+      <div class="leg-item"><span class="shape sh-ans">1</span> Answered</div>
+      <div class="leg-item"><span class="shape sh-notans">2</span> Not Answered</div>
+      <div class="leg-item"><span class="shape sh-notvis">3</span> Not Visited</div>
+      <div class="leg-item"><span class="shape sh-mark">4</span> Marked</div>
+      <div class="leg-item"><span class="shape sh-ansmark">5</span> Ans &amp; Marked</div>
+      <div class="leg-item">🔒 Time Up &amp; Locked</div>
+    </div>
+    <button class="primary-cta" onclick="startTest()">🚀 Start CBT Mock Test (46 Qs)</button>
+    <button class="secondary-cta" onclick="openTracker()">📊 Open My Tracker</button>
+  </div>
+</div>
+
+<!-- Submit Confirm Modal -->
+<div class="modal-backdrop hidden" id="submitModal">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-title">Submit CBT Mock Test?</div>
+    <div class="modal-sub" id="submitSummaryText">Submit now to view your score and 10-second visual SVG solutions?</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button class="cbt-btn btn-clear" onclick="closeModal('submitModal')">Cancel</button>
+      <button class="cbt-btn btn-submit" onclick="finalizeSubmit(false)">Yes, Submit Test</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Attempt Confirm Modal -->
+<div class="modal-backdrop hidden" id="deleteModal">
+  <div class="modal-box" style="max-width:390px;">
+    <div class="modal-title">Delete Attempt Record?</div>
+    <div class="modal-sub">This permanently removes the selected attempt from your offline tracker.</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="cbt-btn btn-clear" onclick="closeModal('deleteModal')">Cancel</button>
+      <button class="cbt-btn btn-submit" id="confirmDelBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Log External Mock Modal -->
+<div class="modal-backdrop hidden" id="extMockModal">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="modal-title">+ Log External Mock</div>
+    <div class="modal-sub">Add Testbook, SmartKeeda, or SSC mock scores into your unified tracker.</div>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <input id="extName" placeholder="Test Name (e.g., Testbook RRB NTPC Mock 14)" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input id="extDate" type="date" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+        <input id="extScore" type="number" step="0.01" placeholder="Score (e.g., 38.5)" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input id="extMax" type="number" step="1" placeholder="Max Score" value="46" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+        <input id="extAcc" type="number" step="0.1" placeholder="Accuracy %" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+      </div>
+      <input id="extNotes" placeholder="Notes / Weak areas..." style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="cbt-btn btn-clear" onclick="closeModal('extMockModal')">Cancel</button>
+      <button class="cbt-btn btn-next" onclick="saveExternalMock()">Save Mock</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3-Tab Auto-Tracker Modal -->
+<div class="modal-backdrop hidden" id="trackerModal">
+  <div class="modal-box wide">
+    <div class="tr-header">
+      <div>
+        <div class="modal-title" style="margin-bottom:2px;">📊 My Tracker — Sk Attarul (3-Tab Auto-Tracker)</div>
+        <div style="font-size:12px;color:#475569;">100% Offline • Key: <code>sk_attarul_cbt_master_tracker_v1</code></div>
+      </div>
+      <div class="tr-utils">
+        <button class="tr-util-btn add" onclick="openExtMockModal()">+ Log External Mock</button>
+        <button class="tr-util-btn" onclick="exportCSV()">⬇ Export CSV</button>
+        <button class="tr-util-btn" onclick="backupJSON()">💾 Backup JSON</button>
+        <button class="tr-util-btn" onclick="document.getElementById('importFile').click()">📂 Import JSON (Merge)</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+        <button class="tr-util-btn" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;" onclick="closeModal('trackerModal')">✕ Close</button>
+      </div>
+    </div>
+    <div class="tr-tabs">
+      <button class="tr-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">Tab 1: Daily Attempt Log</button>
+      <button class="tr-tab" id="tabBtn2" onclick="switchTrackerTab(2)">Tab 2: Overall Tracker (5 SVG Charts)</button>
+      <button class="tr-tab" id="tabBtn3" onclick="switchTrackerTab(3)">Tab 3: Last 3 vs Last 5 Analysis</button>
+    </div>
+    <div id="trackerTabContent"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   ALL 46 VERBATIM QUESTIONS (Q1–Q46)
+   ========================================================= */
+const QUESTIONS = [
+  {id:1,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:2,svg:"shortcut",flag:null,
+   en:"A student wants to locate a word inside a PDF. Which shortcut helps?",
+   hi:"एक छात्र किसी PDF के अंदर एक शब्द खोजना चाहता है। कौन-सा शॉर्टकट मदद करता है?",
+   optsEN:["Ctrl+V","Ctrl+C","Ctrl+F","Ctrl+Tab"],
+   optsHI:["Ctrl+V","Ctrl+C","Ctrl+F","Ctrl+Tab"],
+   kw:"📌 Ctrl+F ➡️ Opens **Find** search bar ➡️ Instantly locates exact word in PDF/Browser/Docs.",
+   facts:["⚡ **Ctrl+H** ➡️ Find & Replace | **Ctrl+C / Ctrl+V** ➡️ Copy / Paste.","⚡ **Ctrl+Tab** ➡️ Switches between open browser/document tabs."]},
+
+  {id:2,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:1,svg:"sw_stack",flag:null,
+   en:"Items such as the operating system and device drivers fall under which category of software?",
+   hi:"ऑपरेटिंग सिस्टम और डिवाइस ड्राइवर जैसी चीज़ें किस श्रेणी के सॉफ़्टवेयर के अंतर्गत आती हैं?",
+   optsEN:["Utility software only","System software","Entertainment software","Temporary programs"],
+   optsHI:["केवल यूटिलिटी सॉफ़्टवेयर","सिस्टम सॉफ़्टवेयर","मनोरंजन सॉफ़्टवेयर","अस्थायी प्रोग्राम"],
+   kw:"📌 **System Software** ➡️ OS + Device Drivers + Translators + Utilities ➡️ Controls hardware directly.",
+   facts:["⚡ Acts as **base platform** on which Application Software runs.","⚡ Examples: **Windows, Linux, macOS, BIOS, Printer Driver**."]},
+
+  {id:3,tag:"CHSL Exam 2024 Tier I",ans:3,svg:"app_sw",
+   flag:"⚠️ Official SSC CHSL 2024 Key = 'A word processor' (Note: Technically 'A web browser' is also application software — classic SSC key nuance).",
+   en:"Which of the following is an example of application software?",
+   hi:"निम्नलिखित में से कौन-सा एप्लिकेशन सॉफ़्टवेयर का एक उदाहरण है?",
+   optsEN:["A web browser","A programming language","An operating system","A word processor"],
+   optsHI:["एक वेब ब्राउज़र","एक प्रोग्रामिंग भाषा","एक ऑपरेटिंग सिस्टम","एक वर्ड प्रोसेसर"],
+   kw:"📌 **Word Processor** (MS Word / Writer) ➡️ Textbook **Application Software** for end-user documents.",
+   facts:["⚡ Operating System = **System Software**; Programming Language = **Development Tool**.","⚡ Examples of Application Software: **Word Processor, Spreadsheet, Web Browser, Media Player**."]},
+
+  {id:4,tag:"CHSL Exam 2024 Tier I",ans:0,svg:"sw_stack",flag:null,
+   en:"Which of the following is an example of system software?",
+   hi:"निम्नलिखित में से कौन-सा सिस्टम सॉफ़्टवेयर का उदाहरण है?",
+   optsEN:["Windows operating system","Adobe Photoshop","Microsoft Word","Google Chrome"],
+   optsHI:["विंडोज़ ऑपरेटिंग सिस्टम","एडोब फ़ोटोशॉप","माइक्रोसॉफ्ट वर्ड","गूगल क्रोम"],
+   kw:"📌 **Windows OS** ➡️ Core **System Software** ➡️ Manages CPU, RAM & hardware.",
+   facts:["⚡ **Photoshop, MS Word, Google Chrome** ➡️ All are **Application Software**.","⚡ First Windows (Windows 1.0) released by Microsoft in **1985**."]},
+
+  {id:5,tag:"CHSL Exam 2024 Tier I",ans:3,svg:"app_sw",flag:null,
+   en:"Application software includes a variety of programs that are designed to meet the information processing needs of",
+   hi:"एप्लिकेशन सॉफ़्टवेयर में विभिन्न प्रकार के प्रोग्राम शामिल होते हैं जो ______ की सूचना प्रसंस्करण आवश्यकताओं को पूरा करने के लिए डिज़ाइन किए जाते हैं।",
+   optsEN:["programmers","team leaders","customers","end users"],
+   optsHI:["प्रोग्रामर्स","टीम लीडर्स","ग्राहकों","एंड यूज़र्स (अंतिम उपयोगकर्ताओं)"],
+   kw:"📌 **Application Software** ➡️ Built for **End Users** ➡️ Solves daily tasks (docs, browsing, billing).",
+   facts:["⚡ System Software = **Machine/Hardware-oriented** | Application Software = **End-User-oriented**.","⚡ Also called **End-User Programs** or **Productivity Apps**."]},
+
+  {id:6,tag:"CGL 2022 Tier-II Paper I",ans:3,svg:"libreoffice",flag:null,
+   en:"Which of the following is not a LibreOffice Software Suite program?",
+   hi:"निम्नलिखित में से कौन-सा लिब्रेऑफ़िस (LibreOffice) सॉफ़्टवेयर सूट का प्रोग्राम नहीं है?",
+   optsEN:["LibreOffice Calc","LibreOffice Impress","LibreOffice Writer","LibreOffice Excel"],
+   optsHI:["लिब्रेऑफ़िस कैल्क","लिब्रेऑफ़िस इम्प्रेस","लिब्रेऑफ़िस राइटर","लिब्रेऑफ़िस एक्सेल"],
+   kw:"📌 **Excel** = Microsoft Office ➡️ LibreOffice uses **Calc** for spreadsheets (NOT Excel).",
+   facts:["⚡ LibreOffice Suite: **Writer** (Word), **Calc** (Excel), **Impress** (PowerPoint), **Base** (Access), **Draw**.","⚡ LibreOffice is **Free & Open-Source** (developed by The Document Foundation)."]},
+
+  {id:7,tag:"RRB NTPC Stage-I 31/07/2021 (Shift-l)",ans:1,svg:"multiuser_os",flag:null,
+   en:"Which of the following is a multi-user operating system?",
+   hi:"निम्नलिखित में से कौन-सा एक मल्टी-यूज़र (बहु-उपयोगकर्ता) ऑपरेटिंग सिस्टम है?",
+   optsEN:["MS-DOS","Unix","Windows-7","iOS"],
+   optsHI:["MS-DOS","यूनिक्स (Unix)","विंडोज़-7","iOS"],
+   kw:"📌 **Unix** ➡️ True **Multi-User & Multi-Tasking OS** ➡️ Many users work simultaneously via terminals.",
+   facts:["⚡ **MS-DOS** ➡️ Single-user, Single-tasking (CLI) | **Unix** developed at **Bell Labs (1969)** by Ken Thompson & Dennis Ritchie.","⚡ Other Multi-User OS: **Linux, Windows Server, Mainframe z/OS**."]},
+
+  {id:8,tag:"RRB NTPC Stage-I 12/01/2021 (Shift-l)",ans:2,svg:"os_bridge",flag:null,
+   en:"Which of the following options defines Operating System?",
+   hi:"निम्नलिखित में से कौन-सा विकल्प ऑपरेटिंग सिस्टम को परिभाषित करता है?",
+   optsEN:["It is a software that is used to convert source program instructions to set programs","It is a set of program used to convert high level of language to low level language","It is a set of programs that controls the way a computer works and runs other programs","It is the actual way of working on computers"],
+   optsHI:["यह एक सॉफ़्टवेयर है जो सोर्स प्रोग्राम निर्देशों को सेट प्रोग्राम में बदलता है","यह उच्च स्तरीय भाषा को निम्न स्तरीय भाषा में बदलने वाले प्रोग्रामों का समूह है","यह प्रोग्रामों का एक समूह है जो कंप्यूटर के कार्य करने के तरीके को नियंत्रित करता है और अन्य प्रोग्राम चलाता है","यह कंप्यूटर पर काम करने का वास्तविक तरीका है"],
+   kw:"📌 **OS** ➡️ Master control program ➡️ Interface between **User ↔ Hardware** & runs apps.",
+   facts:["⚡ High-level ➡️ Low-level converter = **Compiler / Interpreter** (NOT OS).","⚡ Core OS tasks: **Process, Memory, File, Device & Security Management**."]},
+
+  {id:9,tag:"RRB NTPC Stage-I 12/02/2021 (Shift-l)",ans:1,svg:"spreadsheet",flag:null,
+   en:"Which type of computer application software is Quattro Pro?",
+   hi:"क्वाट्रो प्रो (Quattro Pro) किस प्रकार का कंप्यूटर एप्लिकेशन सॉफ़्टवेयर है?",
+   optsEN:["Word Processing Software","Spreadsheet Software","Database Software","Desktop Publishing Software"],
+   optsHI:["वर्ड प्रोसेसिंग सॉफ़्टवेयर","स्प्रेडशीट सॉफ़्टवेयर","डेटाबेस सॉफ़्टवेयर","डेस्कटॉप पब्लिशिंग सॉफ़्टवेयर"],
+   kw:"📌 **Quattro Pro** ➡️ **Spreadsheet Software** (rows/columns/formulas) ➡️ Part of Corel WordPerfect Office.",
+   facts:["⚡ Originally developed by **Borland (1988)**, later acquired by **Corel**.","⚡ Famous Spreadsheets: **VisiCalc (1st), Lotus 1-2-3, MS Excel, Quattro Pro, LibreOffice Calc**."]},
+
+  {id:10,tag:"RRB NTPC Stage-I 10/02/2021 (Shift-l)",ans:1,svg:"compression",
+   flag:"⚠️ PDF Grammar Note: Option A prints 'a antivirus' instead of 'an antivirus' (kept verbatim).",
+   en:"What is the function of WinZip?",
+   hi:"WinZip का कार्य क्या है?",
+   optsEN:["This is a antivirus software","It compresses large files into a smaller file","It extracts smaller file from larger files","It expands smaller files into a large file"],
+   optsHI:["यह एक एंटीवायरस सॉफ़्टवेयर है","यह बड़ी फ़ाइलों को एक छोटी फ़ाइल में संपीड़ित (कंप्रेस) करता है","यह बड़ी फ़ाइलों से छोटी फ़ाइल निकालता है","यह छोटी फ़ाइलों को बड़ी फ़ाइल में फैलाता है"],
+   kw:"📌 **WinZip** ➡️ **File Compression Utility** ➡️ Shrinks large files into compact `.zip` archive.",
+   facts:["⚡ Other compression tools: **WinRAR (.rar), 7-Zip (.7z), gzip (.gz)**.","⚡ Uses **Lossless Compression** ➡️ Original data restored 100% intact on unzipping."]},
+
+  {id:11,tag:"Computer Knowledge PYQ",ans:3,svg:"antivirus_db",flag:null,
+   en:"Which of the following is NOT an anti-virus software?",
+   hi:"निम्नलिखित में से कौन-सा एंटी-वायरस सॉफ़्टवेयर नहीं है?",
+   optsEN:["McAfee","Kaspersky","Norton","Oracle"],
+   optsHI:["मैकैफ़ी (McAfee)","कैस्परस्काई (Kaspersky)","नॉर्टन (Norton)","ओरेकल (Oracle)"],
+   kw:"📌 **Oracle** ➡️ **RDBMS (Database Software)** ➡️ NOT an antivirus!",
+   facts:["⚡ **McAfee, Kaspersky, Norton, Avast, Quick Heal, Bitdefender** ➡️ Antivirus Utilities.","⚡ Oracle Corporation founded in **1977** by **Larry Ellison**."]},
+
+  {id:12,tag:"RRB NTPC Stage-I 02/03/2021 (Shift-l)",ans:2,svg:"dbms_vs_word",flag:null,
+   en:"Which of the following is NOT a database software used on computers?",
+   hi:"निम्नलिखित में से कौन-सा कंप्यूटर पर उपयोग किया जाने वाला डेटाबेस सॉफ़्टवेयर नहीं है?",
+   optsEN:["Oracle","FoxPro","MS Word","MS Access"],
+   optsHI:["ओरेकल (Oracle)","फ़ॉक्सप्रो (FoxPro)","MS वर्ड (MS Word)","MS एक्सेस (MS Access)"],
+   kw:"📌 **MS Word** ➡️ **Word Processor** ➡️ NOT a Database Management System (DBMS).",
+   facts:["⚡ **Oracle, FoxPro, MS Access, MySQL, PostgreSQL, MongoDB** ➡️ DBMS Software.","⚡ Default MS Word extension = **.docx** | MS Access = **.accdb**."]},
+
+  {id:13,tag:"RRB NTPC Stage-I 08/04/2021 (Shift-l)",ans:0,svg:"oss_vs_prop",flag:null,
+   en:"Which among the following is NOT open-source software?",
+   hi:"निम्नलिखित में से कौन-सा ओपन-सोर्स सॉफ़्टवेयर नहीं है?",
+   optsEN:["Microsoft Office","Linux","Android","Mozilla Firefox"],
+   optsHI:["माइक्रोसॉफ्ट ऑफ़िस","लिनक्स (Linux)","एंड्रॉइड (Android)","मोज़िला फ़ायरफ़ॉक्स"],
+   kw:"📌 **Microsoft Office** ➡️ **Proprietary / Closed-Source** (paid license, hidden source code).",
+   facts:["⚡ **Linux, Android (AOSP), Mozilla Firefox, LibreOffice, Python** ➡️ Open-Source Software.","⚡ Open-source alternative to MS Office ➡️ **LibreOffice / Apache OpenOffice**."]},
+
+  {id:14,tag:"RRB NTPC Stage- 03/03/2021 (Shift-II)",ans:1,svg:"macro_virus",flag:null,
+   en:"Which of the following computer viruses damages the formatting of a document and does not allow it to edit?",
+   hi:"निम्नलिखित में से कौन-सा कंप्यूटर वायरस किसी दस्तावेज़ के फ़ॉर्मेटिंग को नुकसान पहुँचाता है और उसे संपादित (एडिट) नहीं करने देता है?",
+   optsEN:["Boot sector virus","Macro virus","File virus","Worm"],
+   optsHI:["बूट सेक्टर वायरस","मैक्रो वायरस","फ़ाइल वायरस","वॉर्म"],
+   kw:"📌 **Macro Virus** ➡️ Written in **Macro language (VBA)** ➡️ Infects **MS Word / Excel** documents & corrupts formatting.",
+   facts:["⚡ Famous Macro Viruses: **Melissa (1999)**, **Concept Virus (1995)**.","⚡ **Boot Sector Virus** ➡️ Infects MBR/boot record | **Worm** ➡️ Self-replicates over networks without host file."]},
+
+  {id:15,tag:"RRB NTPC Stage-1 04/02/2021 (Shift-II)",ans:0,svg:"web_spider",flag:null,
+   en:"In the context of computing, a 'spider' is a/an",
+   hi:"कंप्यूटिंग के संदर्भ में, 'स्पाइडर' (Spider) एक _______ है।",
+   optsEN:["Program that catalogues websites","Search engine","Hacker who breaks into a corporate computer system","Application for viewing websites"],
+   optsHI:["प्रोग्राम जो वेबसाइटों को कैटलॉग (सूचीबद्ध) करता है","सर्च इंजन","हैकर जो कॉर्पोरेट कंप्यूटर सिस्टम में सेंध लगाता है","वेबसाइट देखने का एप्लिकेशन"],
+   kw:"📌 **Spider (Web Crawler / Bot)** ➡️ Automated bot ➡️ Crawls & **catalogues/indexes** web pages for search engines.",
+   facts:["⚡ Google's spider = **Googlebot** | Bing's spider = **Bingbot**.","⚡ Application for viewing websites = **Web Browser** (Chrome, Edge, Firefox)."]},
+
+  {id:16,tag:"SSC Delhi Police Constable - 2023",ans:0,svg:"app_sw",flag:null,
+   en:"Category of software for word processing, DBMS, spreadsheets",
+   hi:"वर्ड प्रोसेसिंग, DBMS और स्प्रेडशीट के लिए सॉफ़्टवेयर की श्रेणी क्या है?",
+   optsEN:["Application","Framework","System","Structure"],
+   optsHI:["एप्लिकेशन (Application)","फ़्रेमवर्क (Framework)","सिस्टम (System)","संरचना (Structure)"],
+   kw:"📌 **Word Processing + DBMS + Spreadsheets** ➡️ General-purpose **Application Software**.",
+   facts:["⚡ Productivity Suite example: **MS Office** (Word + Excel + Access + PowerPoint).","⚡ Runs **on top of** System Software (OS)."]},
+
+  {id:17,tag:"UPSSSC Lower Mains exam (21 oct 2021)",ans:1,svg:"bios_boot",flag:null,
+   en:"Which of the following describes the role of BIOS?",
+   hi:"निम्नलिखित में से कौन BIOS की भूमिका का वर्णन करता है?",
+   optsEN:["It is used in creating dynamic web server applications.","It is a program that is executed from ROM when the computer is started.","It is used for writing data permanently.","It is an operating system for mobile handheld devices."],
+   optsHI:["इसका उपयोग डायनामिक वेब सर्वर एप्लिकेशन बनाने में होता है।","यह एक प्रोग्राम है जो कंप्यूटर शुरू होने पर ROM से निष्पादित होता है।","इसका उपयोग स्थायी रूप से डेटा लिखने के लिए होता है।","यह मोबाइल हैंडहेल्ड उपकरणों के लिए एक ऑपरेटिंग सिस्टम है।"],
+   kw:"📌 **BIOS** (Basic Input/Output System) ➡️ **Firmware in ROM** ➡️ Runs **POST** at startup & loads OS.",
+   facts:["⚡ Startup chain: **Power ON ➡️ BIOS (ROM) ➡️ POST ➡️ Bootloader ➡️ OS**.","⚡ Modern replacement of legacy BIOS ➡️ **UEFI** (Unified Extensible Firmware Interface)."]},
+
+  {id:18,tag:"UPSSSC Stenographer exam (18 nov 2025)",ans:2,svg:"license_matrix",flag:null,
+   en:"Which license allows users to modify software and requires modifications to be shared under the same license?",
+   hi:"कौन-सा लाइसेंस उपयोगकर्ताओं को सॉफ़्टवेयर संशोधित करने की अनुमति देता है और संशोधनों को उसी लाइसेंस के तहत साझा करना अनिवार्य करता है?",
+   optsEN:["Public domain license","Permissive License","Copyleft license","Proprietary license"],
+   optsHI:["पब्लिक डोमेन लाइसेंस","परमिसिव लाइसेंस","कॉपीलेफ्ट लाइसेंस (Copyleft)","प्रोप्राइटरी लाइसेंस"],
+   kw:"📌 **Copyleft** ('Share-Alike') ➡️ Modify freely + **MUST share derivatives under SAME license** (e.g., GNU GPL).",
+   facts:["⚡ **Permissive** (MIT, BSD, Apache) ➡️ Can make derivative code **closed/proprietary**.","⚡ **Copyleft** concept popularized by **Richard Stallman** (GNU Project / FSF)."]},
+
+  {id:19,tag:"UPSSSC Stenographer exam (18 nov 2025)",ans:0,svg:"license_matrix",flag:null,
+   en:"Which of the following statements about software licenses is incorrect?",
+   hi:"सॉफ़्टवेयर लाइसेंस के बारे में निम्नलिखित में से कौन-सा कथन गलत है?",
+   optsEN:["MIT License typically requires modifications to be shared publicly.","General Public License (GPL) allows users to modify and redistribute software freely.","Apache License allows commercial use and modification without forcing users to share modified source code.","Proprietary software licenses restrict the redistribution and modification of software."],
+   optsHI:["MIT लाइसेंस में आमतौर पर संशोधनों को सार्वजनिक रूप से साझा करना आवश्यक होता है।","जनरल पब्लिक लाइसेंस (GPL) उपयोगकर्ताओं को सॉफ़्टवेयर को स्वतंत्र रूप से संशोधित और पुनर्वितरित करने की अनुमति देता है।","अपाचे लाइसेंस संशोधित सोर्स कोड साझा करने के लिए बाध्य किए बिना व्यावसायिक उपयोग और संशोधन की अनुमति देता है।","प्रोप्राइटरी सॉफ़्टवेयर लाइसेंस सॉफ़्टवेयर के पुनर्वितरण और संशोधन को प्रतिबंधित करते हैं।"],
+   kw:"📌 **MIT License** = **Permissive** ➡️ Does **NOT** force public sharing (unlike Copyleft/GPL) ➡️ Statement A is **INCORRECT**.",
+   facts:["⚡ **Permissive Licenses**: MIT, Apache 2.0, BSD | **Copyleft**: GNU GPL, AGPL.","⚡ **Proprietary** (Windows, Photoshop) ➡️ Closed source, restricts copying/modifying."]},
+
+  {id:20,tag:"जूनियर इंजीनियर/तकनीक परीक्षा (27 dec 2015)",ans:1,svg:"ipo_info",
+   flag:"⚠️ PDF Grammar Note: Printed as 'What is the primary purpose of software to convert data into ?' (missing 'is'; kept verbatim).",
+   en:"What is the primary purpose of software to convert data into ?",
+   hi:"सॉफ़्टवेयर का प्राथमिक उद्देश्य डेटा को किसमें परिवर्तित करना है?",
+   optsEN:["Website","Information","Program","Object"],
+   optsHI:["वेबसाइट","सूचना (Information)","प्रोग्राम","ऑब्जेक्ट"],
+   kw:"📌 **Raw Data** ➡️ [Software Processing] ➡️ Meaningful **Information**.",
+   facts:["⚡ **Data** = Unprocessed raw facts | **Information** = Processed, meaningful output.","⚡ Core computing cycle: **IPO (Input ➡️ Process ➡️ Output)**."]},
+
+  {id:21,tag:"विधान भवन रक्षक परीक्षा (02 dec 2018)",ans:1,svg:"oss_vs_prop",
+   flag:"ℹ️ Repeated PYQ Concept: Matches Q13 (asked across both UPSSSC & RRB NTPC).",
+   en:"Which of the following is not open-source software?",
+   hi:"निम्नलिखित में से कौन-सा ओपन-सोर्स सॉफ़्टवेयर नहीं है?",
+   optsEN:["Linux","Microsoft Office","Mozilla Firefox","Android"],
+   optsHI:["लिनक्स (Linux)","माइक्रोसॉफ्ट ऑफ़िस","मोज़िला फ़ायरफ़ॉक्स","एंड्रॉइड (Android)"],
+   kw:"📌 **Microsoft Office** ➡️ Paid **Proprietary** software (closed source code).",
+   facts:["⚡ **Linux** kernel created by **Linus Torvalds (1991)** under GNU GPLv2.","⚡ **Mozilla Firefox** uses **MPL** (Mozilla Public License)."]},
+
+  {id:22,tag:"राज्य मंडी परिषद परीक्षा (30 may 2019)",ans:3,svg:"file_ext",flag:null,
+   en:"Which type of file has the extension \".bat\"?",
+   hi:"\".bat\" एक्सटेंशन किस प्रकार की फ़ाइल का होता है?",
+   optsEN:["Adobe Photoshop","Web page image","Microsoft Windows","PC batch file"],
+   optsHI:["एडोब फ़ोटोशॉप","वेब पेज इमेज","माइक्रोसॉफ्ट विंडोज़","PC बैच फ़ाइल"],
+   kw:"📌 **.bat** ➡️ **PC Batch File** ➡️ Plain text script executing sequential DOS/Windows CMD commands.",
+   facts:["⚡ **Adobe Photoshop** = `.psd` | **Web images** = `.png`, `.jpg`, `.webp`, `.gif`.","⚡ Modern Windows batch/script extensions: **`.bat`, `.cmd`, `.ps1`** (PowerShell)."]},
+
+  {id:23,tag:"Assistant Accountant and Auditor exam (16 feb 2025)",ans:3,svg:"ipo_info",flag:null,
+   en:"Which set of programs motivates the computer to perform desired tasks?",
+   hi:"प्रोग्रामों का कौन-सा समूह कंप्यूटर को वांछित कार्य करने के लिए प्रेरित (निर्देशित) करता है?",
+   optsEN:["Hardware","Utility","Computer Program","Software"],
+   optsHI:["हार्डवेयर","यूटिलिटी","कंप्यूटर प्रोग्राम","सॉफ़्टवेयर"],
+   kw:"📌 **Software** = **Set of programs** + instructions ➡️ Directs hardware to perform tasks.",
+   facts:["⚡ **Instruction ➡️ Program ➡️ Software** (Hierarchy from smallest to complete suite).","⚡ **Hardware** = Physical tangible parts | **Software** = Intangible logical instructions."]},
+
+  {id:24,tag:"Auditor & Assistant Accountant exam (05 jan 2025)",ans:1,svg:"process_states",flag:null,
+   en:"Program in execution is called",
+   hi:"निष्पादन (Execution) में चल रहे प्रोग्राम को क्या कहा जाता है?",
+   optsEN:["Function","Process","Compiler","Error"],
+   optsHI:["फ़ंक्शन (Function)","प्रोसेस (Process)","कम्पाइलर (Compiler)","त्रुटि (Error)"],
+   kw:"📌 **Program** (passive on disk) ➡️ Loaded into RAM & executing ➡️ **Process** (active).",
+   facts:["⚡ 5 Process States: **New ➡️ Ready ➡️ Running ➡️ Waiting ➡️ Terminated**.","⚡ Lightweight unit inside a process = **Thread**."]},
+
+  {id:25,tag:"UPSSSC Homeopathic Pharmacist exam (02 feb 2025)",ans:3,svg:"microservices",flag:null,
+   en:"A company is deciding between a monolithic and a microservices architecture for their software. Which statement best explains why microservices might be preferred for a large-scale application?",
+   hi:"एक कंपनी अपने सॉफ़्टवेयर के लिए मोनोलिथिक और माइक्रोसर्विसेज़ आर्किटेक्चर के बीच चयन कर रही है। कौन-सा कथन सबसे अच्छी तरह बताता है कि बड़े पैमाने के एप्लिकेशन के लिए माइक्रोसर्विसेज़ को क्यों प्राथमिकता दी जा सकती है?",
+   optsEN:["Monolithic system provides better security than microservices.","Microservices cost less than monolithic systems.","Debugging microservices is easier than monolithic systems.","Microservices allow independent scaling of services."],
+   optsHI:["मोनोलिथिक सिस्टम माइक्रोसर्विसेज़ की तुलना में बेहतर सुरक्षा प्रदान करता है।","माइक्रोसर्विसेज़ की लागत मोनोलिथिक सिस्टम से कम होती है।","माइक्रोसर्विसेज़ को डीबग करना मोनोलिथिक सिस्टम की तुलना में आसान है।","माइक्रोसर्विसेज़ सेवाओं की स्वतंत्र स्केलिंग (Independent Scaling) की अनुमति देते हैं।"],
+   kw:"📌 **Microservices** ➡️ Decoupled small services ➡️ **Scale/deploy each service independently** (e.g., scale Payment without scaling Auth).",
+   facts:["⚡ **Monolith** = Single unified codebase (simpler to debug initially, harder to scale individually).","⚡ Microservices communicate via **REST APIs / gRPC / Message Queues**."]},
+
+  {id:26,tag:"UPSSSC ITI Instructor exam (25 feb 2024)",ans:2,svg:"file_ext",flag:null,
+   en:"APK stands for",
+   hi:"APK का पूर्ण रूप क्या है?",
+   optsEN:["Android Phone Kit","Android Protocol Kit","Android Package Kit","Android Page Kit"],
+   optsHI:["एंड्रॉइड फ़ोन किट","एंड्रॉइड प्रोटोकॉल किट","एंड्रॉइड पैकेज किट (Android Package Kit)","एंड्रॉइड पेज किट"],
+   kw:"📌 **APK** = **Android Package Kit** (`.apk`) ➡️ Installer file format for Android apps.",
+   facts:["⚡ Google Play now also uses **AAB** (**Android App Bundle**, `.aab`).","⚡ Windows installer = **`.exe` / `.msi`** | iOS app package = **`.ipa`**."]},
+
+  {id:27,tag:"UP LEKHPAL 2026",ans:2,svg:"libreoffice",flag:null,
+   en:"Which of the following is the default file extension for LibreOffice Writer?",
+   hi:"लिब्रेऑफ़िस राइटर (LibreOffice Writer) के लिए डिफ़ॉल्ट फ़ाइल एक्सटेंशन निम्नलिखित में से कौन-सा है?",
+   optsEN:[".txt",".rtf",".odt",".doc"],
+   optsHI:[".txt",".rtf",".odt",".doc"],
+   kw:"📌 **LibreOffice Writer** ➡️ **`.odt`** (**OpenDocument Text**).",
+   facts:["⚡ LibreOffice Defaults: Writer = **`.odt`** | Calc = **`.ods`** | Impress = **`.odp`**.","⚡ MS Word = **`.docx`** | Notepad = **`.txt`** | WordPad = **`.rtf`**."]},
+
+  {id:28,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:2,svg:"os_bridge",flag:null,
+   en:"System Software such as the Operating System is primarily designed to manage and coordinate the flow of data and instructions between the hardware and software, acting as the system's core",
+   hi:"ऑपरेटिंग सिस्टम जैसा सिस्टम सॉफ़्टवेयर मुख्य रूप से हार्डवेयर और सॉफ़्टवेयर के बीच डेटा और निर्देशों के प्रवाह को प्रबंधित व समन्वित करने के लिए डिज़ाइन किया गया है, जो सिस्टम के मुख्य _______ के रूप में कार्य करता है।",
+   optsEN:["utility service","peripheral device","resource manager","application logic"],
+   optsHI:["यूटिलिटी सेवा","पेरिफ़ेरल डिवाइस","रिसोर्स मैनेजर (संसाधन प्रबंधक)","एप्लिकेशन लॉजिक"],
+   kw:"📌 **Operating System** = Core **Resource Manager** ➡️ Allocates CPU, RAM, Disk & I/O fairly.",
+   facts:["⚡ Two classic OS roles: **Resource Manager** + **Extended Machine (User Interface)**.","⚡ Core privileged part of OS = **Kernel**."]},
+
+  {id:29,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:1,svg:"file_ext",flag:null,
+   en:"What do you mean by .wma file on the computer?",
+   hi:"कंप्यूटर पर .wma फ़ाइल से आपका क्या तात्पर्य है?",
+   optsEN:["Wired Media Audio format","Windows Media Audio format","Wireless Media Audio format","WiFi Media Audio format"],
+   optsHI:["वायर्ड मीडिया ऑडियो फ़ॉर्मेट","विंडोज़ मीडिया ऑडियो फ़ॉर्मेट","वायरलेस मीडिया ऑडियो फ़ॉर्मेट","वाईफ़ाई मीडिया ऑडियो फ़ॉर्मेट"],
+   kw:"📌 **`.wma`** = **Windows Media Audio** ➡️ Microsoft's proprietary audio compression format.",
+   facts:["⚡ **`.wmv`** = **Windows Media Video** | **`.wav`** = **Waveform Audio** (uncompressed Windows sound).","⚡ Universal audio format = **`.mp3`** (MPEG Audio Layer III)."]},
+
+  {id:30,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:0,svg:"device_driver",flag:null,
+   en:"Which component of System Software is directly responsible for managing the flow of data between the Central Processing Unit (CPU) and a peripheral device like a printer or a mouse?",
+   hi:"सिस्टम सॉफ़्टवेयर का कौन-सा घटक सेंट्रल प्रोसेसिंग यूनिट (CPU) और प्रिंटर या माउस जैसे पेरिफ़ेरल डिवाइस के बीच डेटा के प्रवाह को सीधे प्रबंधित करने के लिए जिम्मेदार है?",
+   optsEN:["Device Driver","Utility Software","Application Programming Interface (API)","Operating System Kernel"],
+   optsHI:["डिवाइस ड्राइवर (Device Driver)","यूटिलिटी सॉफ़्टवेयर","एप्लिकेशन प्रोग्रामिंग इंटरफ़ेस (API)","ऑपरेटिंग सिस्टम कर्नेल"],
+   kw:"📌 **Device Driver** ➡️ Hardware-specific translator ➡️ Bridges **CPU/OS ↔ Peripheral** (Printer/Mouse/GPU).",
+   facts:["⚡ **Plug & Play (PnP)** ➡️ Auto-detects hardware & installs Device Driver.","⚡ Without a driver, OS cannot understand device-specific hardware commands."]},
+
+  {id:31,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:3,svg:"sw_stack",flag:null,
+   en:"Which of the following BEST differentiates system software from application software?",
+   hi:"निम्नलिखित में से कौन सिस्टम सॉफ़्टवेयर को एप्लिकेशन सॉफ़्टवेयर से सबसे अच्छी तरह अलग करता है?",
+   optsEN:["Both are used only for entertainment","System software creates documents; application software manages the CPU","System software is user-oriented; application software is system-oriented","System software runs directly on hardware; application software runs after system software loads"],
+   optsHI:["दोनों का उपयोग केवल मनोरंजन के लिए किया जाता है","सिस्टम सॉफ़्टवेयर दस्तावेज़ बनाता है; एप्लिकेशन सॉफ़्टवेयर CPU का प्रबंधन करता है","सिस्टम सॉफ़्टवेयर उपयोगकर्ता-उन्मुख है; एप्लिकेशन सॉफ़्टवेयर सिस्टम-उन्मुख है","सिस्टम सॉफ़्टवेयर सीधे हार्डवेयर पर चलता है; एप्लिकेशन सॉफ़्टवेयर सिस्टम सॉफ़्टवेयर लोड होने के बाद चलता है"],
+   kw:"📌 Layer Stack: **Hardware ➡️ System Software (runs first) ➡️ Application Software (runs on top)**.",
+   facts:["⚡ Computer **CAN** run without Application Software, but **CANNOT** boot/operate without System Software.","⚡ System Software = System-oriented | Application Software = User-oriented."]},
+
+  {id:32,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:1,svg:"custom_sw",flag:null,
+   en:"Which of the following best represents a customized application software?",
+   hi:"निम्नलिखित में से कौन कस्टमाइज़्ड एप्लिकेशन सॉफ़्टवेयर का सबसे अच्छा उदाहरण है?",
+   optsEN:["Spreadsheet software","Payroll management system for a company","Image viewer","Media player"],
+   optsHI:["स्प्रेडशीट सॉफ़्टवेयर","किसी कंपनी के लिए पेरोल प्रबंधन प्रणाली (Payroll management system)","इमेज व्यूअर","मीडिया प्लेयर"],
+   kw:"📌 **Customized (Bespoke) Software** ➡️ Tailored for **one specific organization's workflow** (e.g., Company Payroll).",
+   facts:["⚡ **General-Purpose** (off-the-shelf): Spreadsheets, Image Viewer, Media Player.","⚡ Other Customized examples: **School ERP, Hospital Billing, Railway Reservation System**."]},
+
+  {id:33,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:1,svg:"sw_stack",flag:null,
+   en:"Which of the following is an example of application software that depends entirely on system software to function?",
+   hi:"निम्नलिखित में से कौन-सा एप्लिकेशन सॉफ़्टवेयर का उदाहरण है जो काम करने के लिए पूरी तरह से सिस्टम सॉफ़्टवेयर पर निर्भर करता है?",
+   optsEN:["Linux Kernel","Microsoft Word","Ubuntu","BIOS"],
+   optsHI:["लिनक्स कर्नेल","माइक्रोसॉफ्ट वर्ड","उबंटू (Ubuntu)","BIOS"],
+   kw:"📌 **Microsoft Word** = Application Software ➡️ Needs OS (Windows/macOS) to launch & access RAM/disk.",
+   facts:["⚡ **Linux Kernel, Ubuntu (Linux OS), BIOS** ➡️ All three are **System Software / Firmware**.","⚡ Application software uses **System Calls** to request services from OS."]},
+
+  {id:34,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:2,svg:"app_sw",flag:null,
+   en:"Which of the following is an example of Application Software?",
+   hi:"निम्नलिखित में से कौन-सा एप्लिकेशन सॉफ़्टवेयर का एक उदाहरण है?",
+   optsEN:["BIOS","Windows","MS Excel","Linux"],
+   optsHI:["BIOS","विंडोज़","MS एक्सेल (MS Excel)","लिनक्स"],
+   kw:"📌 **MS Excel** ➡️ Spreadsheet **Application Software** ➡️ Built for user tables, charts & formulas.",
+   facts:["⚡ **BIOS, Windows, Linux** ➡️ All are **System Software**.","⚡ Default MS Excel file extension = **`.xlsx`** | Max rows (modern Excel) = **1,048,576**."]},
+
+  {id:35,tag:"Computer Knowledge PYQ",ans:2,svg:"custom_sw",flag:null,
+   en:"Which of the following is an example of Customized Software?",
+   hi:"निम्नलिखित में से कौन-सा कस्टमाइज़्ड सॉफ़्टवेयर का उदाहरण है?",
+   optsEN:["Mozilla Firefox Application","Adobe Photoshop Software","School Management Software","LibreOffice Calc"],
+   optsHI:["मोज़िला फ़ायरफ़ॉक्स एप्लिकेशन","एडोब फ़ोटोशॉप सॉफ़्टवेयर","स्कूल मैनेजमेंट सॉफ़्टवेयर","लिब्रेऑफ़िस कैल्क"],
+   kw:"📌 **School Management Software** ➡️ **Customized / Tailor-made** for specific institutional needs (fees, attendance, report cards).",
+   facts:["⚡ **Firefox, Photoshop, LibreOffice Calc** ➡️ General-purpose packaged applications.","⚡ Customized software is also called **Bespoke Software**."]},
+
+  {id:36,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:0,svg:"sw_stack",flag:null,
+   en:"Which of the following is an example of System Software?",
+   hi:"निम्नलिखित में से कौन-सा सिस्टम सॉफ़्टवेयर का एक उदाहरण है?",
+   optsEN:["Windows","Power Point","Paint","MS Word"],
+   optsHI:["विंडोज़ (Windows)","पावरपॉइंट","पेंट (Paint)","MS वर्ड"],
+   kw:"📌 **Windows** ➡️ **Operating System** ➡️ Core **System Software**.",
+   facts:["⚡ **PowerPoint, Paint, MS Word** ➡️ End-user **Application Software**.","⚡ Major Desktop OS: **Windows, macOS, Linux, ChromeOS**."]},
+
+  {id:37,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:1,svg:"os_bridge",flag:null,
+   en:"Which of the following operations specifically relies on system software instead of application software to function properly?",
+   hi:"निम्नलिखित में से कौन-सा कार्य ठीक से काम करने के लिए एप्लिकेशन सॉफ़्टवेयर के बजाय विशेष रूप से सिस्टम सॉफ़्टवेयर पर निर्भर करता है?",
+   optsEN:["Playing an audio or video file on System","Allocating memory to programs","Modifying a digital photo file","Designing a presentation file"],
+   optsHI:["सिस्टम पर ऑडियो या वीडियो फ़ाइल चलाना","प्रोग्रामों को मेमोरी आवंटित करना (Allocating memory)","डिजिटल फ़ोटो फ़ाइल को संशोधित करना","प्रेज़ेंटेशन फ़ाइल डिज़ाइन करना"],
+   kw:"📌 **Memory Allocation** ➡️ Privileged **OS / Kernel** task ➡️ Prevents apps from overwriting each other's RAM.",
+   facts:["⚡ Playing media (VLC), editing photos (Photoshop), designing slides (PPT) ➡️ **Application tasks**.","⚡ OS memory techniques: **Paging, Segmentation, Virtual Memory**."]},
+
+  {id:38,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:0,svg:"os_bridge",flag:null,
+   en:"Which of the following statements best represents system software?",
+   hi:"निम्नलिखित में से कौन-सा कथन सिस्टम सॉफ़्टवेयर का सबसे अच्छा प्रतिनिधित्व करता है?",
+   optsEN:["Software that controls all internal computer functions","Software used to play games","Software used to design custom projects","Software used for preparing presentations"],
+   optsHI:["वह सॉफ़्टवेयर जो कंप्यूटर के सभी आंतरिक कार्यों को नियंत्रित करता है","गेम खेलने के लिए उपयोग किया जाने वाला सॉफ़्टवेयर","कस्टम प्रोजेक्ट डिज़ाइन करने के लिए उपयोग किया जाने वाला सॉफ़्टवेयर","प्रेज़ेंटेशन तैयार करने के लिए उपयोग किया जाने वाला सॉफ़्टवेयर"],
+   kw:"📌 **System Software** ➡️ Controls **all internal operations** (CPU scheduling, RAM, I/O, files).",
+   facts:["⚡ Games, custom project tools, presentations ➡️ All fall under **Application Software**.","⚡ Runs automatically at boot and operates in the background."]},
+
+  {id:39,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:1,svg:"utility_sw",flag:null,
+   en:"Which of these examples best represents a category of utility software?",
+   hi:"इनमें से कौन-सा उदाहरण यूटिलिटी सॉफ़्टवेयर की श्रेणी का सबसे अच्छा प्रतिनिधित्व करता है?",
+   optsEN:["MS Word","Disk Clean up","MS PowerPoint","MS Excel"],
+   optsHI:["MS वर्ड","डिस्क क्लीन अप (Disk Clean up)","MS पावरपॉइंट","MS एक्सेल"],
+   kw:"📌 **Disk Clean up** ➡️ **Utility Software** ➡️ Maintenance tool that deletes junk/temp files & frees storage.",
+   facts:["⚡ Classic Utility Software: **Antivirus, Disk Defragmenter, Disk Cleanup, Backup Tools, WinZip**.","⚡ Utility software is a sub-category of **System Software** focused on maintenance & optimization."]},
+
+  {id:40,tag:"CHSL Exam 2022 Tier I",ans:3,svg:"translator",flag:null,
+   en:"Which of the following is NOT an application software?",
+   hi:"निम्नलिखित में से कौन-सा एप्लिकेशन सॉफ़्टवेयर नहीं है?",
+   optsEN:["Education software","Personal assistance software","Entertainment software","Programming language translator software"],
+   optsHI:["शिक्षा सॉफ़्टवेयर","पर्सनल असिस्टेंस सॉफ़्टवेयर","मनोरंजन सॉफ़्टवेयर","प्रोग्रामिंग भाषा अनुवादक (ट्रांसलेटर) सॉफ़्टवेयर"],
+   kw:"📌 **Language Translators** (**Compiler, Interpreter, Assembler**) ➡️ **System Software** (NOT Application).",
+   facts:["⚡ Translators convert High-level / Assembly code ➡️ **Machine Code (0s & 1s)**.","⚡ Education, Personal Assistance, Entertainment ➡️ End-user **Application Software**."]},
+
+  {id:41,tag:"RRB NTPC Stage-1 07/01/2021 (Shift-II)",ans:0,svg:"app_sw",flag:null,
+   en:"Which of the following is application software?",
+   hi:"निम्नलिखित में से कौन-सा एप्लिकेशन सॉफ़्टवेयर है?",
+   optsEN:["Graphics","macOS","UNIX","LINUX"],
+   optsHI:["ग्राफ़िक्स (Graphics)","macOS","UNIX","LINUX"],
+   kw:"📌 **Graphics** software (Photoshop, CorelDRAW, GIMP) ➡️ **Application Software**.",
+   facts:["⚡ **macOS, UNIX, LINUX** ➡️ All three are **Operating Systems (System Software)**.","⚡ Raster graphics = pixels (`.png`/`.jpg`) | Vector graphics = math paths (`.svg`)."]},
+
+  {id:42,tag:"RRB NTPC Stage-1 02/04/2016 (Shift-II)",ans:3,svg:"spreadsheet",flag:null,
+   en:"Which of the following is not an example of word processor?",
+   hi:"निम्नलिखित में से कौन-सा वर्ड प्रोसेसर का उदाहरण नहीं है?",
+   optsEN:["IBM Lotus Symphony","Microsoft Word","Google Docs","Microsoft Excel"],
+   optsHI:["IBM लोटस सिम्फनी","माइक्रोसॉफ्ट वर्ड","गूगल डॉक्स","माइक्रोसॉफ्ट एक्सेल"],
+   kw:"📌 **Microsoft Excel** ➡️ **Spreadsheet** software ➡️ NOT a word processor.",
+   facts:["⚡ Word Processors: **MS Word, Google Docs, LibreOffice Writer, WordPerfect, IBM Lotus Symphony Docs**.","⚡ First widely popular PC word processor ➡️ **WordStar (1978)**."]},
+
+  {id:43,tag:"RRB JE 14/12/2014",ans:2,svg:"oss_vs_prop",
+   flag:"⚠️ PDF OCR Typo: Option B prints 'Lassen bean process material' (kept verbatim from PDF).",
+   en:"Process content, which is freely accessed over the internet and is open in further use and improvement by the user and is generally developed in a collaborative way is known as",
+   hi:"प्रोसेस कंटेंट, जिसे इंटरनेट पर मुफ़्त में एक्सेस किया जाता है और जो उपयोगकर्ता द्वारा आगे के उपयोग व सुधार के लिए खुला है तथा सामान्यतः सहयोगात्मक रूप से विकसित किया जाता है, कहलाता है:",
+   optsEN:["Elite source process material","Lassen bean process material","Open-source material","Community process material"],
+   optsHI:["एलीट सोर्स प्रोसेस मटेरियल","लैसेन बीन प्रोसेस मटेरियल","ओपन-सोर्स मटेरियल (Open-source material)","कम्युनिटी प्रोसेस मटेरियल"],
+   kw:"📌 **Open-Source** ➡️ Free access + Open source code + Collaborative community improvement.",
+   facts:["⚡ Top open-source collaboration platform ➡️ **GitHub / GitLab**.","⚡ Examples: **Linux, Apache, Wikipedia (CC-BY-SA), Python, VLC**."]},
+
+  {id:44,tag:"RRB NTPC Stage-I 29/04/2016 (Shift-II)",ans:2,svg:"patch_fix",flag:null,
+   en:"is a software code that is used to fix the problem associated with the same program after installing the software program.",
+   hi:"_______ एक सॉफ़्टवेयर कोड है जिसका उपयोग सॉफ़्टवेयर प्रोग्राम को इंस्टॉल करने के बाद उसी प्रोग्राम से जुड़ी समस्या को ठीक करने के लिए किया जाता है।",
+   optsEN:["Tutorial","FAQ","Patch","Version"],
+   optsHI:["ट्यूटोरियल","FAQ","पैच (Patch)","संस्करण (Version)"],
+   kw:"📌 **Patch** ➡️ Small update code ➡️ Fixes **bugs / security vulnerabilities** post-installation.",
+   facts:["⚡ **Hotfix** ➡️ Urgent single-issue patch | **Service Pack** ➡️ Bundle of multiple patches.","⚡ Finding & removing bugs = **Debugging**."]},
+
+  {id:45,tag:"RRB NTPC Stage-I 12/04/2016 (Shift-II)",ans:3,svg:"translator",flag:null,
+   en:"Which of the following options is programming software?",
+   hi:"निम्नलिखित में से कौन-सा विकल्प प्रोग्रामिंग सॉफ़्टवेयर है?",
+   optsEN:["A BASIC","R BASIC","T BASIC","Q BASIC"],
+   optsHI:["A BASIC","R BASIC","T BASIC","Q BASIC"],
+   kw:"📌 **QBASIC** (**Quick Beginners' All-purpose Symbolic Instruction Code**) ➡️ Classic Microsoft **Programming IDE/Interpreter** (1991).",
+   facts:["⚡ Original **BASIC** invented in **1964** by **John G. Kemeny & Thomas E. Kurtz** at Dartmouth.","⚡ **A BASIC, R BASIC, T BASIC** ➡️ Dummy distractors."]},
+
+  {id:46,tag:"RRB SSE 21/12/2014",ans:1,svg:"ms_project",
+   flag:"⚠️ PDF Typo Note: Printed as 'Which of this software' & 'd Base Project' (kept verbatim).",
+   en:"Which of this software is used to manage a large number of activities of a civil engineering project?",
+   hi:"सिविल इंजीनियरिंग प्रोजेक्ट की बड़ी संख्या में गतिविधियों को प्रबंधित करने के लिए इनमें से किस सॉफ़्टवेयर का उपयोग किया जाता है?",
+   optsEN:["MS Eng","MS Project","SQL Project","d Base Project"],
+   optsHI:["MS Eng","MS प्रोजेक्ट (MS Project)","SQL प्रोजेक्ट","d Base प्रोजेक्ट"],
+   kw:"📌 **MS Project** ➡️ Microsoft's **Project Management Software** ➡️ Schedules tasks, Gantt charts, CPM/PERT & resources.",
+   facts:["⚡ Used in civil/IT engineering for **Gantt Charts, Critical Path Method (CPM) & Resource Allocation**.","⚡ Another industry-standard civil project tool ➡️ **Oracle Primavera P6**."]}
+];
+
+/* =========================================================
+   STATE & CONFIG
+   ========================================================= */
+const STORAGE_KEY = "sk_attarul_cbt_master_tracker_v1";
+const TEST_NAME = "Software, OS & Extensions (46 PYQs)";
+let lang = "EN";
+let soundOn = true;
+let secPerQ = 30;
+let marking = { pos: 1, neg: 0.33, label: "+1 / -0.33" };
+
+let testActive = false;
+let currentIdx = 0;
+let answers = [];
+let visited = [];
+let marked = [];
+let locked = [];
+let perQTime = [];
+let qTimeSpent = [];
+
+let masterTicker = null;
+let isAdvancing = false; // mutex lock
+
+let reviewFilter = "all";
+let activeTrackerTab = 1;
+let pendingDeleteId = null;
+
+/* =========================================================
+   WEB AUDIO CHIME (100% OFFLINE)
+   ========================================================= */
+let audioCtx = null;
+function playChime() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(520, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.25);
+  } catch (e) {}
+}
+
+/* =========================================================
+   TOAST & MODAL HELPERS
+   ========================================================= */
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const d = document.createElement("div");
+  d.className = "toast " + type;
+  d.textContent = msg;
+  c.appendChild(d);
+  setTimeout(() => { d.style.opacity = "0"; setTimeout(() => d.remove(), 220); }, 2500);
+}
+function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+function getAttempts() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch (e) { return []; }
+}
+function saveAttempts(arr) { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }
+
+function refreshStartBadge() {
+  const n = getAttempts().length + 1;
+  document.getElementById("startAttemptBadge").textContent = "Attempt #" + n;
+  document.getElementById("sbAttemptLabel").textContent = "Attempt #" + n + " • 46 Questions";
+}
+
+function setTimerMode(sec) {
+  secPerQ = sec;
+  document.getElementById("tm30").classList.toggle("active", sec === 30);
+  document.getElementById("tm60").classList.toggle("active", sec === 60);
+}
+function setMarking(mode) {
+  document.getElementById("mkRRB").classList.toggle("active", mode === "rrb");
+  document.getElementById("mkSSC").classList.toggle("active", mode === "ssc");
+  marking = mode === "rrb" ? { pos: 1, neg: 0.33, label: "+1 / -0.33" } : { pos: 2, neg: 0.5, label: "+2 / -0.50" };
+}
+function setSound(on) {
+  soundOn = on;
+  document.getElementById("stSoundOn").classList.toggle("active", on);
+  document.getElementById("stSoundOff").classList.toggle("active", !on);
+  document.getElementById("btnSound").textContent = on ? "🔊 Chime" : "🔇 Muted";
+}
+
+function initState() {
+  const n = QUESTIONS.length;
+  answers = new Array(n).fill(null);
+  visited = new Array(n).fill(false);
+  marked = new Array(n).fill(false);
+  locked = new Array(n).fill(false);
+  perQTime = new Array(n).fill(secPerQ);
+  qTimeSpent = new Array(n).fill(0);
+  currentIdx = 0;
+  isAdvancing = false;
+  visited[0] = true;
+}
+
+function startTest() {
+  closeModal("startModal");
+  document.getElementById("reviewScreen").classList.remove("active");
+  document.getElementById("cbtShell").style.display = "flex";
+  document.getElementById("btnTopSubmit").style.display = "inline-flex";
+  initState();
+  testActive = true;
+  refreshStartBadge();
+  renderAll();
+  startMasterTicker();
+  showToast("Test Started! Good luck Sk Attarul 🚀", "ok");
+}
+
+function reAttemptTest() {
+  refreshStartBadge();
+  openModal("startModal");
+}
+
+/* =========================================================
+   DRIFT-FREE SINGLE 1000ms MASTER TICKER WITH MUTEX LOCK
+   ========================================================= */
+function stopMasterTicker() {
+  if (masterTicker) { clearInterval(masterTicker); masterTicker = null; }
+}
+function startMasterTicker() {
+  stopMasterTicker();
+  masterTicker = setInterval(() => {
+    if (!testActive || isAdvancing) return;
+    if (locked[currentIdx]) { advanceToNextUnlocked(); return; }
+
+    if (perQTime[currentIdx] > 0) {
+      perQTime[currentIdx]--;
+      qTimeSpent[currentIdx]++;
+    }
+    updateTimersUI();
+
+    if (perQTime[currentIdx] <= 0) {
+      handleTimeout(currentIdx);
+    }
+  }, 1000);
+}
+
+function handleTimeout(idx) {
+  if (isAdvancing) return;
+  isAdvancing = true;
+  locked[idx] = true;
+  perQTime[idx] = 0;
+  playChime();
+  showToast(`Time up for Q${idx + 1} — Locked & Moving Next`, "warn");
+  renderPalette();
+  updateLegendCounts();
+
+  const nextUnlocked = findNextUnlocked(idx);
+  if (nextUnlocked === -1 || idx === QUESTIONS.length - 1) {
+    setTimeout(() => { isAdvancing = false; finalizeSubmit(true); }, 320);
+    return;
+  }
+
+  setTimeout(() => {
+    currentIdx = nextUnlocked;
+    visited[currentIdx] = true;
+    isAdvancing = false;
+    renderAll();
+  }, 280);
+}
+
+function findNextUnlocked(fromIdx) {
+  for (let i = fromIdx + 1; i < QUESTIONS.length; i++) {
+    if (!locked[i]) return i;
+  }
+  for (let i = 0; i < fromIdx; i++) {
+    if (!locked[i]) return i;
+  }
+  return -1;
+}
+
+function advanceToNextUnlocked() {
+  if (isAdvancing) return;
+  isAdvancing = true;
+  const nxt = findNextUnlocked(currentIdx);
+  if (nxt === -1) {
+    isAdvancing = false;
+    finalizeSubmit(true);
+  } else {
+    currentIdx = nxt;
+    visited[currentIdx] = true;
+    isAdvancing = false;
+    renderAll();
+  }
+}
+
+/* =========================================================
+   UI RENDERING & KEYBOARD SHORTCUTS
+   ========================================================= */
+function fmtMMSS(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function updateTimersUI() {
+  const rem = perQTime[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const fill = document.getElementById("qProgressFill");
+  pill.textContent = (locked[currentIdx] ? "🔒 " : "⏱ ") + fmtMMSS(rem);
+
+  pill.classList.remove("amber", "red");
+  fill.classList.remove("amber", "red");
+  if (rem <= 10) { pill.classList.add("red"); fill.classList.add("red"); }
+  else if (rem <= 15) { pill.classList.add("amber"); fill.classList.add("amber"); }
+
+  fill.style.width = Math.max(0, (rem / secPerQ) * 100) + "%";
+  const totalRem = perQTime.reduce((a, b) => a + b, 0);
+  document.getElementById("sbTimeVal").textContent = fmtMMSS(totalRem);
+}
+
+function renderQuestion() {
+  const qObj = QUESTIONS[currentIdx];
+  const isHi = lang === "HI";
+  document.getElementById("qNumLabel").textContent = (isHi ? "प्रश्न सं. " : "Question No. ") + `${currentIdx + 1} ${isHi ? "/" : "of"} ${QUESTIONS.length}`;
+  document.getElementById("qTagBadge").textContent = qObj.tag;
+  document.getElementById("qMarksBadge").textContent = marking.label;
+
+  const isLocked = locked[currentIdx];
+  document.getElementById("lockedBanner").style.display = isLocked ? "flex" : "none";
+  document.getElementById("qText").textContent = isHi ? qObj.hi : qObj.en;
+
+  const opts = isHi ? qObj.optsHI : qObj.optsEN;
+  const list = document.getElementById("optsList");
+  list.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  opts.forEach((optText, i) => {
+    const card = document.createElement("div");
+    card.className = "opt-card" + (answers[currentIdx] === i ? " selected" : "") + (isLocked ? " disabled" : "");
+    card.innerHTML = `<span class="opt-radio">${letters[i]}</span><span>${escapeHTML(optText)}</span>`;
+    if (!isLocked) card.onclick = () => selectOption(i);
+    list.appendChild(card);
+  });
+
+  document.getElementById("btnPrev").disabled = currentIdx === 0;
+  document.getElementById("btnClear").disabled = isLocked;
+  document.getElementById("btnMark").disabled = isLocked;
+  updateTimersUI();
+}
+
+function selectOption(i) {
+  if (locked[currentIdx]) return;
+  answers[currentIdx] = i;
+  renderQuestion(); renderPalette(); updateLegendCounts();
+}
+function clearResponse() {
+  if (locked[currentIdx]) return;
+  answers[currentIdx] = null;
+  renderQuestion(); renderPalette(); updateLegendCounts();
+}
+function markAndNext() {
+  if (locked[currentIdx]) return;
+  marked[currentIdx] = true;
+  if (currentIdx < QUESTIONS.length - 1) { currentIdx++; visited[currentIdx] = true; }
+  renderAll();
+}
+function saveAndNext() {
+  if (currentIdx < QUESTIONS.length - 1) { currentIdx++; visited[currentIdx] = true; renderAll(); }
+  else openSubmitConfirm();
+}
+function goPrev() {
+  if (currentIdx > 0) { currentIdx--; visited[currentIdx] = true; renderAll(); }
+}
+function jumpTo(i) {
+  currentIdx = i; visited[i] = true; renderAll();
+}
+
+function getStatusClass(i) {
+  if (!visited[i]) return "sh-notvis";
+  if (marked[i] && answers[i] !== null) return "sh-ansmark";
+  if (marked[i]) return "sh-mark";
+  if (answers[i] !== null) return "sh-ans";
+  return "sh-notans";
+}
+
+function renderPalette() {
+  const pal = document.getElementById("sbPalette");
+  pal.innerHTML = "";
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const b = document.createElement("button");
+    b.className = `pal-btn shape ${getStatusClass(i)}` + (i === currentIdx ? " current" : "");
+    b.innerHTML = `${i + 1}${locked[i] ? '<span class="pal-lock">🔒</span>' : ""}`;
+    b.onclick = () => jumpTo(i);
+    pal.appendChild(b);
+  }
+}
+
+function updateLegendCounts() {
+  let ans = 0, notAns = 0, notVis = 0, mk = 0, ansMk = 0, lk = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (locked[i]) lk++;
+    if (!visited[i]) notVis++;
+    else if (marked[i] && answers[i] !== null) ansMk++;
+    else if (marked[i]) mk++;
+    else if (answers[i] !== null) ans++;
+    else notAns++;
+  }
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntNotAns").textContent = notAns;
+  document.getElementById("cntNotVis").textContent = notVis;
+  document.getElementById("cntMark").textContent = mk;
+  document.getElementById("cntAnsMark").textContent = ansMk;
+  document.getElementById("cntLock").textContent = lk;
+}
+
+function renderAll() { renderQuestion(); renderPalette(); updateLegendCounts(); }
+
+function toggleSidebar() {
+  const w = document.getElementById("sidebarWrap");
+  w.classList.toggle("collapsed");
+  document.getElementById("sidebarToggle").textContent = w.classList.contains("collapsed") ? "❮" : "❯";
+}
+function toggleSound() {
+  setSound(!soundOn);
+  showToast(soundOn ? "Chime Enabled 🔊" : "Chime Muted 🔇");
+}
+function toggleLang() {
+  lang = lang === "EN" ? "HI" : "EN";
+  document.getElementById("btnLang").textContent = lang === "EN" ? "🌐 EN ▾" : "🌐 HI ▾";
+  applyUILang();
+  if (testActive) renderQuestion();
+  if (document.getElementById("reviewScreen").classList.contains("active")) renderSolutionsList();
+}
+function applyUILang() {
+  const hi = lang === "HI";
+  document.getElementById("btnMark").textContent = hi ? "🟣 समीक्षा हेतु चिह्नित व अगला" : "🟣 Mark for Review & Next";
+  document.getElementById("btnClear").textContent = hi ? "उत्तर हटाएँ" : "Clear Response";
+  document.getElementById("btnPrev").textContent = hi ? "◀ पिछला" : "◀ Previous";
+  document.getElementById("btnNext").textContent = hi ? "सहेजें व अगला ▶" : "Save & Next ▶";
+  document.getElementById("btnBotSubmit").textContent = hi ? "टेस्ट सबमिट करें" : "Submit Test";
+  document.getElementById("btnTopSubmit").textContent = hi ? "सबमिट करें" : "Submit Test";
+  document.getElementById("sbTimeLabel").textContent = hi ? "शेष समय" : "Time Left";
+  document.getElementById("lblAns").textContent = hi ? "उत्तरित" : "Answered";
+  document.getElementById("lblNotAns").textContent = hi ? "अनुत्तरित" : "Not Answered";
+  document.getElementById("lblNotVis").textContent = hi ? "नहीं देखा" : "Not Visited";
+  document.getElementById("lblMark").textContent = hi ? "चिह्नित" : "Marked";
+  document.getElementById("lblAnsMark").textContent = hi ? "उत्तरित व चिह्नित" : "Answered & Marked";
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!testActive) return;
+  if (document.querySelector(".modal-backdrop:not(.hidden)")) return;
+  const k = e.key.toLowerCase();
+  if (k === "1" || k === "a") selectOption(0);
+  else if (k === "2" || k === "b") selectOption(1);
+  else if (k === "3" || k === "c") selectOption(2);
+  else if (k === "4" || k === "d") selectOption(3);
+  else if (k === "enter") { e.preventDefault(); saveAndNext(); }
+});
+
+/* =========================================================
+   SUBMIT & SCORE CALCULATION
+   ========================================================= */
+function openSubmitConfirm() {
+  if (!testActive) return;
+  const ansCnt = answers.filter(a => a !== null).length;
+  const mkCnt = marked.filter(Boolean).length;
+  document.getElementById("submitSummaryText").textContent =
+    `Answered: ${ansCnt} / 46 | Unattempted: ${46 - ansCnt} | Marked: ${mkCnt}. Submit now to view your 10-second visual SVG solutions?`;
+  openModal("submitModal");
+}
+
+function finalizeSubmit(auto = false) {
+  closeModal("submitModal");
+  stopMasterTicker();
+  testActive = false;
+
+  let correct = 0, wrong = 0, unattempted = 0;
+  QUESTIONS.forEach((q, i) => {
+    const u = answers[i];
+    if (u === null) unattempted++;
+    else if (u === q.ans) correct++;
+    else wrong++;
+  });
+
+  const score = Number((correct * marking.pos - wrong * marking.neg).toFixed(2));
+  const maxScore = Number((QUESTIONS.length * marking.pos).toFixed(2));
+  const attempted = correct + wrong;
+  const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+  const timeSec = qTimeSpent.reduce((a, b) => a + b, 0);
+
+  const list = getAttempts();
+  const today = new Date().toISOString().slice(0, 10);
+  const record = {
+    id: "att_" + Date.now(),
+    date: today,
+    timestamp: Date.now(),
+    attemptNo: list.length + 1,
+    testName: TEST_NAME,
+    totalQs: QUESTIONS.length,
+    attempted,
+    correct,
+    wrong,
+    unattempted,
+    skipped: unattempted,
+    score,
+    maxScore,
+    accuracy,
+    timeSec,
+    analyzed: false,
+    notes: ""
+  };
+  list.push(record);
+  saveAttempts(list);
+
+  showToast(auto ? "Time completed! Auto-submitted & saved to Tracker 📊" : "Test Submitted & Saved to My Tracker ✔", "ok");
+  renderResults(record);
+}
+
+function renderResults(rec) {
+  document.getElementById("cbtShell").style.display = "none";
+  document.getElementById("btnTopSubmit").style.display = "none";
+  document.getElementById("reviewScreen").classList.add("active");
+  document.getElementById("revSub").textContent = `Candidate: Sk Attarul • Attempt #${rec.attemptNo} • Marking: ${marking.label}`;
+
+  document.getElementById("scoreGrid").innerHTML = `
+    <div class="score-card"><div class="sc-val">${rec.score} / ${rec.maxScore}</div><div class="sc-lbl">Total Score</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#4f46e5;">${rec.accuracy}%</div><div class="sc-lbl">Accuracy</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#16a34a;">${rec.correct}</div><div class="sc-lbl">Correct</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#dc2626;">${rec.wrong}</div><div class="sc-lbl">Wrong</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#64748b;">${rec.unattempted}</div><div class="sc-lbl">Unattempted</div></div>
+    <div class="score-card"><div class="sc-val">${fmtMMSS(rec.timeSec)}</div><div class="sc-lbl">Total Time</div></div>
+  `;
+
+  reviewFilter = "all";
+  renderFilterPills();
+  renderSolutionsList();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderFilterPills() {
+  const flagCnt = QUESTIONS.filter(q => q.flag).length;
+  const pills = [
+    { id: "all", lbl: "All 46" },
+    { id: "correct", lbl: "✔ Correct" },
+    { id: "wrong", lbl: "✘ Wrong" },
+    { id: "unattempted", lbl: "⚪ Unattempted" },
+    { id: "flagged", lbl: `⚠️ Flagged/Typos (${flagCnt})` }
+  ];
+  document.getElementById("statusFilterPills").innerHTML = pills.map(p =>
+    `<button class="f-pill ${reviewFilter === p.id ? "active" : ""}" onclick="setRevFilter('${p.id}')">${p.lbl}</button>`
+  ).join("");
+}
+function setRevFilter(f) { reviewFilter = f; renderFilterPills(); renderSolutionsList(); }
+
+function renderSolutionsList() {
+  const isHi = lang === "HI";
+  const letters = ["A", "B", "C", "D"];
+  let html = "";
+
+  QUESTIONS.forEach((q, i) => {
+    const u = answers[i];
+    const isCorr = u === q.ans;
+    const isWrong = u !== null && u !== q.ans;
+    const isUnatt = u === null;
+
+    if (reviewFilter === "correct" && !isCorr) return;
+    if (reviewFilter === "wrong" && !isWrong) return;
+    if (reviewFilter === "unattempted" && !isUnatt) return;
+    if (reviewFilter === "flagged" && !q.flag) return;
+
+    const badge = isCorr
+      ? `<span style="background:#dcfce7;color:#166534;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;">✔ Correct (+${marking.pos})</span>`
+      : isWrong
+      ? `<span style="background:#fee2e2;color:#991b1b;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;">✘ Wrong (-${marking.neg})</span>`
+      : `<span style="background:#f1f5f9;color:#475569;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;">⚪ Unattempted (0)</span>`;
+
+    const opts = isHi ? q.optsHI : q.optsEN;
+    const optsHtml = opts.map((o, oi) => {
+      let cls = "sol-opt";
+      let lbl = "";
+      if (oi === q.ans) { cls += " correct"; lbl = "✔ Right Answer"; }
+      else if (oi === u) { cls += " wrong-pick"; lbl = "✘ Your Pick"; }
+      return `<div class="${cls}"><span><strong>${letters[oi]}.</strong> ${escapeHTML(o)}</span><span style="font-size:11px;white-space:nowrap;">${lbl}</span></div>`;
+    }).join("");
+
+    html += `
+      <div class="sol-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <strong style="color:#1e3a8a;">Q${q.id}.</strong>
+            <span class="tag-badge">${escapeHTML(q.tag)}</span>
+            <span class="tag-badge">⏱ ${qTimeSpent[i]}s</span>
+          </div>
+          ${badge}
+        </div>
+        <div style="font-size:15.5px;font-weight:600;margin-bottom:10px;">${escapeHTML(isHi ? q.hi : q.en)}</div>
+        ${optsHtml}
+        <div class="exp-panel">
+          <div>
+            <div class="exp-kw-title">⚡ 10-Second Keyword Explanation</div>
+            <div class="exp-kw-chip">${formatRich(q.kw)}</div>
+            <div class="exp-facts">
+              ${q.facts.map(f => `<div>${formatRich(f)}</div>`).join("")}
+            </div>
+            ${q.flag ? `<div class="typo-badge">${escapeHTML(q.flag)}</div>` : ""}
+          </div>
+          <div class="exp-svg-box">${buildConceptSVG(q.svg, q.id)}</div>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById("solutionsList").innerHTML = html || `<div class="sol-card" style="text-align:center;color:#64748b;">No questions match this filter.</div>`;
+}
+
+/* =========================================================
+   TAILORED INLINE SVG CONCEPT GRAPHICS (320×105)
+   ========================================================= */
+function buildConceptSVG(type, qid) {
+  switch (type) {
+    case "shortcut":
+      return `<svg viewBox="0 0 320 105"><rect x="14" y="12" width="292" height="82" rx="12" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/><rect x="44" y="28" width="66" height="36" rx="7" fill="#1e293b"/><text x="77" y="51" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">Ctrl</text><text x="126" y="52" text-anchor="middle" font-size="16" font-weight="900" fill="#4f46e5">+</text><rect x="142" y="28" width="44" height="36" rx="7" fill="#4f46e5"/><text x="164" y="51" text-anchor="middle" font-size="15" font-weight="900" fill="#fde047">F</text><text x="242" y="46" text-anchor="middle" font-size="12" font-weight="900" fill="#1e3a8a">🔍 FIND</text><text x="242" y="62" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">PDF • Browser</text><text x="160" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#3730a3">Ctrl+H = Replace • Ctrl+C/V = Copy/Paste</text></svg>`;
+    case "sw_stack":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="13" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">COMPUTER SOFTWARE LAYER STACK</text><rect x="28" y="20" width="264" height="22" rx="5" fill="#e0f2fe" stroke="#0284c7"/><text x="160" y="35" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0c4a6e">Application Software (Word, Excel, Chrome)</text><rect x="28" y="46" width="264" height="24" rx="5" fill="#4f46e5"/><text x="160" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">System Software (OS, Drivers, BIOS, Utilities)</text><rect x="28" y="74" width="264" height="22" rx="5" fill="#1e293b"/><text x="160" y="89" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fde047">Physical Hardware (CPU, RAM, Disk, I/O)</text></svg>`;
+    case "app_sw":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">APPLICATION SOFTWARE (END-USER)</text><rect x="12" y="24" width="70" height="54" rx="7" fill="#e0e7ff" stroke="#4f46e5"/><text x="47" y="46" text-anchor="middle" font-size="14">📝</text><text x="47" y="65" text-anchor="middle" font-size="8.5" font-weight="800" fill="#3730a3">Word</text><rect x="88" y="24" width="70" height="54" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="123" y="46" text-anchor="middle" font-size="14">📊</text><text x="123" y="65" text-anchor="middle" font-size="8.5" font-weight="800" fill="#166534">Excel</text><rect x="164" y="24" width="70" height="54" rx="7" fill="#fef3c7" stroke="#d97706"/><text x="199" y="46" text-anchor="middle" font-size="14">🎨</text><text x="199" y="65" text-anchor="middle" font-size="8.5" font-weight="800" fill="#92400e">Graphics</text><rect x="240" y="24" width="68" height="54" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="274" y="46" text-anchor="middle" font-size="14">🌐</text><text x="274" y="65" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0c4a6e">Browser</text><text x="160" y="95" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Built for End Users • Runs on top of OS</text></svg>`;
+    case "libreoffice":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">LIBREOFFICE OPEN-SOURCE SUITE</text><rect x="10" y="24" width="96" height="56" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="58" y="44" text-anchor="middle" font-size="10" font-weight="900" fill="#0c4a6e">Writer</text><text x="58" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#4f46e5">.odt</text><text x="58" y="73" text-anchor="middle" font-size="8" fill="#475569">(= MS Word)</text><rect x="112" y="24" width="96" height="56" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="160" y="44" text-anchor="middle" font-size="10" font-weight="900" fill="#166534">Calc</text><text x="160" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#15803d">.ods</text><text x="160" y="73" text-anchor="middle" font-size="8" fill="#475569">(= MS Excel)</text><rect x="214" y="24" width="96" height="56" rx="7" fill="#fef3c7" stroke="#d97706"/><text x="262" y="44" text-anchor="middle" font-size="10" font-weight="900" fill="#92400e">Impress</text><text x="262" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#b45309">.odp</text><text x="262" y="73" text-anchor="middle" font-size="8" fill="#475569">(= PowerPoint)</text><text x="160" y="96" text-anchor="middle" font-size="8.8" font-weight="800" fill="#dc2626">❌ LibreOffice Excel does NOT exist</text></svg>`;
+    case "multiuser_os":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">MULTI-USER OS (UNIX / LINUX)</text><rect x="114" y="26" width="92" height="54" rx="8" fill="#4f46e5"/><text x="160" y="50" text-anchor="middle" font-size="11.5" font-weight="900" fill="#fff">UNIX OS</text><text x="160" y="66" text-anchor="middle" font-size="8.5" fill="#fde047">Multi-User</text><text x="48" y="40" text-anchor="middle" font-size="10" font-weight="800" fill="#0c4a6e">👤 User 1 →</text><text x="48" y="68" text-anchor="middle" font-size="10" font-weight="800" fill="#0c4a6e">👤 User 2 →</text><text x="270" y="40" text-anchor="middle" font-size="10" font-weight="800" fill="#0c4a6e">← 👤 User 3</text><text x="270" y="68" text-anchor="middle" font-size="10" font-weight="800" fill="#0c4a6e">← 👤 User N</text><text x="160" y="96" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">MS-DOS = Single-User • Unix = Bell Labs (1969)</text></svg>`;
+    case "os_bridge":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">OPERATING SYSTEM = RESOURCE MANAGER</text><rect x="10" y="30" width="76" height="44" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="48" y="56" text-anchor="middle" font-size="10" font-weight="800" fill="#0c4a6e">👤 Users</text><text x="98" y="56" font-size="14" font-weight="900">⇄</text><rect x="112" y="24" width="96" height="56" rx="8" fill="#4f46e5"/><text x="160" y="47" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">OS Kernel</text><text x="160" y="63" text-anchor="middle" font-size="8" fill="#fde047">CPU • RAM • I/O</text><text x="220" y="56" font-size="14" font-weight="900">⇄</text><rect x="234" y="30" width="76" height="44" rx="7" fill="#1e293b"/><text x="272" y="56" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">Hardware</text></svg>`;
+    case "spreadsheet":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">SPREADSHEET vs WORD PROCESSOR</text><rect x="12" y="24" width="144" height="68" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><text x="84" y="42" text-anchor="middle" font-size="10" font-weight="900" fill="#166534">📊 Spreadsheets</text><text x="84" y="59" text-anchor="middle" font-size="8.8" fill="#14532d">MS Excel • Quattro Pro</text><text x="84" y="75" text-anchor="middle" font-size="8.8" fill="#14532d">LibreOffice Calc • VisiCalc</text><rect x="164" y="24" width="144" height="68" rx="8" fill="#e0f2fe" stroke="#0284c7"/><text x="236" y="42" text-anchor="middle" font-size="10" font-weight="900" fill="#0c4a6e">📝 Word Processors</text><text x="236" y="59" text-anchor="middle" font-size="8.8" fill="#0369a1">MS Word • Google Docs</text><text x="236" y="75" text-anchor="middle" font-size="8.8" fill="#0369a1">Writer • Lotus Symphony</text></svg>`;
+    case "compression":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">WINZIP LOSSLESS COMPRESSION</text><rect x="16" y="26" width="96" height="52" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/><text x="64" y="56" text-anchor="middle" font-size="13" font-weight="900" fill="#991b1b">100 MB</text><rect x="128" y="38" width="64" height="28" rx="6" fill="#4f46e5"/><text x="160" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">WinZip →</text><rect x="208" y="34" width="94" height="36" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><text x="255" y="56" text-anchor="middle" font-size="12" font-weight="900" fill="#166534">25 MB .zip</text><text x="160" y="95" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">Others: WinRAR (.rar) • 7-Zip (.7z)</text></svg>`;
+    case "antivirus_db":
+      return `<svg viewBox="0 0 320 105"><rect x="12" y="16" width="166" height="72" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="95" y="36" text-anchor="middle" font-size="10" font-weight="900" fill="#166534">🛡️ ANTIVIRUS TOOLS</text><text x="95" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">McAfee • Kaspersky</text><text x="95" y="72" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">Norton • Quick Heal</text><rect x="190" y="16" width="118" height="72" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="249" y="42" text-anchor="middle" font-size="11.5" font-weight="900" fill="#991b1b">Oracle ❌</text><text x="249" y="61" text-anchor="middle" font-size="9" font-weight="700" fill="#b91c1c">RDBMS Database</text><text x="249" y="76" text-anchor="middle" font-size="8" fill="#7f1d1d">(Not Antivirus)</text></svg>`;
+    case "dbms_vs_word":
+      return `<svg viewBox="0 0 320 105"><rect x="12" y="16" width="166" height="72" rx="8" fill="#e0f2fe" stroke="#0284c7"/><text x="95" y="36" text-anchor="middle" font-size="10" font-weight="900" fill="#0c4a6e">🗄️ DBMS SOFTWARE</text><text x="95" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">Oracle • FoxPro</text><text x="95" y="72" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">MS Access • MySQL</text><rect x="190" y="16" width="118" height="72" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="249" y="42" text-anchor="middle" font-size="11" font-weight="900" fill="#991b1b">MS Word ❌</text><text x="249" y="61" text-anchor="middle" font-size="9" font-weight="700" fill="#b91c1c">Word Processor</text><text x="249" y="76" text-anchor="middle" font-size="8" fill="#7f1d1d">(.docx)</text></svg>`;
+    case "oss_vs_prop":
+      return `<svg viewBox="0 0 320 105"><rect x="12" y="16" width="154" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><text x="89" y="35" text-anchor="middle" font-size="10" font-weight="900" fill="#166534">🔓 OPEN-SOURCE</text><text x="89" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">Linux • Android</text><text x="89" y="71" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">Firefox • LibreOffice</text><rect x="176" y="16" width="132" height="72" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="242" y="35" text-anchor="middle" font-size="10" font-weight="900" fill="#991b1b">🔒 PROPRIETARY</text><text x="242" y="55" text-anchor="middle" font-size="10" font-weight="800" fill="#b91c1c">MS Office</text><text x="242" y="72" text-anchor="middle" font-size="8.5" fill="#7f1d1d">Closed Source • Paid</text></svg>`;
+    case "macro_virus":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">🦠 MACRO VIRUS ATTACK</text><rect x="14" y="26" width="90" height="50" rx="7" fill="#fee2e2" stroke="#dc2626"/><text x="59" y="48" text-anchor="middle" font-size="9.5" font-weight="900" fill="#991b1b">VBA Macro</text><text x="59" y="63" text-anchor="middle" font-size="8" fill="#b91c1c">Melissa (1999)</text><text x="116" y="55" font-size="14" font-weight="900">→</text><rect x="130" y="26" width="176" height="50" rx="7" fill="#fef3c7" stroke="#d97706"/><text x="218" y="48" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">Word / Excel Docs (.docm)</text><text x="218" y="64" text-anchor="middle" font-size="8.5" fill="#b45309">Corrupts Formatting &amp; Blocks Edit</text></svg>`;
+    case "web_spider":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">WEB SPIDER (CRAWLER) FLOW</text><rect x="10" y="30" width="76" height="44" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="48" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0c4a6e">🌐 Webpages</text><text x="98" y="56" font-size="13">→</text><rect x="110" y="26" width="96" height="52" rx="8" fill="#4f46e5"/><text x="158" y="49" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">🕷️ Spider</text><text x="158" y="64" text-anchor="middle" font-size="8" fill="#fde047">Googlebot</text><text x="218" y="56" font-size="13">→</text><rect x="230" y="30" width="80" height="44" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="270" y="56" text-anchor="middle" font-size="9" font-weight="800" fill="#166534">Search Index</text></svg>`;
+    case "bios_boot":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">PC STARTUP / BIOS BOOT CHAIN</text>${["⏻ Power","BIOS (ROM)","POST Check","Load OS"].map((s,i)=>`<rect x="${8+i*78}" y="30" width="70" height="42" rx="7" fill="${i===1?"#4f46e5":"#e0f2fe"}" stroke="#4f46e5"/><text x="${43+i*78}" y="55" text-anchor="middle" font-size="8.8" font-weight="800" fill="${i===1?"#fff":"#1e3a8a"}">${s}</text>`).join("")}<text x="160" y="92" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">Modern Successor: UEFI Firmware</text></svg>`;
+    case "license_matrix":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="13" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">SOFTWARE LICENSE PERMISSIONS</text><rect x="8" y="22" width="98" height="72" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="57" y="39" text-anchor="middle" font-size="9.5" font-weight="900" fill="#166534">Permissive</text><text x="57" y="55" text-anchor="middle" font-size="8.5" fill="#14532d">MIT • Apache • BSD</text><text x="57" y="72" text-anchor="middle" font-size="8" font-weight="800" fill="#15803d">No forced sharing</text><rect x="111" y="22" width="98" height="72" rx="7" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/><text x="160" y="39" text-anchor="middle" font-size="9.5" font-weight="900" fill="#312e81">Copyleft</text><text x="160" y="55" text-anchor="middle" font-size="8.5" fill="#3730a3">GNU GPL</text><text x="160" y="72" text-anchor="middle" font-size="8" font-weight="800" fill="#4f46e5">Share-Alike MUST</text><rect x="214" y="22" width="98" height="72" rx="7" fill="#fee2e2" stroke="#dc2626"/><text x="263" y="39" text-anchor="middle" font-size="9.5" font-weight="900" fill="#991b1b">Proprietary</text><text x="263" y="55" text-anchor="middle" font-size="8.5" fill="#7f1d1d">Windows • Office</text><text x="263" y="72" text-anchor="middle" font-size="8" font-weight="800" fill="#dc2626">Closed / Restricted</text></svg>`;
+    case "ipo_info":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="15" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">DATA ➡️ SOFTWARE ➡️ INFORMATION</text><rect x="10" y="30" width="84" height="44" rx="7" fill="#fef3c7" stroke="#d97706"/><text x="52" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">Raw Data</text><text x="104" y="56" font-size="13">→</text><rect x="116" y="26" width="88" height="52" rx="8" fill="#4f46e5"/><text x="160" y="56" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">Software</text><text x="214" y="56" font-size="13">→</text><rect x="226" y="30" width="84" height="44" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="268" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">Information</text></svg>`;
+    case "file_ext":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">KEY FILE EXTENSIONS CHEAT CARD</text><rect x="8" y="24" width="72" height="62" rx="7" fill="#eef2ff" stroke="#4f46e5"/><text x="44" y="48" text-anchor="middle" font-size="11" font-weight="900" fill="#312e81">.bat</text><text x="44" y="68" text-anchor="middle" font-size="8" font-weight="700">PC Batch</text><rect x="85" y="24" width="72" height="62" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="121" y="48" text-anchor="middle" font-size="11" font-weight="900" fill="#166534">.apk</text><text x="121" y="68" text-anchor="middle" font-size="8" font-weight="700">Android Pkg</text><rect x="162" y="24" width="72" height="62" rx="7" fill="#fef3c7" stroke="#d97706"/><text x="198" y="48" text-anchor="middle" font-size="11" font-weight="900" fill="#92400e">.wma</text><text x="198" y="68" text-anchor="middle" font-size="8" font-weight="700">Win Audio</text><rect x="239" y="24" width="72" height="62" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="275" y="48" text-anchor="middle" font-size="11" font-weight="900" fill="#0c4a6e">.odt</text><text x="275" y="68" text-anchor="middle" font-size="8" font-weight="700">LO Writer</text></svg>`;
+    case "process_states":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">PROGRAM IN EXECUTION = PROCESS</text>${["New","Ready","Running","Wait","Done"].map((s,i)=>`<rect x="${8+i*62}" y="32" width="54" height="36" rx="18" fill="${i===2?"#16a34a":"#e0e7ff"}" stroke="${i===2?"#15803d":"#4f46e5"}"/><text x="${35+i*62}" y="54" text-anchor="middle" font-size="8.5" font-weight="800" fill="${i===2?"#fff":"#312e81"}">${s}</text>`).join("")}<text x="160" y="88" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">Passive on Disk (Program) ➡️ Active in RAM (Process)</text></svg>`;
+    case "microservices":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="13" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">MONOLITH vs MICROSERVICES</text><rect x="14" y="24" width="110" height="66" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="69" y="48" text-anchor="middle" font-size="10" font-weight="900" fill="#334155">Monolith</text><text x="69" y="66" text-anchor="middle" font-size="8" fill="#475569">1 Big Tightly-Coupled App</text><rect x="148" y="24" width="158" height="66" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><text x="227" y="40" text-anchor="middle" font-size="9.5" font-weight="900" fill="#166534">Microservices ✅</text><rect x="158" y="48" width="42" height="22" rx="4" fill="#4f46e5"/><text x="179" y="62" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">Auth</text><rect x="206" y="48" width="42" height="22" rx="4" fill="#0284c7"/><text x="227" y="62" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">Pay ×4</text><rect x="254" y="48" width="42" height="22" rx="4" fill="#16a34a"/><text x="275" y="62" text-anchor="middle" font-size="7.5" font-weight="800" fill="#fff">Order</text><text x="227" y="84" text-anchor="middle" font-size="8" font-weight="800" fill="#15803d">Independent Scaling!</text></svg>`;
+    case "device_driver":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="15" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">DEVICE DRIVER TRANSLATOR</text><rect x="10" y="30" width="76" height="44" rx="7" fill="#1e293b"/><text x="48" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">CPU / OS</text><text x="98" y="56" font-size="13">⇄</text><rect x="110" y="24" width="100" height="56" rx="8" fill="#4f46e5"/><text x="160" y="48" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">Device Driver</text><text x="160" y="64" text-anchor="middle" font-size="8" fill="#fde047">System SW</text><text x="222" y="56" font-size="13">⇄</text><rect x="234" y="30" width="76" height="44" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="272" y="56" text-anchor="middle" font-size="9" font-weight="800" fill="#0c4a6e">🖨️ Printer</text></svg>`;
+    case "custom_sw":
+      return `<svg viewBox="0 0 320 105"><rect x="12" y="16" width="146" height="72" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/><text x="85" y="36" text-anchor="middle" font-size="9.5" font-weight="900" fill="#312e81">🎯 CUSTOMIZED (BESPOKE)</text><text x="85" y="55" text-anchor="middle" font-size="8.8" font-weight="700" fill="#3730a3">Company Payroll</text><text x="85" y="72" text-anchor="middle" font-size="8.8" font-weight="700" fill="#3730a3">School ERP • Hospital</text><rect x="166" y="16" width="142" height="72" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="237" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">📦 GENERAL-PURPOSE</text><text x="237" y="55" text-anchor="middle" font-size="8.8" fill="#475569">Firefox • Photoshop</text><text x="237" y="72" text-anchor="middle" font-size="8.8" fill="#475569">Media Player • Calc</text></svg>`;
+    case "utility_sw":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">UTILITY SOFTWARE (MAINTENANCE)</text>${[["🧹","Disk Cleanup"],["🛡️","Antivirus"],["🗜️","WinZip"],["💾","Backup"]].map((u,i)=>`<rect x="${8+i*78}" y="26" width="70" height="58" rx="7" fill="${i===0?"#4f46e5":"#e0f2fe"}" stroke="#0284c7"/><text x="${43+i*78}" y="50" text-anchor="middle" font-size="16">${u[0]}</text><text x="${43+i*78}" y="70" text-anchor="middle" font-size="8" font-weight="800" fill="${i===0?"#fff":"#0c4a6e"}">${u[1]}</text>`).join("")}</svg>`;
+    case "translator":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">PROGRAMMING &amp; TRANSLATOR TOOLS</text><rect x="10" y="28" width="90" height="48" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="55" y="49" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0c4a6e">QBASIC / C</text><text x="55" y="64" text-anchor="middle" font-size="8" fill="#0369a1">Source Code</text><text x="110" y="56" font-size="13">→</text><rect x="122" y="24" width="94" height="56" rx="8" fill="#4f46e5"/><text x="169" y="48" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">Translator</text><text x="169" y="64" text-anchor="middle" font-size="7.8" fill="#fde047">System SW</text><text x="226" y="56" font-size="13">→</text><rect x="238" y="28" width="72" height="48" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="274" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">010101</text></svg>`;
+    case "patch_fix":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="15" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">POST-INSTALL BUG FIX = PATCH</text><rect x="10" y="30" width="84" height="44" rx="7" fill="#fee2e2" stroke="#dc2626"/><text x="52" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">App + 🐞 Bug</text><text x="104" y="56" font-size="13">→</text><rect x="116" y="24" width="88" height="56" rx="8" fill="#4f46e5"/><text x="160" y="48" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">🩹 PATCH</text><text x="160" y="64" text-anchor="middle" font-size="8" fill="#fde047">Update Code</text><text x="214" y="56" font-size="13">→</text><rect x="226" y="30" width="84" height="44" rx="7" fill="#dcfce7" stroke="#16a34a"/><text x="268" y="56" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">Secure ✔</text></svg>`;
+    case "ms_project":
+      return `<svg viewBox="0 0 320 105"><text x="160" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e3a8a">MS PROJECT — GANTT CHART / CPM</text><rect x="16" y="22" width="288" height="68" rx="8" fill="#f8fafc" stroke="#cbd5e1"/><text x="24" y="40" font-size="8.5" font-weight="800" fill="#334155">Design</text><rect x="74" y="30" width="80" height="12" rx="4" fill="#4f46e5"/><text x="24" y="59" font-size="8.5" font-weight="800" fill="#334155">Build</text><rect x="130" y="49" width="110" height="12" rx="4" fill="#0284c7"/><text x="24" y="78" font-size="8.5" font-weight="800" fill="#334155">Inspect</text><rect x="220" y="68" width="70" height="12" rx="4" fill="#16a34a"/></svg>`;
+    default:
+      return "";
+  }
+}
+
+/* =========================================================
+   3-TAB AUTO-TRACKER (100% OFFLINE — sk_attarul_cbt_master_tracker_v1)
+   ========================================================= */
+function openTracker() { openModal("trackerModal"); renderTrackerTab(); }
+function switchTrackerTab(t) {
+  activeTrackerTab = t;
+  [1, 2, 3].forEach(i => document.getElementById("tabBtn" + i).classList.toggle("active", i === t));
+  renderTrackerTab();
+}
+function renderTrackerTab() {
+  const box = document.getElementById("trackerTabContent");
+  const list = getAttempts();
+  if (activeTrackerTab === 1) renderTab1(box, list);
+  else if (activeTrackerTab === 2) renderTab2(box, list);
+  else renderTab3(box, list);
+}
+
+function renderTab1(box, list) {
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:30px;color:#64748b;">No attempts logged yet. Complete a test or click <strong>+ Log External Mock</strong>.</div>`;
+    return;
+  }
+  const rows = list.slice().reverse().map(r => {
+    const title = r.testName || r.testTitle || "CBT Mock";
+    const skip = r.unattempted !== undefined ? r.unattempted : (r.skipped || 0);
+    const done = Boolean(r.analyzed || r.analyzedFlag);
+    const noteVal = r.notes !== undefined ? r.notes : (r.note || "");
+    return `<tr>
+      <td><strong>#${r.attemptNo}</strong></td>
+      <td>${r.date}</td>
+      <td>${escapeHTML(title)}</td>
+      <td><strong>${r.score}</strong> / ${r.maxScore}</td>
+      <td><strong>${r.accuracy}%</strong></td>
+      <td><span style="color:#16a34a">${r.correct}</span> / <span style="color:#dc2626">${r.wrong}</span> / ${skip}</td>
+      <td>${fmtMMSS(r.timeSec || r.timeTaken || r.timeSpentSec || 0)}</td>
+      <td><input class="note-inp" value="${escapeAttr(noteVal)}" placeholder="Add note..." onchange="updateAttemptNote('${r.id}', this.value)"></td>
+      <td><button class="tr-util-btn" style="background:${done?"#dcfce7":"#fee2e2"};color:${done?"#166534":"#991b1b"};" onclick="toggleAnalyzed('${r.id}')">${done ? "✔" : "❌"}</button></td>
+      <td><button class="tr-util-btn" onclick="askDeleteAttempt('${r.id}')">🗑</button></td>
+    </tr>`;
+  }).join("");
+  box.innerHTML = `<div class="tr-table-wrap"><table class="tr-table">
+    <thead><tr><th>Att #</th><th>Date</th><th>Test Name</th><th>Score</th><th>Acc %</th><th>C / W / S</th><th>Time</th><th>Notes</th><th>Analysis</th><th>Del</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+function updateAttemptNote(id, val) {
+  const list = getAttempts();
+  const it = list.find(x => x.id === id);
+  if (it) { it.notes = val; it.note = val; saveAttempts(list); showToast("Note saved ✔", "ok"); }
+}
+function toggleAnalyzed(id) {
+  const list = getAttempts();
+  const it = list.find(x => x.id === id);
+  if (it) {
+    const next = !(it.analyzed || it.analyzedFlag);
+    it.analyzed = next; it.analyzedFlag = next;
+    saveAttempts(list); renderTrackerTab();
+  }
+}
+function askDeleteAttempt(id) {
+  pendingDeleteId = id;
+  document.getElementById("confirmDelBtn").onclick = () => {
+    saveAttempts(getAttempts().filter(x => x.id !== pendingDeleteId));
+    closeModal("deleteModal");
+    refreshStartBadge();
+    renderTrackerTab();
+    showToast("Attempt deleted", "warn");
+  };
+  openModal("deleteModal");
+}
+
+function calcStreak(list) {
+  const dates = Array.from(new Set(list.map(x => x.date))).sort().reverse();
+  if (!dates.length) return 0;
+  let streak = 1;
+  for (let i = 1; i < dates.length; i++) {
+    const diff = Math.round((new Date(dates[i - 1]) - new Date(dates[i])) / 86400000);
+    if (diff === 1) streak++; else break;
+  }
+  return streak;
+}
+
+function renderTab2(box, list) {
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:30px;color:#64748b;">Complete at least 1 attempt to unlock your 5 offline SVG charts &amp; Daily Streak.</div>`;
+    return;
+  }
+  const streak = calcStreak(list);
+  const best = Math.max(...list.map(x => Number(x.score)));
+  const avgAcc = Number((list.reduce((a, b) => a + Number(b.accuracy), 0) / list.length).toFixed(1));
+
+  box.innerHTML = `
+    <div class="score-grid">
+      <div class="score-card"><div class="sc-val">${list.length}</div><div class="sc-lbl">Total Attempts</div></div>
+      <div class="score-card"><div class="sc-val" style="color:#16a34a;">${best}</div><div class="sc-lbl">Best Score</div></div>
+      <div class="score-card"><div class="sc-val" style="color:#4f46e5;">${avgAcc}%</div><div class="sc-lbl">Avg Accuracy</div></div>
+      <div class="score-card"><div class="sc-val" style="color:#ea580c;">🔥 ${streak} Days</div><div class="sc-lbl">Daily Streak</div></div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card"><div class="chart-title">1. Score Trend Line Chart (SVG)</div>${svgScoreLine(list)}</div>
+      <div class="chart-card"><div class="chart-title">2. Accuracy % Area Chart (SVG)</div>${svgAccArea(list)}</div>
+      <div class="chart-card"><div class="chart-title">3. Correct vs Wrong vs Unattempted (Stacked Bar SVG)</div>${svgStackedBars(list)}</div>
+      <div class="chart-card"><div class="chart-title">4. Overall Accuracy Gauge / Donut (SVG)</div>${svgAccDonut(avgAcc)}</div>
+      <div class="chart-card" style="grid-column:1 / -1;"><div class="chart-title">5. Daily Practice Activity Bar Chart (SVG)</div>${svgDailyActivity(list)}</div>
+    </div>
+  `;
+}
+
+function svgScoreLine(list) {
+  const rec = list.slice(-10);
+  const maxS = Math.max(10, ...rec.map(r => Number(r.maxScore || 46)));
+  const pts = rec.map((r, i) => {
+    const x = rec.length === 1 ? 140 : 24 + (i * 232) / (rec.length - 1);
+    const y = 102 - (Math.max(0, Number(r.score)) / maxS) * 80;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(" ");
+  const dots = rec.map((r, i) => {
+    const x = rec.length === 1 ? 140 : 24 + (i * 232) / (rec.length - 1);
+    const y = 102 - (Math.max(0, Number(r.score)) / maxS) * 80;
+    return `<circle cx="${x}" cy="${y}" r="4" fill="#4f46e5"/><text x="${x}" y="${y-7}" text-anchor="middle" font-size="9" font-weight="700" fill="#1e3a8a">${r.score}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 280 116" style="width:100%;height:auto;"><line x1="20" y1="102" x2="262" y2="102" stroke="#cbd5e1"/><polyline fill="none" stroke="#4f46e5" stroke-width="2.5" points="${pts}"/>${dots}</svg>`;
+}
+function svgAccArea(list) {
+  const rec = list.slice(-10);
+  const pts = rec.map((r, i) => {
+    const x = rec.length === 1 ? 140 : 24 + (i * 232) / (rec.length - 1);
+    const y = 102 - (Number(r.accuracy) / 100) * 80;
+    return [x, y, r.accuracy];
+  });
+  const line = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+  const area = rec.length === 1 ? "" : `24,102 ${line} ${pts[pts.length-1][0].toFixed(1)},102`;
+  const dots = pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#0284c7"/><text x="${p[0]}" y="${p[1]-6}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0c4a6e">${Math.round(p[2])}%</text>`).join("");
+  return `<svg viewBox="0 0 280 116" style="width:100%;height:auto;"><line x1="20" y1="102" x2="262" y2="102" stroke="#cbd5e1"/>${area?`<polygon fill="#bae6fd" opacity="0.65" points="${area}"/>`:""}<polyline fill="none" stroke="#0284c7" stroke-width="2.5" points="${line}"/>${dots}</svg>`;
+}
+function svgStackedBars(list) {
+  const rec = list.slice(-7);
+  const bw = Math.min(26, Math.floor(210 / rec.length));
+  const bars = rec.map((r, i) => {
+    const sk = r.unattempted !== undefined ? r.unattempted : (r.skipped || 0);
+    const tot = Math.max(1, (r.correct||0) + (r.wrong||0) + sk);
+    const hC = ((r.correct||0) / tot) * 80;
+    const hW = ((r.wrong||0) / tot) * 80;
+    const hU = (sk / tot) * 80;
+    const x = 22 + i * (bw + 10);
+    return `<rect x="${x}" y="${102-hC}" width="${bw}" height="${hC}" fill="#16a34a"/>
+      <rect x="${x}" y="${102-hC-hW}" width="${bw}" height="${hW}" fill="#dc2626"/>
+      <rect x="${x}" y="${102-hC-hW-hU}" width="${bw}" height="${hU}" fill="#cbd5e1"/>
+      <text x="${x+bw/2}" y="114" text-anchor="middle" font-size="8.5" fill="#475569">#${r.attemptNo}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 280 118" style="width:100%;height:auto;">${bars}</svg>`;
+}
+function svgAccDonut(pct) {
+  const circ = 2 * Math.PI * 38;
+  const filled = (pct / 100) * circ;
+  const col = pct >= 85 ? "#16a34a" : pct >= 65 ? "#f59e0b" : "#dc2626";
+  return `<svg viewBox="0 0 280 116" style="width:100%;height:auto;">
+    <g transform="translate(88,58) rotate(-90)">
+      <circle r="38" fill="none" stroke="#e2e8f0" stroke-width="14"/>
+      <circle r="38" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="${filled} ${circ}" stroke-linecap="round"/>
+    </g>
+    <text x="88" y="63" text-anchor="middle" font-size="15" font-weight="900" fill="#0f172a">${pct}%</text>
+    <text x="155" y="48" font-size="11" font-weight="800" fill="#1e3a8a">Target: 85%+</text>
+    <text x="155" y="68" font-size="10" font-weight="700" fill="${col}">${pct>=85?"✔ Exam-Ready Zone":"⚡ Keep Drilling"}</text>
+  </svg>`;
+}
+function svgDailyActivity(list) {
+  const map = new Map();
+  list.forEach(r => map.set(r.date, (map.get(r.date) || 0) + 1));
+  const entries = Array.from(map.entries()).slice(-10);
+  const maxC = Math.max(1, ...entries.map(e => e[1]));
+  const bw = Math.min(40, Math.floor(460 / Math.max(1, entries.length)));
+  const bars = entries.map(([d, c], i) => {
+    const x = 24 + i * (bw + 12);
+    const h = (c / maxC) * 46;
+    return `<rect x="${x}" y="${60-h}" width="${bw}" height="${h}" rx="4" fill="#16a34a"/>
+      <text x="${x+bw/2}" y="${56-h}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">${c}</text>
+      <text x="${x+bw/2}" y="72" text-anchor="middle" font-size="8.5" fill="#475569">${d.slice(5)}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 580 78" style="width:100%;height:auto;">${bars}</svg>`;
+}
+
+function renderTab3(box, list) {
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:30px;color:#64748b;">Complete attempts to view Last 3 vs Last 5 comparison and auto-written insights.</div>`;
+    return;
+  }
+  const avg = (arr, fn) => arr.length ? arr.reduce((a, b) => a + fn(b), 0) / arr.length : 0;
+  const l3 = list.slice(-3);
+  const l5 = list.slice(-5);
+
+  const metrics = [
+    { lbl: "Avg Score", v3: avg(l3, x => Number(x.score)), v5: avg(l5, x => Number(x.score)), goodUp: true, unit: "" },
+    { lbl: "Avg Accuracy %", v3: avg(l3, x => Number(x.accuracy)), v5: avg(l5, x => Number(x.accuracy)), goodUp: true, unit: "%" },
+    { lbl: "Avg Wrong", v3: avg(l3, x => Number(x.wrong || 0)), v5: avg(l5, x => Number(x.wrong || 0)), goodUp: false, unit: "" },
+    { lbl: "Avg Time (sec)", v3: avg(l3, x => Number(x.timeSec || x.timeTaken || x.timeSpentSec || 0)), v5: avg(l5, x => Number(x.timeSec || x.timeTaken || x.timeSpentSec || 0)), goodUp: false, unit: "s" }
+  ];
+
+  const rows = metrics.map(m => {
+    const diff = m.v3 - m.v5;
+    const good = m.goodUp ? diff >= 0 : diff <= 0;
+    const col = Math.abs(diff) < 0.05 ? "#64748b" : good ? "#16a34a" : "#dc2626";
+    const arrow = diff > 0.05 ? "▲" : diff < -0.05 ? "▼" : "•";
+    return `<tr><td><strong>${m.lbl}</strong></td><td>${m.v3.toFixed(1)}${m.unit}</td><td>${m.v5.toFixed(1)}${m.unit}</td><td style="color:${col};font-weight:800;">${arrow} ${Math.abs(diff).toFixed(1)}${m.unit}</td></tr>`;
+  }).join("");
+
+  const latest = list[list.length - 1];
+  const insights = [
+    metrics[0].v3 >= metrics[0].v5
+      ? `📈 <strong>Upward Score Momentum:</strong> Last-3 Avg Score (${metrics[0].v3.toFixed(1)}) is ahead of Last-5 (${metrics[0].v5.toFixed(1)}).`
+      : `⚠️ <strong>Score Dip Notice:</strong> Last-3 Avg Score (${metrics[0].v3.toFixed(1)}) is below Last-5 (${metrics[0].v5.toFixed(1)}). Revisit flagged wrong questions.`,
+    latest.accuracy >= 85
+      ? `🎯 <strong>High Accuracy Control:</strong> Latest accuracy (${latest.accuracy}%) is in the exam-ready zone!`
+      : `🎯 <strong>Accuracy Target:</strong> Push accuracy above 85% (latest: ${latest.accuracy}%) by skipping uncertain guesses.`,
+    `💸 <strong>Negative Marking Audit:</strong> Latest attempt lost <strong>-${((latest.wrong||0)*marking.neg).toFixed(2)} marks</strong> across ${latest.wrong} wrong answers.`,
+    `🔥 <strong>21-Day Repeat Goal:</strong> Daily streak is <strong>${calcStreak(list)} day(s)</strong> (${list.length}/21 drills logged).`
+  ];
+
+  box.innerHTML = `
+    <div class="tr-table-wrap"><table class="tr-table">
+      <thead><tr><th>Metric</th><th>Last 3 Attempts</th><th>Last 5 Attempts</th><th>Delta</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <div class="insight-box">
+      <div style="font-weight:800;color:#1e3a8a;margin-bottom:8px;">🤖 Auto-Written Performance Insights</div>
+      <ul>${insights.map(i => `<li>${i}</li>`).join("")}</ul>
+    </div>
+  `;
+}
+
+/* =========================================================
+   EXTERNAL MOCK, CSV EXPORT, JSON BACKUP / IMPORT (MERGE)
+   ========================================================= */
+function openExtMockModal() {
+  document.getElementById("extDate").value = new Date().toISOString().slice(0, 10);
+  openModal("extMockModal");
+}
+function saveExternalMock() {
+  const name = document.getElementById("extName").value.trim() || "External Mock";
+  const date = document.getElementById("extDate").value || new Date().toISOString().slice(0, 10);
+  const score = parseFloat(document.getElementById("extScore").value);
+  const maxScore = parseFloat(document.getElementById("extMax").value) || 46;
+  const accuracy = parseFloat(document.getElementById("extAcc").value) || 0;
+  const notes = document.getElementById("extNotes").value.trim();
+  if (isNaN(score)) { showToast("Enter a valid numeric score", "warn"); return; }
+
+  const list = getAttempts();
+  list.push({
+    id: "ext_" + Date.now(), date, timestamp: Date.now(), attemptNo: list.length + 1,
+    testName: name, totalQs: maxScore, attempted: Math.max(0, Math.round(score)),
+    correct: Math.max(0, Math.round(score)), wrong: 0, unattempted: 0, skipped: 0,
+    score, maxScore, accuracy, timeSec: 0, analyzed: false, notes
+  });
+  saveAttempts(list);
+  closeModal("extMockModal");
+  refreshStartBadge();
+  renderTrackerTab();
+  showToast("External mock logged ✔", "ok");
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function exportCSV() {
+  const list = getAttempts();
+  if (!list.length) { showToast("No attempts to export", "warn"); return; }
+  const hdr = "Attempt,Date,TestName,Score,MaxScore,Accuracy,Correct,Wrong,Unattempted,TimeSec,Analyzed,Notes\n";
+  const body = list.map(r => [
+    r.attemptNo, r.date, `"${(r.testName||r.testTitle||"").replace(/"/g,'""')}"`, r.score, r.maxScore, r.accuracy, r.correct, r.wrong, r.unattempted??r.skipped??0, r.timeSec||r.timeTaken||0, (r.analyzed||r.analyzedFlag)?"Yes":"No", `"${(r.notes||r.note||"").replace(/"/g,'""')}"`
+  ].join(",")).join("\n");
+  downloadBlob(hdr + body, "sk_attarul_cbt_tracker.csv", "text/csv");
+  showToast("CSV Exported ⬇", "ok");
+}
+function backupJSON() {
+  downloadBlob(JSON.stringify(getAttempts(), null, 2), "sk_attarul_cbt_backup.json", "application/json");
+  showToast("JSON Backup Downloaded 💾", "ok");
+}
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const incoming = JSON.parse(reader.result);
+      if (!Array.isArray(incoming)) throw new Error("Invalid format");
+      const map = new Map(getAttempts().map(x => [x.id, x]));
+      let added = 0;
+      incoming.forEach(item => {
+        if (item && item.id && !map.has(item.id)) { map.set(item.id, item); added++; }
+      });
+      const merged = Array.from(map.values()).map((x, idx) => ({ ...x, attemptNo: idx + 1 }));
+      saveAttempts(merged);
+      refreshStartBadge();
+      renderTrackerTab();
+      showToast(`Merged ${added} new attempts cleanly ✔`, "ok");
+    } catch (err) {
+      showToast("Invalid JSON backup file", "warn");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+}
+
+function escapeHTML(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function escapeAttr(s) { return escapeHTML(s).replace(/"/g,"&quot;"); }
+function formatRich(s) {
+  return escapeHTML(s)
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`(.*?)`/g, "<code style='background:#e2e8f0;padding:1px 4px;border-radius:4px;font-size:12px;'>$1</code>");
+}
+
+window.onload = () => {
+  refreshStartBadge();
+  initState();
+  renderAll();
+};
+</script>
+</body>
+</html>
