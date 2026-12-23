@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Memory &amp; Storage — Set 1 (Q1–Q40) | Sk Attarul</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --sky-bg: #e0f2fe;
+    --sky-light: #f0f9ff;
+    --sky-mid: #bae6fd;
+    --sky-border: #7dd3fc;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --amber: #f59e0b;
+    --amber-bg: #fef3c7;
+    --purple: #7c3aed;
+    --purple-bg: #ede9fe;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    --q-font-size: 17px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.48; cursor: not-allowed; }
+  input, select, textarea { font-family: inherit; }
+
+  /* Header Bar */
+  .top-header {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    color: #fff;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+    z-index: 30;
+  }
+  .brand-area { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand-badge {
+    background: #fbbf24;
+    color: #1e293b;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .exam-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 440px;
+  }
+  .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .hdr-btn {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.26);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .hdr-btn:hover { background: rgba(255,255,255,0.28); }
+  .hdr-btn.pause-btn { background: #f59e0b; color: #0f172a; border-color: #fde68a; }
+  .hdr-btn.submit-top { background: #ef4444; border-color: #fca5a5; }
+  .hdr-btn.submit-top:hover { background: #dc2626; }
+  .cand-pill {
+    background: rgba(15,23,42,0.38);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Toast */
+  .toast-container {
+    position: fixed;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #0f172a;
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    border: 1px solid #334155;
+    animation: toastIn 0.2s ease;
+  }
+  .toast.warn { background: #991b1b; border-color: #fca5a5; }
+  .toast.ok { background: #166534; border-color: #86efac; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Main CBT Shell */
+  .cbt-shell {
+    flex: 1;
+    display: flex;
+    position: relative;
+    min-height: calc(100vh - 54px);
+  }
+  .main-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--bg);
+  }
+
+  /* Subheader & Timer Progress */
+  .q-topbar {
+    background: var(--surface);
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .q-meta-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .q-num-badge { font-size: 15px; font-weight: 800; color: #1e3a8a; }
+  .chap-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: #e0e7ff;
+    color: #3730a3;
+  }
+  .tag-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+  .marks-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .icon-btn {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .icon-btn.bookmarked { background: #fef3c7; color: #b45309; border-color: #f59e0b; }
+  .icon-btn.reported { background: #fee2e2; color: #991b1b; border-color: #ef4444; }
+
+  .q-timer-pill {
+    font-size: 14px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #3730a3;
+    border: 1.5px solid #818cf8;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 90px;
+    justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.amber { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .q-timer-pill.red { background: #fee2e2; color: #991b1b; border-color: #ef4444; animation: pulseTimer 0.7s infinite; }
+  @keyframes pulseTimer { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  .progress-track { width: 100%; height: 7px; background: #e2e8f0; overflow: hidden; }
+  .progress-fill {
+    height: 100%;
+    width: 100%;
+    background: #4f46e5;
+    transition: width 0.9s linear, background-color 0.3s ease;
+  }
+  .progress-fill.amber { background: #f59e0b; }
+  .progress-fill.red { background: #ef4444; animation: pulseBar 0.7s infinite; }
+  @keyframes pulseBar { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+  /* Question Panel */
+  .q-body-scroll { flex: 1; padding: 18px; overflow-y: auto; }
+  .q-card {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .locked-banner {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.58;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 18px;
+  }
+  .opts-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: calc(var(--q-font-size) - 1.5px);
+    line-height: 1.42;
+  }
+  .opt-card:hover:not(.disabled) { border-color: #6366f1; background: #f8fafc; }
+  .opt-card.selected { border-color: #4f46e5; background: #eef2ff; }
+  .opt-card.disabled { cursor: not-allowed; opacity: 0.82; }
+  .opt-radio {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border-radius: 50%;
+    border: 2px solid #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #475569;
+    margin-top: 1px;
+  }
+  .opt-card.selected .opt-radio { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+
+  /* Sticky Bottom Action Bar */
+  .sticky-bottom {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  }
+  .btn-group { display: flex; gap: 7px; flex-wrap: wrap; }
+  .cbt-btn {
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-mark { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
+  .btn-mark:hover { background: #ddd6fe; }
+  .btn-clear { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+  .btn-clear:hover { background: #e2e8f0; }
+  .btn-prev { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+  .btn-prev:hover { background: #bae6fd; }
+  .btn-next { background: #4f46e5; color: #fff; }
+  .btn-next:hover { background: #4338ca; }
+  .btn-submit { background: #dc2626; color: #fff; }
+  .btn-submit:hover { background: #b91c1c; }
+
+  /* Sky-Blue Collapsible Right Sidebar */
+  .sidebar-wrap {
+    position: relative;
+    display: flex;
+    background: var(--sky-bg);
+    border-left: 2px solid var(--sky-border);
+    transition: width 0.25s ease;
+    width: 312px;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .sidebar-toggle {
+    position: absolute;
+    left: -26px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 26px;
+    height: 54px;
+    background: #0284c7;
+    color: #fff;
+    border-radius: 8px 0 0 8px;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: -2px 2px 8px rgba(0,0,0,0.16);
+    z-index: 20;
+  }
+  .sidebar-inner {
+    width: 312px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 54px);
+    overflow: hidden;
+  }
+  .sb-cand-card {
+    background: var(--sky-light);
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--sky-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sb-cand-name { font-size: 14px; font-weight: 800; color: #0c4a6e; }
+  .sb-cand-sub { font-size: 11px; color: #0369a1; font-weight: 600; }
+  .sb-timer-box {
+    background: #0284c7;
+    color: #fff;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sb-timer-label { font-size: 12px; font-weight: 600; opacity: 0.94; }
+  .sb-timer-val { font-size: 19px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0.5px; }
+
+  /* Authentic TCS/RRB CBT Status Shapes */
+  .sb-legend {
+    padding: 10px 12px;
+    background: #f0f9ff;
+    border-bottom: 1px solid var(--sky-border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .shape {
+    width: 24px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .sh-ans { background: #16a34a; border-radius: 10px 10px 2px 2px; }
+  .sh-notans { background: #dc2626; border-radius: 2px 2px 10px 10px; }
+  .sh-notvis { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 4px; }
+  .sh-mark { background: #7c3aed; border-radius: 50%; }
+  .sh-ansmark { background: #7c3aed; border-radius: 50%; }
+  .sh-ansmark::after {
+    content: "✓";
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 11px;
+    height: 11px;
+    background: #22c55e;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    font-size: 7.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+
+  .sb-palette-title {
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0c4a6e;
+    background: var(--sky-mid);
+    border-bottom: 1px solid var(--sky-border);
+  }
+  .sb-palette {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    align-content: start;
+  }
+  .pal-btn {
+    height: 36px;
+    font-size: 12px;
+    font-weight: 800;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+  }
+  .pal-btn.current { outline: 3px solid #0284c7; outline-offset: 1px; }
+  .pal-lock {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    font-size: 9.5px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 1px;
+    line-height: 1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+  }
+  .sb-footer { padding: 10px 12px; background: var(--sky-light); border-top: 1px solid var(--sky-border); }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.74);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 14px;
+  }
+  .modal-backdrop.hidden { display: none; }
+  .modal-box {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 650px;
+    width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.32);
+    padding: 22px;
+  }
+  .modal-box.wide { max-width: 1060px; }
+  .modal-title { font-size: 20px; font-weight: 800; color: #1e3a8a; margin-bottom: 5px; }
+  .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 13px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 9px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .seg-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg-btn {
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+  }
+  .seg-btn.active { background: #4f46e5; color: #fff; }
+  .start-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 7px;
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin: 10px 0 12px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .primary-cta {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 800;
+    margin-top: 8px;
+  }
+  .primary-cta:hover { filter: brightness(1.06); }
+  .secondary-cta {
+    width: 100%;
+    padding: 11px;
+    border-radius: 10px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 8px;
+    border: 1px solid #7dd3fc;
+  }
+
+  /* Results & Solutions Screen */
+  .review-screen {
+    display: none;
+    padding: 18px;
+    max-width: 1080px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .review-screen.active { display: block; }
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 11px;
+    margin-bottom: 16px;
+  }
+  .score-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 13px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+  }
+  .sc-val { font-size: 22px; font-weight: 900; color: #1e3a8a; }
+  .sc-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .filter-bar {
+    background: #fff;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    box-shadow: var(--shadow);
+  }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .f-pill {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #334155;
+  }
+  .f-pill.active { background: #1e3a8a; color: #fff; }
+  .sol-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+  }
+  .sol-opt {
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1.5px solid #e2e8f0;
+    margin-bottom: 7px;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .sol-opt.correct { background: #dcfce7; border-color: #16a34a; font-weight: 700; color: #14532d; }
+  .sol-opt.wrong-pick { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; font-weight: 700; }
+
+  .exp-panel {
+    margin-top: 12px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .exp-kw-title { font-size: 11.5px; font-weight: 800; color: #3730a3; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px; }
+  .exp-kw-chip {
+    background: #eef2ff;
+    color: #1e1b4b;
+    border: 1px solid #c7d2fe;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .exp-facts { margin-top: 9px; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: #0f172a; }
+  .typo-badge {
+    display: inline-block;
+    margin-top: 8px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .exp-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .exp-svg-box svg { width: 100%; max-width: 320px; height: auto; display: block; }
+
+  /* Tracker Styles */
+  .tr-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .tr-utils { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tr-util-btn {
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+  }
+  .tr-util-btn:hover { background: #e2e8f0; }
+  .tr-util-btn.add { background: #4f46e5; color: #fff; border-color: #4f46e5; }
+  .tr-tabs { display: flex; gap: 6px; border-bottom: 2px solid #e2e8f0; margin-bottom: 14px; flex-wrap: wrap; }
+  .tr-tab {
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 700;
+    background: transparent;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+  }
+  .tr-tab.active { color: #4f46e5; border-bottom-color: #4f46e5; }
+  .tr-table-wrap { overflow-x: auto; }
+  table.tr-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.tr-table th, table.tr-table td { padding: 8px 9px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  table.tr-table th { background: #f8fafc; font-weight: 800; color: #334155; white-space: nowrap; }
+  .note-inp { width: 150px; padding: 5px 7px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; }
+  .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 13px; margin-top: 12px; }
+  .chart-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; }
+  .chart-title { font-size: 12.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 7px; }
+  .insight-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px; margin-top: 14px; }
+  .insight-box li { margin-left: 18px; margin-bottom: 6px; font-size: 13.5px; }
+
+  @media (max-width: 860px) {
+    .sidebar-wrap {
+      position: fixed;
+      right: 0;
+      top: 52px;
+      bottom: 0;
+      z-index: 40;
+      box-shadow: -4px 0 20px rgba(0,0,0,0.22);
+    }
+    .exp-panel { grid-template-columns: 1fr; }
+    .exam-title { max-width: 190px; font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Header Bar -->
+<header class="top-header">
+  <div class="brand-area">
+    <span class="brand-badge">SET 1 / 2</span>
+    <div class="exam-title">Computer Knowledge — Memory &amp; Storage | Set 1 of 2 (Q1–Q40)</div>
+  </div>
+  <div class="header-actions">
+    <button class="hdr-btn" onclick="changeFont(-1)" title="Decrease Font Size">A-</button>
+    <button class="hdr-btn" onclick="changeFont(1)" title="Increase Font Size">A+</button>
+    <button class="hdr-btn" id="btnLang" onclick="toggleLang()">🌐 EN ▾</button>
+    <button class="hdr-btn" id="btnSound" onclick="toggleSound()">🔔</button>
+    <button class="hdr-btn" onclick="openTracker()">📊 My Tracker</button>
+    <button class="hdr-btn pause-btn" id="btnPause" onclick="togglePause()">⏸ Pause</button>
+    <button class="hdr-btn submit-top" id="btnTopSubmit" onclick="openSubmitConfirm()">Submit Test</button>
+    <span class="cand-pill">👤 Sk Attarul</span>
+  </div>
+</header>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Live CBT Shell -->
+<div class="cbt-shell" id="cbtShell">
+  <main class="main-area">
+    <div class="q-topbar">
+      <div class="q-meta-left">
+        <span class="q-num-badge" id="qNumLabel">Question No.: 1</span>
+        <span class="chap-badge">Computer Knowledge</span>
+        <span class="tag-badge" id="qTagBadge">RRB NTPC</span>
+        <span class="marks-badge" id="qMarksBadge">+1.00 / -0.33</span>
+      </div>
+      <div class="q-meta-right">
+        <button class="icon-btn" id="btnBookmark" onclick="toggleBookmark()">☆ Save</button>
+        <button class="icon-btn" id="btnReport" onclick="toggleReport()">⚑ Report</button>
+        <div class="q-timer-pill" id="qTimerPill">⏱ 00:30</div>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="qProgressFill"></div></div>
+
+    <div class="q-body-scroll">
+      <div class="q-card">
+        <div class="locked-banner" id="lockedBanner" style="display:none;">
+          🔒 Time's up! This question is locked (read-only).
+        </div>
+        <div class="q-text" id="qText">Loading question...</div>
+        <div class="opts-list" id="optsList"></div>
+      </div>
+    </div>
+
+    <div class="sticky-bottom">
+      <div class="btn-group">
+        <button class="cbt-btn btn-mark" id="btnMark" onclick="markAndNext()">🟣 Mark for Review &amp; Next</button>
+        <button class="cbt-btn btn-clear" id="btnClear" onclick="clearResponse()">Clear Response</button>
+      </div>
+      <div class="btn-group">
+        <button class="cbt-btn btn-prev" id="btnPrev" onclick="goPrev()">◀ Previous</button>
+        <button class="cbt-btn btn-next" id="btnNext" onclick="saveAndNext()">Save &amp; Next ▶</button>
+        <button class="cbt-btn btn-submit" id="btnBotSubmit" onclick="openSubmitConfirm()">Submit Test</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sky-Blue Collapsible Right Sidebar -->
+  <aside class="sidebar-wrap" id="sidebarWrap">
+    <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" title="Collapse / Expand Sidebar">❯</button>
+    <div class="sidebar-inner">
+      <div class="sb-cand-card">
+        <div>
+          <div class="sb-cand-name">Sk Attarul</div>
+          <div class="sb-cand-sub" id="sbAttemptLabel">Attempt #1 • Set 1 (Q1–Q40)</div>
+        </div>
+        <div style="font-size:21px;">🎯</div>
+      </div>
+      <div class="sb-timer-box">
+        <span class="sb-timer-label" id="sbTimeLabel">Time Left</span>
+        <span class="sb-timer-val" id="sbTimeVal">00:20:00</span>
+      </div>
+      <div class="sb-legend">
+        <div class="leg-item"><span class="shape sh-ans" id="cntAns">0</span> <span id="lblAns">Answered</span></div>
+        <div class="leg-item"><span class="shape sh-notans" id="cntNotAns">0</span> <span id="lblNotAns">Not Answered</span></div>
+        <div class="leg-item"><span class="shape sh-notvis" id="cntNotVis">40</span> <span id="lblNotVis">Not Visited</span></div>
+        <div class="leg-item"><span class="shape sh-mark" id="cntMark">0</span> <span id="lblMark">Marked</span></div>
+        <div class="leg-item" style="grid-column:span 2;"><span class="shape sh-ansmark" id="cntAnsMark">0</span> <span id="lblAnsMark">Answered &amp; Marked</span> &nbsp;|&nbsp; 🔒 <span id="cntLock">0</span></div>
+      </div>
+      <div class="sb-palette-title">Question Palette (1–40)</div>
+      <div class="sb-palette" id="sbPalette"></div>
+      <div class="sb-footer">
+        <button class="cbt-btn btn-submit" style="width:100%;justify-content:center;" onclick="openSubmitConfirm()">Submit Test</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Results & 10-Second Visual Solution Screen -->
+<section class="review-screen" id="reviewScreen">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+    <div>
+      <h2 style="font-size:20px;color:#1e3a8a;">📊 Results Summary &amp; 10-Second Visual Solutions</h2>
+      <div style="font-size:13px;color:#475569;" id="revSub">Candidate: Sk Attarul</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="cbt-btn btn-prev" onclick="openTracker()">📊 Open My Tracker</button>
+      <button class="cbt-btn btn-next" onclick="retakeTest()">🔁 Retake Test (Attempt N+1)</button>
+    </div>
+  </div>
+  <div class="score-grid" id="scoreGrid"></div>
+  <div class="filter-bar">
+    <div class="filter-pills" id="statusFilterPills"></div>
+  </div>
+  <div id="solutionsList"></div>
+</section>
+
+<!-- Start / Instructions Modal -->
+<div class="modal-backdrop" id="startModal">
+  <div class="modal-box">
+    <div class="modal-title">💻 Computer Memory &amp; Storage — Set 1 (Q1–Q40)</div>
+    <div class="modal-sub">40 Verbatim PYQs from PDF (Set 1 of 2; Set 2 Q41–Q80 comes next) • RRB NTPC &amp; SSC CGL/CHSL</div>
+    <div class="setting-row">
+      <div><strong>Candidate:</strong> Sk Attarul</div>
+      <div id="startAttemptBadge" style="font-weight:800;color:#4f46e5;">Attempt #1</div>
+    </div>
+    <div class="setting-row">
+      <div><strong>Timer per Question</strong></div>
+      <div class="seg-group">
+        <button class="seg-btn active" id="tm30" onclick="setTimerMode(30)">30 sec/Q (Total 20:00)</button>
+        <button class="seg-btn" id="tm60" onclick="setTimerMode(60)">60 sec/Q (Total 40:00)</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div><strong>Marking Scheme</strong></div>
+      <div class="seg-group">
+        <button class="seg-btn active" id="mkRRB" onclick="setMarking('rrb')">+1 / -0.33 (RRB NTPC)</button>
+        <button class="seg-btn" id="mkSSC" onclick="setMarking('ssc')">+2.00 / -0.50 (SSC)</button>
+      </div>
+    </div>
+    <div class="start-legend">
+      <div class="leg-item"><span class="shape sh-notvis">1</span> Not Visited</div>
+      <div class="leg-item"><span class="shape sh-notans">2</span> Not Answered</div>
+      <div class="leg-item"><span class="shape sh-ans">3</span> Answered</div>
+      <div class="leg-item"><span class="shape sh-mark">4</span> Marked for Review</div>
+      <div class="leg-item"><span class="shape sh-ansmark">5</span> Answered &amp; Marked</div>
+      <div class="leg-item">🔒 Timed Out &amp; Locked</div>
+    </div>
+    <div style="font-size:12.5px;color:#334155;margin-bottom:10px;line-height:1.5;">
+      🔄 <strong>Daily Repeat Practice:</strong> Attempt 1, Attempt 2, ..., Attempt 21+ are auto-saved offline to <code>sk_attarul_cbt_master_tracker_v1</code>.
+    </div>
+    <button class="primary-cta" onclick="startTest()">🚀 Start Test Now</button>
+    <button class="secondary-cta" onclick="openTracker()">📊 Open My Tracker</button>
+  </div>
+</div>
+
+<!-- Pause Modal -->
+<div class="modal-backdrop hidden" id="pauseModal">
+  <div class="modal-box" style="max-width:400px;text-align:center;">
+    <div class="modal-title">⏸ Test Paused</div>
+    <div class="modal-sub">All timers are safely frozen. Click Resume to continue.</div>
+    <button class="primary-cta" onclick="togglePause()">▶ Resume Test</button>
+  </div>
+</div>
+
+<!-- Submit Confirm Modal -->
+<div class="modal-backdrop hidden" id="submitModal">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-title">Submit CBT Mock Test?</div>
+    <div class="modal-sub" id="submitSummaryText">Submit now to view results and 10-second visual solutions?</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+      <button class="cbt-btn btn-clear" onclick="closeModal('submitModal')">Cancel</button>
+      <button class="cbt-btn btn-submit" onclick="finalizeSubmit(false)">Yes, Submit Test</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Attempt Confirm Modal -->
+<div class="modal-backdrop hidden" id="deleteModal">
+  <div class="modal-box" style="max-width:390px;">
+    <div class="modal-title">Delete Attempt?</div>
+    <div class="modal-sub">Remove this record permanently from your local tracker?</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="cbt-btn btn-clear" onclick="closeModal('deleteModal')">Cancel</button>
+      <button class="cbt-btn btn-submit" id="confirmDelBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- External Mock Modal -->
+<div class="modal-backdrop hidden" id="extMockModal">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="modal-title">+ Log External Mock</div>
+    <div class="modal-sub">Add an offline/external mock score to your unified tracker.</div>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <input id="extName" placeholder="Test Name (e.g., RRB NTPC Full Mock 12)" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input id="extDate" type="date" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+        <input id="extScore" type="number" step="0.01" placeholder="Score (e.g., 32.5)" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input id="extMax" type="number" step="1" placeholder="Max Score" value="40" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+        <input id="extAcc" type="number" step="0.1" placeholder="Accuracy %" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+      </div>
+      <input id="extNotes" placeholder="Notes / Mistakes..." style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;">
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+      <button class="cbt-btn btn-clear" onclick="closeModal('extMockModal')">Cancel</button>
+      <button class="cbt-btn btn-next" onclick="saveExternalMock()">Save Mock</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3-Tab Performance Tracker Modal -->
+<div class="modal-backdrop hidden" id="trackerModal">
+  <div class="modal-box wide">
+    <div class="tr-header">
+      <div>
+        <div class="modal-title" style="margin-bottom:2px;">📊 My Tracker — Sk Attarul (3-Tab Auto-Tracker)</div>
+        <div style="font-size:12px;color:#475569;">100% Offline • Key: <code>sk_attarul_cbt_master_tracker_v1</code></div>
+      </div>
+      <div class="tr-utils">
+        <button class="tr-util-btn add" onclick="openExtMockModal()">+ Log External Mock</button>
+        <button class="tr-util-btn" onclick="exportCSV()">⬇ Export CSV</button>
+        <button class="tr-util-btn" onclick="backupJSON()">💾 Backup JSON</button>
+        <button class="tr-util-btn" onclick="document.getElementById('importFile').click()">📂 Import JSON (Merge)</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
+        <button class="tr-util-btn" style="background:#fee2e2;color:#991b1b;border-color:#fca5a5;" onclick="closeModal('trackerModal')">✕ Close</button>
+      </div>
+    </div>
+    <div class="tr-tabs">
+      <button class="tr-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">Tab 1: Daily Attempt Log</button>
+      <button class="tr-tab" id="tabBtn2" onclick="switchTrackerTab(2)">Tab 2: Overall Tracker (5 SVG Charts)</button>
+      <button class="tr-tab" id="tabBtn3" onclick="switchTrackerTab(3)">Tab 3: Last 3 vs Last 5 Analysis</button>
+    </div>
+    <div id="trackerTabContent"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   SET 1: EXACT VERBATIM 40 QUESTIONS (Q1–Q40)
+   ========================================================= */
+const QUESTIONS = [
+  {id:1,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:0,
+   en:"Data stored on a hard disk must be transferred to which memory unit before the CPU can access it?",
+   hi:"हार्ड डिस्क पर संग्रहीत डेटा को CPU द्वारा एक्सेस करने से पहले किस मेमोरी यूनिट में स्थानांतरित किया जाना चाहिए?",
+   optsEN:["Primary memory","Secondary memory","BIOS memory","CD-ROM storage"],
+   optsHI:["प्राथमिक मेमोरी (Primary memory)","द्वितीयक मेमोरी (Secondary memory)","BIOS मेमोरी","CD-ROM स्टोरेज"],
+   kw:"HDD (Slow) ➡️ RAM (Primary) ➡️ CPU (Direct Access)",
+   facts:["RAM = Main/Primary Working Memory (Volatile)","Direct CPU Access: Registers > Cache > RAM"]},
+  {id:2,tag:"RRB NTPC (2025-26) (Mar 2026)",ans:1,
+   en:"Major storage media, such as CDs and DVDs, use optical technology, while HDDs rely on _____ technology to store bits.",
+   hi:"CD और DVD जैसे प्रमुख स्टोरेज मीडिया ऑप्टिकल तकनीक का उपयोग करते हैं, जबकि HDD बिट्स स्टोर करने के लिए _____ तकनीक पर निर्भर करती है।",
+   optsEN:["solid-state memory","magnetic field","liquid crystal","semiconductor chip"],
+   optsHI:["सॉलिड-स्टेट मेमोरी","चुंबकीय क्षेत्र (magnetic field)","लिक्विड क्रिस्टल","सेमीकंडक्टर चिप"],
+   kw:"CD/DVD = Laser (Optical) | HDD = Magnetic Platter + Head | SSD = Flash",
+   facts:["HDD speed measured in RPM (5400 / 7200 RPM)","CD: ~700 MB | DVD: ~4.7 GB (single layer)"]},
+  {id:3,tag:"CGL 2022 Tier II Paper I",ans:0,
+   en:"Which of the following is not a magnetic disk?",
+   hi:"निम्नलिखित में से कौन एक मैग्नेटिक डिस्क नहीं है?",
+   optsEN:["DVD","Winchester disk","Zip disk","Disk pack"],
+   optsHI:["DVD","विनचेस्टर डिस्क (Winchester disk)","जिप डिस्क (Zip disk)","डिस्क पैक (Disk pack)"],
+   kw:"DVD = Optical (Laser) ❌ Magnetic | Winchester/Zip/Disk Pack = Magnetic ✅",
+   facts:["Winchester Disk = early IBM HDD name","Blu-ray = 25 GB (blue-violet laser)"]},
+  {id:4,tag:"CGL 2022 Tier II Paper I",ans:0,
+   en:"Which among the following statements is incorrect?",
+   hi:"निम्नलिखित में से कौन सा कथन गलत है?",
+   optsEN:["Cache memory stores data in permanent use.","Cache memory is faster than main memory.","Cache memory keeps the programs that can be run in a short amount of time.","The size of cache is usually small."],
+   optsHI:["कैश मेमोरी डेटा को स्थायी उपयोग के लिए स्टोर करती है।","कैश मेमोरी मेन मेमोरी से तेज होती है।","कैश मेमोरी उन प्रोग्रामों को रखती है जो कम समय में चल सकते हैं।","कैश का आकार आमतौर पर छोटा होता है।"],
+   kw:"Cache = SRAM = Volatile (Temporary) ❌ Permanent | Fast & Small ✅",
+   facts:["Levels: L1 (fastest, smallest) < L2 < L3","Acts as high-speed buffer between CPU & RAM"]},
+  {id:5,tag:"SSC CGL 2025 Tier 2",ans:2,
+   en:"A computer system has a memory capacity of 4K × 8 bits. How many address lines are required on the address bus to identify every byte in this memory uniquely?",
+   hi:"एक कंप्यूटर सिस्टम की मेमोरी क्षमता 4K × 8 बिट्स है। इस मेमोरी के प्रत्येक बाइट की विशिष्ट पहचान के लिए एड्रेस बस पर कितनी एड्रेस लाइनों की आवश्यकता होगी?",
+   optsEN:["10 lines","16 lines","12 lines","8 lines"],
+   optsHI:["10 लाइनें","16 लाइनें","12 लाइनें","8 लाइनें"],
+   kw:"4K = 4 × 1024 = 2² × 2¹⁰ = 2¹² ➡️ 12 Address Lines | 8 bits = Data Lines",
+   facts:["Formula: Locations = 2ⁿ (n = address lines)","8 bits = 1 Byte (data bus width)"]},
+  {id:6,tag:"SSC CGL 2025 Tier 2",ans:1,
+   en:"In enterprise storage, how does a \"Copy-on-Write\" (CoW) snapshot differ from a traditional backup?",
+   hi:"एंटरप्राइज स्टोरेज में \"कॉपी-ऑन-राइट\" (CoW) स्नैपशॉट पारंपरिक बैकअप से कैसे भिन्न है?",
+   optsEN:["It requires the system to be offline during the process.","It only stores pointers to data blocks until those blocks are modified.","It is stored on a physically separate secondary device.","It creates a full bit-by-bit clone of the data immediately."],
+   optsHI:["प्रक्रिया के दौरान सिस्टम को ऑफलाइन रखना पड़ता है।","यह केवल डेटा ब्लॉक के पॉइंटर्स स्टोर करता है जब तक वे संशोधित न हों।","यह भौतिक रूप से अलग द्वितीयक डिवाइस पर स्टोर होता है।","यह तुरंत डेटा का पूरा बिट-बाय-बिट क्लोन बनाता है।"],
+   kw:"CoW Snapshot = Instant + Pointers Only | Copy happens ONLY on Write/Modify",
+   facts:["Saves space + near-zero creation time","Not replacement for off-site backup"]},
+  {id:7,tag:"RRB NTPC Stage-II 13/06/2022 (Shift-1)",ans:2,
+   en:"Which of the following is the time taken by the CPU to access a location in memory?",
+   hi:"CPU द्वारा मेमोरी में किसी लोकेशन को एक्सेस करने में लिया गया समय क्या कहलाता है?",
+   optsEN:["Memory formatting time","Instruction cycle","Memory access time","CPU frequency"],
+   optsHI:["मेमोरी फ़ॉर्मेटिंग समय","इंस्ट्रक्शन साइकिल","मेमोरी एक्सेस टाइम","CPU फ़्रीक्वेंसी"],
+   kw:"Request Sent ➡️ Data Returned = Memory Access Time (Latency)",
+   facts:["Measured in nanoseconds (ns) for RAM","Access Time = Seek Time + Latency (in HDD)"]},
+  {id:8,tag:"CGL 2022 Tier II Paper I",ans:2,
+   en:"_____ is also known as electronic disk.",
+   hi:"_____ को इलेक्ट्रॉनिक डिस्क के रूप में भी जाना जाता है।",
+   optsEN:["USB Sticks","USB Hard Drives","Solid-State Drive","Network Storage Servers"],
+   optsHI:["USB स्टिक","USB हार्ड ड्राइव","सॉलिड-स्टेट ड्राइव (SSD)","नेटवर्क स्टोरेज सर्वर"],
+   kw:"Electronic Disk = SSD | Zero moving parts | NAND Flash",
+   facts:["Faster, silent & shock-resistant vs HDD","Interface: SATA or faster NVMe (PCIe)"]},
+  {id:9,tag:"SSC CGL 2025 Tier 2",ans:3,
+   en:"What is the main purpose of using a file compression technique before uploading to cloud storage?",
+   hi:"क्लाउड स्टोरेज पर अपलोड करने से पहले फ़ाइल कंप्रेशन तकनीक का मुख्य उद्देश्य क्या है?",
+   optsEN:["To make the file readable across different devices","To convert the file into a secure format","To encrypt the file","To reduce the file size and save storage space"],
+   optsHI:["फ़ाइल को अलग-अलग डिवाइस पर पढ़ने योग्य बनाना","फ़ाइल को सुरक्षित फ़ॉर्मेट में बदलना","फ़ाइल को एन्क्रिप्ट करना","फ़ाइल का आकार कम करना और स्टोरेज स्पेस बचाना"],
+   kw:"Compression = Shrink File Size ⬇️ = Save Space & Faster Upload",
+   facts:["Lossless: ZIP, PNG, FLAC (exact restore)","Lossy: JPEG, MP3, MP4 (smaller size)"]},
+  {id:10,tag:"CGL 2022 Tier II Paper I",ans:1,
+   en:"Which among the following statements is incorrect?",
+   hi:"निम्नलिखित में से कौन सा कथन गलत है?",
+   optsEN:["Magnetic tape drivers are not suitable for storage of data that need to be accessed randomly.","There is no addressing in the magnetic tapes.","A magnetic tape consists of vertical columns called frames.","Magnetic tape consists of horizontal rows called channels or tracks."],
+   optsHI:["मैग्नेटिक टेप ड्राइवर उस डेटा के लिए उपयुक्त नहीं हैं जिसे रैंडमली एक्सेस करना हो।","मैग्नेटिक टेप में कोई एड्रेसिंग नहीं होती है।","मैग्नेटिक टेप में ऊर्ध्वाधर कॉलम होते हैं जिन्हें फ्रेम कहते हैं।","मैग्नेटिक टेप में क्षैतिज पंक्तियाँ होती हैं जिन्हें चैनल या ट्रैक कहते हैं।"],
+   kw:"SSC Official Key: B | Modern tape blocks have addressing | Vertical = Frames, Horizontal = Tracks",
+   facts:["Magnetic Tape = Sequential Access (Backup/Archive)","PDF Typo: 'drivers' printed instead of 'drives'"],
+   note:"SSC CGL 2022 Tier-II official key marks Option B as incorrect (modern tapes support block addressing). PDF typo: 'drivers' → 'drives'."},
+  {id:11,tag:"RRB NTPC CBT-1 2025 (UG)",ans:1,
+   en:"Which of the following is a primary memory of a computer?",
+   hi:"निम्नलिखित में से कौन कंप्यूटर की प्राथमिक मेमोरी (Primary memory) है?",
+   optsEN:["Floppy Disk","RAM","Hard Disk","CD-ROM"],
+   optsHI:["फ़्लॉपी डिस्क","RAM","हार्ड डिस्क","CD-ROM"],
+   kw:"Primary = RAM, ROM | Secondary = Floppy, HDD, CD-ROM",
+   facts:["Primary = Main / Internal Memory (Direct CPU link)","RAM = Read/Write, Volatile"]},
+  {id:12,tag:"RRB NTPC CBT-1 2025 (Graduation Level)",ans:3,
+   en:"Which characteristic of the CPU determines how many instructions it can process per second?",
+   hi:"CPU की कौन सी विशेषता तय करती है कि वह प्रति सेकंड कितने निर्देश (instructions) प्रोसेस कर सकता है?",
+   optsEN:["Power consumption","Number of registers","Cache size","Clock speed"],
+   optsHI:["बिजली की खपत","रजिस्टरों की संख्या","कैश का आकार","क्लॉक स्पीड (Clock speed)"],
+   kw:"Clock Speed = Cycles/sec = Hz / MHz / GHz",
+   facts:["MIPS = Million Instructions Per Second","Modern CPUs: ~2.5 GHz to 5+ GHz"]},
+  {id:13,tag:"RRB NTPC CBT-1 2025 (UG)",ans:1,
+   en:"Which statement best differentiates ROM from RAM in terms of volatility and usage?",
+   hi:"अस्थिरता (volatility) और उपयोग के संदर्भ में ROM और RAM में सबसे अच्छा अंतर कौन सा कथन बताता है?",
+   optsEN:["RAM is permanent; ROM is temporary.","RAM is volatile and stores temporary data; ROM is non-volatile and stores boot instructions.","ROM is volatile and used for running programs; RAM is non-volatile and stores firmware.","ROM is used for multitasking; RAM is used for storing BIOS."],
+   optsHI:["RAM स्थायी है; ROM अस्थायी है।","RAM वोलाटाइल है और अस्थायी डेटा रखती है; ROM नॉन-वोलाटाइल है और बूट निर्देश रखती है।","ROM वोलाटाइल है और रनिंग प्रोग्राम के लिए है; RAM नॉन-वोलाटाइल है।","ROM मल्टीटास्किंग के लिए है; RAM BIOS स्टोर करती है।"],
+   kw:"Power OFF ➡️ RAM: Lost (Volatile) | ROM: Kept (Non-Volatile, Boot/BIOS)",
+   facts:["RAM = Temporary Workspace","ROM = Firmware / POST / Bootloader"]},
+  {id:14,tag:"RRB NTPC CBT-1 2025 (UG)",ans:3,
+   en:"Which of the following pairs is correctly matched with both its abbreviation and its function?",
+   hi:"निम्नलिखित में से कौन सा युग्म अपने पूर्ण रूप और कार्य दोनों के साथ सही सुमेलित है?",
+   optsEN:["PCB - Printed Chip Base - Transfers data from CPU to display","CPU - Central Processing Unit – Stores user files permanently","RAM - Read Access Memory - Runs the operating system even after power is off","ROM - Read Only Memory - Stores boot instructions needed when the computer is powered on"],
+   optsHI:["PCB - Printed Chip Base - CPU से डिस्प्ले तक डेटा भेजता है","CPU - Central Processing Unit – यूज़र फ़ाइल स्थायी रखता है","RAM - Read Access Memory - पावर ऑफ होने के बाद भी OS चलाता है","ROM - Read Only Memory - कंप्यूटर ऑन होने पर जरूरी बूट निर्देश रखता है"],
+   kw:"ROM ✅ Read Only Memory + Boot | Traps: PCB (Circuit Board), RAM (Random), CPU (Processes)",
+   facts:["PCB = Printed Circuit Board","RAM = Random Access Memory (Volatile)"]},
+  {id:15,tag:"RRB NTPC CBT-1 2025 (UG)",ans:3,
+   en:"Which of the following is true for Read-Only Memory (ROM)?",
+   hi:"रीड-ओनली मेमोरी (ROM) के लिए निम्नलिखित में से कौन सा सत्य है?",
+   optsEN:["It stores data that can be modified by the user.","It is volatile memory that stores data temporarily.","It processes the logic operations.","It stores the booting instructions permanently."],
+   optsHI:["यह ऐसा डेटा रखती है जिसे यूज़र बदल सकता है।","यह अस्थायी वोलाटाइल मेमोरी है।","यह लॉजिक ऑपरेशंस प्रोसेस करती है।","यह बूटिंग निर्देशों को स्थायी रूप से स्टोर करती है।"],
+   kw:"ROM = Permanent + Non-Volatile + Booting (BIOS/UEFI)",
+   facts:["ALU processes logic operations (not ROM)","BIOS = Basic Input Output System"]},
+  {id:16,tag:"RRB NTPC CBT-1 2025 (UG)",ans:2,
+   en:"The primary purpose of the cache memory is to:",
+   hi:"कैश मेमोरी (Cache memory) का प्राथमिक उद्देश्य क्या है?",
+   optsEN:["display images on screen","store data permanently","increase the speed of data retrieval","store data for later use"],
+   optsHI:["स्क्रीन पर इमेज दिखाना","डेटा को स्थायी रूप से स्टोर करना","डेटा प्राप्ति (retrieval) की गति बढ़ाना","बाद में उपयोग हेतु डेटा स्टोर करना"],
+   kw:"Cache = High-Speed Shortcut ➡️ Faster Data Retrieval",
+   facts:["Built using SRAM (6 transistors/cell)","Uses Locality of Reference principle"]},
+  {id:17,tag:"RRB NTPC CBT-1 2025 (UG)",ans:1,
+   en:"What is the main function of RAM in a computer?",
+   hi:"कंप्यूटर में RAM का मुख्य कार्य क्या है?",
+   optsEN:["To control the printer","To provide temporary storage for running programs","To store permanent data","To process graphics"],
+   optsHI:["प्रिंटर को नियंत्रित करना","चल रहे प्रोग्रामों (running programs) के लिए अस्थायी स्टोरेज देना","स्थायी डेटा स्टोर करना","ग्राफिक्स प्रोसेस करना"],
+   kw:"Active Apps / Multitasking ➡️ Live inside RAM (Temporary)",
+   facts:["More RAM = Smoother multitasking","Types: SRAM (Cache) & DRAM (Main RAM)"]},
+  {id:18,tag:"RRB NTPC CBT-1 2025 (UG)",ans:1,
+   en:"Which of the following is a characteristic of primary memory in a computer?",
+   hi:"निम्नलिखित में से कौन कंप्यूटर में प्राथमिक मेमोरी की विशेषता है?",
+   optsEN:["It stores data permanently.","It holds data temporarily for quick access during processing.","It is slower than secondary memory.","It is used to back up files externally."],
+   optsHI:["यह डेटा स्थायी रूप से रखती है।","यह प्रोसेसिंग के दौरान त्वरित एक्सेस के लिए अस्थायी रूप से डेटा रखती है।","यह सेकेंडरी मेमोरी से धीमी होती है।","यह बाहर बैकअप लेने के लिए उपयोग होती है।"],
+   kw:"Primary Memory = Fast + Temporary + Direct CPU Access",
+   facts:["Examples: RAM (Volatile) & ROM (Non-volatile)","Cost per bit: Higher than Secondary memory"]},
+  {id:19,tag:"RRB NTPC CBT-1 2025 (UG)",ans:1,
+   en:"Which of the following types of memory is volatile, meaning its contents are lost when the computer is turned off?",
+   hi:"निम्नलिखित में से कौन सी मेमोरी वोलाटाइल है, यानी कंप्यूटर बंद करने पर उसका डेटा मिट जाता है?",
+   optsEN:["Pen Drive","RAM","ROM","Hard Disk"],
+   optsHI:["पेन ड्राइव","RAM","ROM","हार्ड डिस्क"],
+   kw:"Power OFF = Blank/Lost ➡️ RAM (Volatile)",
+   facts:["Volatile = RAM, Cache, Registers","Non-Volatile = ROM, HDD, SSD, Pen Drive"]},
+  {id:20,tag:"RRB NTPC CBT-1 2025 (UG)",ans:3,
+   en:"Which type of ROM can be programmed only once after manufacturing?",
+   hi:"किस प्रकार की ROM को निर्माण (manufacturing) के बाद केवल एक बार प्रोग्राम किया जा सकता है?",
+   optsEN:["EPROM","Mask ROM","EEPROM","PROM"],
+   optsHI:["EPROM","Mask ROM","EEPROM","PROM"],
+   kw:"PROM = Write Once (OTP) | EPROM = UV Erase | EEPROM = Electric Erase",
+   facts:["PROM = Programmable Read Only Memory","Uses fuse burning to write permanent data"]},
+  {id:21,tag:"RRB NTPC CBT-1 2025 (UG)",ans:0,
+   en:"Which memory is non-volatile, meaning it retains data even after the computer is turned off?",
+   hi:"कौन सी मेमोरी नॉन-वोलाटाइल है, यानी कंप्यूटर बंद होने के बाद भी डेटा सुरक्षित रखती है?",
+   optsEN:["ROM","Virtual Memory","Cache Memory","RAM"],
+   optsHI:["ROM","वर्चुअल मेमोरी","कैश मेमोरी","RAM"],
+   kw:"Non-Volatile = Power OFF, Data SAFE ➡️ ROM ✅",
+   facts:["RAM & Cache = Volatile","ROM stores firmware & POST instructions"]},
+  {id:22,tag:"CHSL 2023 Tier-II",ans:1,
+   en:"In computer memory, the width of the _____ bus specifies the maximum possible memory supported by a system.",
+   hi:"कंप्यूटर मेमोरी में _____ बस की चौड़ाई सिस्टम द्वारा समर्थित अधिकतम संभव मेमोरी को निर्दिष्ट करती है।",
+   optsEN:["1/0","address","Control","Data"],
+   optsHI:["1/0","एड्रेस (address)","कंट्रोल (Control)","डेटा (Data)"],
+   kw:"Address Bus Width (n bits) ➡️ Max Memory = 2ⁿ Locations",
+   facts:["32-bit address bus = max 4 GB RAM","PDF Typo: '1/0' printed instead of 'I/O'"],
+   note:"PDF Typo: Option A is printed as \"1/0\" instead of \"I/O\"."},
+  {id:23,tag:"CHSL 2023 Tier-II",ans:2,
+   en:"The CPU interacts directly with the _____ memory to perform read or write operation.",
+   hi:"CPU रीड या राइट ऑपरेशन करने के लिए सीधे _____ मेमोरी के साथ इंटरैक्ट करता है।",
+   optsEN:["Register","Secondary","Primary","Cache"],
+   optsHI:["रजिस्टर","द्वितीयक (Secondary)","प्राथमिक (Primary)","कैश (Cache)"],
+   kw:"CPU ↔ Primary (Main) Memory = Direct Read/Write",
+   facts:["Secondary memory is NOT directly CPU-accessible","Exam term: 'Primary' = 'Main' memory"]},
+  {id:24,tag:"CGL 2023 Tier-II Paper I",ans:1,
+   en:"A high-speed memory is placed between the Central Processing Unit (CPU) and the primary memory known as _____ memory.",
+   hi:"सेंट्रल प्रोसेसिंग यूनिट (CPU) और प्राथमिक मेमोरी के बीच रखी गई हाई-स्पीड मेमोरी को _____ मेमोरी कहते हैं।",
+   optsEN:["Read Only","Cache","Secondary","Virtual"],
+   optsHI:["रीड ओनली","कैश (Cache)","सेकेंडरी","वर्चुअल"],
+   kw:"CPU ⇄ [CACHE] ⇄ Primary Memory (RAM)",
+   facts:["Reduces CPU idle / wait states","Bridge speed gap: Fast CPU vs slower DRAM"]},
+  {id:25,tag:"CGL 2023 Tier-II Paper I",ans:0,
+   en:"What is the function of the cache memory in a computer's memory hierarchy?",
+   hi:"कंप्यूटर की मेमोरी पदानुक्रम (hierarchy) में कैश मेमोरी का क्या कार्य है?",
+   optsEN:["To store frequently used data for faster access by the CPU","To control the flow of data between the CPU and memory","To manage the allocation of memory resources to different programs","To provide permanent storage for data and files"],
+   optsHI:["CPU द्वारा तेज एक्सेस के लिए बार-बार उपयोग किए जाने वाले डेटा को स्टोर करना","CPU और मेमोरी के बीच डेटा प्रवाह नियंत्रित करना","अलग-अलग प्रोग्रामों को मेमोरी आवंटित करना","डेटा और फ़ाइलों के लिए स्थायी स्टोरेज देना"],
+   kw:"Frequently Used Data ➡️ Cached Near CPU ➡️ Speed Boost",
+   facts:["Cache Hit = found in Cache (very fast)","Cache Miss = fetch from RAM (slower)"]},
+  {id:26,tag:"CHSL Exam 2022 Tier I",ans:3,
+   en:"Which among the following statements about secondary memory is incorrect?",
+   hi:"द्वितीयक मेमोरी (secondary memory) के बारे में निम्नलिखित में से कौन सा कथन गलत है?",
+   optsEN:["It is known as a backup memory","It is used for storing data","These are magnetic and optical memories","It is a volatile memory"],
+   optsHI:["इसे बैकअप मेमोरी कहते हैं","इसका उपयोग डेटा स्टोर करने में होता है","ये मैग्नेटिक और ऑप्टिकल मेमोरी हैं","यह एक वोलाटाइल मेमोरी है"],
+   kw:"Secondary Memory = NON-Volatile (Permanent) ❌ Volatile",
+   facts:["Examples: HDD, SSD, CD, DVD, Magnetic Tape","Also called Auxiliary / External Memory"]},
+  {id:27,tag:"CGL 2022 Tier-II Paper I",ans:2,
+   en:"The memory unit that communicates directly with the CPU is called _____ memory.",
+   hi:"जो मेमोरी यूनिट सीधे CPU से संवाद करती है, उसे _____ मेमोरी कहते हैं।",
+   optsEN:["Cache","Backup","Main","Auxiliary"],
+   optsHI:["कैश (Cache)","बैकअप","मेन (Main)","ऑक्जिलरी (Auxiliary)"],
+   kw:"Direct CPU Comm = Main (Primary) Memory | SSC Official Key: Main",
+   facts:["Also called Internal / Primary Memory","Same concept repeated in CHSL 2023 (Q23)"],
+   note:"SSC CGL 2022 Tier-II official key is \"Main\" (Primary) memory. Cache sits between CPU & Main as a buffer."},
+  {id:28,tag:"CGL 2022 Tier-II Paper I",ans:0,
+   en:"Which among the following is incorrect about cache memory?",
+   hi:"कैश मेमोरी के बारे में निम्नलिखित में से कौन सा गलत है?",
+   optsEN:["It is slower than the main memory","It acts as a high-speed buffer between CPU and main memory","It stores data in temporary use","It keeps the programs that can be run in a short amount of time"],
+   optsHI:["यह मेन मेमोरी से धीमी होती है","यह CPU और मेन मेमोरी के बीच हाई-स्पीड बफर है","यह अस्थायी उपयोग का डेटा रखती है","यह कम समय में चलने वाले प्रोग्राम रखती है"],
+   kw:"Cache Speed >> Main Memory (RAM) ❌ \"slower\"",
+   facts:["Cache = SRAM (fastest semiconductor memory after registers)","Cost/bit: Cache > RAM > SSD > HDD"]},
+  {id:29,tag:"CGL 2022 Tier-II Paper I",ans:2,
+   en:"which of the following is also known as a flash drive?",
+   hi:"निम्नलिखित में से किसे फ़्लैश ड्राइव के रूप में भी जाना जाता है?",
+   optsEN:["Disk Array","SSD","Pen drive","HDD"],
+   optsHI:["डिस्क अरे (Disk Array)","SSD","पेन ड्राइव (Pen drive)","HDD"],
+   kw:"Flash Drive = Pen Drive / USB Thumb Drive (Plug & Play)",
+   facts:["Uses non-volatile NAND flash memory","Hot-swappable via USB port"]},
+  {id:30,tag:"CGL 2022 Tier-II Paper I",ans:1,
+   en:"_____ holds address of the active memory location.",
+   hi:"_____ सक्रिय मेमोरी लोकेशन का एड्रेस रखता है।",
+   optsEN:["Stack pointer","Memory Address Register","Program Counter","Instruction Register"],
+   optsHI:["स्टैक पॉइंटर","मेमोरी एड्रेस रजिस्टर (MAR)","प्रोग्राम काउंटर (PC)","इंस्ट्रक्शन रजिस्टर (IR)"],
+   kw:"MAR = Active Address | PC = Next Instruction | IR = Current Instruction",
+   facts:["MAR connects directly to the Address Bus","PC auto-increments after each fetch"]},
+  {id:31,tag:"CGL 2022 Tier-II Paper I",ans:0,
+   en:"_____ is the bit-rate of available or consumed information capacity expressed typically in metric multiples of bits per second.",
+   hi:"_____ उपलब्ध या उपभोग की गई सूचना क्षमता का बिट-रेट है, जिसे आमतौर पर बिट्स प्रति सेकंड के मीट्रिक गुणकों में व्यक्त किया जाता है।",
+   optsEN:["Bandwidth","Speed","Frequency","Protocol"],
+   optsHI:["बैंडविड्थ (Bandwidth)","स्पीड","फ़्रीक्वेंसी","प्रोटोकॉल"],
+   kw:"Max Bit-Rate (bps / Kbps / Mbps / Gbps) = Bandwidth",
+   facts:["Hz = Frequency | bps = Bandwidth","Higher bandwidth = more data per second"]},
+  {id:32,tag:"CGL 2022 Tier-II Paper I",ans:2,
+   en:"Which among the following is not a magnetic storage?",
+   hi:"निम्नलिखित में से कौन मैग्नेटिक स्टोरेज नहीं है?",
+   optsEN:["Winchester disk","Magnetic Tape","Memory Card","Floppy Drive"],
+   optsHI:["विनचेस्टर डिस्क","मैग्नेटिक टेप","मेमोरी कार्ड (Memory Card)","फ़्लॉपी ड्राइव"],
+   kw:"Memory Card = Flash (Solid-State) ❌ Magnetic | Tape/Floppy/Winchester = Magnetic ✅",
+   facts:["Common formats: SD, microSD, CF card","No moving parts inside Memory Card"]},
+  {id:33,tag:"RRB NTPC Stage-II 12/06/2022 (Shift-II)",ans:0,
+   en:"Which of the following types of read only memory can be erased by exposing it to an electrical charge and can be reprogrammed?",
+   hi:"निम्नलिखित में से किस प्रकार की रीड-ओनली मेमोरी को विद्युत आवेश (electrical charge) द्वारा मिटाया और पुनः प्रोग्राम किया जा सकता है?",
+   optsEN:["EEPROM","EPROM","PROM","ROM"],
+   optsHI:["EEPROM","EPROM","PROM","ROM"],
+   kw:"Extra 'E' = Electrically Erasable (EEPROM) | No extra 'E' = UV Light (EPROM)",
+   facts:["Byte-by-byte erase without removing chip","Flash memory is an advanced type of EEPROM"]},
+  {id:34,tag:"RRB NTPC Stage-II 16/06/2022 (Shift-I)",ans:0,
+   en:"Which of the following works as a buffer between CPU and main memory to prevent the processor from having to wait for a program and data from main memory?",
+   hi:"निम्नलिखित में से कौन प्रोसेसर को मेन मेमोरी से डेटा के इंतजार से बचाने के लिए CPU और मेन मेमोरी के बीच बफर का कार्य करता है?",
+   optsEN:["Cache memory","Tertiary memory","Auxiliary memory","Optical memory"],
+   optsHI:["कैश मेमोरी (Cache memory)","टर्शियरी मेमोरी","ऑक्जिलरी मेमोरी","ऑप्टिकल मेमोरी"],
+   kw:"Wait Killer / Buffer (CPU ↔ RAM) = Cache Memory",
+   facts:["Prevents CPU stall / bottleneck","Integrated inside CPU chip (L1/L2/L3)"]},
+  {id:35,tag:"RRB NTPC Stage-II 16/06/2022 (Shift-II)",ans:1,
+   en:"Each cell of a memory device is capable of storing one bit of information in the for of binary numbers. What does the term 'bit' mean?",
+   hi:"मेमोरी डिवाइस का प्रत्येक सेल बाइनरी संख्याओं के रूप में एक बिट जानकारी स्टोर कर सकता है। 'bit' शब्द का अर्थ क्या है?",
+   optsEN:["Binary divisor","Binary digit","Bidirectional divisor","Bidirectional digit"],
+   optsHI:["बाइनरी डिवाइजर","बाइनरी डिजिट (Binary digit)","बायडायरेक्शनल डिवाइजर","बायडायरेक्शनल डिजिट"],
+   kw:"Bi(nary) + (Digi)t = BIT (0 or 1)",
+   facts:["4 bits = 1 Nibble | 8 bits = 1 Byte","PDF Typo: 'in the for of' → 'in the form of'"],
+   note:"PDF Typo: \"in the for of\" printed instead of \"in the form of\"."},
+  {id:36,tag:"RRB NTPC Stage-II 16/06/2022 (Shift-III)",ans:1,
+   en:"Computer memory is made up of a large number of cells, each cell is capable of storing _____ of information in the form of binary numbers.",
+   hi:"कंप्यूटर मेमोरी बड़ी संख्या में सेल्स से बनी होती है, प्रत्येक सेल बाइनरी संख्याओं के रूप में _____ जानकारी स्टोर करने में सक्षम है।",
+   optsEN:["One byte","One bit","Two bits","One nibble"],
+   optsHI:["एक बाइट","एक बिट (One bit)","दो बिट","एक निबल"],
+   kw:"1 Memory Cell = 1 Bit (0 or 1) | Smallest Storage Unit",
+   facts:["1 Nibble = 4 bits | 1 Byte = 8 bits","1 KB = 1024 Bytes (2¹⁰ B)"]},
+  {id:37,tag:"RRB NTPC Stage-I 27/02/2021 (Shift-II)",ans:3,
+   en:"Which of the following is NOT an internal part of the computer?",
+   hi:"निम्नलिखित में से कौन कंप्यूटर का आंतरिक भाग (internal part) नहीं है?",
+   optsEN:["RAM","Motherboard","Video card","Flash drive"],
+   optsHI:["RAM","मदरबोर्ड","वीडियो कार्ड","फ़्लैश ड्राइव (Flash drive)"],
+   kw:"Inside Case: RAM, Motherboard, Video Card | Outside USB: Flash Drive",
+   facts:["Flash Drive = External / Removable Peripheral","Connects externally via USB port"]},
+  {id:38,tag:"RRB NTPC Stage-I 04/01/2021 (Shift-I)",ans:3,
+   en:"In which form data is stored in a computer?",
+   hi:"कंप्यूटर में डेटा किस रूप में संग्रहीत (store) किया जाता है?",
+   optsEN:["Alphabets","Picture","Magnetic","Binary"],
+   optsHI:["अक्षर (Alphabets)","चित्र (Picture)","चुंबकीय (Magnetic)","बाइनरी (Binary)"],
+   kw:"All Data (Text/Img/Audio) ➡️ Binary (0s & 1s, Base 2)",
+   facts:["0 = OFF / Low Voltage | 1 = ON / High Voltage","Encoding: ASCII (7-bit), Unicode (UTF-8)"]},
+  {id:39,tag:"RRB NTPC Stage-I 28/12/2020 (Shift-II)",ans:1,
+   en:"Which of the following is NOT a part of auxiliary memories in a computer system?",
+   hi:"निम्नलिखित में से कौन कंप्यूटर सिस्टम में ऑक्जिलरी मेमोरी (auxiliary memory) का हिस्सा नहीं है?",
+   optsEN:["Magnetic tapes","PROM","CD-ROM","Floppy"],
+   optsHI:["मैग्नेटिक टेप","PROM","CD-ROM","फ़्लॉपी"],
+   kw:"PROM = Primary (ROM family) ❌ Auxiliary | Tape/CD-ROM/Floppy = Auxiliary ✅",
+   facts:["Auxiliary Memory = Secondary / Backup Storage","PROM = Programmable Read Only Memory"]},
+  {id:40,tag:"RRB NTPC Stage-I 31/01/2021 (Shift-I)",ans:3,
+   en:"What is the location of RAM in computers?",
+   hi:"कंप्यूटर में RAM का स्थान (location) कहाँ होता है?",
+   optsEN:["Input device","Output device","External memory","Motherboard"],
+   optsHI:["इनपुट डिवाइस","आउटपुट डिवाइस","बाहरी मेमोरी","मदरबोर्ड (Motherboard)"],
+   kw:"RAM Sticks (DIMM/SO-DIMM) ➡️ Installed Directly on Motherboard Slots",
+   facts:["Desktop uses DIMM | Laptop uses SO-DIMM","Common specs: DDR4 / DDR5"]}
+];
+
+/* =========================================================
+   STATE & CONFIG
+   ========================================================= */
+const STORAGE_KEY = "sk_attarul_cbt_master_tracker_v1";
+const TEST_NAME = "Memory & Storage Set 1 (Q1–Q40)";
+let lang = "EN";
+let soundOn = true;
+let isPaused = false;
+let fontSize = 17;
+let secPerQ = 30;
+let marking = { pos: 1, neg: 0.33, label: "+1.00 / -0.33" };
+
+let testActive = false;
+let currentIdx = 0;
+let answers = [];
+let visited = [];
+let marked = [];
+let locked = [];
+let bookmarked = [];
+let reported = [];
+let qRemaining = [];
+let qTimeSpent = [];
+
+let masterTicker = null;
+let isTransitioning = false; // mutex lock
+
+let reviewFilter = "all";
+let activeTrackerTab = 1;
+let pendingDeleteId = null;
+
+/* =========================================================
+   WEB AUDIO CHIME (100% OFFLINE)
+   ========================================================= */
+let audioCtx = null;
+function playChime() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(520, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.25);
+  } catch (e) {}
+}
+
+/* =========================================================
+   TOAST & MODAL HELPERS
+   ========================================================= */
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const d = document.createElement("div");
+  d.className = "toast " + type;
+  d.textContent = msg;
+  c.appendChild(d);
+  setTimeout(() => { d.style.opacity = "0"; setTimeout(() => d.remove(), 220); }, 2500);
+}
+function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+function changeFont(delta) {
+  fontSize = Math.min(22, Math.max(13, fontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", fontSize + "px");
+}
+
+function getAttempts() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+  catch (e) { return []; }
+}
+function saveAttempts(arr) { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }
+
+function refreshStartBadge() {
+  const n = getAttempts().length + 1;
+  document.getElementById("startAttemptBadge").textContent = "Attempt #" + n;
+  document.getElementById("sbAttemptLabel").textContent = "Attempt #" + n + " • Set 1 (Q1–Q40)";
+}
+
+function setTimerMode(sec) {
+  secPerQ = sec;
+  document.getElementById("tm30").classList.toggle("active", sec === 30);
+  document.getElementById("tm60").classList.toggle("active", sec === 60);
+}
+function setMarking(mode) {
+  document.getElementById("mkRRB").classList.toggle("active", mode === "rrb");
+  document.getElementById("mkSSC").classList.toggle("active", mode === "ssc");
+  marking = mode === "rrb"
+    ? { pos: 1, neg: 0.33, label: "+1.00 / -0.33" }
+    : { pos: 2, neg: 0.5, label: "+2.00 / -0.50" };
+}
+
+function initState() {
+  const n = QUESTIONS.length;
+  answers = new Array(n).fill(null);
+  visited = new Array(n).fill(false);
+  marked = new Array(n).fill(false);
+  locked = new Array(n).fill(false);
+  bookmarked = new Array(n).fill(false);
+  reported = new Array(n).fill(false);
+  qRemaining = new Array(n).fill(secPerQ);
+  qTimeSpent = new Array(n).fill(0);
+  currentIdx = 0;
+  isPaused = false;
+  isTransitioning = false;
+  visited[0] = true;
+}
+
+function startTest() {
+  closeModal("startModal");
+  document.getElementById("reviewScreen").classList.remove("active");
+  document.getElementById("cbtShell").style.display = "flex";
+  document.getElementById("btnTopSubmit").style.display = "inline-flex";
+  document.getElementById("btnPause").style.display = "inline-flex";
+  initState();
+  testActive = true;
+  refreshStartBadge();
+  renderAll();
+  startMasterTicker();
+  showToast("Test Started! Good luck Sk Attarul 🚀", "ok");
+}
+
+function retakeTest() {
+  refreshStartBadge();
+  openModal("startModal");
+}
+
+/* =========================================================
+   DRIFT-FREE MASTER TICKER WITH MUTEX LOCK
+   ========================================================= */
+function stopMasterTicker() {
+  if (masterTicker) { clearInterval(masterTicker); masterTicker = null; }
+}
+function startMasterTicker() {
+  stopMasterTicker();
+  masterTicker = setInterval(() => {
+    if (!testActive || isPaused || isTransitioning) return;
+    if (locked[currentIdx]) { advanceToNextUnlocked(); return; }
+
+    if (qRemaining[currentIdx] > 0) {
+      qRemaining[currentIdx]--;
+      qTimeSpent[currentIdx]++;
+    }
+    updateTimersUI();
+
+    if (qRemaining[currentIdx] <= 0) {
+      handleTimeout(currentIdx);
+    }
+  }, 1000);
+}
+
+function handleTimeout(idx) {
+  if (isTransitioning) return;
+  isTransitioning = true;
+  locked[idx] = true;
+  qRemaining[idx] = 0;
+  playChime();
+  showToast("Time up! Question locked. Moving to next...", "warn");
+  renderPalette();
+  updateLegendCounts();
+
+  const totalRem = qRemaining.reduce((a, b) => a + b, 0);
+  if (totalRem <= 0 || idx === QUESTIONS.length - 1 || locked.every(Boolean)) {
+    setTimeout(() => { isTransitioning = false; finalizeSubmit(true); }, 350);
+    return;
+  }
+
+  setTimeout(() => {
+    let nextIdx = -1;
+    for (let i = idx + 1; i < QUESTIONS.length; i++) {
+      if (!locked[i]) { nextIdx = i; break; }
+    }
+    if (nextIdx === -1) {
+      for (let i = 0; i < idx; i++) {
+        if (!locked[i]) { nextIdx = i; break; }
+      }
+    }
+    if (nextIdx === -1) {
+      isTransitioning = false;
+      finalizeSubmit(true);
+    } else {
+      currentIdx = nextIdx;
+      visited[currentIdx] = true;
+      isTransitioning = false;
+      renderAll();
+    }
+  }, 280);
+}
+
+function advanceToNextUnlocked() {
+  if (isTransitioning) return;
+  isTransitioning = true;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < QUESTIONS.length; i++) {
+    if (!locked[i]) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!locked[i]) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx === -1) {
+    isTransitioning = false;
+    finalizeSubmit(true);
+  } else {
+    currentIdx = nextIdx;
+    visited[currentIdx] = true;
+    isTransitioning = false;
+    renderAll();
+  }
+}
+
+function togglePause() {
+  if (!testActive) return;
+  isPaused = !isPaused;
+  document.getElementById("btnPause").textContent = isPaused ? "▶ Resume" : "⏸ Pause";
+  if (isPaused) openModal("pauseModal");
+  else closeModal("pauseModal");
+}
+
+/* =========================================================
+   RENDERING
+   ========================================================= */
+function fmtMMSS(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+function fmtHHMMSS(sec) {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function updateTimersUI() {
+  const rem = qRemaining[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const fill = document.getElementById("qProgressFill");
+  pill.textContent = (locked[currentIdx] ? "🔒 " : "⏱ ") + fmtMMSS(rem);
+
+  const amberAt = secPerQ === 60 ? 15 : 10;
+  const redAt = secPerQ === 60 ? 10 : 5;
+  pill.classList.remove("amber", "red");
+  fill.classList.remove("amber", "red");
+  if (rem <= redAt) { pill.classList.add("red"); fill.classList.add("red"); }
+  else if (rem <= amberAt) { pill.classList.add("amber"); fill.classList.add("amber"); }
+
+  fill.style.width = Math.max(0, (rem / secPerQ) * 100) + "%";
+  const totalRem = qRemaining.reduce((a, b) => a + b, 0);
+  document.getElementById("sbTimeVal").textContent = fmtHHMMSS(totalRem);
+}
+
+function renderQuestion() {
+  const qObj = QUESTIONS[currentIdx];
+  const isHi = lang === "HI";
+  document.getElementById("qNumLabel").textContent = (isHi ? "प्रश्न सं.: " : "Question No.: ") + qObj.id;
+  document.getElementById("qTagBadge").textContent = qObj.tag;
+  document.getElementById("qMarksBadge").textContent = marking.label;
+
+  const bmBtn = document.getElementById("btnBookmark");
+  bmBtn.classList.toggle("bookmarked", bookmarked[currentIdx]);
+  bmBtn.textContent = bookmarked[currentIdx] ? "★ Saved" : "☆ Save";
+
+  const rpBtn = document.getElementById("btnReport");
+  rpBtn.classList.toggle("reported", reported[currentIdx]);
+  rpBtn.textContent = reported[currentIdx] ? "⚑ Flagged" : "⚑ Report";
+
+  const isLocked = locked[currentIdx];
+  document.getElementById("lockedBanner").style.display = isLocked ? "flex" : "none";
+  document.getElementById("qText").innerHTML = formatMath(escapeHTML(isHi ? qObj.hi : qObj.en));
+
+  const opts = isHi ? qObj.optsHI : qObj.optsEN;
+  const list = document.getElementById("optsList");
+  list.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  opts.forEach((optText, i) => {
+    const card = document.createElement("div");
+    card.className = "opt-card" + (answers[currentIdx] === i ? " selected" : "") + (isLocked ? " disabled" : "");
+    card.innerHTML = `<span class="opt-radio">${letters[i]}</span><span>${escapeHTML(optText)}</span>`;
+    if (!isLocked) card.onclick = () => selectOption(i);
+    list.appendChild(card);
+  });
+
+  document.getElementById("btnPrev").disabled = currentIdx === 0;
+  document.getElementById("btnClear").disabled = isLocked;
+  document.getElementById("btnMark").disabled = isLocked;
+  updateTimersUI();
+}
+
+function selectOption(i) {
+  if (locked[currentIdx]) return;
+  answers[currentIdx] = i;
+  renderQuestion(); renderPalette(); updateLegendCounts();
+}
+function clearResponse() {
+  if (locked[currentIdx]) return;
+  answers[currentIdx] = null;
+  renderQuestion(); renderPalette(); updateLegendCounts();
+}
+function toggleBookmark() {
+  bookmarked[currentIdx] = !bookmarked[currentIdx];
+  renderQuestion();
+  showToast(bookmarked[currentIdx] ? "Question Bookmarked ⭐" : "Bookmark removed");
+}
+function toggleReport() {
+  reported[currentIdx] = !reported[currentIdx];
+  renderQuestion();
+  showToast(reported[currentIdx] ? "Question flagged for review ⚑" : "Flag removed");
+}
+function markAndNext() {
+  if (locked[currentIdx]) return;
+  marked[currentIdx] = true;
+  if (currentIdx < QUESTIONS.length - 1) { currentIdx++; visited[currentIdx] = true; }
+  renderAll();
+}
+function saveAndNext() {
+  if (currentIdx < QUESTIONS.length - 1) { currentIdx++; visited[currentIdx] = true; renderAll(); }
+  else openSubmitConfirm();
+}
+function goPrev() {
+  if (currentIdx > 0) { currentIdx--; visited[currentIdx] = true; renderAll(); }
+}
+function jumpTo(i) {
+  currentIdx = i; visited[i] = true; renderAll();
+}
+
+function getStatusClass(i) {
+  if (!visited[i]) return "sh-notvis";
+  if (marked[i] && answers[i] !== null) return "sh-ansmark";
+  if (marked[i]) return "sh-mark";
+  if (answers[i] !== null) return "sh-ans";
+  return "sh-notans";
+}
+
+function renderPalette() {
+  const pal = document.getElementById("sbPalette");
+  pal.innerHTML = "";
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    const b = document.createElement("button");
+    b.className = `pal-btn shape ${getStatusClass(i)}` + (i === currentIdx ? " current" : "");
+    b.innerHTML = `${i + 1}${locked[i] ? '<span class="pal-lock">🔒</span>' : ""}`;
+    b.onclick = () => jumpTo(i);
+    pal.appendChild(b);
+  }
+}
+
+function updateLegendCounts() {
+  let ans = 0, notAns = 0, notVis = 0, mk = 0, ansMk = 0, lk = 0;
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (locked[i]) lk++;
+    if (!visited[i]) notVis++;
+    else if (marked[i] && answers[i] !== null) ansMk++;
+    else if (marked[i]) mk++;
+    else if (answers[i] !== null) ans++;
+    else notAns++;
+  }
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntNotAns").textContent = notAns;
+  document.getElementById("cntNotVis").textContent = notVis;
+  document.getElementById("cntMark").textContent = mk;
+  document.getElementById("cntAnsMark").textContent = ansMk;
+  document.getElementById("cntLock").textContent = lk;
+}
+
+function renderAll() { renderQuestion(); renderPalette(); updateLegendCounts(); }
+
+function toggleSidebar() {
+  const w = document.getElementById("sidebarWrap");
+  w.classList.toggle("collapsed");
+  document.getElementById("sidebarToggle").textContent = w.classList.contains("collapsed") ? "❮" : "❯";
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById("btnSound").textContent = soundOn ? "🔔" : "🔕";
+  showToast(soundOn ? "Chime Enabled 🔔" : "Chime Muted 🔕");
+}
+function toggleLang() {
+  lang = lang === "EN" ? "HI" : "EN";
+  document.getElementById("btnLang").textContent = lang === "EN" ? "🌐 EN ▾" : "🌐 HI ▾";
+  if (testActive) renderQuestion();
+  if (document.getElementById("reviewScreen").classList.contains("active")) renderSolutionsList();
+}
+
+/* =========================================================
+   SUBMIT & SCORE
+   ========================================================= */
+function openSubmitConfirm() {
+  if (!testActive) return;
+  const att = answers.filter(a => a !== null).length;
+  document.getElementById("submitSummaryText").textContent =
+    `Attempted: ${att} / 40 | Skipped: ${40 - att} | Locked: ${locked.filter(Boolean).length}. Submit now to see results & 10-second SVG solutions?`;
+  openModal("submitModal");
+}
+
+function finalizeSubmit(auto = false) {
+  closeModal("submitModal");
+  closeModal("pauseModal");
+  stopMasterTicker();
+  testActive = false;
+
+  let correct = 0, wrong = 0, unattempted = 0;
+  QUESTIONS.forEach((q, i) => {
+    const u = answers[i];
+    if (u === null) unattempted++;
+    else if (u === q.ans) correct++;
+    else wrong++;
+  });
+
+  const score = Number((correct * marking.pos - wrong * marking.neg).toFixed(2));
+  const maxScore = Number((QUESTIONS.length * marking.pos).toFixed(2));
+  const attempted = correct + wrong;
+  const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+  const timeTaken = qTimeSpent.reduce((a, b) => a + b, 0);
+
+  const list = getAttempts();
+  const today = new Date().toISOString().slice(0, 10);
+  const record = {
+    id: "att_" + Date.now(),
+    date: today,
+    timestamp: Date.now(),
+    testName: TEST_NAME,
+    attemptNo: list.length + 1,
+    score,
+    maxScore,
+    accuracy,
+    correct,
+    wrong,
+    unattempted,
+    lockedCount: locked.filter(Boolean).length,
+    timeTaken,
+    perQuestionTime: [...qTimeSpent],
+    notes: "",
+    analyzedFlag: false
+  };
+  list.push(record);
+  saveAttempts(list);
+
+  showToast(auto ? "Time completed! Auto-submitted & saved to Tracker 📊" : "Test Submitted & Saved to My Tracker ✔", "ok");
+  renderResults(record);
+}
+
+function renderResults(rec) {
+  document.getElementById("cbtShell").style.display = "none";
+  document.getElementById("btnTopSubmit").style.display = "none";
+  document.getElementById("btnPause").style.display = "none";
+  document.getElementById("reviewScreen").classList.add("active");
+  document.getElementById("revSub").textContent = `Candidate: Sk Attarul • Attempt #${rec.attemptNo} • Marking: ${marking.label}`;
+
+  document.getElementById("scoreGrid").innerHTML = `
+    <div class="score-card"><div class="sc-val">${rec.score} / ${rec.maxScore}</div><div class="sc-lbl">Final Score</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#4f46e5;">${rec.accuracy}%</div><div class="sc-lbl">Accuracy</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#16a34a;">${rec.correct}</div><div class="sc-lbl">Correct</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#dc2626;">${rec.wrong}</div><div class="sc-lbl">Wrong</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#64748b;">${rec.unattempted}</div><div class="sc-lbl">Skipped</div></div>
+    <div class="score-card"><div class="sc-val" style="color:#b45309;">${rec.lockedCount}</div><div class="sc-lbl">Locked 🔒</div></div>
+    <div class="score-card"><div class="sc-val">${fmtMMSS(rec.timeTaken)}</div><div class="sc-lbl">Time Spent</div></div>
+  `;
+  reviewFilter = "all";
+  renderFilterPills();
+  renderSolutionsList();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderFilterPills() {
+  const pills = [
+    { id: "all", lbl: "All (40)" },
+    { id: "correct", lbl: "✔ Correct" },
+    { id: "wrong", lbl: "✘ Wrong" },
+    { id: "skipped", lbl: "⚪ Skipped" },
+    { id: "bookmarked", lbl: "★ Bookmarked" }
+  ];
+  document.getElementById("statusFilterPills").innerHTML = pills.map(p =>
+    `<button class="f-pill ${reviewFilter === p.id ? "active" : ""}" onclick="setRevFilter('${p.id}')">${p.lbl}</button>`
+  ).join("");
+}
+function setRevFilter(f) { reviewFilter = f; renderFilterPills(); renderSolutionsList(); }
+
+function renderSolutionsList() {
+  const isHi = lang === "HI";
+  const letters = ["A", "B", "C", "D"];
+  let html = "";
+
+  QUESTIONS.forEach((q, i) => {
+    const u = answers[i];
+    const isCorr = u === q.ans;
+    const isWrong = u !== null && u !== q.ans;
+    const isSkip = u === null;
+
+    if (reviewFilter === "correct" && !isCorr) return;
+    if (reviewFilter === "wrong" && !isWrong) return;
+    if (reviewFilter === "skipped" && !isSkip) return;
+    if (reviewFilter === "bookmarked" && !bookmarked[i]) return;
+
+    const badge = isCorr
+      ? `<span style="background:#dcfce7;color:#166534;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;">✔ Correct (+${marking.pos})</span>`
+      : isWrong
+      ? `<span style="background:#fee2e2;color:#991b1b;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;">✘ Wrong (-${marking.neg})</span>`
+      : `<span style="background:#f1f5f9;color:#475569;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:800;">⚪ Skipped (0)</span>`;
+
+    const opts = isHi ? q.optsHI : q.optsEN;
+    const optsHtml = opts.map((o, oi) => {
+      let cls = "sol-opt";
+      let lbl = "";
+      if (oi === q.ans) { cls += " correct"; lbl = "✔ Right Option"; }
+      else if (oi === u) { cls += " wrong-pick"; lbl = "✘ Your Pick"; }
+      return `<div class="${cls}"><span><strong>${letters[oi]}.</strong> ${escapeHTML(o)}</span><span style="font-size:11px;white-space:nowrap;">${lbl}</span></div>`;
+    }).join("");
+
+    html += `
+      <div class="sol-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <strong style="color:#1e3a8a;">Q${q.id}.</strong>
+            <span class="tag-badge">${escapeHTML(q.tag)}</span>
+            <span class="tag-badge">⏱ ${qTimeSpent[i]}s</span>
+            ${bookmarked[i] ? '<span class="chap-badge" style="background:#fef3c7;color:#b45309;">★ Saved</span>' : ''}
+          </div>
+          ${badge}
+        </div>
+        <div style="font-size:15.5px;font-weight:600;margin-bottom:10px;">${formatMath(escapeHTML(isHi ? q.hi : q.en))}</div>
+        ${optsHtml}
+        <div class="exp-panel">
+          <div>
+            <div class="exp-kw-title">⚡ 10-Second Keyword Explanation</div>
+            <div class="exp-kw-chip">${escapeHTML(q.kw)}</div>
+            <div class="exp-facts">
+              ${q.facts.map(f => `<div>📌 ${escapeHTML(f)}</div>`).join("")}
+            </div>
+            ${q.note ? `<div class="typo-badge">⚠️ PDF Typo / Key Note: ${escapeHTML(q.note)}</div>` : ""}
+          </div>
+          <div class="exp-svg-box">${getUniqueSVG(q.id)}</div>
+        </div>
+      </div>
+    `;
+  });
+  document.getElementById("solutionsList").innerHTML = html || `<div class="sol-card" style="text-align:center;color:#64748b;">No questions match this filter.</div>`;
+}
+
+/* =========================================================
+   40 DISTINCT INLINE SVG MINI-DIAGRAMS (Q1–Q40)
+   ========================================================= */
+function getUniqueSVG(id) {
+  switch (id) {
+    case 1: return `<svg viewBox="0 0 300 96"><text x="150" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">DATA FLOW TO CPU</text><rect x="8" y="30" width="76" height="44" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/><text x="46" y="49" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">HDD</text><text x="46" y="63" text-anchor="middle" font-size="8.5" fill="#b45309">Slow</text><text x="97" y="56" text-anchor="middle" font-size="14" font-weight="800">→</text><rect x="110" y="26" width="80" height="52" rx="7" fill="#4f46e5"/><text x="150" y="49" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">RAM</text><text x="150" y="64" text-anchor="middle" font-size="8.5" fill="#e0e7ff">Primary</text><text x="203" y="56" text-anchor="middle" font-size="14" font-weight="800">→</text><rect x="216" y="30" width="76" height="44" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/><text x="254" y="49" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">CPU</text><text x="254" y="63" text-anchor="middle" font-size="8.5" fill="#15803d">Fast Exec</text></svg>`;
+    case 2: return `<svg viewBox="0 0 300 96"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">STORAGE TECHNOLOGIES</text><rect x="8" y="24" width="88" height="62" rx="7" fill="#e0f2fe" stroke="#0284c7"/><circle cx="52" cy="48" r="13" fill="none" stroke="#0284c7" stroke-width="2.5"/><text x="52" y="76" text-anchor="middle" font-size="9" font-weight="800" fill="#0c4a6e">CD/DVD Laser</text><rect x="106" y="24" width="88" height="62" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="150" y="53" text-anchor="middle" font-size="18">🧲</text><text x="150" y="76" text-anchor="middle" font-size="9" font-weight="800" fill="#991b1b">HDD Magnet</text><rect x="204" y="24" width="88" height="62" rx="7" fill="#dcfce7" stroke="#16a34a"/><rect x="234" y="36" width="28" height="22" rx="3" fill="#16a34a"/><text x="248" y="76" text-anchor="middle" font-size="9" font-weight="800" fill="#166534">SSD Flash</text></svg>`;
+    case 3: return `<svg viewBox="0 0 300 96"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">MAGNETIC vs OPTICAL DISK</text><rect x="8" y="24" width="110" height="60" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="63" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">OPTICAL ❌</text><text x="63" y="58" text-anchor="middle" font-size="9" fill="#7f1d1d">CD • DVD</text><text x="63" y="72" text-anchor="middle" font-size="9" fill="#7f1d1d">Blu-ray</text><rect x="132" y="24" width="160" height="60" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="212" y="42" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">MAGNETIC DISK ✅</text><text x="212" y="58" text-anchor="middle" font-size="9" fill="#14532d">Winchester • Zip Disk</text><text x="212" y="72" text-anchor="middle" font-size="9" fill="#14532d">Floppy • Disk Pack</text></svg>`;
+    case 4: return `<svg viewBox="0 0 300 96"><rect x="12" y="12" width="276" height="72" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/><text x="150" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#312e81">CACHE MEMORY TRAITS (SRAM)</text><rect x="24" y="44" width="76" height="28" rx="6" fill="#16a34a"/><text x="62" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">Speed ↑↑</text><rect x="112" y="44" width="76" height="28" rx="6" fill="#0284c7"/><text x="150" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">Size ↓↓</text><rect x="200" y="44" width="76" height="28" rx="6" fill="#dc2626"/><text x="238" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">Volatile ✅</text></svg>`;
+    case 5: return `<svg viewBox="0 0 300 96"><text x="150" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">4K × 8 BITS BUS CALCULATION</text><rect x="10" y="26" width="132" height="54" rx="8" fill="#4f46e5"/><text x="76" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">4K = 2² × 2¹⁰ = 2¹²</text><text x="76" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#fde047">12 Address Lines</text><rect x="158" y="26" width="132" height="54" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/><text x="224" y="47" text-anchor="middle" font-size="12" font-weight="800" fill="#0c4a6e">× 8 bits</text><text x="224" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">8 Data Lines (1 Byte)</text></svg>`;
+    case 6: return `<svg viewBox="0 0 300 98"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">COPY-ON-WRITE (CoW) SNAPSHOT</text><rect x="14" y="24" width="66" height="22" rx="4" fill="#e0e7ff" stroke="#4f46e5"/><text x="47" y="38" text-anchor="middle" font-size="9" font-weight="800">Snapshot</text><line x1="80" y1="35" x2="120" y2="30" stroke="#4f46e5" stroke-width="1.5"/><line x1="80" y1="35" x2="120" y2="52" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/><line x1="80" y1="35" x2="120" y2="74" stroke="#4f46e5" stroke-width="1.5"/><rect x="122" y="22" width="48" height="16" rx="3" fill="#dcfce7"/><text x="146" y="33" text-anchor="middle" font-size="8.5" font-weight="800">Block A</text><rect x="122" y="44" width="48" height="16" rx="3" fill="#fee2e2"/><text x="146" y="55" text-anchor="middle" font-size="8.5" font-weight="800">Block B</text><rect x="122" y="66" width="48" height="16" rx="3" fill="#dcfce7"/><text x="146" y="77" text-anchor="middle" font-size="8.5" font-weight="800">Block C</text><text x="184" y="56" font-size="11">→</text><rect x="200" y="41" width="84" height="22" rx="4" fill="#fef3c7" stroke="#d97706"/><text x="242" y="55" text-anchor="middle" font-size="8.5" font-weight="800">Copy B' on Write</text></svg>`;
+    case 7: return `<svg viewBox="0 0 300 90"><text x="150" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">MEMORY ACCESS TIME TIMELINE</text><circle cx="42" cy="52" r="16" fill="#4f46e5"/><text x="42" y="56" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">CPU</text><line x1="58" y1="52" x2="240" y2="52" stroke="#0284c7" stroke-width="4" stroke-dasharray="6 3"/><rect x="92" y="32" width="116" height="20" rx="5" fill="#fef3c7" stroke="#d97706"/><text x="150" y="45" text-anchor="middle" font-size="9" font-weight="800" fill="#92400e">Access Time (ns)</text><circle cx="258" cy="52" r="16" fill="#16a34a"/><text x="258" y="56" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">Data</text></svg>`;
+    case 8: return `<svg viewBox="0 0 300 94"><rect x="34" y="16" width="232" height="62" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/><rect x="52" y="30" width="26" height="34" rx="3" fill="#38bdf8"/><rect x="86" y="30" width="26" height="34" rx="3" fill="#38bdf8"/><text x="190" y="43" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">SSD</text><text x="190" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#7dd3fc">Electronic Disk • No Moving Parts</text></svg>`;
+    case 9: return `<svg viewBox="0 0 300 94"><text x="150" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">FILE COMPRESSION BENEFIT</text><rect x="20" y="24" width="96" height="54" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="68" y="55" text-anchor="middle" font-size="13" font-weight="900" fill="#991b1b">100 MB</text><rect x="128" y="38" width="46" height="26" rx="5" fill="#4f46e5"/><text x="151" y="55" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">ZIP →</text><rect x="194" y="32" width="84" height="38" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="236" y="56" text-anchor="middle" font-size="13" font-weight="900" fill="#166534">30 MB</text></svg>`;
+    case 10: return `<svg viewBox="0 0 300 96"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">MAGNETIC TAPE STRUCTURE</text><rect x="26" y="24" width="248" height="48" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/><line x1="26" y1="36" x2="274" y2="36" stroke="#0284c7" stroke-width="1.5"/><line x1="26" y1="48" x2="274" y2="48" stroke="#0284c7" stroke-width="1.5"/><line x1="26" y1="60" x2="274" y2="60" stroke="#0284c7" stroke-width="1.5"/><line x1="88" y1="24" x2="88" y2="72" stroke="#dc2626" stroke-width="1.5"/><line x1="150" y1="24" x2="150" y2="72" stroke="#dc2626" stroke-width="1.5"/><line x1="212" y1="24" x2="212" y2="72" stroke="#dc2626" stroke-width="1.5"/><text x="150" y="88" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Rows = Tracks (Blue) • Columns = Frames (Red)</text></svg>`;
+    case 11: return `<svg viewBox="0 0 300 94"><rect x="10" y="16" width="132" height="62" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="76" y="37" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">PRIMARY ✅</text><text x="76" y="57" text-anchor="middle" font-size="12" font-weight="900" fill="#14532d">RAM • ROM</text><rect x="158" y="16" width="132" height="62" rx="8" fill="#f1f5f9" stroke="#64748b"/><text x="224" y="37" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">SECONDARY</text><text x="224" y="57" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">HDD • CD • Floppy</text></svg>`;
+    case 12: return `<svg viewBox="0 0 300 94"><text x="150" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">CPU CLOCK SPEED (GHz)</text><path d="M20 66 H48 V32 H80 V66 H112 V32 H144 V66 H176 V32 H208 V66 H240 V32 H276" fill="none" stroke="#4f46e5" stroke-width="3.2"/><text x="150" y="85" text-anchor="middle" font-size="10" font-weight="800" fill="#3730a3">1 GHz = 10⁹ cycles/sec</text></svg>`;
+    case 13: return `<svg viewBox="0 0 300 96"><text x="150" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">⏻ WHEN POWER IS TURNED OFF</text><rect x="16" y="26" width="124" height="54" rx="8" fill="#fee2e2" stroke="#dc2626"/><text x="78" y="48" text-anchor="middle" font-size="11.5" font-weight="900" fill="#991b1b">RAM</text><text x="78" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">Wiped (Volatile)</text><rect x="160" y="26" width="124" height="54" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="222" y="48" text-anchor="middle" font-size="11.5" font-weight="900" fill="#166534">ROM</text><text x="222" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">Retained (BIOS)</text></svg>`;
+    case 14: return `<svg viewBox="0 0 300 98"><rect x="14" y="10" width="272" height="17" rx="4" fill="#fee2e2"/><text x="22" y="22" font-size="9" font-weight="700" fill="#991b1b">✘ PCB ≠ Chip Base (Printed Circuit Board)</text><rect x="14" y="31" width="272" height="17" rx="4" fill="#fee2e2"/><text x="22" y="43" font-size="9" font-weight="700" fill="#991b1b">✘ CPU ≠ Permanent File Storage</text><rect x="14" y="52" width="272" height="17" rx="4" fill="#fee2e2"/><text x="22" y="64" font-size="9" font-weight="700" fill="#991b1b">✘ RAM ≠ Read Access Memory</text><rect x="14" y="73" width="272" height="18" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="22" y="85" font-size="9.5" font-weight="800" fill="#166534">✔ ROM = Read Only Memory (Boot)</text></svg>`;
+    case 15: return `<svg viewBox="0 0 300 90"><text x="150" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">ROM BOOT SEQUENCE</text><rect x="10" y="30" width="76" height="40" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="48" y="54" text-anchor="middle" font-size="10" font-weight="800">⏻ Power ON</text><text x="97" y="54" font-size="14" font-weight="800">→</text><rect x="112" y="26" width="78" height="48" rx="8" fill="#16a34a"/><text x="151" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">ROM BIOS</text><text x="151" y="62" text-anchor="middle" font-size="8.5" fill="#dcfce7">Permanent</text><text x="202" y="54" font-size="14" font-weight="800">→</text><rect x="216" y="30" width="74" height="40" rx="8" fill="#e0f2fe" stroke="#0284c7"/><text x="253" y="54" text-anchor="middle" font-size="10" font-weight="800" fill="#0c4a6e">Load OS</text></svg>`;
+    case 16: return `<svg viewBox="0 0 300 92"><text x="150" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">CACHE = SPEED BRIDGE</text><rect x="12" y="30" width="66" height="42" rx="7" fill="#1e293b"/><text x="45" y="55" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">CPU</text><text x="89" y="55" font-size="14">⇄</text><rect x="104" y="26" width="92" height="50" rx="8" fill="#4f46e5"/><text x="150" y="48" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">CACHE</text><text x="150" y="63" text-anchor="middle" font-size="8.5" fill="#fde047">⚡ Faster Access</text><text x="207" y="55" font-size="14">⇄</text><rect x="222" y="30" width="66" height="42" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="255" y="55" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c4a6e">RAM</text></svg>`;
+    case 17: return `<svg viewBox="0 0 300 94"><text x="150" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">RAM = ACTIVE WORKSPACE DESK</text><rect x="20" y="62" width="260" height="16" rx="4" fill="#92400e"/><rect x="36" y="32" width="66" height="30" rx="5" fill="#4f46e5"/><text x="69" y="51" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">Chrome</text><rect x="116" y="32" width="66" height="30" rx="5" fill="#0284c7"/><text x="149" y="51" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">Word</text><rect x="196" y="32" width="66" height="30" rx="5" fill="#16a34a"/><text x="229" y="51" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">Music</text><text x="150" y="90" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">Temporary storage while apps run</text></svg>`;
+    case 18: return `<svg viewBox="0 0 300 94"><text x="150" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">PRIMARY MEMORY TRAITS</text><rect x="14" y="28" width="84" height="48" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="56" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#166534">FAST</text><text x="56" y="63" text-anchor="middle" font-size="8.5" fill="#15803d">Quick Access</text><rect x="108" y="28" width="84" height="48" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="150" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#92400e">SMALL</text><text x="150" y="63" text-anchor="middle" font-size="8.5" fill="#b45309">Temporary</text><rect x="202" y="28" width="84" height="48" rx="8" fill="#e0e7ff" stroke="#4f46e5"/><text x="244" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#3730a3">DIRECT</text><text x="244" y="63" text-anchor="middle" font-size="8.5" fill="#4338ca">CPU Link</text></svg>`;
+    case 19: return `<svg viewBox="0 0 300 92"><rect x="16" y="16" width="128" height="60" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="80" y="39" text-anchor="middle" font-size="11.5" font-weight="900" fill="#991b1b">RAM = 0</text><text x="80" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#b91c1c">Lost on Power OFF</text><rect x="156" y="16" width="128" height="60" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="220" y="39" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">ROM / HDD / USB</text><text x="220" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#15803d">Non-Volatile (Safe)</text></svg>`;
+    case 20: return `<svg viewBox="0 0 300 96"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">ROM FAMILY EVOLUTION</text><rect x="8" y="28" width="64" height="46" rx="6" fill="#f1f5f9" stroke="#64748b"/><text x="40" y="49" text-anchor="middle" font-size="9.5" font-weight="800">MROM</text><text x="40" y="64" text-anchor="middle" font-size="8">Factory</text><rect x="80" y="28" width="66" height="46" rx="6" fill="#4f46e5"/><text x="113" y="49" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">PROM</text><text x="113" y="64" text-anchor="middle" font-size="8" fill="#fde047">Write 1×</text><rect x="154" y="28" width="66" height="46" rx="6" fill="#fef3c7" stroke="#d97706"/><text x="187" y="49" text-anchor="middle" font-size="9.5" font-weight="800">EPROM</text><text x="187" y="64" text-anchor="middle" font-size="8">☀️ UV</text><rect x="228" y="28" width="64" height="46" rx="6" fill="#dcfce7" stroke="#16a34a"/><text x="260" y="49" text-anchor="middle" font-size="9" font-weight="800">EEPROM</text><text x="260" y="64" text-anchor="middle" font-size="8">⚡ Elec</text></svg>`;
+    case 21: return `<svg viewBox="0 0 300 92"><rect x="44" y="14" width="212" height="64" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="150" y="42" text-anchor="middle" font-size="14" font-weight="900" fill="#166534">🔒 ROM (Non-Volatile)</text><text x="150" y="62" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">Data Safe Even After Power OFF</text></svg>`;
+    case 22: return `<svg viewBox="0 0 300 98"><text x="150" y="14" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">SYSTEM BUS ARCHITECTURE</text><rect x="14" y="24" width="272" height="20" rx="4" fill="#4f46e5"/><text x="150" y="38" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">Address Bus → Max Memory (2ⁿ)</text><rect x="14" y="49" width="272" height="19" rx="4" fill="#e0f2fe" stroke="#0284c7"/><text x="150" y="62" text-anchor="middle" font-size="9" font-weight="700" fill="#0c4a6e">Data Bus → Transfers Bits (Word Size)</text><rect x="14" y="73" width="272" height="19" rx="4" fill="#f1f5f9" stroke="#64748b"/><text x="150" y="86" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">Control Bus → Read / Write Signals</text></svg>`;
+    case 23: return `<svg viewBox="0 0 300 90"><text x="150" y="16" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">DIRECT CPU READ / WRITE</text><rect x="10" y="30" width="66" height="40" rx="7" fill="#1e293b"/><text x="43" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">CPU</text><text x="89" y="54" font-size="14">⇄</text><rect x="104" y="26" width="94" height="48" rx="7" fill="#4f46e5"/><text x="151" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">PRIMARY</text><text x="151" y="62" text-anchor="middle" font-size="8.5" fill="#e0e7ff">Main (RAM)</text><text x="209" y="54" font-size="12" fill="#94a3b8">←</text><rect x="224" y="30" width="66" height="40" rx="7" fill="#f1f5f9" stroke="#94a3b8"/><text x="257" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">HDD</text></svg>`;
+    case 24: return `<svg viewBox="0 0 300 92"><text x="150" y="15" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">CACHE SANDWICH</text><rect x="14" y="28" width="70" height="46" rx="7" fill="#0f172a"/><text x="49" y="55" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">CPU</text><rect x="98" y="24" width="104" height="54" rx="8" fill="#f59e0b" stroke="#b45309" stroke-width="2"/><text x="150" y="48" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">CACHE</text><text x="150" y="64" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fef3c7">High-Speed</text><rect x="216" y="28" width="70" height="46" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="251" y="55" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c4a6e">RAM</text></svg>`;
+    case 25: return `<svg viewBox="0 0 300 98"><text x="150" y="13" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">MEMORY HIERARCHY PYRAMID</text><polygon points="150,18 118,36 182,36" fill="#0f172a"/><text x="150" y="33" text-anchor="middle" font-size="7.5" fill="#fff" font-weight="800">Reg</text><polygon points="114,39 186,39 204,57 96,57" fill="#4f46e5"/><text x="150" y="52" text-anchor="middle" font-size="9" fill="#fff" font-weight="800">CACHE (Fast Freq.)</text><polygon points="92,60 208,60 226,76 74,76" fill="#0284c7"/><text x="150" y="72" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="700">RAM (Main)</text><polygon points="70,79 230,79 250,94 50,94" fill="#94a3b8"/><text x="150" y="90" text-anchor="middle" font-size="8" fill="#0f172a" font-weight="700">Secondary (HDD/SSD)</text></svg>`;
+    case 26: return `<svg viewBox="0 0 300 92"><rect x="28" y="14" width="244" height="64" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="150" y="36" text-anchor="middle" font-size="11" font-weight="800" fill="#0c4a6e">SECONDARY MEMORY</text><text x="150" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">✅ Non-Volatile  •  ✅ Backup  •  ✅ Large</text><text x="150" y="69" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">❌ NOT Volatile</text></svg>`;
+    case 27: return `<svg viewBox="0 0 300 92"><rect x="16" y="28" width="76" height="42" rx="7" fill="#1e293b"/><text x="54" y="53" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">CPU</text><text x="112" y="53" font-size="16" font-weight="900" fill="#4f46e5">⇄</text><rect x="136" y="22" width="146" height="54" rx="8" fill="#4f46e5"/><text x="209" y="45" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">MAIN MEMORY</text><text x="209" y="62" text-anchor="middle" font-size="8.5" fill="#e0e7ff">(Primary • SSC Key)</text></svg>`;
+    case 28: return `<svg viewBox="0 0 300 94"><text x="150" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">SPEED COMPARISON</text><text x="14" y="38" font-size="9.5" font-weight="800" fill="#4f46e5">Cache</text><rect x="58" y="27" width="222" height="14" rx="4" fill="#4f46e5"/><text x="14" y="60" font-size="9.5" font-weight="700" fill="#0284c7">RAM</text><rect x="58" y="49" width="128" height="14" rx="4" fill="#0284c7"/><text x="14" y="82" font-size="9.5" font-weight="700" fill="#64748b">HDD</text><rect x="58" y="71" width="38" height="14" rx="4" fill="#94a3b8"/></svg>`;
+    case 29: return `<svg viewBox="0 0 300 92"><rect x="46" y="30" width="44" height="32" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/><rect x="54" y="37" width="10" height="7" fill="#475569"/><rect x="54" y="49" width="10" height="7" fill="#475569"/><rect x="90" y="22" width="156" height="48" rx="10" fill="#4f46e5"/><text x="168" y="44" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">PEN DRIVE</text><text x="168" y="59" text-anchor="middle" font-size="8.5" fill="#fde047">USB Flash Drive</text></svg>`;
+    case 30: return `<svg viewBox="0 0 300 96"><text x="150" y="13" text-anchor="middle" font-size="10" font-weight="800" fill="#1e3a8a">KEY CPU REGISTERS</text><rect x="10" y="22" width="136" height="30" rx="5" fill="#4f46e5"/><text x="78" y="40" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">MAR → Active Address</text><rect x="154" y="22" width="136" height="30" rx="5" fill="#e0f2fe" stroke="#0284c7"/><text x="222" y="40" text-anchor="middle" font-size="9" font-weight="700" fill="#0c4a6e">PC → Next Instruction</text><rect x="10" y="58" width="136" height="30" rx="5" fill="#f1f5f9" stroke="#64748b"/><text x="78" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">IR → Current Opcode</text><rect x="154" y="58" width="136" height="30" rx="5" fill="#f1f5f9" stroke="#64748b"/><text x="222" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">SP → Top of Stack</text></svg>`;
+    case 31: return `<svg viewBox="0 0 300 92"><text x="150" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">BANDWIDTH (BIT-RATE)</text><rect x="26" y="30" width="248" height="36" rx="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="150" y="53" text-anchor="middle" font-size="11" font-weight="900" fill="#0c4a6e">0101101100 → Mbps / Gbps</text><text x="150" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Capacity expressed in bits per second</text></svg>`;
+    case 32: return `<svg viewBox="0 0 300 94"><rect x="12" y="16" width="126" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="75" y="42" text-anchor="middle" font-size="11" font-weight="900" fill="#92400e">SD / Memory Card</text><text x="75" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">Flash (No Magnet)</text><rect x="152" y="16" width="136" height="62" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="220" y="38" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">MAGNETIC ✅</text><text x="220" y="56" text-anchor="middle" font-size="8.8" fill="#14532d">Winchester • Tape • Floppy</text></svg>`;
+    case 33: return `<svg viewBox="0 0 300 94"><rect x="12" y="18" width="130" height="58" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="77" y="42" text-anchor="middle" font-size="12" font-weight="900" fill="#166534">EEPROM</text><text x="77" y="60" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">⚡ Electric Erase</text><rect x="158" y="18" width="130" height="58" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="223" y="42" text-anchor="middle" font-size="12" font-weight="900" fill="#92400e">EPROM</text><text x="223" y="60" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">☀️ UV Light Erase</text></svg>`;
+    case 34: return `<svg viewBox="0 0 300 92"><text x="150" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">CACHE = WAIT-TIME KILLER</text><rect x="10" y="30" width="66" height="40" rx="7" fill="#1e293b"/><text x="43" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">CPU</text><rect x="92" y="24" width="116" height="52" rx="8" fill="#4f46e5"/><text x="150" y="47" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">CACHE BUFFER</text><text x="150" y="63" text-anchor="middle" font-size="8.5" fill="#fde047">Prevents Stall</text><rect x="224" y="30" width="66" height="40" rx="7" fill="#e0f2fe" stroke="#0284c7"/><text x="257" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0c4a6e">RAM</text></svg>`;
+    case 35: return `<svg viewBox="0 0 300 90"><rect x="18" y="20" width="264" height="50" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/><text x="150" y="50" text-anchor="middle" font-size="13" font-weight="900" fill="#312e81">[BI]nary + digi[T] = BIT {0, 1}</text></svg>`;
+    case 36: return `<svg viewBox="0 0 300 92"><text x="150" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">1 CELL = 1 BIT (8 CELLS = 1 BYTE)</text>${["1","0","1","1","0","0","1","0"].map((b,i)=>`<rect x="${22+i*32}" y="28" width="28" height="34" rx="4" fill="${b==="1"?"#4f46e5":"#e2e8f0"}"/><text x="${36+i*32}" y="50" text-anchor="middle" font-size="13" font-weight="900" fill="${b==="1"?"#fff":"#334155"}">${b}</text>`).join("")}<text x="150" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">Smallest Memory Storage Unit = 1 Bit</text></svg>`;
+    case 37: return `<svg viewBox="0 0 300 96"><rect x="20" y="14" width="150" height="68" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="95" y="32" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0c4a6e">INTERNAL (PC CASE)</text><text x="95" y="50" text-anchor="middle" font-size="9" fill="#0369a1">RAM • Motherboard</text><text x="95" y="65" text-anchor="middle" font-size="9" fill="#0369a1">Video Card</text><rect x="190" y="28" width="96" height="40" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="238" y="46" text-anchor="middle" font-size="9.5" font-weight="800" fill="#991b1b">EXTERNAL</text><text x="238" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#b91c1c">Flash Drive (USB)</text></svg>`;
+    case 38: return `<svg viewBox="0 0 300 92"><text x="150" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">EVERYTHING → BINARY (0 &amp; 1)</text><rect x="12" y="28" width="96" height="44" rx="7" fill="#fef3c7" stroke="#d97706"/><text x="60" y="54" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">Text • Pic • Audio</text><text x="124" y="55" font-size="16" font-weight="900">→</text><rect x="148" y="24" width="140" height="52" rx="8" fill="#16a34a"/><text x="218" y="48" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">01001011</text><text x="218" y="64" text-anchor="middle" font-size="8.5" fill="#dcfce7">Base-2 Binary</text></svg>`;
+    case 39: return `<svg viewBox="0 0 300 92"><rect x="12" y="16" width="122" height="60" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><text x="73" y="40" text-anchor="middle" font-size="11" font-weight="900" fill="#991b1b">PROM ❌</text><text x="73" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#b91c1c">Primary (ROM)</text><rect x="152" y="16" width="136" height="60" rx="8" fill="#dcfce7" stroke="#16a34a"/><text x="220" y="38" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">AUXILIARY ✅</text><text x="220" y="56" text-anchor="middle" font-size="8.8" fill="#14532d">Tape • CD-ROM • Floppy</text></svg>`;
+    case 40: return `<svg viewBox="0 0 300 96"><rect x="28" y="12" width="244" height="72" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="2"/><text x="150" y="27" text-anchor="middle" font-size="9.5" font-weight="800" fill="#bbf7d0">MOTHERBOARD PCB</text><rect x="48" y="36" width="60" height="36" rx="4" fill="#334155" stroke="#94a3b8"/><text x="78" y="58" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">CPU</text><rect x="134" y="36" width="118" height="14" rx="2" fill="#fbbf24"/><rect x="134" y="56" width="118" height="14" rx="2" fill="#fbbf24"/><text x="193" y="46" text-anchor="middle" font-size="8" font-weight="900" fill="#0f172a">RAM DIMM SLOT 1</text><text x="193" y="66" text-anchor="middle" font-size="8" font-weight="900" fill="#0f172a">RAM DIMM SLOT 2</text></svg>`;
+    default: return "";
+  }
+}
+
+/* =========================================================
+   3-TAB AUTO-TRACKER (100% OFFLINE)
+   ========================================================= */
+function openTracker() { openModal("trackerModal"); renderTrackerTab(); }
+function switchTrackerTab(t) {
+  activeTrackerTab = t;
+  [1, 2, 3].forEach(i => document.getElementById("tabBtn" + i).classList.toggle("active", i === t));
+  renderTrackerTab();
+}
+function renderTrackerTab() {
+  const box = document.getElementById("trackerTabContent");
+  const list = getAttempts();
+  if (activeTrackerTab === 1) renderTab1(box, list);
+  else if (activeTrackerTab === 2) renderTab2(box, list);
+  else renderTab3(box, list);
+}
+
+function renderTab1(box, list) {
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:30px;color:#64748b;">No attempts yet. Complete a test or click <strong>+ Log External Mock</strong>.</div>`;
+    return;
+  }
+  const rows = list.slice().reverse().map(r => `
+    <tr>
+      <td><strong>#${r.attemptNo}</strong></td>
+      <td>${r.date}</td>
+      <td>${escapeHTML(r.testName)}</td>
+      <td><strong>${r.score}</strong> / ${r.maxScore}</td>
+      <td><strong>${r.accuracy}%</strong></td>
+      <td><span style="color:#16a34a">${r.correct}</span> / <span style="color:#dc2626">${r.wrong}</span> / ${r.unattempted}</td>
+      <td>${fmtMMSS(r.timeTaken || r.timeSpentSec || 0)}</td>
+      <td><input class="note-inp" value="${escapeAttr(r.notes || "")}" placeholder="Add note..." onchange="updateAttemptNote('${r.id}', this.value)"></td>
+      <td><button class="tr-util-btn" style="background:${(r.analyzedFlag||r.analyzed)?"#dcfce7":"#fee2e2"};color:${(r.analyzedFlag||r.analyzed)?"#166534":"#991b1b"};" onclick="toggleAnalyzed('${r.id}')">${(r.analyzedFlag||r.analyzed) ? "✔" : "❌"}</button></td>
+      <td><button class="tr-util-btn" onclick="askDeleteAttempt('${r.id}')">🗑</button></td>
+    </tr>
+  `).join("");
+  box.innerHTML = `<div class="tr-table-wrap"><table class="tr-table">
+    <thead><tr><th>Att #</th><th>Date</th><th>Test</th><th>Score</th><th>Acc %</th><th>C / W / S</th><th>Time</th><th>Notes</th><th>Done</th><th>Del</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+function updateAttemptNote(id, val) {
+  const list = getAttempts();
+  const it = list.find(x => x.id === id);
+  if (it) { it.notes = val; saveAttempts(list); showToast("Note saved ✔", "ok"); }
+}
+function toggleAnalyzed(id) {
+  const list = getAttempts();
+  const it = list.find(x => x.id === id);
+  if (it) { it.analyzedFlag = !(it.analyzedFlag || it.analyzed); it.analyzed = it.analyzedFlag; saveAttempts(list); renderTrackerTab(); }
+}
+function askDeleteAttempt(id) {
+  pendingDeleteId = id;
+  document.getElementById("confirmDelBtn").onclick = () => {
+    saveAttempts(getAttempts().filter(x => x.id !== pendingDeleteId));
+    closeModal("deleteModal");
+    refreshStartBadge();
+    renderTrackerTab();
+    showToast("Attempt deleted", "warn");
+  };
+  openModal("deleteModal");
+}
+
+function calcStreak(list) {
+  const dates = Array.from(new Set(list.map(x => x.date))).sort().reverse();
+  if (!dates.length) return 0;
+  let streak = 1;
+  for (let i = 1; i < dates.length; i++) {
+    const diff = Math.round((new Date(dates[i - 1]) - new Date(dates[i])) / 86400000);
+    if (diff === 1) streak++; else break;
+  }
+  return streak;
+}
+
+function renderTab2(box, list) {
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:30px;color:#64748b;">Complete at least 1 attempt to unlock your 5 offline SVG charts &amp; Daily Streak.</div>`;
+    return;
+  }
+  const streak = calcStreak(list);
+  const best = Math.max(...list.map(x => Number(x.score)));
+  const avgAcc = (list.reduce((a, b) => a + Number(b.accuracy), 0) / list.length).toFixed(1);
+
+  box.innerHTML = `
+    <div class="score-grid">
+      <div class="score-card"><div class="sc-val">${list.length}</div><div class="sc-lbl">Total Attempts</div></div>
+      <div class="score-card"><div class="sc-val" style="color:#16a34a;">${best}</div><div class="sc-lbl">Best Score</div></div>
+      <div class="score-card"><div class="sc-val" style="color:#4f46e5;">${avgAcc}%</div><div class="sc-lbl">Avg Accuracy</div></div>
+      <div class="score-card"><div class="sc-val" style="color:#ea580c;">🔥 ${streak} Days</div><div class="sc-lbl">Daily Streak</div></div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card"><div class="chart-title">1. Score Trend Line Chart (SVG)</div>${svgScoreLine(list)}</div>
+      <div class="chart-card"><div class="chart-title">2. Accuracy % Area Chart (SVG)</div>${svgAccArea(list)}</div>
+      <div class="chart-card"><div class="chart-title">3. Correct vs Wrong vs Unattempted (Stacked Bar SVG)</div>${svgStackedBars(list)}</div>
+      <div class="chart-card"><div class="chart-title">4. Topic / Set Average Comparison (SVG)</div>${svgSetAvg(list)}</div>
+      <div class="chart-card" style="grid-column:1 / -1;"><div class="chart-title">5. Daily Attempt Activity Bar Chart (SVG)</div>${svgDailyActivity(list)}</div>
+    </div>
+  `;
+}
+
+function svgScoreLine(list) {
+  const rec = list.slice(-10);
+  const maxS = Math.max(10, ...rec.map(r => Number(r.maxScore || 40)));
+  const pts = rec.map((r, i) => {
+    const x = rec.length === 1 ? 140 : 24 + (i * 232) / (rec.length - 1);
+    const y = 102 - (Math.max(0, Number(r.score)) / maxS) * 80;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(" ");
+  const dots = rec.map((r, i) => {
+    const x = rec.length === 1 ? 140 : 24 + (i * 232) / (rec.length - 1);
+    const y = 102 - (Math.max(0, Number(r.score)) / maxS) * 80;
+    return `<circle cx="${x}" cy="${y}" r="4" fill="#4f46e5"/><text x="${x}" y="${y-7}" text-anchor="middle" font-size="9" font-weight="700" fill="#1e3a8a">${r.score}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 280 116" style="width:100%;height:auto;"><line x1="20" y1="102" x2="262" y2="102" stroke="#cbd5e1"/><polyline fill="none" stroke="#4f46e5" stroke-width="2.5" points="${pts}"/>${dots}</svg>`;
+}
+function svgAccArea(list) {
+  const rec = list.slice(-10);
+  const pts = rec.map((r, i) => {
+    const x = rec.length === 1 ? 140 : 24 + (i * 232) / (rec.length - 1);
+    const y = 102 - (Number(r.accuracy) / 100) * 80;
+    return [x, y, r.accuracy];
+  });
+  const line = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+  const area = rec.length === 1 ? "" : `24,102 ${line} ${pts[pts.length-1][0].toFixed(1)},102`;
+  const dots = pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#0284c7"/><text x="${p[0]}" y="${p[1]-6}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0c4a6e">${Math.round(p[2])}%</text>`).join("");
+  return `<svg viewBox="0 0 280 116" style="width:100%;height:auto;"><line x1="20" y1="102" x2="262" y2="102" stroke="#cbd5e1"/>${area?`<polygon fill="#bae6fd" opacity="0.65" points="${area}"/>`:""}<polyline fill="none" stroke="#0284c7" stroke-width="2.5" points="${line}"/>${dots}</svg>`;
+}
+function svgStackedBars(list) {
+  const rec = list.slice(-7);
+  const bw = Math.min(26, Math.floor(210 / rec.length));
+  const bars = rec.map((r, i) => {
+    const tot = Math.max(1, (r.correct||0) + (r.wrong||0) + (r.unattempted||0));
+    const hC = ((r.correct||0) / tot) * 80;
+    const hW = ((r.wrong||0) / tot) * 80;
+    const hU = ((r.unattempted||0) / tot) * 80;
+    const x = 22 + i * (bw + 10);
+    return `<rect x="${x}" y="${102-hC}" width="${bw}" height="${hC}" fill="#16a34a"/>
+      <rect x="${x}" y="${102-hC-hW}" width="${bw}" height="${hW}" fill="#dc2626"/>
+      <rect x="${x}" y="${102-hC-hW-hU}" width="${bw}" height="${hU}" fill="#cbd5e1"/>
+      <text x="${x+bw/2}" y="114" text-anchor="middle" font-size="8.5" fill="#475569">#${r.attemptNo}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 280 118" style="width:100%;height:auto;">${bars}</svg>`;
+}
+function svgSetAvg(list) {
+  const map = new Map();
+  list.forEach(r => {
+    const k = (r.testName || "Mock").slice(0, 18);
+    if (!map.has(k)) map.set(k, []);
+    map.get(k).push(Number(r.accuracy || 0));
+  });
+  const entries = Array.from(map.entries()).slice(0, 4);
+  const rows = entries.map(([k, arr], i) => {
+    const avg = Math.round(arr.reduce((a, b) => a + b, 0) / arr.length);
+    const y = 18 + i * 24;
+    return `<text x="6" y="${y}" font-size="9" font-weight="700" fill="#334155">${escapeHTML(k)}</text>
+      <rect x="115" y="${y-9}" width="128" height="12" rx="5" fill="#e2e8f0"/>
+      <rect x="115" y="${y-9}" width="${(avg/100)*128}" height="12" rx="5" fill="#7c3aed"/>
+      <text x="249" y="${y+1}" font-size="9" font-weight="800" fill="#5b21b6">${avg}%</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 280 116" style="width:100%;height:auto;">${rows}</svg>`;
+}
+function svgDailyActivity(list) {
+  const map = new Map();
+  list.forEach(r => map.set(r.date, (map.get(r.date) || 0) + 1));
+  const entries = Array.from(map.entries()).slice(-10);
+  const maxC = Math.max(1, ...entries.map(e => e[1]));
+  const bw = Math.min(40, Math.floor(460 / Math.max(1, entries.length)));
+  const bars = entries.map(([d, c], i) => {
+    const x = 24 + i * (bw + 12);
+    const h = (c / maxC) * 46;
+    return `<rect x="${x}" y="${60-h}" width="${bw}" height="${h}" rx="4" fill="#16a34a"/>
+      <text x="${x+bw/2}" y="${56-h}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#166534">${c}</text>
+      <text x="${x+bw/2}" y="72" text-anchor="middle" font-size="8.5" fill="#475569">${d.slice(5)}</text>`;
+  }).join("");
+  return `<svg viewBox="0 0 580 78" style="width:100%;height:auto;">${bars}</svg>`;
+}
+
+function renderTab3(box, list) {
+  if (!list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:30px;color:#64748b;">Complete attempts to view Last 3 vs Last 5 comparison and auto-written insights.</div>`;
+    return;
+  }
+  const avg = (arr, fn) => arr.length ? arr.reduce((a, b) => a + fn(b), 0) / arr.length : 0;
+  const l3 = list.slice(-3);
+  const l5 = list.slice(-5);
+
+  const metrics = [
+    { lbl: "Avg Score", v3: avg(l3, x => Number(x.score)), v5: avg(l5, x => Number(x.score)), goodUp: true, unit: "" },
+    { lbl: "Avg Accuracy %", v3: avg(l3, x => Number(x.accuracy)), v5: avg(l5, x => Number(x.accuracy)), goodUp: true, unit: "%" },
+    { lbl: "Avg Wrong Count", v3: avg(l3, x => Number(x.wrong || 0)), v5: avg(l5, x => Number(x.wrong || 0)), goodUp: false, unit: "" },
+    { lbl: "Avg Time / Q (sec)", v3: avg(l3, x => Number((x.timeTaken || x.timeSpentSec || 0) / 40)), v5: avg(l5, x => Number((x.timeTaken || x.timeSpentSec || 0) / 40)), goodUp: false, unit: "s" }
+  ];
+
+  const rows = metrics.map(m => {
+    const diff = m.v3 - m.v5;
+    const good = m.goodUp ? diff >= 0 : diff <= 0;
+    const col = Math.abs(diff) < 0.05 ? "#64748b" : good ? "#16a34a" : "#dc2626";
+    const arrow = diff > 0.05 ? "▲" : diff < -0.05 ? "▼" : "•";
+    return `<tr><td><strong>${m.lbl}</strong></td><td>${m.v3.toFixed(1)}${m.unit}</td><td>${m.v5.toFixed(1)}${m.unit}</td><td style="color:${col};font-weight:800;">${arrow} ${Math.abs(diff).toFixed(1)}${m.unit}</td></tr>`;
+  }).join("");
+
+  const latest = list[list.length - 1];
+  const insights = [
+    metrics[0].v3 >= metrics[0].v5
+      ? `📈 <strong>Improving Score Trend:</strong> Last-3 Avg Score (${metrics[0].v3.toFixed(1)}) is ahead of Last-5 (${metrics[0].v5.toFixed(1)}).`
+      : `⚠️ <strong>Score Dip Notice:</strong> Last-3 Avg Score (${metrics[0].v3.toFixed(1)}) dipped below Last-5 (${metrics[0].v5.toFixed(1)}). Revise flagged mistakes.`,
+    latest.accuracy >= 85
+      ? `🎯 <strong>Accuracy Target Met:</strong> Latest accuracy (${latest.accuracy}%) is strong for RRB NTPC/SSC!`
+      : `🎯 <strong>Accuracy Push Needed:</strong> Aim for 85%+ accuracy (latest: ${latest.accuracy}%).`,
+    `💸 <strong>Negative Marking Drag:</strong> Latest attempt lost <strong>-${((latest.wrong||0)*marking.neg).toFixed(2)} marks</strong> from ${latest.wrong} wrong answers.`,
+    `🔥 <strong>Consistency Tip:</strong> Daily streak is <strong>${calcStreak(list)} day(s)</strong> — keep repeating for 21+ days!`
+  ];
+
+  box.innerHTML = `
+    <div class="tr-table-wrap"><table class="tr-table">
+      <thead><tr><th>Metric</th><th>Last 3 Attempts</th><th>Last 5 Attempts</th><th>Delta</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <div class="insight-box">
+      <div style="font-weight:800;color:#1e3a8a;margin-bottom:8px;">🤖 Auto-Written Performance Insights</div>
+      <ul>${insights.map(i => `<li>${i}</li>`).join("")}</ul>
+    </div>
+  `;
+}
+
+/* =========================================================
+   EXTERNAL MOCK, CSV, JSON BACKUP / MERGE
+   ========================================================= */
+function openExtMockModal() {
+  document.getElementById("extDate").value = new Date().toISOString().slice(0, 10);
+  openModal("extMockModal");
+}
+function saveExternalMock() {
+  const name = document.getElementById("extName").value.trim() || "External Mock";
+  const date = document.getElementById("extDate").value || new Date().toISOString().slice(0, 10);
+  const score = parseFloat(document.getElementById("extScore").value);
+  const maxScore = parseFloat(document.getElementById("extMax").value) || 40;
+  const accuracy = parseFloat(document.getElementById("extAcc").value) || 0;
+  const notes = document.getElementById("extNotes").value.trim();
+  if (isNaN(score)) { showToast("Enter a valid numeric score", "warn"); return; }
+
+  const list = getAttempts();
+  list.push({
+    id: "ext_" + Date.now(), date, timestamp: Date.now(), testName: name,
+    attemptNo: list.length + 1, score, maxScore, accuracy,
+    correct: Math.max(0, Math.round(score)), wrong: 0, unattempted: 0,
+    timeTaken: 0, notes, analyzedFlag: false
+  });
+  saveAttempts(list);
+  closeModal("extMockModal");
+  refreshStartBadge();
+  renderTrackerTab();
+  showToast("External mock logged ✔", "ok");
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function exportCSV() {
+  const list = getAttempts();
+  if (!list.length) { showToast("No attempts to export", "warn"); return; }
+  const hdr = "Attempt,Date,TestName,Score,MaxScore,Accuracy,Correct,Wrong,Skipped,TimeSec,Analyzed,Notes\n";
+  const body = list.map(r => [
+    r.attemptNo, r.date, `"${(r.testName||"").replace(/"/g,'""')}"`, r.score, r.maxScore, r.accuracy, r.correct, r.wrong, r.unattempted, r.timeTaken||0, (r.analyzedFlag||r.analyzed)?"Yes":"No", `"${(r.notes||"").replace(/"/g,'""')}"`
+  ].join(",")).join("\n");
+  downloadBlob(hdr + body, "sk_attarul_memory_set1_tracker.csv", "text/csv");
+  showToast("CSV Exported ⬇", "ok");
+}
+function backupJSON() {
+  downloadBlob(JSON.stringify(getAttempts(), null, 2), "sk_attarul_cbt_backup.json", "application/json");
+  showToast("JSON Backup Downloaded 💾", "ok");
+}
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const incoming = JSON.parse(reader.result);
+      if (!Array.isArray(incoming)) throw new Error("Invalid format");
+      const map = new Map(getAttempts().map(x => [x.id, x]));
+      let added = 0;
+      incoming.forEach(item => {
+        if (item && item.id && !map.has(item.id)) { map.set(item.id, item); added++; }
+      });
+      const merged = Array.from(map.values()).map((x, idx) => ({ ...x, attemptNo: idx + 1 }));
+      saveAttempts(merged);
+      refreshStartBadge();
+      renderTrackerTab();
+      showToast(`Merged ${added} new attempts cleanly ✔`, "ok");
+    } catch (err) {
+      showToast("Invalid JSON backup file", "warn");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+}
+
+function escapeHTML(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function escapeAttr(s) { return escapeHTML(s).replace(/"/g,"&quot;"); }
+function formatMath(s) {
+  return s.replace(/2¹²/g,"2<sup>12</sup>").replace(/2¹⁰/g,"2<sup>10</sup>").replace(/2²/g,"2<sup>2</sup>").replace(/2ⁿ/g,"2<sup>n</sup>");
+}
+
+window.onload = () => {
+  refreshStartBadge();
+  initState();
+  renderAll();
+};
+</script>
+</body>
+</html>
