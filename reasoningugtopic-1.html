@@ -1,0 +1,3341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB NTPC 2025-26 UG CBT-1 — Blood Relation (Part 1)</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Native Offline Typography & Solution Badges */
+  .math-box {
+    display: inline-block;
+    border: 1.6px solid #16a34a;
+    background: #f0fdf4;
+    color: #15803d;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .chain-pill {
+    display: inline-block;
+    background: #eef2ff;
+    color: #3730a3;
+    border: 1px solid #c7d2fe;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 6px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.warn { background: #fef3c7; color: #b45309; }
+  .q-timer-pill.danger { background: #fee2e2; color: #dc2626; }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* Speed-Cue Progress Strip (Non-locking) */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger { background: var(--red); }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left, .bottom-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt {
+    background: #dcfce7;
+    border-color: #86efac;
+  }
+  .sol-opt.wrong-opt {
+    background: #fee2e2;
+    border-color: #fca5a5;
+  }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    max-width: 820px;
+  }
+  .sol-box-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .sol-steps { flex: 1; min-width: 230px; font-size: 14px; line-height: 1.7; color: #1e293b; }
+  .sol-trick {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #854d0e;
+    font-weight: 600;
+  }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background: #fff;
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .f-pill {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 30px;
+  }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.trk-tbl th {
+    background: #1e293b;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  table.trk-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff;
+    font-weight: 800;
+    color: #1e1b4b;
+    border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 12px;
+    min-width: 150px;
+    background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 16px;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #475569;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB NTPC 2025-26 UG CBT-1 — Blood Relation (Part 1)</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle submit chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs">
+          <button class="chap-pill active">Blood Relation — Part 1 (22 Qs)</button>
+        </div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">Blood Relation • Q1</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill" title="Time spent on this question">⏱ <span id="qTimerText">00:00</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <div class="bottom-right">
+          <button class="hdr-btn" id="prevBtn" onclick="prevQuestion()">&lt; Previous</button>
+          <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">22</span>:
+              <span class="time-seg" id="totSec">00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">22</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">R</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">RRB NTPC 2025-26 — Blood Relation (Part 1)</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">RRB NTPC 2025-26 UG CBT-1 — Blood Relation (Part 1) Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 22</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">Blood Relation • Q1</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 22</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">Blood Relation — Part 1</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. TEST METADATA & REUSABLE INLINE SVG FAMILY TREE BUILDER
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB NTPC 2025-26 UG CBT-1 — Blood Relation (Part 1)",
+  trackerChapter: "Blood Relation — Part 1 (Q1–Q22)",
+  posMark: 1,
+  negMark: 1 / 3,
+  negDisplay: "-0.33",
+  totalSeconds: 22 * 60, // 22 minutes for 22 questions
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+/**
+ * Generates a crisp, compact inline SVG Family Tree diagram.
+ * nodes: [{ id, label, g: '+'|'-'|'?', x, y, role?: 'target'|'ref' }]
+ * links: [{ from, to, type: 'couple'|'sib'|'child' }]
+ */
+function makeTreeSVG(nodes, links, badgeText = "") {
+  const map = {};
+  let maxX = 240, maxY = 120;
+  nodes.forEach(n => {
+    map[n.id] = n;
+    if (n.x + 36 > maxX) maxX = n.x + 36;
+    if (n.y + 38 > maxY) maxY = n.y + 38;
+  });
+  const W = Math.max(250, maxX + 10);
+  const H = maxY + 26;
+
+  let linesSvg = "";
+  links.forEach(l => {
+    const a = map[l.from], b = map[l.to];
+    if (!a || !b) return;
+    if (l.type === "couple") {
+      const x1 = Math.min(a.x, b.x) + 24, x2 = Math.max(a.x, b.x) - 24;
+      linesSvg += `<line x1="${x1}" y1="${a.y - 2.5}" x2="${x2}" y2="${b.y - 2.5}" stroke="#dc2626" stroke-width="1.8"/>`;
+      linesSvg += `<line x1="${x1}" y1="${a.y + 2.5}" x2="${x2}" y2="${b.y + 2.5}" stroke="#dc2626" stroke-width="1.8"/>`;
+    } else if (l.type === "sib") {
+      const x1 = Math.min(a.x, b.x) + 24, x2 = Math.max(a.x, b.x) - 24;
+      linesSvg += `<line x1="${x1}" y1="${a.y}" x2="${x2}" y2="${b.y}" stroke="#64748b" stroke-width="1.8"/>`;
+    } else if (l.type === "child") {
+      const x1 = a.x, y1 = a.y + 15;
+      const x2 = b.x, y2 = b.y - 17;
+      const midY = (y1 + y2) / 2;
+      linesSvg += `<path d="M ${x1},${y1} L ${x1},${midY} L ${x2},${midY} L ${x2},${y2}" fill="none" stroke="#475569" stroke-width="1.6"/>`;
+      linesSvg += `<polygon points="${x2 - 3.5},${y2 - 3} ${x2 + 3.5},${y2 - 3} ${x2},${y2 + 2.5}" fill="#475569"/>`;
+    }
+  });
+
+  let nodesSvg = "";
+  nodes.forEach(n => {
+    const fill = n.g === "+" ? "#dbeafe" : n.g === "-" ? "#fce7f3" : "#f1f5f9";
+    let stroke = n.g === "+" ? "#3b82f6" : n.g === "-" ? "#ec4899" : "#94a3b8";
+    let sw = 1.6;
+    if (n.role === "target") { stroke = "#16a34a"; sw = 2.8; }
+    else if (n.role === "ref") { stroke = "#3b28cc"; sw = 2.8; }
+    const txtColor = n.g === "+" ? "#1e3a8a" : n.g === "-" ? "#831843" : "#334155";
+    const w = n.label.length > 4 ? 58 : 48;
+    nodesSvg += `
+      <rect x="${n.x - w/2}" y="${n.y - 14}" width="${w}" height="28" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+      <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${txtColor}">${n.label}(${n.g})</text>
+    `;
+  });
+
+  return `
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+      <rect x="0" y="0" width="${W}" height="${H}" rx="8" fill="#ffffff"/>
+      ${badgeText ? `<text x="${W/2}" y="13" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">${badgeText}</text>` : ""}
+      ${linesSvg}
+      ${nodesSvg}
+      <text x="${W/2}" y="${H - 6}" text-anchor="middle" font-size="9.2" font-weight="600" fill="#64748b">
+        Blue(+)=M  Pink(−)=F  Green=Target  Indigo=Ref  =Couple  —Sib  ↓Child
+      </text>
+    </svg>`;
+}
+
+/* ============================================================================
+   2. ALL 22 VERIFIED QUESTIONS (BLOOD RELATION — PART 1: Q1 TO Q22)
+   ============================================================================ */
+const ALL_QUESTIONS = [
+  {
+    id: 1, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A + B means ‘A is the son of B’, A – B means ‘A is the brother of B’, A x B means ‘A is the wife of B’ and A ÷ B means ‘A is the father of B’. Based on the above, how is S related to K if ‘S + D ÷ F x H – K’?`,
+    q_hi: `एक निश्चित कूट भाषा में, A + B का अर्थ 'A, B का पुत्र है', A – B का अर्थ 'A, B का भाई है', A x B का अर्थ 'A, B की पत्नी है' और A ÷ B का अर्थ 'A, B का पिता है'। उपरोक्त के आधार पर, यदि ‘S + D ÷ F x H – K’ है, तो S, K से किस प्रकार संबंधित है?`,
+    opts_en: ["Brother's wife's father", "Brother's wife's brother", "Wife's brother", "Wife's father"],
+    opts_hi: ["भाई की पत्नी का पिता", "भाई की पत्नी का भाई", "पत्नी का भाई", "पत्नी का पिता"],
+    ans: 1,
+    sol_en: `<span class="chain-pill">S(+)</span> son of <span class="chain-pill">D(+)</span> → father of <span class="chain-pill">F(−)</span> → wife of <span class="chain-pill">H(+)</span> → brother of <span class="chain-pill">K</span>.<br>
+             So S is K's <span class="math-box">Brother's wife's brother</span>.`,
+    sol_hi: `<span class="chain-pill">S(+)</span> पुत्र है <span class="chain-pill">D(+)</span> का → पिता है <span class="chain-pill">F(−)</span> का → पत्नी है <span class="chain-pill">H(+)</span> की → भाई है <span class="chain-pill">K</span> का।<br>
+             अतः S, K का <span class="math-box">भाई की पत्नी का भाई</span> है।`,
+    trick: `Shortcut: S & F are children of D ⇒ S(+) is brother of F(−). F is wife of H(+) (K's brother).`,
+    svg: makeTreeSVG(
+      [
+        {id:"D", label:"D", g:"+", x:68, y:36},
+        {id:"S", label:"S", g:"+", x:42, y:88, role:"target"},
+        {id:"F", label:"F", g:"-", x:104, y:88},
+        {id:"H", label:"H", g:"+", x:168, y:88},
+        {id:"K", label:"K", g:"?", x:232, y:88, role:"ref"}
+      ],
+      [
+        {from:"D", to:"S", type:"child"}, {from:"D", to:"F", type:"child"},
+        {from:"S", to:"F", type:"sib"}, {from:"F", to:"H", type:"couple"}, {from:"H", to:"K", type:"sib"}
+      ],
+      "S + D ÷ F x H – K"
+    )
+  },
+  {
+    id: 2, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `P is the daughter of Q. Q is the wife of S. T is the mother of X. T is the sister of S. How is T related to P?`,
+    q_hi: `P, Q की पुत्री है। Q, S की पत्नी है। T, X की माता है। T, S की बहन है। T, P से किस प्रकार संबंधित है?`,
+    opts_en: ["Sister", "Husband's sister", "Father's sister", "Mother"],
+    opts_hi: ["बहन", "पति की बहन", "पिता की बहन", "माता"],
+    ans: 2,
+    sol_en: `<span class="chain-pill">P(−)</span> is daughter of <span class="chain-pill">Q(−) = S(+)</span>; <span class="chain-pill">T(−)</span> is sister of <span class="chain-pill">S(+)</span>.<br>
+             So T is P's <span class="math-box">Father's sister</span>.`,
+    sol_hi: `<span class="chain-pill">P(−)</span> पुत्री है <span class="chain-pill">Q(−) = S(+)</span> की; <span class="chain-pill">T(−)</span> बहन है <span class="chain-pill">S(+)</span> की।<br>
+             अतः T, P के <span class="math-box">पिता की बहन</span> है।`,
+    trick: `Ignore extra info "T is mother of X" — direct link: P → Father S → Sister T.`,
+    svg: makeTreeSVG(
+      [
+        {id:"Q", label:"Q", g:"-", x:58, y:38},
+        {id:"S", label:"S", g:"+", x:126, y:38},
+        {id:"T", label:"T", g:"-", x:196, y:38, role:"target"},
+        {id:"P", label:"P", g:"-", x:92, y:92, role:"ref"},
+        {id:"X", label:"X", g:"?", x:196, y:92}
+      ],
+      [
+        {from:"Q", to:"S", type:"couple"}, {from:"S", to:"T", type:"sib"},
+        {from:"S", to:"P", type:"child"}, {from:"T", to:"X", type:"child"}
+      ],
+      "Direct Family Tree"
+    )
+  },
+  {
+    id: 3, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A ! B means ‘A is the wife of B’, A > B means ‘A is the sister of B’, A = B means ‘A is the father of B’ and A − B means ‘A is the son of B’. How is N related to E if ‘N > U − R ! S = E’?`,
+    q_hi: `एक निश्चित कूट भाषा में, A ! B का अर्थ 'A, B की पत्नी है', A > B का अर्थ 'A, B की बहन है', A = B का अर्थ 'A, B का पिता है' और A − B का अर्थ 'A, B का पुत्र है'। यदि ‘N > U − R ! S = E’ है, तो N, E से किस प्रकार संबंधित है?`,
+    opts_en: ["Daughter's sister", "Sister", "Daughter", "Sister's daughter"],
+    opts_hi: ["पुत्री की बहन", "बहन", "पुत्री", "बहन की पुत्री"],
+    ans: 1,
+    sol_en: `<span class="chain-pill">N(−)</span> sister of <span class="chain-pill">U(+)</span> → son of <span class="chain-pill">R(−) = S(+)</span> → father of <span class="chain-pill">E</span>.<br>
+             Same parents ⇒ N is E's <span class="math-box">Sister</span>.`,
+    sol_hi: `<span class="chain-pill">N(−)</span> बहन है <span class="chain-pill">U(+)</span> की → पुत्र है <span class="chain-pill">R(−) = S(+)</span> का → पिता है <span class="chain-pill">E</span> का।<br>
+             समान माता-पिता ⇒ N, E की <span class="math-box">बहन</span> है।`,
+    trick: `Generation check: N & E are on the exact same row (children of couple R = S), and N is female.`,
+    svg: makeTreeSVG(
+      [
+        {id:"R", label:"R", g:"-", x:88, y:36},
+        {id:"S", label:"S", g:"+", x:162, y:36},
+        {id:"N", label:"N", g:"-", x:56, y:90, role:"target"},
+        {id:"U", label:"U", g:"+", x:125, y:90},
+        {id:"E", label:"E", g:"?", x:194, y:90, role:"ref"}
+      ],
+      [
+        {from:"R", to:"S", type:"couple"}, {from:"R", to:"U", type:"child"}, {from:"S", to:"E", type:"child"},
+        {from:"N", to:"U", type:"sib"}, {from:"U", to:"E", type:"sib"}
+      ],
+      "N > U − R ! S = E"
+    )
+  },
+  {
+    id: 4, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `G is the sister of Y. Y is the brother of J. M is the father of W. W is the son of J. How is G related to M?`,
+    q_hi: `G, Y की बहन है। Y, J का भाई है। M, W का पिता है। W, J का पुत्र है। G, M से किस प्रकार संबंधित है?`,
+    opts_en: ["Wife's sister", "Mother", "Sister", "Wife's mother"],
+    opts_hi: ["पत्नी की बहन", "माता", "बहन", "पत्नी की माता"],
+    ans: 0,
+    sol_en: `<span class="chain-pill">W(+)</span> is son of <span class="chain-pill">M(+)</span> &amp; <span class="chain-pill">J(−)</span> ⇒ J is M's wife. <span class="chain-pill">G(−)</span> is J's sister.<br>
+             So G is M's <span class="math-box">Wife's sister</span>.`,
+    sol_hi: `<span class="chain-pill">W(+)</span> पुत्र है <span class="chain-pill">M(+)</span> और <span class="chain-pill">J(−)</span> का ⇒ J, M की पत्नी है। <span class="chain-pill">G(−)</span>, J की बहन है।<br>
+             अतः G, M की <span class="math-box">पत्नी की बहन</span> है।`,
+    trick: `If M is father of W and W is son of J ⇒ M(+) = J(−) are automatically a married couple!`,
+    svg: makeTreeSVG(
+      [
+        {id:"G", label:"G", g:"-", x:40, y:38, role:"target"},
+        {id:"Y", label:"Y", g:"+", x:104, y:38},
+        {id:"J", label:"J", g:"-", x:168, y:38},
+        {id:"M", label:"M", g:"+", x:234, y:38, role:"ref"},
+        {id:"W", label:"W", g:"+", x:200, y:92}
+      ],
+      [
+        {from:"G", to:"Y", type:"sib"}, {from:"Y", to:"J", type:"sib"},
+        {from:"J", to:"M", type:"couple"}, {from:"M", to:"W", type:"child"}
+      ],
+      "G — Y — J = M"
+    )
+  },
+  {
+    id: 5, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, J – K means ‘J is the father of K’, J + K means ‘J is the mother of K’, J x K means ‘J is the brother of K’ and J ÷ K means ‘J is the sister of K’. Based on the above, how is M related to R if ‘M x N ÷ O + P – Q x R’?`,
+    q_hi: `एक निश्चित कूट भाषा में, J – K का अर्थ 'J, K का पिता है', J + K का अर्थ 'J, K की माता है', J x K का अर्थ 'J, K का भाई है' और J ÷ K का अर्थ 'J, K की बहन है'। उपरोक्त के आधार पर, यदि ‘M x N ÷ O + P – Q x R’ है, तो M, R से किस प्रकार संबंधित है?`,
+    opts_en: ["Father's mother's brother", "Husband's father's brother", "Mother's mother's brother", "Husband's mother's brother"],
+    opts_hi: ["पिता की माता का भाई", "पति के पिता का भाई", "माता की माता का भाई", "पति की माता का भाई"],
+    ans: 0,
+    sol_en: `Read right-to-left from R: Father = <span class="chain-pill">P(+)</span> → Mother = <span class="chain-pill">O(−)</span> → Brother = <span class="chain-pill">M(+)</span>.<br>
+             So M is R's <span class="math-box">Father's mother's brother</span>.`,
+    sol_hi: `R से दाएँ-से-बाएँ पढ़ें: पिता = <span class="chain-pill">P(+)</span> → माता = <span class="chain-pill">O(−)</span> → भाई = <span class="chain-pill">M(+)</span>।<br>
+             अतः M, R के <span class="math-box">पिता की माता का भाई</span> है।`,
+    trick: `2 generations up (+2): P(+) is father, O(−) is grandmother, M(+) is her brother.`,
+    svg: makeTreeSVG(
+      [
+        {id:"M", label:"M", g:"+", x:48, y:34, role:"target"},
+        {id:"N", label:"N", g:"-", x:114, y:34},
+        {id:"O", label:"O", g:"-", x:180, y:34},
+        {id:"P", label:"P", g:"+", x:180, y:84},
+        {id:"Q", label:"Q", g:"+", x:145, y:134},
+        {id:"R", label:"R", g:"?", x:215, y:134, role:"ref"}
+      ],
+      [
+        {from:"M", to:"N", type:"sib"}, {from:"N", to:"O", type:"sib"},
+        {from:"O", to:"P", type:"child"}, {from:"P", to:"Q", type:"child"},
+        {from:"P", to:"R", type:"child"}, {from:"Q", to:"R", type:"sib"}
+      ],
+      "M x N ÷ O + P – Q x R"
+    )
+  },
+  {
+    id: 6, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A + B means ‘A is the son of B’, A – B means ‘A is the brother of B’, A x B means ‘A is the wife of B’ and A ÷ B means ‘A is the father of B’. Based on the above, how is S related to K if ‘S – D x F + H ÷ K’?`,
+    q_hi: `एक निश्चित कूट भाषा में, A + B का अर्थ 'A, B का पुत्र है', A – B का अर्थ 'A, B का भाई है', A x B का अर्थ 'A, B की पत्नी है' और A ÷ B का अर्थ 'A, B का पिता है'। यदि ‘S – D x F + H ÷ K’ है, तो S, K से किस प्रकार संबंधित है?`,
+    opts_en: ["Wife's brother", "Brother's wife's father", "Brother's wife's brother", "Wife's father"],
+    opts_hi: ["पत्नी का भाई", "भाई की पत्नी का पिता", "भाई की पत्नी का भाई", "पत्नी का पिता"],
+    ans: 2,
+    sol_en: `<span class="chain-pill">K</span>'s brother = <span class="chain-pill">F(+)</span> (both children of H) → wife = <span class="chain-pill">D(−)</span> → brother = <span class="chain-pill">S(+)</span>.<br>
+             So S is K's <span class="math-box">Brother's wife's brother</span>.`,
+    sol_hi: `<span class="chain-pill">K</span> का भाई = <span class="chain-pill">F(+)</span> (दोनों H की संतान) → पत्नी = <span class="chain-pill">D(−)</span> → भाई = <span class="chain-pill">S(+)</span>।<br>
+             अतः S, K के <span class="math-box">भाई की पत्नी का भाई</span> है।`,
+    trick: `Same generation (0): S is brother of D, and D is wife of K's brother F.`,
+    svg: makeTreeSVG(
+      [
+        {id:"H", label:"H", g:"+", x:198, y:36},
+        {id:"S", label:"S", g:"+", x:42, y:88, role:"target"},
+        {id:"D", label:"D", g:"-", x:104, y:88},
+        {id:"F", label:"F", g:"+", x:168, y:88},
+        {id:"K", label:"K", g:"?", x:232, y:88, role:"ref"}
+      ],
+      [
+        {from:"H", to:"F", type:"child"}, {from:"H", to:"K", type:"child"},
+        {from:"S", to:"D", type:"sib"}, {from:"D", to:"F", type:"couple"}, {from:"F", to:"K", type:"sib"}
+      ],
+      "S – D x F + H ÷ K"
+    )
+  },
+  {
+    id: 7, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `Bablu is the husband of Chetna. Anita is the daughter of Bablu. Ekam is the brother of Anita. Manu is the son of Anita. Kunal is the brother of Manu. How is Chetna related to Kunal?`,
+    q_hi: `बबलू, चेतना का पति है। अनीता, बबलू की पुत्री है। एकम, अनीता का भाई है। मनु, अनीता का पुत्र है। कुणाल, मनु का भाई है। चेतना, कुणाल से किस प्रकार संबंधित है?`,
+    opts_en: ["Mother", "Daughter", "Father's mother", "Mother's mother"],
+    opts_hi: ["माता", "पुत्री", "पिता की माता", "माता की माता"],
+    ans: 3,
+    sol_en: `<span class="chain-pill">Kunal(+)</span>'s mother = <span class="chain-pill">Anita(−)</span> → Anita's mother = <span class="chain-pill">Chetna(−)</span>.<br>
+             So Chetna is Kunal's <span class="math-box">Mother's mother</span>.`,
+    sol_hi: `<span class="chain-pill">कुणाल(+)</span> की माता = <span class="chain-pill">अनीता(−)</span> → अनीता की माता = <span class="chain-pill">चेतना(−)</span>।<br>
+             अतः चेतना, कुणाल की <span class="math-box">माता की माता</span> (नानी) है।`,
+    trick: `Skip Ekam & Manu — straight maternal line: Chetna(−) → Anita(−) → Kunal(+).`,
+    svg: makeTreeSVG(
+      [
+        {id:"B", label:"Bablu", g:"+", x:72, y:34},
+        {id:"C", label:"Chetna", g:"-", x:156, y:34, role:"target"},
+        {id:"A", label:"Anita", g:"-", x:114, y:84},
+        {id:"E", label:"Ekam", g:"+", x:196, y:84},
+        {id:"M", label:"Manu", g:"+", x:72, y:134},
+        {id:"K", label:"Kunal", g:"+", x:156, y:134, role:"ref"}
+      ],
+      [
+        {from:"B", to:"C", type:"couple"}, {from:"B", to:"A", type:"child"}, {from:"A", to:"E", type:"sib"},
+        {from:"A", to:"M", type:"child"}, {from:"A", to:"K", type:"child"}, {from:"M", to:"K", type:"sib"}
+      ],
+      "3-Generation Maternal Line"
+    )
+  },
+  {
+    id: 8, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A @ B means ‘A is the mother of B’, A × B means ‘A is the wife of B’, A + B means ‘A is the brother of B’ and A ÷ B means ‘A is the father of B’. How is S related to H if ‘S × D + R ÷ Y @ H’?`,
+    q_hi: `एक निश्चित कूट भाषा में, A @ B का अर्थ 'A, B की माता है', A × B का अर्थ 'A, B की पत्नी है', A + B का अर्थ 'A, B का भाई है' और A ÷ B का अर्थ 'A, B का पिता है'। यदि ‘S × D + R ÷ Y @ H’ है, तो S, H से किस प्रकार संबंधित है?`,
+    opts_en: ["Father's brother's wife", "Mother's father's brother's wife", "Brother's wife", "Mother's father's brother's daughter"],
+    opts_hi: ["पिता के भाई की पत्नी", "माता के पिता के भाई की पत्नी", "भाई की पत्नी", "माता के पिता के भाई की पुत्री"],
+    ans: 1,
+    sol_en: `From H: mother <span class="chain-pill">Y(−)</span> → father <span class="chain-pill">R(+)</span> → brother <span class="chain-pill">D(+)</span> → wife <span class="chain-pill">S(−)</span>.<br>
+             So S is H's <span class="math-box">Mother's father's brother's wife</span>.`,
+    sol_hi: `H से: माता <span class="chain-pill">Y(−)</span> → पिता <span class="chain-pill">R(+)</span> → भाई <span class="chain-pill">D(+)</span> → पत्नी <span class="chain-pill">S(−)</span>।<br>
+             अतः S, H की <span class="math-box">माता के पिता के भाई की पत्नी</span> है।`,
+    trick: `Read right-to-left directly: @ (Mother) → ÷ (Father) → + (Brother) → × (Wife)!`,
+    svg: makeTreeSVG(
+      [
+        {id:"S", label:"S", g:"-", x:52, y:34, role:"target"},
+        {id:"D", label:"D", g:"+", x:122, y:34},
+        {id:"R", label:"R", g:"+", x:192, y:34},
+        {id:"Y", label:"Y", g:"-", x:192, y:84},
+        {id:"H", label:"H", g:"?", x:192, y:134, role:"ref"}
+      ],
+      [
+        {from:"S", to:"D", type:"couple"}, {from:"D", to:"R", type:"sib"},
+        {from:"R", to:"Y", type:"child"}, {from:"Y", to:"H", type:"child"}
+      ],
+      "S × D + R ÷ Y @ H"
+    )
+  },
+  {
+    id: 9, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A @ B means ‘A is the mother of B’, A × B means ‘A is the wife of B’, A + B means ‘A is the brother of B’ and A ÷ B means ‘A is the father of B’. How is S related to H if ‘S × D + R @ Y ÷ H’?`,
+    q_hi: `एक निश्चित कूट भाषा में, A @ B का अर्थ 'A, B की माता है', A × B का अर्थ 'A, B की पत्नी है', A + B का अर्थ 'A, B का भाई है' और A ÷ B का अर्थ 'A, B का पिता है'। यदि ‘S × D + R @ Y ÷ H’ है, तो S, H से किस प्रकार संबंधित है?`,
+    opts_en: ["Brother's wife", "Father's brother's wife", "Father's mother's brother's daughter", "Father's mother's brother's wife"],
+    opts_hi: ["भाई की पत्नी", "पिता के भाई की पत्नी", "पिता की माता के भाई की पुत्री", "पिता की माता के भाई की पत्नी"],
+    ans: 3,
+    sol_en: `From H: father <span class="chain-pill">Y(+)</span> → mother <span class="chain-pill">R(−)</span> → brother <span class="chain-pill">D(+)</span> → wife <span class="chain-pill">S(−)</span>.<br>
+             So S is H's <span class="math-box">Father's mother's brother's wife</span>.`,
+    sol_hi: `H से: पिता <span class="chain-pill">Y(+)</span> → माता <span class="chain-pill">R(−)</span> → भाई <span class="chain-pill">D(+)</span> → पत्नी <span class="chain-pill">S(−)</span>।<br>
+             अतः S, H के <span class="math-box">पिता की माता के भाई की पत्नी</span> है।`,
+    trick: `Read right-to-left: ÷ (Father) → @ (Mother) → + (Brother) → × (Wife)!`,
+    svg: makeTreeSVG(
+      [
+        {id:"S", label:"S", g:"-", x:52, y:34, role:"target"},
+        {id:"D", label:"D", g:"+", x:122, y:34},
+        {id:"R", label:"R", g:"-", x:192, y:34},
+        {id:"Y", label:"Y", g:"+", x:192, y:84},
+        {id:"H", label:"H", g:"?", x:192, y:134, role:"ref"}
+      ],
+      [
+        {from:"S", to:"D", type:"couple"}, {from:"D", to:"R", type:"sib"},
+        {from:"R", to:"Y", type:"child"}, {from:"Y", to:"H", type:"child"}
+      ],
+      "S × D + R @ Y ÷ H"
+    )
+  },
+  {
+    id: 10, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A ^ B means ‘A is the mother of B’, A ÷ B means ‘A is the daughter of B’, A ! B means ‘A is the wife of B’, and A √ B means ‘A is the father of B’. Based on the above, how is T related to Z if 'T √ U ÷ V ^ W ! Z'?`,
+    q_hi: `एक निश्चित कूट भाषा में, A ^ B का अर्थ 'A, B की माता है', A ÷ B का अर्थ 'A, B की पुत्री है', A ! B का अर्थ 'A, B की पत्नी है' और A √ B का अर्थ 'A, B का पिता है'। यदि 'T √ U ÷ V ^ W ! Z' है, तो T, Z से किस प्रकार संबंधित है?`,
+    opts_en: ["Brother's son", "Father's brother", "Wife's brother", "Wife's father"],
+    opts_hi: ["भाई का पुत्र", "पिता का भाई", "पत्नी का भाई", "पत्नी का पिता"],
+    ans: 3,
+    sol_en: `<span class="chain-pill">T(+)</span> father &amp; <span class="chain-pill">V(−)</span> mother of U ⇒ <span class="chain-pill">T = V</span> couple. V is mother of <span class="chain-pill">W(−)</span> (wife of Z).<br>
+             So T is Z's <span class="math-box">Wife's father</span>.`,
+    sol_hi: `<span class="chain-pill">T(+)</span> पिता और <span class="chain-pill">V(−)</span> माता हैं U की ⇒ <span class="chain-pill">T = V</span> पति-पत्नी। V माता है <span class="chain-pill">W(−)</span> (Z की पत्नी) की।<br>
+             अतः T, Z की <span class="math-box">पत्नी का पिता</span> है।`,
+    trick: `T is father of U, and U is daughter of V(−) ⇒ T(+) and V(−) are husband & wife.`,
+    svg: makeTreeSVG(
+      [
+        {id:"T", label:"T", g:"+", x:72, y:36, role:"target"},
+        {id:"V", label:"V", g:"-", x:148, y:36},
+        {id:"U", label:"U", g:"-", x:72, y:90},
+        {id:"W", label:"W", g:"-", x:148, y:90},
+        {id:"Z", label:"Z", g:"+", x:218, y:90, role:"ref"}
+      ],
+      [
+        {from:"T", to:"V", type:"couple"}, {from:"T", to:"U", type:"child"},
+        {from:"V", to:"W", type:"child"}, {from:"U", to:"W", type:"sib"}, {from:"W", to:"Z", type:"couple"}
+      ],
+      "T √ U ÷ V ^ W ! Z"
+    )
+  },
+  {
+    id: 11, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, J + Q means ‘J is the mother of Q’, J – Q means ‘J is the brother of Q’, J x Q means ‘J is the husband of Q’ and J ÷ Q means ‘J is the sister of Q’. Based on the above, how is A related to F if ‘A ÷ B x C + D – E ÷ F’?`,
+    q_hi: `एक निश्चित कूट भाषा में, J + Q का अर्थ 'J, Q की माता है', J – Q का अर्थ 'J, Q का भाई है', J x Q का अर्थ 'J, Q का पति है' और J ÷ Q का अर्थ 'J, Q की बहन है'। यदि ‘A ÷ B x C + D – E ÷ F’ है, तो A, F से किस प्रकार संबंधित है?`,
+    opts_en: ["Sister", "Mother", "Mother's sister", "Father's sister"],
+    opts_hi: ["बहन", "माता", "माता की बहन", "पिता की बहन"],
+    ans: 3,
+    sol_en: `<span class="chain-pill">D, E, F</span> are siblings; their parents are <span class="chain-pill">B(+) = C(−)</span>. <span class="chain-pill">A(−)</span> is sister of B(+).<br>
+             So A is F's <span class="math-box">Father's sister</span>.`,
+    sol_hi: `<span class="chain-pill">D, E, F</span> भाई-बहन हैं; उनके माता-पिता <span class="chain-pill">B(+) = C(−)</span> हैं। <span class="chain-pill">A(−)</span>, B(+) की बहन है।<br>
+             अतः A, F के <span class="math-box">पिता की बहन</span> है।`,
+    trick: `D – E ÷ F are all siblings ⇒ C is mother of F, B is father of F, and A is B's sister.`,
+    svg: makeTreeSVG(
+      [
+        {id:"A", label:"A", g:"-", x:52, y:36, role:"target"},
+        {id:"B", label:"B", g:"+", x:120, y:36},
+        {id:"C", label:"C", g:"-", x:190, y:36},
+        {id:"D", label:"D", g:"+", x:100, y:90},
+        {id:"E", label:"E", g:"-", x:160, y:90},
+        {id:"F", label:"F", g:"?", x:220, y:90, role:"ref"}
+      ],
+      [
+        {from:"A", to:"B", type:"sib"}, {from:"B", to:"C", type:"couple"},
+        {from:"C", to:"D", type:"child"}, {from:"D", to:"E", type:"sib"}, {from:"E", to:"F", type:"sib"}
+      ],
+      "A ÷ B x C + D – E ÷ F"
+    )
+  },
+  {
+    id: 12, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A x B means ‘A is the mother of B’, A ≠ B means ‘A is the wife of B’, A ÷ B means ‘A is the daughter of B’ and A ₹ B means ‘A is the father of B’. Based on the above, how is C related to M if 'C ≠ D ₹ E x L ÷ M'?`,
+    q_hi: `एक निश्चित कूट भाषा में, A x B का अर्थ 'A, B की माता है', A ≠ B का अर्थ 'A, B की पत्नी है', A ÷ B का अर्थ 'A, B की पुत्री है' और A ₹ B का अर्थ 'A, B का पिता है'। यदि 'C ≠ D ₹ E x L ÷ M' है, तो C, M से किस प्रकार संबंधित है?`,
+    opts_en: ["Husband's mother", "Brother's wife", "Wife's brother's wife", "Wife's mother"],
+    opts_hi: ["पति की माता", "भाई की पत्नी", "पत्नी के भाई की पत्नी", "पत्नी की माता"],
+    ans: 3,
+    sol_en: `<span class="chain-pill">L(−)</span> is daughter of <span class="chain-pill">E(−)</span> &amp; <span class="chain-pill">M(+)</span> ⇒ E is M's wife. <span class="chain-pill">C(−) = D(+)</span> are E's parents.<br>
+             So C is M's <span class="math-box">Wife's mother</span>.`,
+    sol_hi: `<span class="chain-pill">L(−)</span> पुत्री है <span class="chain-pill">E(−)</span> और <span class="chain-pill">M(+)</span> की ⇒ E, M की पत्नी है। <span class="chain-pill">C(−) = D(+)</span>, E के माता-पिता हैं।<br>
+             अतः C, M की <span class="math-box">पत्नी की माता</span> है।`,
+    trick: `E is mother of L & L is daughter of M ⇒ E(−) = M(+) couple. C is E's mother.`,
+    svg: makeTreeSVG(
+      [
+        {id:"C", label:"C", g:"-", x:76, y:34, role:"target"},
+        {id:"D", label:"D", g:"+", x:154, y:34},
+        {id:"E", label:"E", g:"-", x:115, y:84},
+        {id:"M", label:"M", g:"+", x:195, y:84, role:"ref"},
+        {id:"L", label:"L", g:"-", x:155, y:134}
+      ],
+      [
+        {from:"C", to:"D", type:"couple"}, {from:"D", to:"E", type:"child"},
+        {from:"E", to:"M", type:"couple"}, {from:"E", to:"L", type:"child"}
+      ],
+      "C ≠ D ₹ E x L ÷ M"
+    )
+  },
+  {
+    id: 13, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A ÷ B means ‘A is the son of B’, A # B means ‘A is the wife of B’, A + B means ‘A is the brother of B’ and A & B means ‘A is the father of B’. How is S related to H if ‘S ÷ D + R # Y & H’?`,
+    q_hi: `एक निश्चित कूट भाषा में, A ÷ B का अर्थ 'A, B का पुत्र है', A # B का अर्थ 'A, B की पत्नी है', A + B का अर्थ 'A, B का भाई है' और A & B का अर्थ 'A, B का पिता है'। यदि ‘S ÷ D + R # Y & H’ है, तो S, H से किस प्रकार संबंधित है?`,
+    opts_en: ["Brother's son", "Father's father", "Mother's brother", "Mother's brother's son"],
+    opts_hi: ["भाई का पुत्र", "पिता का पिता", "माता का भाई", "माता के भाई का पुत्र"],
+    ans: 3,
+    sol_en: `<span class="chain-pill">H</span>'s mother = <span class="chain-pill">R(−)</span> (wife of Y) → R's brother = <span class="chain-pill">D(+)</span> → D's son = <span class="chain-pill">S(+)</span>.<br>
+             So S is H's <span class="math-box">Mother's brother's son</span>.`,
+    sol_hi: `<span class="chain-pill">H</span> की माता = <span class="chain-pill">R(−)</span> (Y की पत्नी) → R का भाई = <span class="chain-pill">D(+)</span> → D का पुत्र = <span class="chain-pill">S(+)</span>।<br>
+             अतः S, H की <span class="math-box">माता के भाई का पुत्र</span> (ममेरा भाई) है।`,
+    trick: `S & H are on the same generation (cousins) — eliminate all +1/+2/-1 options immediately!`,
+    svg: makeTreeSVG(
+      [
+        {id:"D", label:"D", g:"+", x:60, y:36},
+        {id:"R", label:"R", g:"-", x:130, y:36},
+        {id:"Y", label:"Y", g:"+", x:202, y:36},
+        {id:"S", label:"S", g:"+", x:60, y:90, role:"target"},
+        {id:"H", label:"H", g:"?", x:202, y:90, role:"ref"}
+      ],
+      [
+        {from:"D", to:"R", type:"sib"}, {from:"R", to:"Y", type:"couple"},
+        {from:"D", to:"S", type:"child"}, {from:"Y", to:"H", type:"child"}
+      ],
+      "S ÷ D + R # Y & H"
+    )
+  },
+  {
+    id: 14, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A ≠ B means ‘A is the sister of B’, A * B means ‘A is the father of B’, A ; B means ‘A is the son of B’, A + B means ‘A is the wife of B’. Based on the above, how is F related to O if 'F ≠ G ; H + M * O'?`,
+    q_hi: `एक निश्चित कूट भाषा में, A ≠ B का अर्थ 'A, B की बहन है', A * B का अर्थ 'A, B का पिता है', A ; B का अर्थ 'A, B का पुत्र है', A + B का अर्थ 'A, B की पत्नी है'। यदि 'F ≠ G ; H + M * O' है, तो F, O से किस प्रकार संबंधित है?`,
+    opts_en: ["Husband's father's sister", "Brother's wife", "Sister", "Wife"],
+    opts_hi: ["पति के पिता की बहन", "भाई की पत्नी", "बहन", "पत्नी"],
+    ans: 2,
+    sol_en: `<span class="chain-pill">F(−)</span> &amp; <span class="chain-pill">G(+)</span> are children of <span class="chain-pill">H(−) = M(+)</span>, and M is father of <span class="chain-pill">O</span>.<br>
+             Same parents ⇒ F is O's <span class="math-box">Sister</span>.`,
+    sol_hi: `<span class="chain-pill">F(−)</span> और <span class="chain-pill">G(+)</span> संतान हैं <span class="chain-pill">H(−) = M(+)</span> की, और M पिता है <span class="chain-pill">O</span> का।<br>
+             समान माता-पिता ⇒ F, O की <span class="math-box">बहन</span> है।`,
+    trick: `G is son of H, H is wife of M, M is father of O ⇒ F, G, O are all siblings!`,
+    svg: makeTreeSVG(
+      [
+        {id:"H", label:"H", g:"-", x:90, y:36},
+        {id:"M", label:"M", g:"+", x:166, y:36},
+        {id:"F", label:"F", g:"-", x:56, y:90, role:"target"},
+        {id:"G", label:"G", g:"+", x:126, y:90},
+        {id:"O", label:"O", g:"?", x:196, y:90, role:"ref"}
+      ],
+      [
+        {from:"H", to:"M", type:"couple"}, {from:"H", to:"G", type:"child"}, {from:"M", to:"O", type:"child"},
+        {from:"F", to:"G", type:"sib"}, {from:"G", to:"O", type:"sib"}
+      ],
+      "F ≠ G ; H + M * O"
+    )
+  },
+  {
+    id: 15, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A ÷ B means ‘A is the son of B’, A # B means ‘A is the wife of B’, A + B means ‘A is the brother of B’ and A & B means ‘A is the father of B’. How is S related to H if ‘S ÷ D & R # Y + H’?`,
+    q_hi: `एक निश्चित कूट भाषा में, A ÷ B का अर्थ 'A, B का पुत्र है', A # B का अर्थ 'A, B की पत्नी है', A + B का अर्थ 'A, B का भाई है' और A & B का अर्थ 'A, B का पिता है'। यदि ‘S ÷ D & R # Y + H’ है, तो S, H से किस प्रकार संबंधित है?`,
+    opts_en: ["Brother's brother", "Wife's brother", "Brother's wife's father", "Brother's wife's brother"],
+    opts_hi: ["भाई का भाई", "पत्नी का भाई", "भाई की पत्नी का पिता", "भाई की पत्नी का भाई"],
+    ans: 3,
+    sol_en: `<span class="chain-pill">H</span>'s brother = <span class="chain-pill">Y(+)</span> → wife = <span class="chain-pill">R(−)</span> → brother = <span class="chain-pill">S(+)</span> (both children of D).<br>
+             So S is H's <span class="math-box">Brother's wife's brother</span>.`,
+    sol_hi: `<span class="chain-pill">H</span> का भाई = <span class="chain-pill">Y(+)</span> → पत्नी = <span class="chain-pill">R(−)</span> → भाई = <span class="chain-pill">S(+)</span> (दोनों D की संतान)।<br>
+             अतः S, H के <span class="math-box">भाई की पत्नी का भाई</span> है।`,
+    trick: `S ÷ D & R ⇒ S(+) and R(−) are siblings (both children of D).`,
+    svg: makeTreeSVG(
+      [
+        {id:"D", label:"D", g:"+", x:72, y:36},
+        {id:"S", label:"S", g:"+", x:42, y:88, role:"target"},
+        {id:"R", label:"R", g:"-", x:104, y:88},
+        {id:"Y", label:"Y", g:"+", x:168, y:88},
+        {id:"H", label:"H", g:"?", x:232, y:88, role:"ref"}
+      ],
+      [
+        {from:"D", to:"S", type:"child"}, {from:"D", to:"R", type:"child"},
+        {from:"S", to:"R", type:"sib"}, {from:"R", to:"Y", type:"couple"}, {from:"Y", to:"H", type:"sib"}
+      ],
+      "S ÷ D & R # Y + H"
+    )
+  },
+  {
+    id: 16, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A × B means ‘A is the mother of B’, A – B means ‘A is the brother of B’, A + B means ‘A is the wife of B’ and A * B means ‘A is the father of B’. How is H related to J if ‘H – I + O * D × J’?`,
+    q_hi: `एक निश्चित कूट भाषा में, A × B का अर्थ 'A, B की माता है', A – B का अर्थ 'A, B का भाई है', A + B का अर्थ 'A, B की पत्नी है' और A * B का अर्थ 'A, B का पिता है'। यदि ‘H – I + O * D × J’ है, तो H, J से किस प्रकार संबंधित है?`,
+    opts_en: ["Mother's mother's father", "Mother's mother's brother", "Husband", "Son"],
+    opts_hi: ["माता की माता का पिता", "माता की माता का भाई", "पति", "पुत्र"],
+    ans: 1,
+    sol_en: `<span class="chain-pill">J</span>'s mother = <span class="chain-pill">D(−)</span> → mother = <span class="chain-pill">I(−)</span> (wife of O) → brother = <span class="chain-pill">H(+)</span>.<br>
+             So H is J's <span class="math-box">Mother's mother's brother</span>.`,
+    sol_hi: `<span class="chain-pill">J</span> की माता = <span class="chain-pill">D(−)</span> → माता = <span class="chain-pill">I(−)</span> (O की पत्नी) → भाई = <span class="chain-pill">H(+)</span>।<br>
+             अतः H, J की <span class="math-box">माता की माता का भाई</span> है।`,
+    trick: `2 generations up (+2): D(−) is J's mother, I(−) is D's mother, H(+) is I's brother.`,
+    svg: makeTreeSVG(
+      [
+        {id:"H", label:"H", g:"+", x:52, y:34, role:"target"},
+        {id:"I", label:"I", g:"-", x:122, y:34},
+        {id:"O", label:"O", g:"+", x:192, y:34},
+        {id:"D", label:"D", g:"-", x:192, y:84},
+        {id:"J", label:"J", g:"?", x:192, y:134, role:"ref"}
+      ],
+      [
+        {from:"H", to:"I", type:"sib"}, {from:"I", to:"O", type:"couple"},
+        {from:"O", to:"D", type:"child"}, {from:"D", to:"J", type:"child"}
+      ],
+      "H – I + O * D × J"
+    )
+  },
+  {
+    id: 17, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A % B means ‘A is the sister of B’, A € B means ‘A is the son of B’, A = B means ‘A is the father of B’, A ? B means ‘A is the daughter of B’. Based on the above, how is B related to X if 'B % C ? O € P = X'?`,
+    q_hi: `एक निश्चित कूट भाषा में, A % B का अर्थ 'A, B की बहन है', A € B का अर्थ 'A, B का पुत्र है', A = B का अर्थ 'A, B का पिता है', A ? B का अर्थ 'A, B की पुत्री है'। यदि 'B % C ? O € P = X' है, तो B, X से किस प्रकार संबंधित है?`,
+    opts_en: ["Brother's daughter", "Mother's mother", "Mother", "Wife"],
+    opts_hi: ["भाई की पुत्री", "माता की माता", "माता", "पत्नी"],
+    ans: 0,
+    sol_en: `<span class="chain-pill">O(+)</span> &amp; <span class="chain-pill">X</span> are children of <span class="chain-pill">P(+)</span> ⇒ O is X's brother. <span class="chain-pill">B(−)</span> is O's daughter.<br>
+             So B is X's <span class="math-box">Brother's daughter</span>.`,
+    sol_hi: `<span class="chain-pill">O(+)</span> और <span class="chain-pill">X</span> संतान हैं <span class="chain-pill">P(+)</span> की ⇒ O, X का भाई है। <span class="chain-pill">B(−)</span>, O की पुत्री है।<br>
+             अतः B, X के <span class="math-box">भाई की पुत्री</span> (भतीजी) है।`,
+    trick: `B is 1 generation below X (−1) — only Option A ("Brother's daughter") is −1 generation!`,
+    svg: makeTreeSVG(
+      [
+        {id:"P", label:"P", g:"+", x:140, y:34},
+        {id:"O", label:"O", g:"+", x:100, y:84},
+        {id:"X", label:"X", g:"?", x:180, y:84, role:"ref"},
+        {id:"B", label:"B", g:"-", x:68, y:134, role:"target"},
+        {id:"C", label:"C", g:"-", x:132, y:134}
+      ],
+      [
+        {from:"P", to:"O", type:"child"}, {from:"P", to:"X", type:"child"}, {from:"O", to:"X", type:"sib"},
+        {from:"O", to:"B", type:"child"}, {from:"O", to:"C", type:"child"}, {from:"B", to:"C", type:"sib"}
+      ],
+      "B % C ? O € P = X"
+    )
+  },
+  {
+    id: 18, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A $ B means ‘A is the father of B’, A @ B means ‘A is the sister of B’, A # B means ‘A is the wife of B’ and A & B means ‘A is the brother of B’. How is L related to T if ‘L # I $ G @ H & T’?`,
+    q_hi: `एक निश्चित कूट भाषा में, A $ B का अर्थ 'A, B का पिता है', A @ B का अर्थ 'A, B की बहन है', A # B का अर्थ 'A, B की पत्नी है' और A & B का अर्थ 'A, B का भाई है'। यदि ‘L # I $ G @ H & T’ है, तो L, T से किस प्रकार संबंधित है?`,
+    opts_en: ["Mother", "Brother", "Daughter", "Sister"],
+    opts_hi: ["माता", "भाई", "पुत्री", "बहन"],
+    ans: 0,
+    sol_en: `<span class="chain-pill">G, H, T</span> are siblings; <span class="chain-pill">I(+)</span> is their father and <span class="chain-pill">L(−)</span> is I's wife.<br>
+             So L is T's <span class="math-box">Mother</span>.`,
+    sol_hi: `<span class="chain-pill">G, H, T</span> भाई-बहन हैं; <span class="chain-pill">I(+)</span> उनके पिता हैं और <span class="chain-pill">L(−)</span>, I की पत्नी है।<br>
+             अतः L, T की <span class="math-box">माता</span> है।`,
+    trick: `L is female and 1 generation above T (+1) — only Option A ("Mother") fits!`,
+    svg: makeTreeSVG(
+      [
+        {id:"L", label:"L", g:"-", x:88, y:36, role:"target"},
+        {id:"I", label:"I", g:"+", x:162, y:36},
+        {id:"G", label:"G", g:"-", x:62, y:90},
+        {id:"H", label:"H", g:"+", x:126, y:90},
+        {id:"T", label:"T", g:"?", x:190, y:90, role:"ref"}
+      ],
+      [
+        {from:"L", to:"I", type:"couple"}, {from:"I", to:"G", type:"child"},
+        {from:"G", to:"H", type:"sib"}, {from:"H", to:"T", type:"sib"}
+      ],
+      "L # I $ G @ H & T"
+    )
+  },
+  {
+    id: 19, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A @ B means ‘A is the mother of B’, A × B means ‘A is the wife of B’, A + B means ‘A is the brother of B’ and A ÷ B means ‘A is the father of B’. How is S related to H if ‘S × D ÷ R + Y @ H’?`,
+    q_hi: `एक निश्चित कूट भाषा में, A @ B का अर्थ 'A, B की माता है', A × B का अर्थ 'A, B की पत्नी है', A + B का अर्थ 'A, B का भाई है' और A ÷ B का अर्थ 'A, B का पिता है'। यदि ‘S × D ÷ R + Y @ H’ है, तो S, H से किस प्रकार संबंधित है?`,
+    opts_en: ["Mother", "Mother's sister", "Mother's mother", "Sister"],
+    opts_hi: ["माता", "माता की बहन", "माता की माता", "बहन"],
+    ans: 2,
+    sol_en: `<span class="chain-pill">H</span>'s mother = <span class="chain-pill">Y(−)</span>; <span class="chain-pill">S(−) = D(+)</span> are parents of R &amp; Y.<br>
+             So S is H's <span class="math-box">Mother's mother</span>.`,
+    sol_hi: `<span class="chain-pill">H</span> की माता = <span class="chain-pill">Y(−)</span>; <span class="chain-pill">S(−) = D(+)</span> माता-पिता हैं R और Y के।<br>
+             अतः S, H की <span class="math-box">माता की माता</span> (नानी) है।`,
+    trick: `2 generations up (+2): ÷ (+1) and @ (+1) ⇒ only Option C ("Mother's mother") is +2!`,
+    svg: makeTreeSVG(
+      [
+        {id:"S", label:"S", g:"-", x:88, y:34, role:"target"},
+        {id:"D", label:"D", g:"+", x:162, y:34},
+        {id:"R", label:"R", g:"+", x:92, y:84},
+        {id:"Y", label:"Y", g:"-", x:162, y:84},
+        {id:"H", label:"H", g:"?", x:162, y:134, role:"ref"}
+      ],
+      [
+        {from:"S", to:"D", type:"couple"}, {from:"D", to:"R", type:"child"},
+        {from:"R", to:"Y", type:"sib"}, {from:"Y", to:"H", type:"child"}
+      ],
+      "S × D ÷ R + Y @ H"
+    )
+  },
+  {
+    id: 20, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A + B means ‘A is the sister of B’, A - B means ‘A is the wife of B’, A × B means ‘A is the father of B’, and A ÷ B means ‘A is the mother of B’. Based on the above, how is U related to Y if ‘U - V × W + X ÷ Y’?`,
+    q_hi: `एक निश्चित कूट भाषा में, A + B का अर्थ 'A, B की बहन है', A - B का अर्थ 'A, B की पत्नी है', A × B का अर्थ 'A, B का पिता है' और A ÷ B का अर्थ 'A, B की माता है'। यदि ‘U - V × W + X ÷ Y’ है, तो U, Y से किस प्रकार संबंधित है?`,
+    opts_en: ["Mother’s sister", "Mother’s mother", "Father’s sister", "Father’s mother"],
+    opts_hi: ["माता की बहन", "माता की माता", "पिता की बहन", "पिता की माता"],
+    ans: 1,
+    sol_en: `<span class="chain-pill">Y</span>'s mother = <span class="chain-pill">X(−)</span>; <span class="chain-pill">U(−) = V(+)</span> are parents of W &amp; X.<br>
+             So U is Y's <span class="math-box">Mother’s mother</span>.`,
+    sol_hi: `<span class="chain-pill">Y</span> की माता = <span class="chain-pill">X(−)</span>; <span class="chain-pill">U(−) = V(+)</span> माता-पिता हैं W और X के।<br>
+             अतः U, Y की <span class="math-box">माता की माता</span> (नानी) है।`,
+    trick: `X ÷ Y ⇒ X is Y's mother; V × W + X ⇒ V & U are X's parents.`,
+    svg: makeTreeSVG(
+      [
+        {id:"U", label:"U", g:"-", x:88, y:34, role:"target"},
+        {id:"V", label:"V", g:"+", x:162, y:34},
+        {id:"W", label:"W", g:"-", x:92, y:84},
+        {id:"X", label:"X", g:"-", x:162, y:84},
+        {id:"Y", label:"Y", g:"?", x:162, y:134, role:"ref"}
+      ],
+      [
+        {from:"U", to:"V", type:"couple"}, {from:"V", to:"W", type:"child"},
+        {from:"W", to:"X", type:"sib"}, {from:"X", to:"Y", type:"child"}
+      ],
+      "U - V × W + X ÷ Y"
+    )
+  },
+  {
+    id: 21, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A # B means ‘A is the daughter of B’, A @ B means ‘A is the brother of B’, A ! B means ‘A is the wife of B’ and A & B means ‘A is the father of B’. How is N related to V if ‘N @ K # S & R ! V’?`,
+    q_hi: `एक निश्चित कूट भाषा में, A # B का अर्थ 'A, B की पुत्री है', A @ B का अर्थ 'A, B का भाई है', A ! B का अर्थ 'A, B की पत्नी है' और A & B का अर्थ 'A, B का पिता है'। यदि ‘N @ K # S & R ! V’ है, तो N, V से किस प्रकार संबंधित है?`,
+    opts_en: ["Wife's brother", "Wife's father", "Husband", "Son"],
+    opts_hi: ["पत्नी का भाई", "पत्नी का पिता", "पति", "पुत्र"],
+    ans: 0,
+    sol_en: `<span class="chain-pill">V(+)</span>'s wife = <span class="chain-pill">R(−)</span>. <span class="chain-pill">N(+), K(−), R(−)</span> are all children of <span class="chain-pill">S(+)</span>.<br>
+             So N is V's <span class="math-box">Wife's brother</span>.`,
+    sol_hi: `<span class="chain-pill">V(+)</span> की पत्नी = <span class="chain-pill">R(−)</span>। <span class="chain-pill">N(+), K(−), R(−)</span> सभी <span class="chain-pill">S(+)</span> की संतान हैं।<br>
+             अतः N, V की <span class="math-box">पत्नी का भाई</span> (साला) है।`,
+    trick: `Generation net = 0 (# is −1, & is +1) and N is male ⇒ "Wife's brother"!`,
+    svg: makeTreeSVG(
+      [
+        {id:"S", label:"S", g:"+", x:104, y:36},
+        {id:"N", label:"N", g:"+", x:42, y:88, role:"target"},
+        {id:"K", label:"K", g:"-", x:104, y:88},
+        {id:"R", label:"R", g:"-", x:166, y:88},
+        {id:"V", label:"V", g:"+", x:232, y:88, role:"ref"}
+      ],
+      [
+        {from:"S", to:"K", type:"child"}, {from:"S", to:"R", type:"child"},
+        {from:"N", to:"K", type:"sib"}, {from:"K", to:"R", type:"sib"}, {from:"R", to:"V", type:"couple"}
+      ],
+      "N @ K # S & R ! V"
+    )
+  },
+  {
+    id: 22, chapter: "Blood Relation", source: "RRB NTPC 2025-26",
+    q_en: `In a certain code language, A @ B means ‘A is the mother of B’, A × B means ‘A is the wife of B’, A + B means ‘A is the brother of B’ and A ÷ B means ‘A is the father of B’. How is S related to H if ‘S × D ÷ R @ Y + H’?`,
+    q_hi: `एक निश्चित कूट भाषा में, A @ B का अर्थ 'A, B की माता है', A × B का अर्थ 'A, B की पत्नी है', A + B का अर्थ 'A, B का भाई है' और A ÷ B का अर्थ 'A, B का पिता है'। यदि ‘S × D ÷ R @ Y + H’ है, तो S, H से किस प्रकार संबंधित है?`,
+    opts_en: ["Mother", "Mother's sister", "Sister", "Mother's mother"],
+    opts_hi: ["माता", "माता की बहन", "बहन", "माता की माता"],
+    ans: 3,
+    sol_en: `<span class="chain-pill">H</span>'s mother = <span class="chain-pill">R(−)</span> (mother of Y &amp; H); <span class="chain-pill">S(−) = D(+)</span> are parents of R.<br>
+             So S is H's <span class="math-box">Mother's mother</span>.`,
+    sol_hi: `<span class="chain-pill">H</span> की माता = <span class="chain-pill">R(−)</span> (Y और H की माता); <span class="chain-pill">S(−) = D(+)</span>, R के माता-पिता हैं।<br>
+             अतः S, H की <span class="math-box">माता की माता</span> (नानी) है।`,
+    trick: `2 generations up (+2): ÷ (+1) and @ (+1) ⇒ only Option D ("Mother's mother") is +2!`,
+    svg: makeTreeSVG(
+      [
+        {id:"S", label:"S", g:"-", x:88, y:34, role:"target"},
+        {id:"D", label:"D", g:"+", x:162, y:34},
+        {id:"R", label:"R", g:"-", x:125, y:84},
+        {id:"Y", label:"Y", g:"+", x:92, y:134},
+        {id:"H", label:"H", g:"?", x:162, y:134, role:"ref"}
+      ],
+      [
+        {from:"S", to:"D", type:"couple"}, {from:"D", to:"R", type:"child"},
+        {from:"R", to:"Y", type:"child"}, {from:"R", to:"H", type:"child"}, {from:"Y", to:"H", type:"sib"}
+      ],
+      "S × D ÷ R @ Y + H"
+    )
+  }
+];
+
+/* ============================================================================
+   3. APP STATE & DRIFT-FREE SINGLE-TICKER ENGINE (FREE NAVIGATION, NO LOCK)
+   ============================================================================ */
+let questions = ALL_QUESTIONS.slice();
+let qState = []; // { selected, marked, visited, bookmarked, qSpent }
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let totalRemainingSec = TEST_META.totalSeconds;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2600);
+}
+
+/* ============================================================================
+   4. LOCALSTORAGE TRACKER DATA MODEL
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1 / 3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+/* ============================================================================
+   5. INITIALIZATION & SINGLE 1000ms MASTER TICKER
+   ============================================================================ */
+function initTest() {
+  stopTicker();
+  questions = ALL_QUESTIONS.slice();
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qSpent: 0
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  totalRemainingSec = TEST_META.totalSeconds;
+  isPaused = false;
+  isSubmitted = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(TEST_META.trackerChapter) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent = TEST_META.examTitle;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted) return;
+    if (totalRemainingSec > 0) {
+      totalRemainingSec -= 1;
+      qState[currentIdx].qSpent += 1;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+    }
+    if (totalRemainingSec <= 0) {
+      totalRemainingSec = 0;
+      updateTotalTimerDisplay();
+      playChime();
+      showToast("⏰ 22:00 Time Up — Auto-submitting test!", "warn");
+      submitTest(true);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) {
+    clearInterval(masterTicker);
+    masterTicker = null;
+  }
+}
+
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateQuestionTimerUI() {
+  const spent = qState[currentIdx].qSpent;
+  const pill = document.getElementById("qTimerPill");
+  const txt = document.getElementById("qTimerText");
+  const bar = document.getElementById("qProgressFill");
+  txt.textContent = formatMMSS(spent);
+
+  const pct = Math.min(100, (spent / 60) * 100);
+  bar.style.width = pct + "%";
+
+  pill.classList.remove("warn", "danger");
+  bar.classList.remove("warn", "danger");
+  if (spent >= 60) {
+    pill.classList.add("danger");
+    bar.classList.add("danger");
+  } else if (spent >= 45) {
+    pill.classList.add("warn");
+    bar.classList.add("warn");
+  }
+}
+
+function updateTotalTimerDisplay() {
+  const h = String(Math.floor(totalRemainingSec / 3600)).padStart(2, "0");
+  const m = String(Math.floor((totalRemainingSec % 3600) / 60)).padStart(2, "0");
+  const s = String(totalRemainingSec % 60).padStart(2, "0");
+  document.getElementById("totHrs").textContent = h;
+  document.getElementById("totMin").textContent = m;
+  document.getElementById("totSec").textContent = s;
+}
+
+/* ============================================================================
+   6. RENDERING ACTIVE QUESTION & PALETTE (FREE NAVIGATION)
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("bookmarkBtn").classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''}" onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("prevBtn").disabled = currentIdx === 0;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  qState[currentIdx].selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  qState[currentIdx].selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  qState[currentIdx].marked = true;
+  renderPaletteAndCounts();
+  if (currentIdx < questions.length - 1) goToQuestion(currentIdx + 1);
+  else goToQuestion(0);
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) goToQuestion(currentIdx - 1);
+}
+
+function saveAndNext() {
+  if (qState[currentIdx].selected !== null) qState[currentIdx].marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) openSubmitModal();
+  else goToQuestion(currentIdx + 1);
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">${idx + 1}</button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your 22-minute test timer is safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Total Time Left: <strong>${formatMMSS(totalRemainingSec)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   7. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++;
+    else unattempted++;
+    if (st.marked) marked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${TEST_META.trackerChapter}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Time Left</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${formatMMSS(totalRemainingSec)}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0;
+  const wrongQIds = [];
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    if (st.selected === null) skipped++;
+    else if (st.selected === q.ans) right++;
+    else { wrong++; wrongQIds.push("Q" + q.id); }
+  });
+
+  const totalTime = TEST_META.totalSeconds - totalRemainingSec;
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = TEST_META.trackerChapter;
+  const attemptNum = db.records.filter(r => r.chapter === chapLabel).length + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+  const dayNum = uniqueDates.size;
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${dayNum} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right, wrong, attempted,
+    unattempted: skipped,
+    score: rawScore,
+    totalMarks,
+    accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false,
+    date: today,
+    timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.join(", ")}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal();
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal() {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   8. SOLUTION REVIEW ENGINE
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = opts.map((opt, idx) => {
+    let cls = "";
+    let rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) {
+        cls = "correct-opt";
+        rightIcon = `<span class="sol-mark-icon ok">✓</span>`;
+      } else if (idx === activeSelection && idx !== q.ans) {
+        cls = "wrong-opt";
+        rightIcon = `<span class="sol-mark-icon bad">✕</span>`;
+      }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${opt}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the family tree solution.</div>`;
+  } else {
+    const solHtml = currentLang === "hi" ? q.sol_hi : q.sol_en;
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>10-Sec Graphic Solution (Q${q.id})</span>
+        <span style="color:#15803d;">Correct Answer: (${letters[q.ans]})</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-steps">
+          ${solHtml}
+          <div class="sol-trick">💡 ${q.trick}</div>
+        </div>
+        ${q.svg ? `<div class="sol-svg-box">${q.svg}</div>` : ""}
+      </div>
+    `;
+  }
+}
+
+function retakeTest() {
+  initTest();
+}
+
+/* ============================================================================
+   9. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.analysed = !rec.analysed;
+    saveTrackerDB(db);
+    renderTrackerTab1();
+  }
+}
+
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.notes = val;
+    saveTrackerDB(db);
+  }
+}
+
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) {
+    db.settings[field] = num;
+    saveTrackerDB(db);
+    renderTrackerTab2();
+  }
+}
+
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i] + "T00:00:00");
+    const d2 = new Date(dates[i + 1] + "T00:00:00");
+    if (Math.round((d1 - d2) / 86400000) === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function renderTrackerTab1() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Finish and submit any mock test and your score will automatically appear here — or log an external mock.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td>
+      <td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td>
+      <td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;">
+        <button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button>
+      </td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr>
+              <th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th>
+              <th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th>
+              <th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th>
+              <th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td>
+              <td>${avgAcc}%</td>
+              <td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.data.forEach((v, i) => {
+        paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+    }
+  });
+
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => {
+    if (i % step === 0 || i === n - 1) {
+      xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+    }
+  });
+
+  const legend = seriesList.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`
+  ).join("");
+
+  return `<div>${legend}</div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      ${grid}${paths}${xLbls}
+    </svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH;
+    const hW = (r.wrong / total) * plotH;
+    const hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;">
+      <span><span class="dot g"></span> Right</span>
+      <span><span class="dot r"></span> Wrong</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt);
+  const R = 54, C = 2 * Math.PI * R;
+  const pR = (right / total) * C;
+  const pW = (wrong / total) * C;
+  const pU = (unatt / total) * C;
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div>
+  </div>`;
+}
+
+function renderTrackerTab2() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0);
+  const totW = recs.reduce((a, r) => a + r.wrong, 0);
+  const totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs);
+  const analysed = recs.filter(r => r.analysed).length;
+
+  const labels = recs.map((_, i) => `#${i + 1}`);
+  const scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => {
+    const slice = scores.slice(Math.max(0, i - 2), i + 1);
+    return Number((slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(1));
+  });
+  const targetArr = scores.map(() => target);
+  const accArr = recs.map(r => r.accuracy);
+
+  const byChap = {};
+  recs.forEach(r => {
+    if (!byChap[r.chapter]) byChap[r.chapter] = [];
+    byChap[r.chapter].push(r.scorePct);
+  });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+        <span>${ch} (${arr.length} att.)</span><span>${avg}%</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %:
+          <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)">
+        </label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Actual %", data: scores, color: "#3b28cc" },
+          { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true },
+          { name: "Target", data: targetArr, color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>2. Accuracy % Trend</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Accuracy %", data: accArr, color: "#0284c7" },
+          { name: "80% Goal", data: accArr.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>
+        ${buildStackedBarSVG(recs)}
+      </div>
+      <div class="chart-box">
+        <h4>4. Overall Question Mix (All Attempts)</h4>
+        ${buildDonutSVG(totR, totW, totU)}
+      </div>
+      <div class="chart-box" style="grid-column: 1 / -1;">
+        <h4>5. Chapter-Wise Average Score %</h4>
+        ${chapBarHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderTrackerTab3() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    const high = Math.max(...arr.map(r => r.scorePct));
+    const low = Math.min(...arr.map(r => r.scorePct));
+    const avgAcc = arr.reduce((a, r) => a + r.accuracy, 0) / n;
+    const avgR = arr.reduce((a, r) => a + r.right, 0) / n;
+    const avgW = arr.reduce((a, r) => a + r.wrong, 0) / n;
+    return { n, avgScore, high, low, avgAcc, avgR, avgW, gap: avgScore - target };
+  };
+
+  const stAll = calcStats(recs);
+  const st5 = calcStats(recs.slice(-5));
+  const st3 = calcStats(recs.slice(-3));
+
+  const chapTotals = {};
+  recs.forEach(r => {
+    if (!chapTotals[r.chapter]) chapTotals[r.chapter] = [];
+    chapTotals[r.chapter].push(r.scorePct);
+  });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => {
+    const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+    if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; }
+  });
+
+  const insights = [];
+  insights.push({
+    cls: stAll.gap >= 0 ? "good" : "warn",
+    text: stAll.gap >= 0
+      ? `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% cut-off target. Keep the consistency!`
+      : `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target. Cut down wrong answers and revise weak chapters.`
+  });
+
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({
+      cls: diff > 1 ? "good" : diff < -1 ? "bad" : "",
+      text: diff > 1
+        ? `<strong>Recent Momentum (Last 3):</strong> Improving! Your last ${st3.n} attempts average <strong>+${diff.toFixed(1)}% higher</strong> than your overall average.`
+        : diff < -1
+          ? `<strong>Recent Momentum (Last 3):</strong> Dip detected — your last ${st3.n} attempts average <strong>${Math.abs(diff).toFixed(1)}% lower</strong> than your overall average. Review your recent mistakes.`
+          : `<strong>Recent Momentum (Last 3):</strong> Steady form — recent scores closely match your overall average.`
+    });
+  }
+
+  insights.push({
+    cls: stAll.avgAcc < 80 ? "bad" : "good",
+    text: stAll.avgAcc < 80
+      ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Avoid blind guesses — every wrong answer deducts 1/3 mark.`
+      : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — keep building speed across all chapters.`
+  });
+
+  if (weakestChap) {
+    insights.push({
+      cls: "warn",
+      text: `<strong>Focus Area:</strong> Lowest average is in <strong>${weakestChap}</strong> (${weakestAvg.toFixed(1)}%). Re-attempt this chapter daily for 7 days to lock in speed and accuracy.`
+    });
+  }
+
+  const last5Rows = recs.slice(-5).map(r => `
+    <tr>
+      <td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+            <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+            <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+            <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+            <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+            <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS — WHAT YOUR NUMBERS SAY</div>
+      <div class="insight-list">
+        ${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead>
+          <tbody>${last5Rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="SelectionWay"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 9"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="55"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="12"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. Blood Relation, Syllogism"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong;
+  const unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({
+    id: "ext_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: chapAtt,
+    dayLabel: platform, platform, chapter,
+    right, wrong, attempted, unattempted,
+    score, totalMarks, accuracy, scorePct,
+    analysed: false, date, timeSec: 0, notes
+  });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    const row = [
+      i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`,
+      r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct,
+      r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`
+    ];
+    lines.push(row.join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  const db = loadTrackerDB();
+  downloadBlob(JSON.stringify(db, null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid file");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => {
+        if (!existingIds.has(r.id)) { db.records.push(r); added++; }
+      });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) {
+      showToast("Invalid tracker JSON file.", "warn");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   10. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${q.chapter} • PDF Q${q.id})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>
+  `).join("");
+  openModal("📄 Full Question Paper (Q1–Q22)", list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Total Time (22 Minutes):</strong> 22 questions with a shared <strong>22:00</strong> countdown timer. No question locks automatically — navigate freely between any questions before submitting.</li>
+      <li><strong>Graphic Solutions:</strong> After submitting, view crisp 10-second inline SVG family tree diagrams and shortcuts for all 22 questions.</li>
+      <li><strong>Automatic Daily Tracker:</strong> Every submitted attempt auto-saves into <strong>📊 My Tracker</strong> (100% offline in your browser) with trend charts and Last 3 vs Last 5 analysis.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+// Start App
+initTest();
+</script>
+</body>
+</html>
