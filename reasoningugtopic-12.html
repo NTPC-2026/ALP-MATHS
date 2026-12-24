@@ -1,0 +1,3218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB NTPC 2025-26 UG — Number Series (Part 4: Q80–Q105)</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Native Offline Typography & Solution Badges */
+  .math-box {
+    display: inline-block;
+    border: 1.6px solid #16a34a;
+    background: #f0fdf4;
+    color: #15803d;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .chain-pill {
+    display: inline-block;
+    background: #eef2ff;
+    color: #3730a3;
+    border: 1px solid #c7d2fe;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 1px 6px;
+    border-radius: 5px;
+  }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseRedBar {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 6px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .q-timer-pill.pace-warn {
+    background: #fef3c7;
+    color: #b45309;
+  }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* Global Remaining Test Time Progress Strip */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger {
+    background: var(--red);
+    animation: pulseRedBar 0.9s infinite;
+  }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left, .bottom-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .time-seg.warn { color: #b45309; background: #fef3c7; }
+  .time-seg.danger { color: #dc2626; background: #fee2e2; box-shadow: 0 0 0 1.5px #fca5a5; }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt {
+    background: #dcfce7;
+    border-color: #86efac;
+  }
+  .sol-opt.wrong-opt {
+    background: #fee2e2;
+    border-color: #fca5a5;
+  }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    max-width: 860px;
+  }
+  .sol-box-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .sol-steps { flex: 1; min-width: 230px; font-size: 14px; line-height: 1.7; color: #1e293b; }
+  .sol-trick {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #854d0e;
+    font-weight: 600;
+  }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background: #fff;
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .f-pill {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 30px;
+  }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.trk-tbl th {
+    background: #1e293b;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  table.trk-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff;
+    font-weight: 800;
+    color: #1e1b4b;
+    border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 12px;
+    min-width: 150px;
+    background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 16px;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #475569;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB NTPC 2025-26 UG — Number Series (Part 4)</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle submit chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs"></div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">Number Series • Q80</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill" title="Time spent on current question (never locks)">⏱ Spent <span id="qTimerText">00:00</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track" title="Global remaining test time">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <div class="bottom-right">
+          <button class="hdr-btn" id="prevBtn" onclick="prevQuestion()">&lt; Previous</button>
+          <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">19</span>:
+              <span class="time-seg" id="totSec">30</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">26</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">RRB NTPC 2025-26 UG — Number Series (Part 4)</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">RRB NTPC 2025-26 UG — Number Series (Part 4) Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 26</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">Number Series • Q80</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 26</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">Number Series — Part 4</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. TEST METADATA & 2 GRAPHIC 10-SECOND INLINE SVG GENERATORS
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB NTPC 2025-26 UG — Number Series (Part 4)",
+  posMark: 1,
+  negMark: 1 / 3,
+  negDisplay: "-0.33",
+  secPerQuestion: 45, // Global free-navigation timer = questions.length * 45s
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+/**
+ * Generator 1: makeSeriesSVG(nums, diffs, highlightIdx, subNote, isAlt)
+ * Renders a clean horizontal chain of rounded number cards (highlighting the answer card
+ * in bright green #dcfce7/#16a34a) with curved indigo/red jump arrows above showing each
+ * difference/operation, and optional 2nd-level diff pills or alternating arcs (Q99).
+ */
+function makeSeriesSVG(nums, diffs, highlightIdx, subNote = null, isAlt = false) {
+  const n = nums.length;
+  const boxW = n >= 7 ? 42 : 46;
+  const gap = n >= 7 ? 12 : 16;
+  const padX = 14;
+  const W = padX * 2 + n * boxW + (n - 1) * gap;
+  const hasSubArr = Array.isArray(subNote) && subNote.length > 0;
+  const H = isAlt ? 136 : hasSubArr ? 132 : 104;
+  const boxY = isAlt ? 56 : 54;
+
+  let out = "";
+  const centers = [];
+  for (let i = 0; i < n; i++) {
+    const x = padX + i * (boxW + gap);
+    const cx = x + boxW / 2;
+    centers.push(cx);
+    const isAns = i === highlightIdx;
+    const fill = isAns ? "#dcfce7" : "#f8fafc";
+    const stroke = isAns ? "#16a34a" : "#cbd5e1";
+    const sw = isAns ? 2.2 : 1.3;
+    const txtCol = isAns ? "#15803d" : "#0f172a";
+    out += `<rect x="${x}" y="${boxY}" width="${boxW}" height="28" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+    out += `<text x="${cx}" y="${boxY + 18}" text-anchor="middle" font-size="11.8" font-weight="800" fill="${txtCol}">${nums[i]}</text>`;
+  }
+
+  if (isAlt) {
+    // Odd positions (0->2->4) on top
+    for (let i = 0; i + 2 < n; i += 2) {
+      const x1 = centers[i], x2 = centers[i + 2], mx = (x1 + x2) / 2;
+      const op = diffs[i / 2] || "";
+      out += `<path d="M ${x1},${boxY - 2} Q ${mx},${boxY - 30} ${x2 - 2},${boxY - 4}" fill="none" stroke="#dc2626" stroke-width="1.6"/>`;
+      out += `<polygon points="${x2 - 5},${boxY - 7} ${x2 + 1},${boxY - 7} ${x2 - 2},${boxY - 1}" fill="#dc2626"/>`;
+      out += `<rect x="${mx - 16}" y="${boxY - 35}" width="32" height="15" rx="7" fill="#fee2e2"/>`;
+      out += `<text x="${mx}" y="${boxY - 24.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">${op}</text>`;
+    }
+    // Even positions (1->3->5) on bottom
+    for (let i = 1; i + 2 < n; i += 2) {
+      const x1 = centers[i], x2 = centers[i + 2], mx = (x1 + x2) / 2;
+      const op = (subNote && subNote[(i - 1) / 2]) || "";
+      out += `<path d="M ${x1},${boxY + 30} Q ${mx},${boxY + 58} ${x2 - 2},${boxY + 32}" fill="none" stroke="#16a34a" stroke-width="1.7"/>`;
+      out += `<polygon points="${x2 - 5},${boxY + 35} ${x2 + 1},${boxY + 35} ${x2 - 2},${boxY + 29}" fill="#16a34a"/>`;
+      out += `<rect x="${mx - 16}" y="${boxY + 46}" width="32" height="15" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>`;
+      out += `<text x="${mx}" y="${boxY + 56.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">${op}</text>`;
+    }
+  } else {
+    for (let i = 0; i < diffs.length; i++) {
+      const x1 = centers[i], x2 = centers[i + 1], mx = (x1 + x2) / 2;
+      const op = diffs[i];
+      const isNeg = String(op).includes("−") || String(op).includes("-");
+      const col = isNeg ? "#dc2626" : "#3b28cc";
+      const bg = isNeg ? "#fee2e2" : "#eef2ff";
+      out += `<path d="M ${x1},${boxY - 2} Q ${mx},${boxY - 26} ${x2 - 2},${boxY - 4}" fill="none" stroke="${col}" stroke-width="1.5"/>`;
+      out += `<polygon points="${x2 - 5},${boxY - 7} ${x2 + 1},${boxY - 7} ${x2 - 2},${boxY - 1}" fill="${col}"/>`;
+      const pillW = Math.max(28, String(op).length * 6.2 + 8);
+      out += `<rect x="${mx - pillW / 2}" y="${boxY - 32}" width="${pillW}" height="15" rx="7" fill="${bg}"/>`;
+      out += `<text x="${mx}" y="${boxY - 21.5}" text-anchor="middle" font-size="9.2" font-weight="800" fill="${col}">${op}</text>`;
+    }
+    if (hasSubArr) {
+      const subY = boxY + 46;
+      const span = (centers[n - 1] - centers[0]) / Math.max(1, subNote.length);
+      for (let i = 0; i < subNote.length; i++) {
+        const mx = centers[0] + (i + 0.5) * span;
+        const pillW = Math.max(30, String(subNote[i]).length * 6.2 + 10);
+        out += `<rect x="${mx - pillW / 2}" y="${subY - 10}" width="${pillW}" height="17" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>`;
+        out += `<text x="${mx}" y="${subY + 2}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#b45309">${subNote[i]}</text>`;
+      }
+    }
+  }
+
+  const headerText = typeof subNote === "string" ? subNote : (isAlt ? "DUAL ALTERNATING SERIES" : "NUMBER JUMP PATTERN");
+  return `
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+      <rect x="0" y="0" width="${W}" height="${H}" rx="8" fill="#ffffff"/>
+      <text x="${W / 2}" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#64748b">${headerText}</text>
+      ${out}
+    </svg>`;
+}
+
+/**
+ * Generator 2: makeClusterSVG(prevCluster, shifts, ansCluster, ruleTag)
+ * Renders a clean columnar shift card showing each letter/number of the last given cluster
+ * with downward shift badges pointing directly to the green answer boxes.
+ */
+function makeClusterSVG(prevCluster, shifts, ansCluster, ruleTag) {
+  const n = prevCluster.length;
+  const colW = n >= 4 ? 70 : 86;
+  const gap = 10;
+  const padX = 12;
+  const W = padX * 2 + n * colW + (n - 1) * gap;
+  const H = 148;
+
+  let out = "";
+  for (let i = 0; i < n; i++) {
+    const x = padX + i * (colW + gap);
+    const cx = x + colW / 2;
+    const op = shifts[i];
+    const isNeg = String(op).includes("−") || String(op).includes("-") || String(op).includes("÷");
+    const opBg = isNeg ? "#fee2e2" : "#dcfce7";
+    const opCol = isNeg ? "#dc2626" : "#15803d";
+
+    out += `<rect x="${x}" y="22" width="${colW}" height="26" rx="7" fill="#eef2ff" stroke="#3b28cc" stroke-width="1.4"/>`;
+    out += `<text x="${cx}" y="39" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e1b4b">${prevCluster[i]}</text>`;
+
+    out += `<line x1="${cx}" y1="49" x2="${cx}" y2="79" stroke="#94a3b8" stroke-width="1.6"/>`;
+    out += `<polygon points="${cx - 4},76 ${cx + 4},76 ${cx},82" fill="#94a3b8"/>`;
+    out += `<rect x="${cx - 21}" y="55" width="42" height="16" rx="8" fill="${opBg}"/>`;
+    out += `<text x="${cx}" y="66.5" text-anchor="middle" font-size="9.8" font-weight="800" fill="${opCol}">${op}</text>`;
+
+    out += `<rect x="${x}" y="84" width="${colW}" height="26" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>`;
+    out += `<text x="${cx}" y="101" text-anchor="middle" font-size="11.5" font-weight="900" fill="#15803d">${ansCluster[i]}</text>`;
+  }
+
+  out += `<rect x="20" y="118" width="${W - 40}" height="22" rx="11" fill="#16a34a"/>`;
+  out += `<text x="${W / 2}" y="132.5" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">${ruleTag}</text>`;
+
+  return `
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+      <rect x="0" y="0" width="${W}" height="${H}" rx="8" fill="#ffffff"/>
+      <text x="${W / 2}" y="14" text-anchor="middle" font-size="9.5" font-weight="800" fill="#64748b">LETTER-NUMBER SHIFT</text>
+      ${out}
+    </svg>`;
+}
+
+/* ============================================================================
+   2. ALL 26 VERIFIED VERBATIM QUESTIONS (NUMBER SERIES — PART 4: Q80 TO Q105)
+   ============================================================================ */
+const ALL_QUESTIONS = [
+  {
+    id: 80, chapter: "Pure Number Series", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of ‘?’ in the given series? 47 61 78 98 121 147 ?`,
+    q_hi: `दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 47 61 78 98 121 147 ?`,
+    opts_en: ["173", "176", "180", "168"],
+    opts_hi: ["173", "176", "180", "168"],
+    ans: 1,
+    sol_en: `• 1st diff: <span class="chain-pill">+14, +17, +20, +23, +26</span> (2nd diff: constant <span class="chain-pill">+3</span>)<br>• Next diff = 26 + 3 = +29 ⇒ 147 + 29 = <span class="math-box">176</span>`,
+    sol_hi: `• पहला अंतर: <span class="chain-pill">+14, +17, +20, +23, +26</span> (दूसरा अंतर <span class="chain-pill">+3</span>)<br>• अगला अंतर = +29 ⇒ 147 + 29 = <span class="math-box">176</span>`,
+    trick: `ट्रिक: अंतर हर बार +3 बढ़ रहा है → 147 + 29 = 176 (इकाई अंक 7+9 = 6 ✓)`,
+    svg: makeSeriesSVG(["47","61","78","98","121","147","176"], ["+14","+17","+20","+23","+26","+29"], 6, ["+3","+3","+3","+3","+3"])
+  },
+  {
+    id: 81, chapter: "Pure Number Series", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of ‘?’ in the given series? 80 ? 89 98 110 125`,
+    q_hi: `दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 80 ? 89 98 110 125`,
+    opts_en: ["82", "84", "85", "83"],
+    opts_hi: ["82", "84", "85", "83"],
+    ans: 3,
+    sol_en: `• Multiples of 3 added: <span class="chain-pill">+3, +6, +9, +12, +15</span><br>• 80 + 3 = <span class="math-box">83</span> (Verify: 83 + 6 = 89 ✓)`,
+    sol_hi: `• 3 के गुणज जोड़े गए: <span class="chain-pill">+3, +6, +9, +12, +15</span><br>• 80 + 3 = <span class="math-box">83</span> (जाँच: 83 + 6 = 89 ✓)`,
+    trick: `ट्रिक: पीछे से अंतर देखें: +15, +12, +9 → अगला −6 करें: 89 − 6 = 83.`,
+    svg: makeSeriesSVG(["80","83","89","98","110","125"], ["+3","+6","+9","+12","+15"], 1, "MULTIPLES OF 3 (+3n)")
+  },
+  {
+    id: 82, chapter: "Pure Number Series", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of the ‘?’ in the given series? 6 15 29 54 84 125 ?`,
+    q_hi: `दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 6 15 29 54 84 125 ?`,
+    opts_en: ["173", "171", "177", "179"],
+    opts_hi: ["173", "171", "177", "179"],
+    ans: 1,
+    sol_en: `• 1st diff: <span class="chain-pill">+9, +14, +25, +30, +41</span> | 2nd diff alternates <span class="chain-pill">+5, +11</span><br>• Next diff = 41 + 5 = +46 ⇒ 125 + 46 = <span class="math-box">171</span>`,
+    sol_hi: `• पहला अंतर: <span class="chain-pill">+9, +14, +25, +30, +41</span> | दूसरा अंतर <span class="chain-pill">+5, +11</span><br>• अगला अंतर = 41 + 5 = +46 ⇒ 125 + 46 = <span class="math-box">171</span>`,
+    trick: `ट्रिक: दूसरा अंतर एकांतर (+5, +11) चल रहा है → 41 + 5 = 46 ⇒ 125 + 46 = 171.`,
+    svg: makeSeriesSVG(["6","15","29","54","84","125","171"], ["+9","+14","+25","+30","+41","+46"], 6, ["+5","+11","+5","+11","+5"])
+  },
+  {
+    id: 83, chapter: "Letter-Number Clusters", source: "RRB NTPC 2025-26 UG",
+    q_en: `Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? BDF 2 FHJ 5 JLN 8 NPR 11 ?`,
+    q_hi: `निम्नलिखित में से कौन-सा अक्षर-संख्या समूह दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर आकर इसे तार्किक रूप से पूर्ण करेगा? BDF 2 FHJ 5 JLN 8 NPR 11 ?`,
+    opts_en: ["RUV 14", "SVX 14", "SSV 14", "RTV 14"],
+    opts_hi: ["RUV 14", "SVX 14", "SSV 14", "RTV 14"],
+    ans: 3,
+    sol_en: `• Letters <span class="chain-pill">+4, +4, +4</span>: N→<strong>R</strong>, P→<strong>T</strong>, R→<strong>V</strong><br>• Number <span class="chain-pill">+3</span>: 11 + 3 = <strong>14</strong> ⇒ <span class="math-box">RTV 14</span>`,
+    sol_hi: `• अक्षर <span class="chain-pill">+4, +4, +4</span>: N→<strong>R</strong>, P→<strong>T</strong>, R→<strong>V</strong><br>• संख्या <span class="chain-pill">+3</span>: 11 + 3 = <strong>14</strong> ⇒ <span class="math-box">RTV 14</span>`,
+    trick: `ट्रिक: हर अक्षर में +4 और संख्या में +3 जोड़ें (N+4=R, P+4=T, R+4=V).`,
+    svg: makeClusterSVG(["N(14)","P(16)","R(18)","11"], ["+4","+4","+4","+3"], ["R(18)","T(20)","V(22)","14"], "Result: RTV 14 ✓")
+  },
+  {
+    id: 84, chapter: "Letter-Number Clusters", source: "RRB NTPC 2025-26 UG",
+    q_en: `Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? ADG 3 EHK 6 ILO 9 MPS 12 ?`,
+    q_hi: `निम्नलिखित में से कौन-सा अक्षर-संख्या समूह दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर आकर इसे तार्किक रूप से पूर्ण करेगा? ADG 3 EHK 6 ILO 9 MPS 12 ?`,
+    opts_en: ["QTV 15", "QSW 15", "RUX 15", "QTW 15"],
+    opts_hi: ["QTV 15", "QSW 15", "RUX 15", "QTW 15"],
+    ans: 3,
+    sol_en: `• Letters <span class="chain-pill">+4, +4, +4</span>: M+4=<strong>Q</strong>, P+4=<strong>T</strong>, S+4=<strong>W</strong><br>• Number <span class="chain-pill">+3</span>: 12 + 3 = <strong>15</strong> ⇒ <span class="math-box">QTW 15</span>`,
+    sol_hi: `• अक्षर <span class="chain-pill">+4, +4, +4</span>: M+4=<strong>Q</strong>, P+4=<strong>T</strong>, S+4=<strong>W</strong><br>• संख्या <span class="chain-pill">+3</span>: 12 + 3 = <strong>15</strong> ⇒ <span class="math-box">QTW 15</span>`,
+    trick: `ट्रिक: हर अक्षर +4 और अंदर +3 का अंतर है (Q-17, T-20, W-23).`,
+    svg: makeClusterSVG(["M(13)","P(16)","S(19)","12"], ["+4","+4","+4","+3"], ["Q(17)","T(20)","W(23)","15"], "Result: QTW 15 ✓")
+  },
+  {
+    id: 85, chapter: "Letter-Number Clusters", source: "RRB NTPC 2025-26 UG",
+    q_en: `Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? BVY 32, WQT 16, RLO 8, MGJ 4, ?`,
+    q_hi: `निम्नलिखित में से कौन-सा अक्षर-संख्या समूह दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर आकर इसे तार्किक रूप से पूर्ण करेगा? BVY 32, WQT 16, RLO 8, MGJ 4, ?`,
+    opts_en: ["HBE 2", "REX 4", "LFY 8", "HCD 2"],
+    opts_hi: ["HBE 2", "REX 4", "LFY 8", "HCD 2"],
+    ans: 0,
+    sol_en: `• Letters <span class="chain-pill">−5, −5, −5</span>: M−5=<strong>H</strong>, G−5=<strong>B</strong>, J−5=<strong>E</strong><br>• Number <span class="chain-pill">÷2</span>: 4 ÷ 2 = <strong>2</strong> ⇒ <span class="math-box">HBE 2</span>`,
+    sol_hi: `• अक्षर <span class="chain-pill">−5, −5, −5</span>: M−5=<strong>H</strong>, G−5=<strong>B</strong>, J−5=<strong>E</strong><br>• संख्या <span class="chain-pill">÷2</span>: 4 ÷ 2 = <strong>2</strong> ⇒ <span class="math-box">HBE 2</span>`,
+    trick: `ट्रिक: संख्या आधी (÷2) हो रही है और हर अक्षर −5 पीछे जा रहा है → HBE 2.`,
+    svg: makeClusterSVG(["M(13)","G(7)","J(10)","4"], ["−5","−5","−5","÷2"], ["H(8)","B(2)","E(5)","2"], "Result: HBE 2 ✓")
+  },
+  {
+    id: 86, chapter: "Pure Number Series", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of ‘?’ in the given series? 7 ? 19 31 47 67`,
+    q_hi: `दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 7 ? 19 31 47 67`,
+    opts_en: ["14", "11", "16", "18"],
+    opts_hi: ["14", "11", "16", "18"],
+    ans: 1,
+    sol_en: `• Multiples of 4 added: <span class="chain-pill">+4, +8, +12, +16, +20</span><br>• 7 + 4 = <span class="math-box">11</span> (Verify: 11 + 8 = 19 ✓)`,
+    sol_hi: `• 4 के गुणज जोड़े गए: <span class="chain-pill">+4, +8, +12, +16, +20</span><br>• 7 + 4 = <span class="math-box">11</span> (जाँच: 11 + 8 = 19 ✓)`,
+    trick: `ट्रिक: 4 का पहाड़ा (+4, +8, +12, +16, +20) जुड़ रहा है → 7 + 4 = 11.`,
+    svg: makeSeriesSVG(["7","11","19","31","47","67"], ["+4","+8","+12","+16","+20"], 1, "MULTIPLES OF 4 (+4n)")
+  },
+  {
+    id: 87, chapter: "Letter-Number Clusters", source: "RRB NTPC 2025-26 UG",
+    q_en: `Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? HWR66 , MBW78 , RGB90 , WLG102 , ?`,
+    q_hi: `निम्नलिखित में से कौन-सा अक्षर-संख्या समूह दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर आकर इसे तार्किक रूप से पूर्ण करेगा? HWR66 , MBW78 , RGB90 , WLG102 , ?`,
+    opts_en: ["BQL114", "BOL114", "BQM114", "EQL114"],
+    opts_hi: ["BQL114", "BOL114", "BQM114", "EQL114"],
+    ans: 0,
+    sol_en: `• Letters <span class="chain-pill">+5, +5, +5</span>: W(23)+5=<strong>B(2)</strong>, L+5=<strong>Q</strong>, G+5=<strong>L</strong><br>• Number <span class="chain-pill">+12</span>: 102 + 12 = <strong>114</strong> ⇒ <span class="math-box">BQL114</span>`,
+    sol_hi: `• अक्षर <span class="chain-pill">+5, +5, +5</span>: W+5=<strong>B</strong>, L+5=<strong>Q</strong>, G+5=<strong>L</strong><br>• संख्या <span class="chain-pill">+12</span>: 102 + 12 = <strong>114</strong> ⇒ <span class="math-box">BQL114</span>`,
+    trick: `ट्रिक: सभी अक्षरों में +5 (चक्र Z→A) और संख्या में +12 → BQL114.`,
+    svg: makeClusterSVG(["W(23)","L(12)","G(7)","102"], ["+5","+5","+5","+12"], ["B(2)","Q(17)","L(12)","114"], "Result: BQL114 ✓")
+  },
+  {
+    id: 88, chapter: "Pure Number Series", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of ‘?’ in the given series? 8 9 17 26 90 115 ?`,
+    q_hi: `दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 8 9 17 26 90 115 ?`,
+    opts_en: ["231", "313", "198", "331"],
+    opts_hi: ["231", "313", "198", "331"],
+    ans: 3,
+    sol_en: `• Alternate squares &amp; cubes: <span class="chain-pill">+1², +2³, +3², +4³, +5², +6³(=216)</span><br>• Next term: 115 + 216 = <span class="math-box">331</span>`,
+    sol_hi: `• एकांतर वर्ग और घन: <span class="chain-pill">+1², +2³, +3², +4³, +5², +6³(=216)</span><br>• अगला पद: 115 + 216 = <span class="math-box">331</span>`,
+    trick: `ट्रिक: अंतर एकांतर वर्ग व घन हैं (1², 2³, 3², 4³, 5², 6³=216) → 115 + 216 = 331.`,
+    svg: makeSeriesSVG(["8","9","17","26","90","115","331"], ["+1","+8","+9","+64","+25","+216"], 6, ["1²","2³","3²","4³","5²","6³"])
+  },
+  {
+    id: 89, chapter: "Letter-Number Clusters", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of the question mark (?) in the given series to make it logically complete? ON35, MP44, KR53, ?`,
+    q_hi: `दी गई श्रृंखला को तार्किक रूप से पूर्ण करने के लिए प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? ON35, MP44, KR53, ?`,
+    opts_en: ["IU63", "JT65", "JU62", "IT62"],
+    opts_hi: ["IU63", "JT65", "JU62", "IT62"],
+    ans: 3,
+    sol_en: `• 1st letter <span class="chain-pill">−2</span> (K→<strong>I</strong>) | 2nd letter <span class="chain-pill">+2</span> (R→<strong>T</strong>)<br>• Number <span class="chain-pill">+9</span>: 53 + 9 = <strong>62</strong> ⇒ <span class="math-box">IT62</span>`,
+    sol_hi: `• पहला अक्षर <span class="chain-pill">−2</span> (K→<strong>I</strong>) | दूसरा <span class="chain-pill">+2</span> (R→<strong>T</strong>)<br>• संख्या <span class="chain-pill">+9</span>: 53 + 9 = <strong>62</strong> ⇒ <span class="math-box">IT62</span>`,
+    trick: `ट्रिक: पहला अक्षर −2, दूसरा +2, संख्या +9 → K−2=I, R+2=T, 53+9=62.`,
+    svg: makeClusterSVG(["K(11)","R(18)","53"], ["−2","+2","+9"], ["I(9)","T(20)","62"], "Result: IT62 ✓")
+  },
+  {
+    id: 90, chapter: "Pure Number Series", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of the ‘?’ in the given series? 10 13 22 41 66 101 ?`,
+    q_hi: `दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 10 13 22 41 66 101 ?`,
+    opts_en: ["146", "124", "142", "164"],
+    opts_hi: ["146", "124", "142", "164"],
+    ans: 2,
+    sol_en: `• 1st diff: <span class="chain-pill">+3, +9, +19, +25, +35</span> | 2nd diff alternates <span class="chain-pill">+6, +10</span><br>• Next diff = 35 + 6 = +41 ⇒ 101 + 41 = <span class="math-box">142</span>`,
+    sol_hi: `• पहला अंतर: <span class="chain-pill">+3, +9, +19, +25, +35</span> | दूसरा अंतर <span class="chain-pill">+6, +10</span><br>• अगला अंतर = 35 + 6 = +41 ⇒ 101 + 41 = <span class="math-box">142</span>`,
+    trick: `ट्रिक: दूसरा अंतर (+6, +10) दोहरा रहा है → 35 + 6 = 41 ⇒ 101 + 41 = 142.`,
+    svg: makeSeriesSVG(["10","13","22","41","66","101","142"], ["+3","+9","+19","+25","+35","+41"], 6, ["+6","+10","+6","+10","+6"])
+  },
+  {
+    id: 91, chapter: "Letter-Number Clusters", source: "RRB NTPC 2025-26 UG",
+    q_en: `Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? HDK 10, LIO 15, PNS 20, TSW 25, ?`,
+    q_hi: `निम्नलिखित में से कौन-सा अक्षर-संख्या समूह दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर आकर इसे तार्किक रूप से पूर्ण करेगा? HDK 10, LIO 15, PNS 20, TSW 25, ?`,
+    opts_en: ["XXA 30", "XYB 30", "YXA 28", "YYB 30"],
+    opts_hi: ["XXA 30", "XYB 30", "YXA 28", "YYB 30"],
+    ans: 0,
+    sol_en: `• Letters <span class="chain-pill">+4, +5, +4</span>: T+4=<strong>X</strong>, S+5=<strong>X</strong>, W+4=<strong>A</strong><br>• Number <span class="chain-pill">+5</span>: 25 + 5 = <strong>30</strong> ⇒ <span class="math-box">XXA 30</span>`,
+    sol_hi: `• अक्षर <span class="chain-pill">+4, +5, +4</span>: T+4=<strong>X</strong>, S+5=<strong>X</strong>, W+4=<strong>A</strong><br>• संख्या <span class="chain-pill">+5</span>: 25 + 5 = <strong>30</strong> ⇒ <span class="math-box">XXA 30</span>`,
+    trick: `ट्रिक: अक्षर पैटर्न (+4, +5, +4) और संख्या +5 → T+4=X, S+5=X, W+4=A.`,
+    svg: makeClusterSVG(["T(20)","S(19)","W(23)","25"], ["+4","+5","+4","+5"], ["X(24)","X(24)","A(1)","30"], "Result: XXA 30 ✓")
+  },
+  {
+    id: 92, chapter: "Pure Number Series", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of the ‘?’ in the given series? 28 12 10 13 24 ?`,
+    q_hi: `दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 28 12 10 13 24 ?`,
+    opts_en: ["60", "70", "58", "65"],
+    opts_hi: ["60", "70", "58", "65"],
+    ans: 2,
+    sol_en: `• Multiply by increasing halves then −2: <span class="chain-pill">×0.5−2, ×1−2, ×1.5−2, ×2−2, ×2.5−2</span><br>• Next: 24 × 2.5 − 2 = 60 − 2 = <span class="math-box">58</span>`,
+    sol_hi: `• बढ़ते गुणक −2: <span class="chain-pill">×0.5−2, ×1−2, ×1.5−2, ×2−2, ×2.5−2</span><br>• अगला पद: 24 × 2.5 − 2 = 60 − 2 = <span class="math-box">58</span>`,
+    trick: `ट्रिक: संख्या पहले घटकर फिर तेजी से बढ़े तो ×0.5, ×1, ×1.5, ×2, ×2.5 (−2) लगाएँ → 24×2.5−2 = 58.`,
+    svg: makeSeriesSVG(["28","12","10","13","24","58"], ["×0.5−2","×1−2","×1.5−2","×2−2","×2.5−2"], 5, "HALF-STEP MULTIPLIER (−2)")
+  },
+  {
+    id: 93, chapter: "Letter-Number Clusters", source: "RRB NTPC 2025-26 UG",
+    q_en: `Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? EIJ 33 GKL 27 IMN 21 KOP 15 ?`,
+    q_hi: `निम्नलिखित में से कौन-सा अक्षर-संख्या समूह दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर आकर इसे तार्किक रूप से पूर्ण करेगा? EIJ 33 GKL 27 IMN 21 KOP 15 ?`,
+    opts_en: ["MQV 8", "MPQ 8", "MRQ 9", "MQR 9"],
+    opts_hi: ["MQV 8", "MPQ 8", "MRQ 9", "MQR 9"],
+    ans: 3,
+    sol_en: `• Letters <span class="chain-pill">+2, +2, +2</span>: K+2=<strong>M</strong>, O+2=<strong>Q</strong>, P+2=<strong>R</strong><br>• Number <span class="chain-pill">−6</span>: 15 − 6 = <strong>9</strong> ⇒ <span class="math-box">MQR 9</span>`,
+    sol_hi: `• अक्षर <span class="chain-pill">+2, +2, +2</span>: K+2=<strong>M</strong>, O+2=<strong>Q</strong>, P+2=<strong>R</strong><br>• संख्या <span class="chain-pill">−6</span>: 15 − 6 = <strong>9</strong> ⇒ <span class="math-box">MQR 9</span>`,
+    trick: `ट्रिक: सभी अक्षर +2 और संख्या −6 → KOP+2 = MQR, 15−6 = 9.`,
+    svg: makeClusterSVG(["K(11)","O(15)","P(16)","15"], ["+2","+2","+2","−6"], ["M(13)","Q(17)","R(18)","9"], "Result: MQR 9 ✓")
+  },
+  {
+    id: 94, chapter: "Letter-Number Clusters", source: "RRB NTPC 2025-26 UG",
+    q_en: `Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? ICX 9, LFZ 16, OIB 25, RLD 36, ?`,
+    q_hi: `निम्नलिखित में से कौन-सा अक्षर-संख्या समूह दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर आकर इसे तार्किक रूप से पूर्ण करेगा? ICX 9, LFZ 16, OIB 25, RLD 36, ?`,
+    opts_en: ["UOF 49", "UPI 48", "VOJ 48", "VPJ 49"],
+    opts_hi: ["UOF 49", "UPI 48", "VOJ 48", "VPJ 49"],
+    ans: 0,
+    sol_en: `• Letters <span class="chain-pill">+3, +3, +2</span>: R+3=<strong>U</strong>, L+3=<strong>O</strong>, D+2=<strong>F</strong><br>• Number = squares: 3², 4², 5², 6², <strong>7² = 49</strong> ⇒ <span class="math-box">UOF 49</span>`,
+    sol_hi: `• अक्षर <span class="chain-pill">+3, +3, +2</span>: R+3=<strong>U</strong>, L+3=<strong>O</strong>, D+2=<strong>F</strong><br>• संख्या = वर्ग: 3², 4², 5², 6², <strong>7² = 49</strong> ⇒ <span class="math-box">UOF 49</span>`,
+    trick: `ट्रिक: केवल 7² = 49 और R+3 = U चेक करते ही सीधा विकल्प (A) मिल जाता है!`,
+    svg: makeClusterSVG(["R(18)","L(12)","D(4)","6²=36"], ["+3","+3","+2","7²"], ["U(21)","O(15)","F(6)","49"], "Result: UOF 49 ✓")
+  },
+  {
+    id: 95, chapter: "Letter-Number Clusters", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of the question mark (?) in the given series to make it logically complete? MV7 PT13 RR19 ?`,
+    q_hi: `दी गई श्रृंखला को तार्किक रूप से पूर्ण करने के लिए प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए? MV7 PT13 RR19 ?`,
+    opts_en: ["SP25", "TR27", "TP25", "TQ26"],
+    opts_hi: ["SP25", "TR27", "TP25", "TQ26"],
+    ans: 0,
+    sol_en: `• 1st letter <span class="chain-pill">+3, +2, +1</span> (R+1=<strong>S</strong>) | 2nd letter <span class="chain-pill">−2</span> (R−2=<strong>P</strong>)<br>• Number <span class="chain-pill">+6</span>: 19 + 6 = <strong>25</strong> ⇒ <span class="math-box">SP25</span>`,
+    sol_hi: `• पहला अक्षर <span class="chain-pill">+3, +2, +1</span> (R+1=<strong>S</strong>) | दूसरा <span class="chain-pill">−2</span> (R−2=<strong>P</strong>)<br>• संख्या <span class="chain-pill">+6</span>: 19 + 6 = <strong>25</strong> ⇒ <span class="math-box">SP25</span>`,
+    trick: `ट्रिक: पहला अक्षर (+3, +2, +1) घटते क्रम में बढ़ रहा है → R+1 = S, अतः सीधा SP25.`,
+    svg: makeClusterSVG(["R(18)","R(18)","19"], ["+1","−2","+6"], ["S(19)","P(16)","25"], "Result: SP25 ✓")
+  },
+  {
+    id: 96, chapter: "Pure Number Series", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of ‘?’ in the given series? 65 ? 24 15 11 10`,
+    q_hi: `दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 65 ? 24 15 11 10`,
+    opts_en: ["40", "38", "44", "42"],
+    opts_hi: ["40", "38", "44", "42"],
+    ans: 0,
+    sol_en: `• Subtract reverse squares: <span class="chain-pill">−5²(−25), −4²(−16), −3²(−9), −2²(−4), −1²(−1)</span><br>• 65 − 25 = <span class="math-box">40</span> (Verify: 40 − 16 = 24 ✓)`,
+    sol_hi: `• घटते वर्ग घटाए गए: <span class="chain-pill">−5²(−25), −4²(−16), −3²(−9), −2²(−4), −1²(−1)</span><br>• 65 − 25 = <span class="math-box">40</span> (जाँच: 40 − 16 = 24 ✓)`,
+    trick: `ट्रिक: दाएँ से जोड़ें: 10+1²=11, +2²=15, +3²=24, +4²=40, +5²=65 ✓`,
+    svg: makeSeriesSVG(["65","40","24","15","11","10"], ["−25","−16","−9","−4","−1"], 1, ["−5²","−4²","−3²","−2²","−1²"])
+  },
+  {
+    id: 97, chapter: "Pure Number Series", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of ‘?’ in the given series? 23 32 42 53 65 78 ?`,
+    q_hi: `दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 23 32 42 53 65 78 ?`,
+    opts_en: ["87", "90", "85", "92"],
+    opts_hi: ["87", "90", "85", "92"],
+    ans: 3,
+    sol_en: `• Consecutive differences: <span class="chain-pill">+9, +10, +11, +12, +13, +14</span><br>• Next term: 78 + 14 = <span class="math-box">92</span>`,
+    sol_hi: `• लगातार बढ़ते अंतर: <span class="chain-pill">+9, +10, +11, +12, +13, +14</span><br>• अगला पद: 78 + 14 = <span class="math-box">92</span>`,
+    trick: `ट्रिक: अंतर +1 बढ़ रहा है (+9 से +14) → 78 + 14 = 92.`,
+    svg: makeSeriesSVG(["23","32","42","53","65","78","92"], ["+9","+10","+11","+12","+13","+14"], 6, "CONSECUTIVE DIFF (+1 EACH)")
+  },
+  {
+    id: 98, chapter: "Pure Number Series", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of ‘?’ in the given series? 217 190 165 142 121 102 ?`,
+    q_hi: `दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 217 190 165 142 121 102 ?`,
+    opts_en: ["85", "90", "92", "87"],
+    opts_hi: ["85", "90", "92", "87"],
+    ans: 0,
+    sol_en: `• Decreasing odd subtractions: <span class="chain-pill">−27, −25, −23, −21, −19, −17</span><br>• Next term: 102 − 17 = <span class="math-box">85</span>`,
+    sol_hi: `• घटती विषम संख्याएँ घटाएँ: <span class="chain-pill">−27, −25, −23, −21, −19, −17</span><br>• अगला पद: 102 − 17 = <span class="math-box">85</span>`,
+    trick: `ट्रिक: विषम संख्याएँ 2 कम करके घटाएँ (−27…−17) → 102 − 17 = 85.`,
+    svg: makeSeriesSVG(["217","190","165","142","121","102","85"], ["−27","−25","−23","−21","−19","−17"], 6, "DECREASING ODD SUBTRACTION")
+  },
+  {
+    id: 99, chapter: "Pure Number Series", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of the ‘?’ in the given series? 43 ? 31 67 19 79`,
+    q_hi: `दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 43 ? 31 67 19 79`,
+    opts_en: ["55", "52", "60", "50"],
+    opts_hi: ["55", "52", "60", "50"],
+    ans: 0,
+    sol_en: `• Alternating dual series:<br>• Odd pos (<span class="chain-pill">−12</span>): 43, 31, 19 | Even pos (<span class="chain-pill">+12</span>): <strong>55</strong>, 67, 79 ⇒ <span class="math-box">55</span>`,
+    sol_hi: `• दो एकांतर श्रृंखलाएँ:<br>• विषम स्थान (<span class="chain-pill">−12</span>): 43, 31, 19 | सम स्थान (<span class="chain-pill">+12</span>): <strong>55</strong>, 67, 79 ⇒ <span class="math-box">55</span>`,
+    trick: `ट्रिक: ज़िग-ज़ैग सीरीज़ → विषम पद −12, सम पद +12 ⇒ 67 − 12 = 55.`,
+    svg: makeSeriesSVG(["43","55","31","67","19","79"], ["−12","−12"], 1, ["+12","+12"], true)
+  },
+  {
+    id: 100, chapter: "Letter-Number Clusters", source: "RRB NTPC 2025-26 UG",
+    q_en: `Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? MHL21 OJN29 QLP37 SNR45 ?`,
+    q_hi: `निम्नलिखित में से कौन-सा अक्षर-संख्या समूह दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर आकर इसे तार्किक रूप से पूर्ण करेगा? MHL21 OJN29 QLP37 SNR45 ?`,
+    opts_en: ["UPT54", "UPS54", "UPS53", "UPT53"],
+    opts_hi: ["UPT54", "UPS54", "UPS53", "UPT53"],
+    ans: 3,
+    sol_en: `• Letters <span class="chain-pill">+2, +2, +2</span>: S+2=<strong>U</strong>, N+2=<strong>P</strong>, R+2=<strong>T</strong><br>• Number <span class="chain-pill">+8</span>: 45 + 8 = <strong>53</strong> ⇒ <span class="math-box">UPT53</span>`,
+    sol_hi: `• अक्षर <span class="chain-pill">+2, +2, +2</span>: S+2=<strong>U</strong>, N+2=<strong>P</strong>, R+2=<strong>T</strong><br>• संख्या <span class="chain-pill">+8</span>: 45 + 8 = <strong>53</strong> ⇒ <span class="math-box">UPT53</span>`,
+    trick: `ट्रिक: अक्षर +2 (R+2=T) और संख्या +8 (45+8=53) → UPT53.`,
+    svg: makeClusterSVG(["S(19)","N(14)","R(18)","45"], ["+2","+2","+2","+8"], ["U(21)","P(16)","T(20)","53"], "Result: UPT53 ✓")
+  },
+  {
+    id: 101, chapter: "Letter-Number Clusters", source: "RRB NTPC 2025-26 UG",
+    q_en: `Which of the following letter-number clusters will replace the question mark (?) in the given series to make it logically complete? GDK 12 NKR 23 URY 34 BYF 45 ?`,
+    q_hi: `निम्नलिखित में से कौन-सा अक्षर-संख्या समूह दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर आकर इसे तार्किक रूप से पूर्ण करेगा? GDK 12 NKR 23 URY 34 BYF 45 ?`,
+    opts_en: ["SBU 56", "JEK 55", "IFM 56", "KGM 55"],
+    opts_hi: ["SBU 56", "JEK 55", "IFM 56", "KGM 55"],
+    ans: 2,
+    sol_en: `• Letters <span class="chain-pill">+7, +7, +7</span>: B+7=<strong>I</strong>, Y(25)+7=<strong>F(6)</strong>, F+7=<strong>M</strong><br>• Number <span class="chain-pill">+11</span>: 45 + 11 = <strong>56</strong> ⇒ <span class="math-box">IFM 56</span>`,
+    sol_hi: `• अक्षर <span class="chain-pill">+7, +7, +7</span>: B+7=<strong>I</strong>, Y+7=<strong>F</strong>, F+7=<strong>M</strong><br>• संख्या <span class="chain-pill">+11</span>: 45 + 11 = <strong>56</strong> ⇒ <span class="math-box">IFM 56</span>`,
+    trick: `ट्रिक: पहला अक्षर B(2)+7 = I(9) केवल विकल्प (C) में है!`,
+    svg: makeClusterSVG(["B(2)","Y(25)","F(6)","45"], ["+7","+7","+7","+11"], ["I(9)","F(6)","M(13)","56"], "Result: IFM 56 ✓")
+  },
+  {
+    id: 102, chapter: "Pure Number Series", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of ‘?’ in the given series? 38 55 74 95 118 ?`,
+    q_hi: `दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 38 55 74 95 118 ?`,
+    opts_en: ["152", "155", "143", "161"],
+    opts_hi: ["152", "155", "143", "161"],
+    ans: 2,
+    sol_en: `• Increasing odd differences: <span class="chain-pill">+17, +19, +21, +23, +25</span><br>• Next term: 118 + 25 = <span class="math-box">143</span>`,
+    sol_hi: `• बढ़ती विषम संख्याएँ: <span class="chain-pill">+17, +19, +21, +23, +25</span><br>• अगला पद: 118 + 25 = <span class="math-box">143</span>`,
+    trick: `ट्रिक: विषम अंतर (+17, +19, +21, +23, +25) → इकाई अंक 8+5 = 3 ⇒ 143.`,
+    svg: makeSeriesSVG(["38","55","74","95","118","143"], ["+17","+19","+21","+23","+25"], 5, "INCREASING ODD DIFF (+2)")
+  },
+  {
+    id: 103, chapter: "Pure Number Series", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of ‘?’ in the given series? 90 91 ? 126 190 315`,
+    q_hi: `दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 90 91 ? 126 190 315`,
+    opts_en: ["111", "101", "99", "91"],
+    opts_hi: ["111", "101", "99", "91"],
+    ans: 2,
+    sol_en: `• Consecutive cubes added: <span class="chain-pill">+1³(+1), +2³(+8), +3³(+27), +4³(+64), +5³(+125)</span><br>• 91 + 8 = <span class="math-box">99</span> (Verify: 99 + 27 = 126 ✓)`,
+    sol_hi: `• लगातार घन जोड़े गए: <span class="chain-pill">+1³(+1), +2³(+8), +3³(+27), +4³(+64), +5³(+125)</span><br>• 91 + 8 = <span class="math-box">99</span> (जाँच: 99 + 27 = 126 ✓)`,
+    trick: `ट्रिक: अंतर घन संख्याएँ (+1, +8, +27, +64, +125) हैं → 91 + 8 = 99.`,
+    svg: makeSeriesSVG(["90","91","99","126","190","315"], ["+1","+8","+27","+64","+125"], 2, ["1³","2³","3³","4³","5³"])
+  },
+  {
+    id: 104, chapter: "Pure Number Series", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of ‘?’ in the given series? 92 109 143 194 262 ?`,
+    q_hi: `दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 92 109 143 194 262 ?`,
+    opts_en: ["347", "351", "345", "349"],
+    opts_hi: ["347", "351", "345", "349"],
+    ans: 0,
+    sol_en: `• Multiples of 17 added: <span class="chain-pill">+17, +34, +51, +68, +85</span><br>• Next term: 262 + 85 = <span class="math-box">347</span>`,
+    sol_hi: `• 17 के गुणज जोड़े गए: <span class="chain-pill">+17, +34, +51, +68, +85</span><br>• अगला पद: 262 + 85 = <span class="math-box">347</span>`,
+    trick: `ट्रिक: 17 का पहाड़ा जुड़ रहा है (+17×1 से +17×5=+85) → 262 + 85 = 347.`,
+    svg: makeSeriesSVG(["92","109","143","194","262","347"], ["+17","+34","+51","+68","+85"], 5, "MULTIPLES OF 17 (+17n)")
+  },
+  {
+    id: 105, chapter: "Pure Number Series", source: "RRB NTPC 2025-26 UG",
+    q_en: `What should come in place of ‘?’ in the given series? 45 ? 63 81 105 135`,
+    q_hi: `दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए? 45 ? 63 81 105 135`,
+    opts_en: ["51", "53", "54", "52"],
+    opts_hi: ["51", "53", "54", "52"],
+    ans: 0,
+    sol_en: `• Multiples of 6 added: <span class="chain-pill">+6, +12, +18, +24, +30</span><br>• 45 + 6 = <span class="math-box">51</span> (Verify: 51 + 12 = 63 ✓)`,
+    sol_hi: `• 6 के गुणज जोड़े गए: <span class="chain-pill">+6, +12, +18, +24, +30</span><br>• 45 + 6 = <span class="math-box">51</span> (जाँच: 51 + 12 = 63 ✓)`,
+    trick: `ट्रिक: 6 का पहाड़ा (+6, +12, +18, +24, +30) जुड़ रहा है → 45 + 6 = 51.`,
+    svg: makeSeriesSVG(["45","51","63","81","105","135"], ["+6","+12","+18","+24","+30"], 1, "MULTIPLES OF 6 (+6n)")
+  }
+];
+
+/* ============================================================================
+   3. APP STATE & DRIFT-FREE SINGLE-TICKER ENGINE (FREE NAVIGATION, NO LOCK)
+   ============================================================================ */
+let activeChapter = "ALL"; // "ALL" | "Pure Number Series" | "Letter-Number Clusters"
+let questions = [];
+let qState = []; // { selected, marked, visited, bookmarked, qSpent }
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let totalSeconds = 26 * 45;
+let totalRemaining = 26 * 45;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+// Web Audio Chime
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2600);
+}
+
+/* ============================================================================
+   4. LOCALSTORAGE TRACKER DATA MODEL
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1 / 3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function getChapterLabel(code) {
+  if (code === "ALL") return "Number Series — Part 4";
+  if (code === "Pure Number Series") return "Number Series P4 (Pure)";
+  return "Number Series P4 (Clusters)";
+}
+
+/* ============================================================================
+   5. INITIALIZATION, SUB-TYPE TABS & SINGLE 1000ms MASTER TICKER
+   ============================================================================ */
+function renderChapterTabs() {
+  const pureCnt = ALL_QUESTIONS.filter(q => q.chapter === "Pure Number Series").length;
+  const clusCnt = ALL_QUESTIONS.filter(q => q.chapter === "Letter-Number Clusters").length;
+  const tabs = [
+    { code: "ALL", label: `All Qs (${ALL_QUESTIONS.length})` },
+    { code: "Pure Number Series", label: `Pure Number Series (${pureCnt})` },
+    { code: "Letter-Number Clusters", label: `Letter-Number Clusters (${clusCnt})` }
+  ];
+  document.getElementById("chapterTabs").innerHTML = tabs.map(t =>
+    `<button class="chap-pill ${activeChapter === t.code ? 'active' : ''}" onclick="requestChapterSwitch('${t.code}')">${t.label}</button>`
+  ).join("");
+}
+
+function requestChapterSwitch(code) {
+  if (code === activeChapter) return;
+  const hasProgress = qState.some(s => s.selected !== null || s.qSpent > 3);
+  if (hasProgress && !isSubmitted) {
+    openModal(
+      "Switch Drill Set?",
+      `<p style="line-height:1.6;color:#334155;">Switching to <strong>${getChapterLabel(code)}</strong> will restart the timer (auto-scaled to 45s/question) without submitting your current answers. Continue?</p>`,
+      `<button class="hdr-btn" onclick="closeModal()">Stay Here</button>
+       <button class="btn-primary" onclick="closeModal(); initTest('${code}')">Switch Set</button>`
+    );
+  } else {
+    initTest(code);
+  }
+}
+
+function initTest(chapCode = activeChapter) {
+  stopTicker();
+  activeChapter = chapCode;
+  questions = chapCode === "ALL"
+    ? ALL_QUESTIONS.slice()
+    : ALL_QUESTIONS.filter(q => q.chapter === chapCode);
+
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qSpent: 0
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  totalSeconds = questions.length * TEST_META.secPerQuestion;
+  totalRemaining = totalSeconds;
+  isPaused = false;
+  isSubmitted = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(getChapterLabel(activeChapter)) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent = activeChapter === "ALL"
+    ? TEST_META.examTitle
+    : `RRB NTPC 2025-26 UG — ${getChapterLabel(activeChapter)}`;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderChapterTabs();
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted) return;
+    if (totalRemaining > 0) {
+      totalRemaining -= 1;
+      qState[currentIdx].qSpent += 1;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+    }
+    if (totalRemaining <= 0) {
+      totalRemaining = 0;
+      updateTotalTimerDisplay();
+      playChime();
+      showToast("⏰ Time Up — Auto-submitting test!", "warn");
+      submitTest(true);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) {
+    clearInterval(masterTicker);
+    masterTicker = null;
+  }
+}
+
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateQuestionTimerUI() {
+  const spent = qState[currentIdx].qSpent;
+  document.getElementById("qTimerText").textContent = formatMMSS(spent);
+  document.getElementById("qTimerPill").classList.toggle("pace-warn", spent > 45);
+}
+
+function updateTotalTimerDisplay() {
+  const h = String(Math.floor(totalRemaining / 3600)).padStart(2, "0");
+  const m = String(Math.floor((totalRemaining % 3600) / 60)).padStart(2, "0");
+  const s = String(totalRemaining % 60).padStart(2, "0");
+  const segs = [document.getElementById("totHrs"), document.getElementById("totMin"), document.getElementById("totSec")];
+  segs[0].textContent = h;
+  segs[1].textContent = m;
+  segs[2].textContent = s;
+
+  const bar = document.getElementById("qProgressFill");
+  const pct = totalSeconds > 0 ? (totalRemaining / totalSeconds) * 100 : 0;
+  bar.style.width = pct + "%";
+  bar.classList.remove("warn", "danger");
+  segs.forEach(el => el.classList.remove("warn", "danger"));
+
+  if (pct <= 10) {
+    bar.classList.add("danger");
+    segs.forEach(el => el.classList.add("danger"));
+  } else if (pct <= 25) {
+    bar.classList.add("warn");
+    segs.forEach(el => el.classList.add("warn"));
+  }
+}
+
+/* ============================================================================
+   6. RENDERING ACTIVE QUESTION & PALETTE (FREE NAVIGATION)
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `Number Series • Q${q.id}`;
+  document.getElementById("bookmarkBtn").classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''}" onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("prevBtn").disabled = currentIdx === 0;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  qState[currentIdx].selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  qState[currentIdx].selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  qState[currentIdx].marked = true;
+  renderPaletteAndCounts();
+  if (currentIdx < questions.length - 1) goToQuestion(currentIdx + 1);
+  else goToQuestion(0);
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) goToQuestion(currentIdx - 1);
+}
+
+function saveAndNext() {
+  if (qState[currentIdx].selected !== null) qState[currentIdx].marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) openSubmitModal();
+  else goToQuestion(currentIdx + 1);
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">${idx + 1}</button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your test timer is safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Total Time Left: <strong>${formatMMSS(totalRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   7. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++;
+    else unattempted++;
+    if (st.marked) marked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${getChapterLabel(activeChapter)}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Time Left</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${formatMMSS(totalRemaining)}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0;
+  const wrongQIds = [];
+  const chapMap = {};
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+    chapMap[q.chapter].total++;
+    if (st.selected === null) {
+      skipped++;
+      chapMap[q.chapter].skipped++;
+    } else if (st.selected === q.ans) {
+      right++;
+      chapMap[q.chapter].right++;
+    } else {
+      wrong++;
+      chapMap[q.chapter].wrong++;
+      wrongQIds.push("Q" + q.id);
+    }
+  });
+
+  const totalTime = totalSeconds - totalRemaining;
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = getChapterLabel(activeChapter);
+  const attemptNum = db.records.filter(r => r.chapter === chapLabel).length + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+  const dayNum = uniqueDates.size;
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${dayNum} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right, wrong, attempted,
+    unattempted: skipped,
+    score: rawScore,
+    totalMarks,
+    accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false,
+    date: today,
+    timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.join(", ")}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal(chapMap);
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal(chapMapArg = null) {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const chapMap = chapMapArg || {};
+  if (!chapMapArg) {
+    questions.forEach((q, idx) => {
+      const st = qState[idx];
+      if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+      chapMap[q.chapter].total++;
+      if (st.selected === null) chapMap[q.chapter].skipped++;
+      else if (st.selected === q.ans) chapMap[q.chapter].right++;
+      else chapMap[q.chapter].wrong++;
+    });
+  }
+
+  const chapRows = Object.entries(chapMap).map(([ch, d]) => {
+    const att = d.right + d.wrong;
+    const sc = (d.right - d.wrong * TEST_META.negMark).toFixed(2);
+    const acc = att > 0 ? ((d.right / att) * 100).toFixed(1) + "%" : "-";
+    return `<tr><td><strong>${ch}</strong></td><td>${d.right}</td><td>${d.wrong}</td><td>${d.skipped}</td><td><strong>${sc}/${d.total}</strong></td><td>${acc}</td></tr>`;
+  }).join("");
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Sub-Type Breakdown</h4>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table class="trk-tbl">
+        <thead><tr><th>Sub-Type</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${chapRows}</tbody>
+      </table>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   8. SOLUTION REVIEW ENGINE
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solBreadcrumbTitle").textContent = getChapterLabel(activeChapter);
+  document.getElementById("solHeaderTitle").textContent = `${getChapterLabel(activeChapter)} Solutions`;
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("solPartHeading").textContent = activeChapter === "ALL" ? "Number Series — Part 4" : activeChapter;
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `Number Series • Q${q.id}`;
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = opts.map((opt, idx) => {
+    let cls = "";
+    let rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) {
+        cls = "correct-opt";
+        rightIcon = `<span class="sol-mark-icon ok">✓</span>`;
+      } else if (idx === activeSelection && idx !== q.ans) {
+        cls = "wrong-opt";
+        rightIcon = `<span class="sol-mark-icon bad">✕</span>`;
+      }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${opt}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the graphic solution.</div>`;
+  } else {
+    const solHtml = currentLang === "hi" ? q.sol_hi : q.sol_en;
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>10-Sec Graphic Solution (Q${q.id})</span>
+        <span style="color:#15803d;">Correct Answer: (${letters[q.ans]})</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-steps">
+          ${solHtml}
+          <div class="sol-trick">💡 ${q.trick}</div>
+        </div>
+        ${q.svg ? `<div class="sol-svg-box">${q.svg}</div>` : ""}
+      </div>
+    `;
+  }
+}
+
+function retakeTest() {
+  initTest(activeChapter);
+}
+
+/* ============================================================================
+   9. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.analysed = !rec.analysed;
+    saveTrackerDB(db);
+    renderTrackerTab1();
+  }
+}
+
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.notes = val;
+    saveTrackerDB(db);
+  }
+}
+
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) {
+    db.settings[field] = num;
+    saveTrackerDB(db);
+    renderTrackerTab2();
+  }
+}
+
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i] + "T00:00:00");
+    const d2 = new Date(dates[i + 1] + "T00:00:00");
+    if (Math.round((d1 - d2) / 86400000) === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function renderTrackerTab1() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Finish and submit any mock test and your score will automatically appear here — or log an external mock.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td>
+      <td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td>
+      <td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;">
+        <button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button>
+      </td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr>
+              <th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th>
+              <th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th>
+              <th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th>
+              <th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td>
+              <td>${avgAcc}%</td>
+              <td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.data.forEach((v, i) => {
+        paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+    }
+  });
+
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => {
+    if (i % step === 0 || i === n - 1) {
+      xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+    }
+  });
+
+  const legend = seriesList.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`
+  ).join("");
+
+  return `<div>${legend}</div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      ${grid}${paths}${xLbls}
+    </svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH;
+    const hW = (r.wrong / total) * plotH;
+    const hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;">
+      <span><span class="dot g"></span> Right</span>
+      <span><span class="dot r"></span> Wrong</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt);
+  const R = 54, C = 2 * Math.PI * R;
+  const pR = (right / total) * C;
+  const pW = (wrong / total) * C;
+  const pU = (unatt / total) * C;
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div>
+  </div>`;
+}
+
+function renderTrackerTab2() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0);
+  const totW = recs.reduce((a, r) => a + r.wrong, 0);
+  const totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs);
+  const analysed = recs.filter(r => r.analysed).length;
+
+  const labels = recs.map((_, i) => `#${i + 1}`);
+  const scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => {
+    const slice = scores.slice(Math.max(0, i - 2), i + 1);
+    return Number((slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(1));
+  });
+  const targetArr = scores.map(() => target);
+  const accArr = recs.map(r => r.accuracy);
+
+  const byChap = {};
+  recs.forEach(r => {
+    if (!byChap[r.chapter]) byChap[r.chapter] = [];
+    byChap[r.chapter].push(r.scorePct);
+  });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+        <span>${ch} (${arr.length} att.)</span><span>${avg}%</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %:
+          <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)">
+        </label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Actual %", data: scores, color: "#3b28cc" },
+          { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true },
+          { name: "Target", data: targetArr, color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>2. Accuracy % Trend</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Accuracy %", data: accArr, color: "#0284c7" },
+          { name: "80% Goal", data: accArr.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>
+        ${buildStackedBarSVG(recs)}
+      </div>
+      <div class="chart-box">
+        <h4>4. Overall Question Mix (All Attempts)</h4>
+        ${buildDonutSVG(totR, totW, totU)}
+      </div>
+      <div class="chart-box" style="grid-column: 1 / -1;">
+        <h4>5. Chapter-Wise Average Score %</h4>
+        ${chapBarHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderTrackerTab3() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    const high = Math.max(...arr.map(r => r.scorePct));
+    const low = Math.min(...arr.map(r => r.scorePct));
+    const avgAcc = arr.reduce((a, r) => a + r.accuracy, 0) / n;
+    const avgR = arr.reduce((a, r) => a + r.right, 0) / n;
+    const avgW = arr.reduce((a, r) => a + r.wrong, 0) / n;
+    return { n, avgScore, high, low, avgAcc, avgR, avgW, gap: avgScore - target };
+  };
+
+  const stAll = calcStats(recs);
+  const st5 = calcStats(recs.slice(-5));
+  const st3 = calcStats(recs.slice(-3));
+
+  const chapTotals = {};
+  recs.forEach(r => {
+    if (!chapTotals[r.chapter]) chapTotals[r.chapter] = [];
+    chapTotals[r.chapter].push(r.scorePct);
+  });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => {
+    const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+    if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; }
+  });
+
+  const insights = [];
+  insights.push({
+    cls: stAll.gap >= 0 ? "good" : "warn",
+    text: stAll.gap >= 0
+      ? `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% cut-off target. Keep the consistency!`
+      : `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target. Cut down wrong answers and revise weak chapters.`
+  });
+
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({
+      cls: diff > 1 ? "good" : diff < -1 ? "bad" : "",
+      text: diff > 1
+        ? `<strong>Recent Momentum (Last 3):</strong> Improving! Your last ${st3.n} attempts average <strong>+${diff.toFixed(1)}% higher</strong> than your overall average.`
+        : diff < -1
+          ? `<strong>Recent Momentum (Last 3):</strong> Dip detected — your last ${st3.n} attempts average <strong>${Math.abs(diff).toFixed(1)}% lower</strong> than your overall average. Review your recent mistakes.`
+          : `<strong>Recent Momentum (Last 3):</strong> Steady form — recent scores closely match your overall average.`
+    });
+  }
+
+  insights.push({
+    cls: stAll.avgAcc < 80 ? "bad" : "good",
+    text: stAll.avgAcc < 80
+      ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Avoid blind guesses — every wrong answer deducts 1/3 mark.`
+      : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — keep building speed across all chapters.`
+  });
+
+  if (weakestChap) {
+    insights.push({
+      cls: "warn",
+      text: `<strong>Focus Area:</strong> Lowest average is in <strong>${weakestChap}</strong> (${weakestAvg.toFixed(1)}%). Re-attempt this chapter daily for 7 days to lock in speed and accuracy.`
+    });
+  }
+
+  const last5Rows = recs.slice(-5).map(r => `
+    <tr>
+      <td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+            <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+            <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+            <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+            <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+            <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS — WHAT YOUR NUMBERS SAY</div>
+      <div class="insight-list">
+        ${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead>
+          <tbody>${last5Rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="SelectionWay"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 9"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="55"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="12"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. Number Series, Coding"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong;
+  const unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({
+    id: "ext_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: chapAtt,
+    dayLabel: platform, platform, chapter,
+    right, wrong, attempted, unattempted,
+    score, totalMarks, accuracy, scorePct,
+    analysed: false, date, timeSec: 0, notes
+  });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    const row = [
+      i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`,
+      r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct,
+      r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`
+    ];
+    lines.push(row.join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  const db = loadTrackerDB();
+  downloadBlob(JSON.stringify(db, null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid file");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => {
+        if (!existingIds.has(r.id)) { db.records.push(r); added++; }
+      });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) {
+      showToast("Invalid tracker JSON file.", "warn");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   10. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${q.chapter} • PDF Q${q.id})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>
+  `).join("");
+  openModal(`📄 Full Question Paper (${questions.length} Qs)`, list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam Instructions (45s/Q Free Navigation)",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Global Timer (45s × Questions):</strong> All Qs = <strong>19:30</strong> (26 Qs), Pure Number Series = <strong>11:15</strong> (15 Qs), Letter-Number Clusters = <strong>08:15</strong> (11 Qs). <strong>No question locks automatically</strong> — navigate freely until you submit or time expires.</li>
+      <li><strong>Graphic Solutions:</strong> After submitting, view crisp 10-second inline SVG jump diagrams (including dual alternating arcs for Q99) and cluster shift cards with exam shortcuts for every question.</li>
+      <li><strong>Automatic Daily Tracker:</strong> Every submitted attempt auto-saves into <strong>📊 My Tracker</strong> (100% offline in your browser) with 5 trend charts and Last 3 vs Last 5 analysis.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+// Auto-initialize on load
+initTest("ALL");
+</script>
+</body>
+</html>
