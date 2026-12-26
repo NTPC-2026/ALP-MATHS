@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB NTPC 2025–26 — Syllogism (Part 1: Q1–Q24)</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .math-box {
+    display: inline-block;
+    border: 1.6px solid #16a34a;
+    background: #f0fdf4;
+    color: #15803d;
+    font-weight: 800;
+    padding: 1px 8px;
+    border-radius: 6px;
+  }
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseRed {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .chap-pill {
+    border: 1.5px solid var(--primary);
+    background: var(--primary);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .section-bar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .pace-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #eef2ff;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* Overall Remaining-Time Progress Strip */
+  .q-progress-track {
+    height: 4.5px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger {
+    background: var(--red);
+    animation: pulseRed 0.9s ease-in-out infinite;
+  }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.72;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover { border-color: #a5b4fc; background: #f8faff; }
+  .opt-item.selected { border-color: var(--primary); background: #eef2ff; }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio { border-color: var(--primary); background: var(--primary); }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 22px; }
+  .opt-val { color: #0f172a; font-weight: 600; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left, .bottom-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits { display: flex; align-items: center; gap: 3px; font-variant-numeric: tabular-nums; }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .total-time-digits.warn .time-seg { background: #fef3c7; color: #b45309; }
+  .total-time-digits.danger .time-seg { background: #fee2e2; color: #dc2626; animation: pulseRed 0.9s infinite; }
+
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  .palette-scroll { flex: 1; overflow-y: auto; padding: 12px; }
+  .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView { display: flex; height: 100vh; background: #f1f5f9; }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .pattern-badge {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3b28cc;
+    border: 1px solid #c7d2fe;
+  }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt { background: #dcfce7; border-color: #86efac; }
+  .sol-opt.wrong-opt { background: #fee2e2; border-color: #fca5a5; }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    max-width: 900px;
+  }
+  .sol-box-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .sol-steps { flex: 1; min-width: 220px; font-size: 14.2px; line-height: 1.72; color: #1e293b; }
+  .sol-trick {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #854d0e;
+    font-weight: 600;
+  }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch { position: relative; display: inline-block; width: 42px; height: 24px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1; transition: 0.2s; border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
+    background: #fff; transition: 0.2s; border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .f-pill {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView { display: flex; flex-direction: column; height: 100vh; background: #f1f5f9; }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+  .trk-body { flex: 1; overflow-y: auto; padding: 18px 20px 30px; }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box { background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 13px 14px; }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.trk-tbl th { background: #1e293b; color: #fff; padding: 9px 10px; text-align: left; font-weight: 700; white-space: nowrap; }
+  table.trk-tbl td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td { background: #eef2ff; font-weight: 800; color: #1e1b4b; border-top: 2px solid var(--primary); }
+  .note-input { border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px 7px; font-size: 12px; min-width: 150px; background: #fefce8; }
+  .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+  .chart-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item { padding: 10px 13px; border-radius: 8px; background: #f8fafc; border-left: 4px solid var(--primary); font-size: 13.5px; line-height: 1.5; }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 16px;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close { border: none; background: #f1f5f9; width: 30px; height: 30px; border-radius: 8px; font-size: 16px; font-weight: 800; color: #475569; }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input { border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 13.5px; }
+
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB NTPC 2025–26 — Syllogism (Part 1)</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs">
+          <span class="chap-pill">Syllogism — Part 1 (24)</span>
+        </div>
+        <div class="section-bar-right">
+          <span class="pace-chip">45s/Q • Total 18:00</span>
+          <span class="attempt-chip" id="liveAttemptChip">Attempt 1</span>
+        </div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">Syllogism — Part 1 • Q1</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill" title="Elapsed time spent on current question (No Auto-Lock)">⏱ <span id="qTimerText">00:00</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track" title="Overall 18:00 Exam Time Remaining">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <div class="bottom-right">
+          <button class="hdr-btn" id="prevBtn" onclick="goPrev()">&lt; Previous</button>
+          <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits" id="totalTimeDigits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">18</span>:
+              <span class="time-seg" id="totSec">00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">24</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>RRB NTPC 2025–26</span><span class="sep">&gt;</span>
+        <span>Syllogism — Part 1 (Q1–Q24)</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title">RRB NTPC 2025–26 — Syllogism (Part 1: Q1–Q24) Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 24</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="pattern-badge" id="solPatternBadge">Syllogism</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 24</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;">Syllogism — Part 1 (24 Qs)</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. TEST METADATA & 10-SECOND GRAPHIC SVG HELPERS (TRAPEZIUM & VENN)
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB NTPC 2025–26 — Syllogism (Part 1)",
+  chapterName: "Syllogism — Part 1",
+  posMark: 1,
+  negMark: 1 / 3,
+  secPerQuestion: 45, // 24 * 45 = 1080s = 00:18:00
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+function escHTML(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/**
+ * 1) Cyclic Trapezium SVG for Q1 (255 x 165)
+ */
+function makeTrapeziumSVG() {
+  return `<svg width="255" height="165" viewBox="0 0 255 165" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+    <rect width="255" height="165" rx="9" fill="#ffffff"/>
+    <!-- Circumcircle -->
+    <circle cx="128" cy="74" r="62" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+    <!-- Cyclic Trapezium PQRS (PS || QR) -->
+    <polygon points="88,28 168,28 186,96 70,96" fill="#eef2ff" fill-opacity="0.72" stroke="#3b28cc" stroke-width="2"/>
+    <!-- Parallel ticks -->
+    <text x="128" y="24" text-anchor="middle" font-size="9" font-weight="800" fill="#3b28cc">PS ∥ QR</text>
+    <!-- Vertices & Angles -->
+    <circle cx="88" cy="28" r="3" fill="#3b28cc"/>
+    <text x="72" y="27" font-size="10.5" font-weight="900" fill="#1e1b4b">P</text>
+    <text x="97" y="42" font-size="9.5" font-weight="800" fill="#3b28cc">85°</text>
+
+    <circle cx="168" cy="28" r="3" fill="#16a34a"/>
+    <text x="175" y="27" font-size="10.5" font-weight="900" fill="#15803d">S</text>
+    <text x="148" y="42" font-size="9.5" font-weight="800" fill="#15803d">85°</text>
+
+    <circle cx="70" cy="96" r="3" fill="#16a34a"/>
+    <text x="56" y="102" font-size="10.5" font-weight="900" fill="#15803d">Q</text>
+    <text x="82" y="90" font-size="9.5" font-weight="800" fill="#15803d">95°</text>
+
+    <circle cx="186" cy="96" r="3" fill="#16a34a"/>
+    <text x="193" y="102" font-size="10.5" font-weight="900" fill="#15803d">R</text>
+    <text x="158" y="90" font-size="9.5" font-weight="800" fill="#15803d">95°</text>
+
+    <!-- Bottom Verdict Strip -->
+    <rect x="10" y="138" width="235" height="21" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+    <text x="127.5" y="152" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">∠Q = 95°, ∠R = 95°, ∠S = 85° ✓</text>
+  </svg>`;
+}
+
+/**
+ * 2) Reusable 10-Second Graphic Venn Diagram SVG Helper (255 x 165)
+ * spec: {
+ *   circles: [{ cx, cy, r, fill, stroke, label, lx, ly, col }],
+ *   noLinks: [{ x1, y1, x2, y2 }],
+ *   v1: boolean,
+ *   v2: boolean
+ * }
+ */
+function makeVennSVG(spec) {
+  const W = 255, H = 165;
+  let out = `<rect width="${W}" height="${H}" rx="9" fill="#ffffff"/>`;
+
+  // Draw circles
+  (spec.circles || []).forEach(c => {
+    out += `<circle cx="${c.cx}" cy="${c.cy}" r="${c.r}" fill="${c.fill}" fill-opacity="0.62" stroke="${c.stroke}" stroke-width="1.8"/>`;
+  });
+
+  // Draw red crossed NO links
+  (spec.noLinks || []).forEach(l => {
+    const mx = (l.x1 + l.x2) / 2;
+    const my = (l.y1 + l.y2) / 2;
+    out += `<line x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="3,2"/>`;
+    out += `<circle cx="${mx}" cy="${my}" r="7.5" fill="#dc2626"/>`;
+    out += `<text x="${mx}" y="${my + 3.2}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffffff">✕</text>`;
+  });
+
+  // Draw labels on top for crisp legibility
+  (spec.circles || []).forEach(c => {
+    const lx = c.lx !== undefined ? c.lx : c.cx;
+    const ly = c.ly !== undefined ? c.ly : c.cy + 3.5;
+    out += `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="9.2" font-weight="800" fill="${c.col || c.stroke}">${escHTML(c.label)}</text>`;
+  });
+
+  // Bottom Verdict Strip
+  const v1Bg = spec.v1 ? "#dcfce7" : "#fee2e2";
+  const v1St = spec.v1 ? "#16a34a" : "#dc2626";
+  const v1Col = spec.v1 ? "#15803d" : "#b91c1c";
+  const v1Txt = spec.v1 ? "(I) Follows ✔" : "(I) False ✕";
+
+  const v2Bg = spec.v2 ? "#dcfce7" : "#fee2e2";
+  const v2St = spec.v2 ? "#16a34a" : "#dc2626";
+  const v2Col = spec.v2 ? "#15803d" : "#b91c1c";
+  const v2Txt = spec.v2 ? "(II) Follows ✔" : "(II) False ✕";
+
+  out += `<rect x="8" y="138" width="115" height="21" rx="6" fill="${v1Bg}" stroke="${v1St}" stroke-width="1.2"/>`;
+  out += `<text x="65.5" y="152" text-anchor="middle" font-size="9.6" font-weight="900" fill="${v1Col}">${v1Txt}</text>`;
+
+  out += `<rect x="132" y="138" width="115" height="21" rx="6" fill="${v2Bg}" stroke="${v2St}" stroke-width="1.2"/>`;
+  out += `<text x="189.5" y="152" text-anchor="middle" font-size="9.6" font-weight="900" fill="${v2Col}">${v2Txt}</text>`;
+
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="max-width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+}
+
+// Color Palette Tokens for Venn Circles
+const C_IND = { fill: "#eef2ff", stroke: "#3b28cc", col: "#1e1b4b" };
+const C_GRN = { fill: "#dcfce7", stroke: "#16a34a", col: "#14532d" };
+const C_AMB = { fill: "#fef3c7", stroke: "#d97706", col: "#92400e" };
+const C_RED = { fill: "#fee2e2", stroke: "#dc2626", col: "#991b1b" };
+
+/* ============================================================================
+   2. ALL 24 VERBATIM QUESTIONS (SYLLOGISM — PART 1: Q1–Q24)
+   ============================================================================ */
+const ALL_QUESTIONS = [
+  {
+    id: 1, tag: "Cyclic Trapezium", source: "RRB NTPC 2025–26",
+    q_en: `PQRS is a cyclic trapezium with PS parallel to QR. If ∠P = 85°, then the other three angles are:`,
+    q_hi: `PQRS एक चक्रीय समलंब है जिसमें PS, QR के समानांतर है। यदि ∠P = 85° है, तो अन्य तीन कोण हैं:`,
+    opts_en: ["∠Q = 95°, ∠R = 85°, ∠S = 95°", "∠Q = 85°, ∠R = 95°, ∠S = 95°", "∠Q = 85°, ∠R = 85°, ∠S = 95°", "∠Q = 95°, ∠R = 95°, ∠S = 85°"],
+    opts_hi: ["∠Q = 95°, ∠R = 85°, ∠S = 95°", "∠Q = 85°, ∠R = 95°, ∠S = 95°", "∠Q = 85°, ∠R = 85°, ∠S = 95°", "∠Q = 95°, ∠R = 95°, ∠S = 85°"],
+    ans: 3,
+    sol_en: `• PS ∥ QR ⇒ ∠P + ∠Q = 180° ⇒ <strong>∠Q = 95°</strong><br>• Cyclic quad ⇒ ∠P + ∠R = 180° ⇒ <strong>∠R = 95°</strong><br>• ∠Q + ∠S = 180° ⇒ <strong>∠S = 85°</strong>`,
+    sol_hi: `• PS ∥ QR ⇒ ∠P + ∠Q = 180° ⇒ <strong>∠Q = 95°</strong><br>• चक्रीय चतुर्भुज ⇒ ∠P + ∠R = 180° ⇒ <strong>∠R = 95°</strong><br>• ∠Q + ∠S = 180° ⇒ <strong>∠S = 85°</strong>`,
+    trick: `Cyclic trapezium is always isosceles: base angles equal (∠P = ∠S = 85°, ∠Q = ∠R = 95°).`,
+    svg: makeTrapeziumSVG()
+  },
+  {
+    id: 2, tag: "All + Some + No", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements.<br><strong>Statements:</strong> All heaters are fans. Some heaters are lights. No heater is a bulb.<br><strong>Conclusions:</strong><br>(I) Some fans are lights.<br>(II) No bulb is a heater.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी हीटर पंखे हैं। कुछ हीटर लाइट हैं। कोई हीटर बल्ब नहीं है।<br><strong>निष्कर्ष:</strong><br>(I) कुछ पंखे लाइट हैं।<br>(II) कोई बल्ब हीटर नहीं है।`,
+    opts_en: ["Neither conclusion (I) nor (II) follows", "Only conclusion (II) follows", "Both conclusions (I) and (II) follow", "Only conclusion (I) follows"],
+    opts_hi: ["न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है", "केवल निष्कर्ष (II) अनुसरण करता है", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं", "केवल निष्कर्ष (I) अनुसरण करता है"],
+    ans: 2,
+    sol_en: `• Heaters ⊂ Fans & Heaters ∩ Lights ≠ ∅ ⇒ <strong>(I) Some fans are lights ✔</strong><br>• No heater is bulb ⇒ reversible ⇒ <strong>(II) No bulb is a heater ✔</strong>`,
+    sol_hi: `• हीटर ⊂ पंखे और कुछ हीटर लाइट ⇒ <strong>(I) सही ✔</strong><br>• कोई हीटर बल्ब नहीं ⇒ उल्टा भी सत्य ⇒ <strong>(II) सही ✔</strong>`,
+    trick: `No A is B ⇔ No B is A (100% reversible).`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 88, cy: 70, r: 44, ...C_IND, label: "Fans", lx: 88, ly: 39 },
+        { cx: 84, cy: 74, r: 23, ...C_GRN, label: "Heaters", lx: 84, ly: 77 },
+        { cx: 128, cy: 84, r: 24, ...C_AMB, label: "Lights", lx: 136, ly: 87 },
+        { cx: 210, cy: 52, r: 24, ...C_RED, label: "Bulb", lx: 210, ly: 55 }
+      ],
+      noLinks: [{ x1: 107, y1: 68, x2: 186, y2: 54 }],
+      v1: true, v2: true
+    })
+  },
+  {
+    id: 3, tag: "Some Chain", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements.<br><strong>Statements:</strong> Some canals are rivers. Some rivers are oceans. Some oceans are ponds.<br><strong>Conclusions:</strong><br>(I) All ponds are rivers.<br>(II) All oceans are canals.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> कुछ नहरें नदियाँ हैं। कुछ नदियाँ महासागर हैं। कुछ महासागर तालाब हैं।<br><strong>निष्कर्ष:</strong><br>(I) सभी तालाब नदियाँ हैं।<br>(II) सभी महासागर नहरें हैं।`,
+    opts_en: ["Only conclusion (I) follows", "Neither conclusion (I) nor (II) follows", "Both conclusions (I) and (II) follow", "Only conclusion (II) follows"],
+    opts_hi: ["केवल निष्कर्ष (I) अनुसरण करता है", "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं", "केवल निष्कर्ष (II) अनुसरण करता है"],
+    ans: 1,
+    sol_en: `• Chain of only "Some" links: Canals–Rivers–Oceans–Ponds.<br>• No definite link between non-adjacent sets; "All" never follows from "Some".<br>• <strong>(I) ✕ | (II) ✕</strong>`,
+    sol_hi: `• केवल "कुछ" की श्रृंखला से "सभी" का निश्चित निष्कर्ष नहीं निकलता।<br>• <strong>(I) ✕ | (II) ✕</strong>`,
+    trick: `All statements = "Some" ⇒ Any "All" conclusion is instantly FALSE!`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 42, cy: 70, r: 28, ...C_IND, label: "Canals", lx: 38, ly: 73 },
+        { cx: 98, cy: 70, r: 28, ...C_GRN, label: "Rivers", lx: 98, ly: 73 },
+        { cx: 154, cy: 70, r: 28, ...C_AMB, label: "Oceans", lx: 154, ly: 73 },
+        { cx: 210, cy: 70, r: 28, ...C_RED, label: "Ponds", lx: 214, ly: 73 }
+      ],
+      v1: false, v2: false
+    })
+  },
+  {
+    id: 4, tag: "All + All + Some", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements.<br><strong>Statements:</strong> All bananas are apples. All apples are grapes. Some grapes are oranges.<br><strong>Conclusions:</strong><br>(I) All grapes are bananas.<br>(II) All oranges are apples.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी केले सेब हैं। सभी सेब अंगूर हैं। कुछ अंगूर संतरे हैं।<br><strong>निष्कर्ष:</strong><br>(I) सभी अंगूर केले हैं।<br>(II) सभी संतरे सेब हैं।`,
+    opts_en: ["Only conclusion (I) follows", "Both conclusions (I) and (II) follow", "Only conclusion (II) follows", "Neither conclusion (I) nor (II) follows"],
+    opts_hi: ["केवल निष्कर्ष (I) अनुसरण करता है", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं", "केवल निष्कर्ष (II) अनुसरण करता है", "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है"],
+    ans: 3,
+    sol_en: `• Bananas ⊂ Apples ⊂ Grapes ⇒ Outside-to-inside "All" is FALSE ⇒ <strong>(I) ✕</strong><br>• Oranges only touch Grapes, no definite link to Apples ⇒ <strong>(II) ✕</strong>`,
+    sol_hi: `• केले ⊂ सेब ⊂ अंगूर ⇒ बाहर से अंदर "सभी" गलत ⇒ <strong>(I) ✕</strong><br>• संतरे और सेब में कोई निश्चित संबंध नहीं ⇒ <strong>(II) ✕</strong>`,
+    trick: `Outer → Inner circle: only "Some" is true, NEVER "All".`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 102, cy: 70, r: 54, ...C_IND, label: "Grapes", lx: 102, ly: 29 },
+        { cx: 92, cy: 76, r: 36, ...C_GRN, label: "Apples", lx: 92, ly: 53 },
+        { cx: 88, cy: 84, r: 19, ...C_AMB, label: "Bananas", lx: 88, ly: 87 },
+        { cx: 196, cy: 72, r: 32, ...C_RED, label: "Oranges", lx: 202, ly: 75 }
+      ],
+      v1: false, v2: false
+    })
+  },
+  {
+    id: 5, tag: "Common Superset", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements.<br><strong>Statements:</strong> All tigers are wolves. All jackals are wolves. All animals are wolves.<br><strong>Conclusions:</strong><br>(I) Some animals are tigers.<br>(II) Some jackals are animals.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी बाघ भेड़िये हैं। सभी सियार भेड़िये हैं। सभी जानवर भेड़िये हैं।<br><strong>निष्कर्ष:</strong><br>(I) कुछ जानवर बाघ हैं।<br>(II) कुछ सियार जानवर हैं।`,
+    opts_en: ["Only conclusion (I) follows.", "Neither conclusion (I) nor (II) follows.", "Both conclusions (I) and (II) follow.", "Only conclusion (II) follows."],
+    opts_hi: ["केवल निष्कर्ष (I) अनुसरण करता है।", "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।", "केवल निष्कर्ष (II) अनुसरण करता है।"],
+    ans: 1,
+    sol_en: `• Tigers, Jackals, Animals are 3 separate inner circles inside Wolves.<br>• They need NOT overlap each other ⇒ <strong>(I) ✕ | (II) ✕</strong>`,
+    sol_hi: `• बाघ, सियार और जानवर तीनों भेड़िये के अंदर अलग-अलग हो सकते हैं।<br>• आपस में निश्चित संबंध नहीं ⇒ <strong>(I) ✕ | (II) ✕</strong>`,
+    trick: `All A⊂W, All B⊂W ⇒ No definite link between A and B!`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 128, cy: 70, r: 58, ...C_IND, label: "Wolves", lx: 128, ly: 25 },
+        { cx: 92, cy: 62, r: 19, ...C_GRN, label: "Tigers", lx: 92, ly: 65 },
+        { cx: 164, cy: 62, r: 19, ...C_AMB, label: "Jackals", lx: 164, ly: 65 },
+        { cx: 128, cy: 100, r: 19, ...C_RED, label: "Animals", lx: 128, ly: 103 }
+      ],
+      v1: false, v2: false
+    })
+  },
+  {
+    id: 6, tag: "Common Subset", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statement.<br><strong>Statements:</strong> All tea is a snack. All tea is brunch. All brunches are dinner.<br><strong>Conclusions:</strong><br>(I) All tea is dinner.<br>(II) Some brunches are snacks.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी चाय स्नैक हैं। सभी चाय ब्रंच हैं। सभी ब्रंच डिनर हैं।<br><strong>निष्कर्ष:</strong><br>(I) सभी चाय डिनर हैं।<br>(II) कुछ ब्रंच स्नैक हैं।`,
+    opts_en: ["Only conclusion (I) follows.", "Only conclusion (II) follows.", "Both conclusions (I) and (II) follow.", "Neither conclusion (I) nor (II) follows."],
+    opts_hi: ["केवल निष्कर्ष (I) अनुसरण करता है।", "केवल निष्कर्ष (II) अनुसरण करता है।", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।", "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।"],
+    ans: 2,
+    sol_en: `• Tea ⊂ Brunch ⊂ Dinner ⇒ <strong>(I) All tea is dinner ✔</strong><br>• Tea is inside BOTH Brunch & Snack ⇒ common Tea area proves <strong>(II) Some brunches are snacks ✔</strong>`,
+    sol_hi: `• चाय ⊂ ब्रंच ⊂ डिनर ⇒ <strong>(I) सभी चाय डिनर हैं ✔</strong><br>• चाय ब्रंच और स्नैक दोनों में है ⇒ <strong>(II) कुछ ब्रंच स्नैक हैं ✔</strong>`,
+    trick: `All T⊂A & All T⊂B ⇒ Some A are B is ALWAYS TRUE!`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 108, cy: 70, r: 54, ...C_IND, label: "Dinner", lx: 92, ly: 30 },
+        { cx: 108, cy: 74, r: 36, ...C_GRN, label: "Brunch", lx: 96, ly: 52 },
+        { cx: 162, cy: 78, r: 34, ...C_AMB, label: "Snack", lx: 178, ly: 81 },
+        { cx: 120, cy: 78, r: 16, ...C_RED, label: "Tea", lx: 120, ly: 81 }
+      ],
+      v1: true, v2: true
+    })
+  },
+  {
+    id: 7, tag: "All + All + No", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements.<br><strong>Statements:</strong> All caps are helmets. All helmets are hats. No hat is a crown.<br><strong>Conclusions:</strong><br>(I) No cap is a crown.<br>(II) Some hats are caps.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी कैप हेलमेट हैं। सभी हेलमेट हैट हैं। कोई हैट क्राउन नहीं है।<br><strong>निष्कर्ष:</strong><br>(I) कोई कैप क्राउन नहीं है।<br>(II) कुछ हैट कैप हैं।`,
+    opts_en: ["Only conclusion (I) follows.", "Both conclusions (I) and (II) follow.", "Neither conclusion (I) nor (II) follows.", "Only conclusion (II) follows."],
+    opts_hi: ["केवल निष्कर्ष (I) अनुसरण करता है।", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।", "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।", "केवल निष्कर्ष (II) अनुसरण करता है।"],
+    ans: 1,
+    sol_en: `• Caps ⊂ Helmets ⊂ Hats, and Hats ✕ Crown ⇒ inner Caps also ✕ Crown ⇒ <strong>(I) ✔</strong><br>• Caps ⊂ Hats ⇒ outer-to-inner "Some" is true ⇒ <strong>(II) ✔</strong>`,
+    sol_hi: `• कैप ⊂ हेलमेट ⊂ हैट और हैट ✕ क्राउन ⇒ <strong>(I) सही ✔</strong><br>• बाहर से अंदर "कुछ" सही ⇒ <strong>(II) सही ✔</strong>`,
+    trick: `Outer circle NO to X ⇒ Every inner circle also NO to X!`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 88, cy: 70, r: 52, ...C_IND, label: "Hats", lx: 88, ly: 31 },
+        { cx: 88, cy: 76, r: 35, ...C_GRN, label: "Helmets", lx: 88, ly: 54 },
+        { cx: 88, cy: 86, r: 17, ...C_AMB, label: "Caps", lx: 88, ly: 89 },
+        { cx: 212, cy: 70, r: 28, ...C_RED, label: "Crown", lx: 212, ly: 73 }
+      ],
+      noLinks: [{ x1: 140, y1: 70, x2: 184, y2: 70 }],
+      v1: true, v2: true
+    })
+  },
+  {
+    id: 8, tag: "All + Some + All", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements.<br><strong>Statements:</strong> All gorillas are monkeys. Some monkeys are baboons. All baboons are chimpanzees.<br><strong>Conclusions:</strong><br>(I) All chimpanzees are monkeys.<br>(II) Some chimpanzees are gorillas.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी गोरिल्ला बंदर हैं। कुछ बंदर बबून हैं। सभी बबून चिंपैंजी हैं।<br><strong>निष्कर्ष:</strong><br>(I) सभी चिंपैंजी बंदर हैं।<br>(II) कुछ चिंपैंजी गोरिल्ला हैं।`,
+    opts_en: ["Only conclusion (I) follows.", "Neither conclusion (I) nor (II) follows.", "Both conclusions (I) and (II) follow.", "Only conclusion (II) follows."],
+    opts_hi: ["केवल निष्कर्ष (I) अनुसरण करता है।", "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।", "केवल निष्कर्ष (II) अनुसरण करता है।"],
+    ans: 1,
+    sol_en: `• Only SOME Chimpanzees are Monkeys (via Baboons), not ALL ⇒ <strong>(I) ✕</strong><br>• Gorillas & Chimpanzees have no definite overlap ⇒ <strong>(II) ✕</strong>`,
+    sol_hi: `• केवल कुछ चिंपैंजी बंदर हैं, सभी नहीं ⇒ <strong>(I) ✕</strong><br>• चिंपैंजी और गोरिल्ला में कोई निश्चित संबंध नहीं ⇒ <strong>(II) ✕</strong>`,
+    trick: `Some M are B & All B are C ⇒ Gives only "Some C are M", never "All".`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 76, cy: 70, r: 44, ...C_IND, label: "Monkeys", lx: 76, ly: 39 },
+        { cx: 60, cy: 76, r: 20, ...C_GRN, label: "Gorillas", lx: 60, ly: 79 },
+        { cx: 184, cy: 70, r: 44, ...C_AMB, label: "Chimps", lx: 188, ly: 39 },
+        { cx: 146, cy: 76, r: 22, ...C_RED, label: "Baboons", lx: 146, ly: 79 }
+      ],
+      v1: false, v2: false
+    })
+  },
+  {
+    id: 9, tag: "All + Some + No", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements.<br><strong>Statements:</strong> All chairs are tables. Some tables are boards. No chair is a desk.<br><strong>Conclusions:</strong><br>(I) Some boards are tables.<br>(II) No table is a desk.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी कुर्सियाँ मेज हैं। कुछ मेज बोर्ड हैं। कोई कुर्सी डेस्क नहीं है।<br><strong>निष्कर्ष:</strong><br>(I) कुछ बोर्ड मेज हैं।<br>(II) कोई मेज डेस्क नहीं है।`,
+    opts_en: ["Both conclusions (I) and (II) follow", "Only conclusion (I) follows", "Only conclusion (II) follows", "Neither conclusion (I) nor (II) follows"],
+    opts_hi: ["निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं", "केवल निष्कर्ष (I) अनुसरण करता है", "केवल निष्कर्ष (II) अनुसरण करता है", "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है"],
+    ans: 1,
+    sol_en: `• Some tables are boards ⇒ direct conversion ⇒ <strong>(I) Some boards are tables ✔</strong><br>• Only inner Chairs ✕ Desk; outer Tables CAN overlap Desk ⇒ <strong>(II) ✕</strong>`,
+    sol_hi: `• कुछ मेज बोर्ड हैं ⇒ <strong>(I) कुछ बोर्ड मेज हैं ✔</strong><br>• केवल कुर्सियाँ डेस्क नहीं हैं, बाहरी मेज डेस्क हो सकती हैं ⇒ <strong>(II) ✕</strong>`,
+    trick: `Inner circle NO to X ≠ Outer circle NO to X (only "Some Tables are not Desk" holds).`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 92, cy: 70, r: 44, ...C_IND, label: "Tables", lx: 92, ly: 39 },
+        { cx: 78, cy: 76, r: 21, ...C_GRN, label: "Chairs", lx: 78, ly: 79 },
+        { cx: 146, cy: 96, r: 24, ...C_AMB, label: "Boards", lx: 152, ly: 99 },
+        { cx: 204, cy: 48, r: 24, ...C_RED, label: "Desk", lx: 204, ly: 51 }
+      ],
+      noLinks: [{ x1: 98, y1: 68, x2: 180, y2: 50 }],
+      v1: true, v2: false
+    })
+  },
+  {
+    id: 10, tag: "Common Subset", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statement.<br><strong>Statements:</strong> All cars are tram. All cars are rickshaw. All cars are bus.<br><strong>Conclusions:</strong><br>(I) All trams are bus.<br>(II) Some buses are rickshaws.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी कारें ट्राम हैं। सभी कारें रिक्शा हैं। सभी कारें बस हैं।<br><strong>निष्कर्ष:</strong><br>(I) सभी ट्राम बस हैं।<br>(II) कुछ बसें रिक्शा हैं।`,
+    opts_en: ["Neither conclusion (I) nor (II) follows.", "Only conclusion (I) follows.", "Both conclusions (I) and (II) follow.", "Only conclusion (II) follows."],
+    opts_hi: ["न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।", "केवल निष्कर्ष (I) अनुसरण करता है।", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।", "केवल निष्कर्ष (II) अनुसरण करता है।"],
+    ans: 3,
+    sol_en: `• Cars lie inside ALL three (Tram, Rickshaw, Bus).<br>• Only SOME Trams are Bus, not ALL ⇒ <strong>(I) ✕</strong><br>• Bus & Rickshaw definitely share Cars ⇒ <strong>(II) Some buses are rickshaws ✔</strong>`,
+    sol_hi: `• कारें ट्राम, रिक्शा और बस तीनों के अंदर हैं।<br>• सभी ट्राम बस नहीं ⇒ <strong>(I) ✕</strong>; बस और रिक्शा में कारें कॉमन ⇒ <strong>(II) ✔</strong>`,
+    trick: `Common inner subset (Cars) guarantees "Some" between every pair of outer circles!`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 104, cy: 56, r: 38, ...C_IND, label: "Tram", lx: 86, ly: 36 },
+        { cx: 152, cy: 56, r: 38, ...C_GRN, label: "Rickshaw", lx: 168, ly: 36 },
+        { cx: 128, cy: 90, r: 38, ...C_AMB, label: "Bus", lx: 128, ly: 116 },
+        { cx: 128, cy: 68, r: 15, ...C_RED, label: "Cars", lx: 128, ly: 71 }
+      ],
+      v1: false, v2: true
+    })
+  },
+  {
+    id: 11, tag: "Some + Some + All", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements.<br><strong>Statements:</strong> Some cows are goats. Some goats are dogs. All dogs are tigers.<br><strong>Conclusions:</strong><br>(I) All dogs are cows.<br>(II) Some tigers are goats.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> कुछ गायें बकरियाँ हैं। कुछ बकरियाँ कुत्ते हैं। सभी कुत्ते बाघ हैं।<br><strong>निष्कर्ष:</strong><br>(I) सभी कुत्ते गायें हैं।<br>(II) कुछ बाघ बकरियाँ हैं।`,
+    opts_en: ["Neither conclusion (I) nor (II) follows", "Only conclusion (II) follows", "Only conclusion (I) follows", "Both conclusions (I) and (II) follow"],
+    opts_hi: ["न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है", "केवल निष्कर्ष (II) अनुसरण करता है", "केवल निष्कर्ष (I) अनुसरण करता है", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं"],
+    ans: 1,
+    sol_en: `• No definite link between Dogs & Cows ⇒ <strong>(I) ✕</strong><br>• Some Goats are Dogs & Dogs ⊂ Tigers ⇒ <strong>(II) Some tigers are goats ✔</strong>`,
+    sol_hi: `• कुत्तों और गायों में निश्चित संबंध नहीं ⇒ <strong>(I) ✕</strong><br>• कुछ बकरियाँ कुत्ते हैं और सभी कुत्ते बाघ ⇒ <strong>(II) सही ✔</strong>`,
+    trick: `Some G are D + All D are T ⇒ Some T are G (Always True).`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 46, cy: 70, r: 28, ...C_IND, label: "Cows", lx: 40, ly: 73 },
+        { cx: 102, cy: 70, r: 32, ...C_GRN, label: "Goats", lx: 100, ly: 73 },
+        { cx: 184, cy: 70, r: 46, ...C_AMB, label: "Tigers", lx: 196, ly: 39 },
+        { cx: 162, cy: 72, r: 22, ...C_RED, label: "Dogs", lx: 164, ly: 75 }
+      ],
+      v1: false, v2: true
+    })
+  },
+  {
+    id: 12, tag: "Some Chain", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements.<br><strong>Statements:</strong> Some pillows are blankets. Some blankets are quilts. Some quilts are curtains.<br><strong>Conclusions:</strong><br>(I) Some pillows are quilts.<br>(II) Some blankets are curtains.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> कुछ तकिये कंबल हैं। कुछ कंबल रजाई हैं। कुछ रजाई पर्दे हैं।<br><strong>निष्कर्ष:</strong><br>(I) कुछ तकिये रजाई हैं।<br>(II) कुछ कंबल पर्दे हैं।`,
+    opts_en: ["Only conclusion (II) follows", "Neither conclusion (I) nor (II) follows", "Both conclusions (I) and (II) follow", "Only conclusion (I) follows"],
+    opts_hi: ["केवल निष्कर्ष (II) अनुसरण करता है", "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं", "केवल निष्कर्ष (I) अनुसरण करता है"],
+    ans: 1,
+    sol_en: `• Linear "Some" chain: Pillows–Blankets–Quilts–Curtains.<br>• Non-adjacent pairs (Pillows–Quilts, Blankets–Curtains) have NO definite relation ⇒ <strong>(I) ✕ | (II) ✕</strong>`,
+    sol_hi: `• "कुछ" की सीधी कड़ी में दूर वाले तत्वों का निश्चित संबंध नहीं बनता ⇒ <strong>(I) ✕ | (II) ✕</strong>`,
+    trick: `Some A-B + Some B-C ⇒ No definite conclusion between A & C.`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 42, cy: 70, r: 28, ...C_IND, label: "Pillows", lx: 38, ly: 73 },
+        { cx: 98, cy: 70, r: 28, ...C_GRN, label: "Blankets", lx: 98, ly: 73 },
+        { cx: 154, cy: 70, r: 28, ...C_AMB, label: "Quilts", lx: 154, ly: 73 },
+        { cx: 210, cy: 70, r: 28, ...C_RED, label: "Curtains", lx: 214, ly: 73 }
+      ],
+      v1: false, v2: false
+    })
+  },
+  {
+    id: 13, tag: "All + No + No", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements.<br><strong>Statements:</strong> All rats are moles. No mole is a frog. No mole is a donkey.<br><strong>Conclusions:</strong><br>(I) No rat is a frog.<br>(II) Some donkeys are frogs.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी चूहे छछूंदर हैं। कोई छछूंदर मेंढक नहीं है। कोई छछूंदर गधा नहीं है।<br><strong>निष्कर्ष:</strong><br>(I) कोई चूहा मेंढक नहीं है।<br>(II) कुछ गधे मेंढक हैं।`,
+    opts_en: ["Neither conclusion (I) nor (II) follows.", "Both conclusions (I) and (II) follow.", "Only conclusion (II) follows.", "Only conclusion (I) follows."],
+    opts_hi: ["न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।", "केवल निष्कर्ष (II) अनुसरण करता है।", "केवल निष्कर्ष (I) अनुसरण करता है।"],
+    ans: 3,
+    sol_en: `• Rats ⊂ Moles & Moles ✕ Frog ⇒ <strong>(I) No rat is a frog ✔</strong><br>• Frog & Donkey are both outside Moles, no definite overlap between them ⇒ <strong>(II) ✕</strong>`,
+    sol_hi: `• चूहे ⊂ छछूंदर और छछूंदर ✕ मेंढक ⇒ <strong>(I) सही ✔</strong><br>• गधे और मेंढक में कोई निश्चित संबंध नहीं ⇒ <strong>(II) ✕</strong>`,
+    trick: `No M is F + No M is D ⇒ Gives NO definite link between F and D.`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 74, cy: 70, r: 44, ...C_IND, label: "Moles", lx: 74, ly: 40 },
+        { cx: 74, cy: 78, r: 21, ...C_GRN, label: "Rats", lx: 74, ly: 81 },
+        { cx: 204, cy: 40, r: 23, ...C_RED, label: "Frog", lx: 204, ly: 43 },
+        { cx: 204, cy: 100, r: 23, ...C_AMB, label: "Donkey", lx: 204, ly: 103 }
+      ],
+      noLinks: [
+        { x1: 116, y1: 58, x2: 181, y2: 43 },
+        { x1: 116, y1: 82, x2: 181, y2: 97 }
+      ],
+      v1: true, v2: false
+    })
+  },
+  {
+    id: 14, tag: "All + All + Some", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion/s logically follow/s from the given statements.<br><strong>Statements:</strong> All spoons are forks. All forks are cups. Some spoons are plates.<br><strong>Conclusions:</strong><br>(I) Some forks are plates.<br>(II) Some cups are plates.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी चम्मच कांटे हैं। सभी कांटे कप हैं। कुछ चम्मच प्लेट हैं।<br><strong>निष्कर्ष:</strong><br>(I) कुछ कांटे प्लेट हैं।<br>(II) कुछ कप प्लेट हैं।`,
+    opts_en: ["Only conclusion I follows.", "Both conclusions I and II follow.", "Neither conclusion I nor II follows.", "Only conclusion II follows."],
+    opts_hi: ["केवल निष्कर्ष I अनुसरण करता है।", "निष्कर्ष I और II दोनों अनुसरण करते हैं।", "न तो निष्कर्ष I और न ही II अनुसरण करता है।", "केवल निष्कर्ष II अनुसरण करता है।"],
+    ans: 1,
+    sol_en: `• Spoons ⊂ Forks ⊂ Cups.<br>• Plates intersect innermost Spoons ⇒ MUST intersect outer Forks & Cups ⇒ <strong>(I) ✔ & (II) ✔</strong>`,
+    sol_hi: `• चम्मच ⊂ कांटे ⊂ कप। प्लेट अंदर वाले चम्मच को काटती है, तो कांटे और कप दोनों को काटेगी ⇒ <strong>(I) ✔ और (II) ✔</strong>`,
+    trick: `Touch the innermost circle ⇒ Automatically touch ALL outer circles!`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 96, cy: 70, r: 54, ...C_IND, label: "Cups", lx: 96, ly: 29 },
+        { cx: 96, cy: 75, r: 37, ...C_GRN, label: "Forks", lx: 96, ly: 51 },
+        { cx: 96, cy: 82, r: 20, ...C_AMB, label: "Spoons", lx: 92, ly: 85 },
+        { cx: 162, cy: 82, r: 34, ...C_RED, label: "Plates", lx: 174, ly: 85 }
+      ],
+      v1: true, v2: true
+    })
+  },
+  {
+    id: 15, tag: "All + Some + Some", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. You have to take the given statements to be true even if they seem to be at variance from commonly known facts. You have to decide which conclusion/s logically follow/s from the given statements.<br><strong>Statements:</strong> All hands are legs. Some hands are ears. Some ears are arms.<br><strong>Conclusions:</strong><br>(I) Some legs are ears.<br>(II) Some hands are arms.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी हाथ पैर हैं। कुछ हाथ कान हैं। कुछ कान भुजाएँ हैं।<br><strong>निष्कर्ष:</strong><br>(I) कुछ पैर कान हैं।<br>(II) कुछ हाथ भुजाएँ हैं।`,
+    opts_en: ["Both conclusions I and II follow.", "Only conclusion I follows.", "Neither conclusion I nor II follows.", "Only conclusion II follows."],
+    opts_hi: ["निष्कर्ष I और II दोनों अनुसरण करते हैं।", "केवल निष्कर्ष I अनुसरण करता है।", "न तो निष्कर्ष I और न ही II अनुसरण करता है।", "केवल निष्कर्ष II अनुसरण करता है।"],
+    ans: 1,
+    sol_en: `• Hands ⊂ Legs & Some Hands are Ears ⇒ <strong>(I) Some legs are ears ✔</strong><br>• Ears–Arms overlap need not touch Hands ⇒ <strong>(II) ✕</strong>`,
+    sol_hi: `• हाथ ⊂ पैर और कुछ हाथ कान ⇒ <strong>(I) कुछ पैर कान हैं ✔</strong><br>• हाथ और भुजाओं में निश्चित संबंध नहीं ⇒ <strong>(II) ✕</strong>`,
+    trick: `Some H are E + Some E are A ⇒ No definite link between H and A.`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 74, cy: 70, r: 44, ...C_IND, label: "Legs", lx: 74, ly: 39 },
+        { cx: 74, cy: 76, r: 22, ...C_GRN, label: "Hands", lx: 72, ly: 79 },
+        { cx: 142, cy: 76, r: 28, ...C_AMB, label: "Ears", lx: 144, ly: 79 },
+        { cx: 204, cy: 76, r: 26, ...C_RED, label: "Arms", lx: 208, ly: 79 }
+      ],
+      v1: true, v2: false
+    })
+  },
+  {
+    id: 16, tag: "Inner No Trap", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements.<br><strong>Statements:</strong> All kites are rabbits. No kite is an eagle. All eagles are pigs.<br><strong>Conclusions:</strong><br>(I) No pig is a rabbit.<br>(II) Some pigs are kites.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी चीलें खरगोश हैं। कोई चील गरुड़ नहीं है। सभी गरुड़ सूअर हैं।<br><strong>निष्कर्ष:</strong><br>(I) कोई सूअर खरगोश नहीं है।<br>(II) कुछ सूअर चीलें हैं।`,
+    opts_en: ["Only conclusion (I) follows.", "Only conclusion (II) follows.", "Both conclusions (I) and (II) follow.", "Neither conclusion (I) nor (II) follows."],
+    opts_hi: ["केवल निष्कर्ष (I) अनुसरण करता है।", "केवल निष्कर्ष (II) अनुसरण करता है।", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।", "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।"],
+    ans: 3,
+    sol_en: `• Only inner Kites ✕ inner Eagles; outer Pigs & Rabbits can freely overlap or stay separate ⇒ <strong>(I) ✕</strong><br>• Pigs & Kites have no definite overlap ⇒ <strong>(II) ✕</strong>`,
+    sol_hi: `• निषेध केवल अंदर के चील-गरुड़ में है; बाहरी सूअर-खरगोश पर निश्चित नियम नहीं ⇒ <strong>(I) ✕ | (II) ✕</strong>`,
+    trick: `NO between inner sets NEVER spreads to outer sets!`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 64, cy: 70, r: 44, ...C_IND, label: "Rabbits", lx: 64, ly: 39 },
+        { cx: 64, cy: 76, r: 21, ...C_GRN, label: "Kites", lx: 64, ly: 79 },
+        { cx: 192, cy: 70, r: 44, ...C_AMB, label: "Pigs", lx: 192, ly: 39 },
+        { cx: 192, cy: 76, r: 21, ...C_RED, label: "Eagles", lx: 192, ly: 79 }
+      ],
+      noLinks: [{ x1: 85, y1: 76, x2: 171, y2: 76 }],
+      v1: false, v2: false
+    })
+  },
+  {
+    id: 17, tag: "All Chain", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statement(s) is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statement(s).<br><strong>Statements:</strong> All skin is hair. All hair is fur. All fur is fleece.<br><strong>Conclusions:</strong><br>(I) All skin is fleece.<br>(II) Some fleeces are hair.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी त्वचा बाल हैं। सभी बाल फर हैं। सभी फर ऊन हैं।<br><strong>निष्कर्ष:</strong><br>(I) सभी त्वचा ऊन हैं।<br>(II) कुछ ऊन बाल हैं।`,
+    opts_en: ["Both conclusions (I) and (II) follow.", "Only conclusion (I) follows.", "Only conclusion (II) follows.", "Neither conclusion (I) nor (II) follows."],
+    opts_hi: ["निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।", "केवल निष्कर्ष (I) अनुसरण करता है।", "केवल निष्कर्ष (II) अनुसरण करता है।", "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।"],
+    ans: 0,
+    sol_en: `• Nested chain: Skin ⊂ Hair ⊂ Fur ⊂ Fleece.<br>• Inner → Outer "All" is TRUE ⇒ <strong>(I) ✔</strong><br>• Outer → Inner "Some" is TRUE ⇒ <strong>(II) ✔</strong>`,
+    sol_hi: `• त्वचा ⊂ बाल ⊂ फर ⊂ ऊन।<br>• अंदर → बाहर "सभी" ✔ तथा बाहर → अंदर "कुछ" ✔ ⇒ <strong>दोनों सही</strong>`,
+    trick: `Golden Rule: Inner→Outer = All & Some ✔ | Outer→Inner = Only Some ✔.`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 128, cy: 70, r: 58, ...C_IND, label: "Fleece", lx: 128, ly: 24 },
+        { cx: 128, cy: 75, r: 44, ...C_GRN, label: "Fur", lx: 128, ly: 43 },
+        { cx: 128, cy: 81, r: 30, ...C_AMB, label: "Hair", lx: 128, ly: 63 },
+        { cx: 128, cy: 88, r: 16, ...C_RED, label: "Skin", lx: 128, ly: 91 }
+      ],
+      v1: true, v2: true
+    })
+  },
+  {
+    id: 18, tag: "Outer Overlap", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements.<br><strong>Statements:</strong> All lions are monkeys. Some monkeys are cats. All pigs are cats.<br><strong>Conclusions:</strong><br>(I) Some pigs are lions.<br>(II) Some pigs are monkeys.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी शेर बंदर हैं। कुछ बंदर बिल्लियाँ हैं। सभी सूअर बिल्लियाँ हैं।<br><strong>निष्कर्ष:</strong><br>(I) कुछ सूअर शेर हैं।<br>(II) कुछ सूअर बंदर हैं।`,
+    opts_en: ["Neither conclusion (I) nor (II) follows.", "Only conclusion (II) follows.", "Both conclusions (I) and (II) follow.", "Only conclusion (I) follows."],
+    opts_hi: ["न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।", "केवल निष्कर्ष (II) अनुसरण करता है।", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।", "केवल निष्कर्ष (I) अनुसरण करता है।"],
+    ans: 0,
+    sol_en: `• Lions ⊂ Monkeys, Pigs ⊂ Cats, and Monkeys ∩ Cats ≠ ∅.<br>• Pigs sit inside Cats away from Monkeys & Lions ⇒ <strong>(I) ✕ | (II) ✕</strong>`,
+    sol_hi: `• सूअर बिल्ली के अंदर बंदर और शेर से अलग रह सकते हैं ⇒ <strong>(I) ✕ | (II) ✕</strong>`,
+    trick: `Outer overlap (Monkeys–Cats) does NOT force inner circles (Lions–Pigs) to touch.`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 88, cy: 70, r: 46, ...C_IND, label: "Monkeys", lx: 84, ly: 38 },
+        { cx: 70, cy: 78, r: 20, ...C_GRN, label: "Lions", lx: 70, ly: 81 },
+        { cx: 168, cy: 70, r: 46, ...C_AMB, label: "Cats", lx: 172, ly: 38 },
+        { cx: 186, cy: 78, r: 20, ...C_RED, label: "Pigs", lx: 186, ly: 81 }
+      ],
+      v1: false, v2: false
+    })
+  },
+  {
+    id: 19, tag: "All + Some + No", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements.<br><strong>Statements:</strong> All cats are dogs. Some cats are tigers. No tiger is a lion.<br><strong>Conclusions:</strong><br>(I) Some dogs are tigers.<br>(II) No cat is a lion.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी बिल्लियाँ कुत्ते हैं। कुछ बिल्लियाँ बाघ हैं। कोई बाघ शेर नहीं है।<br><strong>निष्कर्ष:</strong><br>(I) कुछ कुत्ते बाघ हैं।<br>(II) कोई बिल्ली शेर नहीं है।`,
+    opts_en: ["Neither conclusion (I) nor (II) follows", "Both conclusions (I) and (II) follow", "Only conclusion (I) follows", "Only conclusion (II) follows"],
+    opts_hi: ["न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं", "केवल निष्कर्ष (I) अनुसरण करता है", "केवल निष्कर्ष (II) अनुसरण करता है"],
+    ans: 2,
+    sol_en: `• Cats ⊂ Dogs & Cats ∩ Tigers ≠ ∅ ⇒ <strong>(I) Some dogs are tigers ✔</strong><br>• Only SOME cats are not lions (the tiger part); other cats can be lions ⇒ <strong>(II) ✕</strong>`,
+    sol_hi: `• बिल्ली ⊂ कुत्ते और कुछ बिल्ली बाघ ⇒ <strong>(I) कुछ कुत्ते बाघ हैं ✔</strong><br>• केवल कुछ बिल्ली शेर नहीं हैं, "कोई नहीं" गलत ⇒ <strong>(II) ✕</strong>`,
+    trick: `Some C are T + No T is L ⇒ Gives "Some C are NOT L", NEVER "No C is L".`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 74, cy: 70, r: 44, ...C_IND, label: "Dogs", lx: 74, ly: 39 },
+        { cx: 72, cy: 76, r: 22, ...C_GRN, label: "Cats", lx: 70, ly: 79 },
+        { cx: 132, cy: 76, r: 24, ...C_AMB, label: "Tigers", lx: 134, ly: 79 },
+        { cx: 214, cy: 76, r: 24, ...C_RED, label: "Lion", lx: 214, ly: 79 }
+      ],
+      noLinks: [{ x1: 156, y1: 76, x2: 190, y2: 76 }],
+      v1: true, v2: false
+    })
+  },
+  {
+    id: 20, tag: "Some + All + Some", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusions logically follow(s) from the statements.<br><strong>Statements:</strong> Some leaves are roots. All roots are flowers. Some flowers are stems.<br><strong>Conclusions:</strong><br>(I) All stems are roots.<br>(II) All flowers are leaves.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> कुछ पत्तियाँ जड़ें हैं। सभी जड़ें फूल हैं। कुछ फूल तने हैं।<br><strong>निष्कर्ष:</strong><br>(I) सभी तने जड़ें हैं।<br>(II) सभी फूल पत्तियाँ हैं।`,
+    opts_en: ["Neither conclusion (I) nor (II) follows", "Only conclusion (I) follows", "Both conclusions (I) and (II) follow", "Only conclusion (II) follows"],
+    opts_hi: ["न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है", "केवल निष्कर्ष (I) अनुसरण करता है", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं", "केवल निष्कर्ष (II) अनुसरण करता है"],
+    ans: 0,
+    sol_en: `• Stems only touch Flowers, no link to Roots ⇒ <strong>(I) ✕</strong><br>• Only SOME Flowers are Leaves (via Roots), not ALL ⇒ <strong>(II) ✕</strong>`,
+    sol_hi: `• तने और जड़ में निश्चित संबंध नहीं ⇒ <strong>(I) ✕</strong><br>• केवल कुछ फूल पत्तियाँ हैं, सभी नहीं ⇒ <strong>(II) ✕</strong>`,
+    trick: `Some + All chain only produces "Some", never "All"!`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 128, cy: 70, r: 44, ...C_IND, label: "Flowers", lx: 128, ly: 39 },
+        { cx: 118, cy: 76, r: 22, ...C_GRN, label: "Roots", lx: 118, ly: 79 },
+        { cx: 58, cy: 76, r: 26, ...C_AMB, label: "Leaves", lx: 52, ly: 79 },
+        { cx: 202, cy: 76, r: 26, ...C_RED, label: "Stems", lx: 208, ly: 79 }
+      ],
+      v1: false, v2: false
+    })
+  },
+  {
+    id: 21, tag: "Some Chain", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements.<br><strong>Statements:</strong> Some hens are turkeys. Some hens are ostriches. Some turkeys are eagles.<br><strong>Conclusions:</strong><br>(I) Some hens are eagles.<br>(II) Some turkeys are ostriches.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> कुछ मुर्गियाँ टर्की हैं। कुछ मुर्गियाँ शुतुरमुर्ग हैं। कुछ टर्की गरुड़ हैं।<br><strong>निष्कर्ष:</strong><br>(I) कुछ मुर्गियाँ गरुड़ हैं।<br>(II) कुछ टर्की शुतुरमुर्ग हैं।`,
+    opts_en: ["Only conclusion (II) follows.", "Only conclusion (I) follows.", "Both conclusions (I) and (II) follow.", "Neither conclusion (I) nor (II) follows."],
+    opts_hi: ["केवल निष्कर्ष (II) अनुसरण करता है।", "केवल निष्कर्ष (I) अनुसरण करता है।", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।", "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।"],
+    ans: 3,
+    sol_en: `• Pure "Some" chain: Ostriches–Hens–Turkeys–Eagles.<br>• No definite overlap between Hens–Eagles or Turkeys–Ostriches ⇒ <strong>(I) ✕ | (II) ✕</strong>`,
+    sol_hi: `• केवल "कुछ" की कड़ी में गैर-पड़ोसी समूहों में निश्चित संबंध नहीं ⇒ <strong>(I) ✕ | (II) ✕</strong>`,
+    trick: `All statements = "Some" ⇒ Only direct reverse pairs follow.`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 42, cy: 70, r: 28, ...C_IND, label: "Ostrich", lx: 38, ly: 73 },
+        { cx: 98, cy: 70, r: 28, ...C_GRN, label: "Hens", lx: 98, ly: 73 },
+        { cx: 154, cy: 70, r: 28, ...C_AMB, label: "Turkeys", lx: 154, ly: 73 },
+        { cx: 210, cy: 70, r: 28, ...C_RED, label: "Eagles", lx: 214, ly: 73 }
+      ],
+      v1: false, v2: false
+    })
+  },
+  {
+    id: 22, tag: "All + All + Some", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statement.<br><strong>Statements:</strong> All liquid is water. All water is juice. Some juices are syrup.<br><strong>Conclusions:</strong><br>(I) All liquid is juice.<br>(II) Some syrups are liquid.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी तरल पानी हैं। सभी पानी जूस हैं। कुछ जूस सिरप हैं।<br><strong>निष्कर्ष:</strong><br>(I) सभी तरल जूस हैं।<br>(II) कुछ सिरप तरल हैं।`,
+    opts_en: ["Only conclusion (II) follows.", "Only conclusion (I) follows.", "Neither conclusion (I) nor (II) follows.", "Both conclusions (I) and (II) follow."],
+    opts_hi: ["केवल निष्कर्ष (II) अनुसरण करता है।", "केवल निष्कर्ष (I) अनुसरण करता है।", "न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।"],
+    ans: 1,
+    sol_en: `• Liquid ⊂ Water ⊂ Juice ⇒ <strong>(I) All liquid is juice ✔</strong><br>• Syrup touches outer Juice only, need not reach inner Liquid ⇒ <strong>(II) ✕</strong>`,
+    sol_hi: `• तरल ⊂ पानी ⊂ जूस ⇒ <strong>(I) सभी तरल जूस हैं ✔</strong><br>• सिरप और तरल में निश्चित संबंध नहीं ⇒ <strong>(II) ✕</strong>`,
+    trick: `Outer overlap (Syrup–Juice) does not guarantee reaching inner circle (Liquid).`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 98, cy: 70, r: 54, ...C_IND, label: "Juice", lx: 98, ly: 29 },
+        { cx: 90, cy: 76, r: 36, ...C_GRN, label: "Water", lx: 90, ly: 53 },
+        { cx: 86, cy: 84, r: 19, ...C_AMB, label: "Liquid", lx: 86, ly: 87 },
+        { cx: 196, cy: 72, r: 32, ...C_RED, label: "Syrup", lx: 202, ly: 75 }
+      ],
+      v1: true, v2: false
+    })
+  },
+  {
+    id: 23, tag: "Common Subset", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements.<br><strong>Statements:</strong> All sand is stone. All sand is cement. Some cements are mud.<br><strong>Conclusions:</strong><br>(I) Some muds are sand.<br>(II) Some cements are stone.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी रेत पत्थर हैं। सभी रेत सीमेंट हैं। कुछ सीमेंट कीचड़ हैं।<br><strong>निष्कर्ष:</strong><br>(I) कुछ कीचड़ रेत हैं।<br>(II) कुछ सीमेंट पत्थर हैं।`,
+    opts_en: ["Neither conclusion (I) nor (II) follows.", "Only conclusion (I) follows.", "Both conclusions (I) and (II) follow.", "Only conclusion (II) follows."],
+    opts_hi: ["न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।", "केवल निष्कर्ष (I) अनुसरण करता है।", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।", "केवल निष्कर्ष (II) अनुसरण करता है।"],
+    ans: 3,
+    sol_en: `• Mud touches outer Cement, not guaranteed to touch Sand ⇒ <strong>(I) ✕</strong><br>• Sand is inside BOTH Stone & Cement ⇒ <strong>(II) Some cements are stone ✔</strong>`,
+    sol_hi: `• कीचड़ और रेत में निश्चित संबंध नहीं ⇒ <strong>(I) ✕</strong><br>• रेत, पत्थर और सीमेंट दोनों में कॉमन ⇒ <strong>(II) कुछ सीमेंट पत्थर हैं ✔</strong>`,
+    trick: `All S⊂A & All S⊂B ⇒ Some B are A is ALWAYS TRUE!`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 74, cy: 70, r: 42, ...C_IND, label: "Stone", lx: 58, ly: 48 },
+        { cx: 132, cy: 70, r: 42, ...C_GRN, label: "Cement", lx: 146, ly: 48 },
+        { cx: 103, cy: 76, r: 17, ...C_AMB, label: "Sand", lx: 103, ly: 79 },
+        { cx: 206, cy: 76, r: 28, ...C_RED, label: "Mud", lx: 212, ly: 79 }
+      ],
+      v1: false, v2: true
+    })
+  },
+  {
+    id: 24, tag: "All + All + No", source: "RRB NTPC 2025–26",
+    q_en: `Read the given statements and conclusions carefully. Assuming that the information given in the statements is true, even if it appears to be at variance with commonly known facts, decide which of the given conclusion(s) logically follow(s) from the statements.<br><strong>Statements:</strong> All rabbits are yaks. All yaks are whales. No whale is a shark.<br><strong>Conclusions:</strong><br>(I) No rabbit is a shark.<br>(II) Some whales are rabbits.`,
+    q_hi: `दिए गए कथनों और निष्कर्षों को ध्यान से पढ़ें।<br><strong>कथन:</strong> सभी खरगोश याक हैं। सभी याक व्हेल हैं। कोई व्हेल शार्क नहीं है।<br><strong>निष्कर्ष:</strong><br>(I) कोई खरगोश शार्क नहीं है।<br>(II) कुछ व्हेल खरगोश हैं।`,
+    opts_en: ["Neither conclusion (I) nor (II) follows.", "Both conclusions (I) and (II) follow.", "Only conclusion (I) follows.", "Only conclusion (II) follows."],
+    opts_hi: ["न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है।", "निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं।", "केवल निष्कर्ष (I) अनुसरण करता है।", "केवल निष्कर्ष (II) अनुसरण करता है।"],
+    ans: 1,
+    sol_en: `• Rabbits ⊂ Yaks ⊂ Whales & Whales ✕ Shark ⇒ <strong>(I) No rabbit is a shark ✔</strong><br>• Rabbits ⊂ Whales ⇒ outer-to-inner "Some" ⇒ <strong>(II) Some whales are rabbits ✔</strong>`,
+    sol_hi: `• खरगोश ⊂ याक ⊂ व्हेल और व्हेल ✕ शार्क ⇒ <strong>(I) सही ✔</strong><br>• बाहर से अंदर "कुछ" सत्य ⇒ <strong>(II) सही ✔</strong>`,
+    trick: `Outer Whales ✕ Shark ⇒ Inner Rabbits ✕ Shark + Some Whales are Rabbits ✔!`,
+    svg: makeVennSVG({
+      circles: [
+        { cx: 88, cy: 70, r: 52, ...C_IND, label: "Whales", lx: 88, ly: 31 },
+        { cx: 88, cy: 76, r: 35, ...C_GRN, label: "Yaks", lx: 88, ly: 54 },
+        { cx: 88, cy: 86, r: 17, ...C_AMB, label: "Rabbits", lx: 88, ly: 89 },
+        { cx: 212, cy: 70, r: 28, ...C_RED, label: "Shark", lx: 212, ly: 73 }
+      ],
+      noLinks: [{ x1: 140, y1: 70, x2: 184, y2: 70 }],
+      v1: true, v2: true
+    })
+  }
+];
+
+/* ============================================================================
+   3. APP STATE & DRIFT-FREE 45s/Q GLOBAL COUNTDOWN TICKER (18:00, NO LOCK)
+   ============================================================================ */
+let questions = ALL_QUESTIONS.slice();
+let qState = []; // { selected, marked, visited, bookmarked, qSpent }
+let totalExamSeconds = questions.length * TEST_META.secPerQuestion; // 24 * 45 = 1080s (00:18:00)
+let totalTimeRemaining = totalExamSeconds;
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let masterTicker = null;
+let warned25 = false;
+let warned10 = false;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+// Optional Web Audio Chime
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2600);
+}
+
+/* ============================================================================
+   4. LOCALSTORAGE TRACKER DATA MODEL (SHARED KEY)
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return { settings: { targetPct: 60, negMark: 1 / 3 }, records: [] };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+function getChapterAttemptCount(chapName) {
+  return loadTrackerDB().records.filter(r => r.chapter === chapName).length;
+}
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/* ============================================================================
+   5. INITIALIZATION & SINGLE 1000ms MASTER TICKER (18:00 TOTAL, NO LOCK)
+   ============================================================================ */
+function initTest() {
+  stopTicker();
+  questions = ALL_QUESTIONS.slice();
+  totalExamSeconds = questions.length * TEST_META.secPerQuestion; // 1080s = 00:18:00
+  totalTimeRemaining = totalExamSeconds;
+  warned25 = false;
+  warned10 = false;
+
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qSpent: 0
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  isPaused = false;
+  isSubmitted = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(TEST_META.chapterName) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted) return;
+    if (totalTimeRemaining > 0) {
+      totalTimeRemaining -= 1;
+      qState[currentIdx].qSpent += 1;
+      updateQuestionStopwatchUI();
+      updateTotalTimerDisplay();
+
+      const pct = (totalTimeRemaining / totalExamSeconds) * 100;
+      if (pct <= 25 && !warned25) {
+        warned25 = true;
+        playChime();
+        showToast(`⏳ ${formatMMSS(totalTimeRemaining)} remaining!`, "warn");
+      } else if (pct <= 10 && !warned10) {
+        warned10 = true;
+        playChime();
+        showToast(`⚠️ Final ${formatMMSS(totalTimeRemaining)} remaining!`, "warn");
+      }
+    }
+    if (totalTimeRemaining <= 0) {
+      totalTimeRemaining = 0;
+      updateTotalTimerDisplay();
+      playChime();
+      showToast("⏰ Total Time (18:00) Up — Auto-submitting test!", "warn");
+      submitTest(true);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) { clearInterval(masterTicker); masterTicker = null; }
+}
+
+function formatMMSS(sec) {
+  return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+}
+
+function updateQuestionStopwatchUI() {
+  document.getElementById("qTimerText").textContent = formatMMSS(qState[currentIdx].qSpent);
+}
+
+function updateTotalTimerDisplay() {
+  const h = String(Math.floor(totalTimeRemaining / 3600)).padStart(2, "0");
+  const m = String(Math.floor((totalTimeRemaining % 3600) / 60)).padStart(2, "0");
+  const s = String(totalTimeRemaining % 60).padStart(2, "0");
+  document.getElementById("totHrs").textContent = h;
+  document.getElementById("totMin").textContent = m;
+  document.getElementById("totSec").textContent = s;
+
+  const pct = totalExamSeconds > 0 ? (totalTimeRemaining / totalExamSeconds) * 100 : 0;
+  const digits = document.getElementById("totalTimeDigits");
+  const bar = document.getElementById("qProgressFill");
+  bar.style.width = pct + "%";
+
+  digits.classList.remove("warn", "danger");
+  bar.classList.remove("warn", "danger");
+  if (pct <= 10) {
+    digits.classList.add("danger");
+    bar.classList.add("danger");
+  } else if (pct <= 25) {
+    digits.classList.add("warn");
+    bar.classList.add("warn");
+  }
+}
+
+/* ============================================================================
+   6. RENDERING ACTIVE QUESTION & PALETTE (FREE NAVIGATION, ZERO LOCKING)
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `Syllogism — Part 1 • Q${q.id}`;
+  document.getElementById("bookmarkBtn").classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''}" onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${escHTML(opt)}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("prevBtn").disabled = currentIdx === 0;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+  updateQuestionStopwatchUI();
+}
+
+function selectOption(idx) {
+  qState[currentIdx].selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  qState[currentIdx].selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  qState[currentIdx].marked = true;
+  renderPaletteAndCounts();
+  if (currentIdx < questions.length - 1) goToQuestion(currentIdx + 1);
+  else goToQuestion(0);
+}
+
+function saveAndNext() {
+  if (qState[currentIdx].selected !== null) qState[currentIdx].marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) openSubmitModal();
+  else goToQuestion(currentIdx + 1);
+}
+
+function goPrev() {
+  if (currentIdx > 0) goToQuestion(currentIdx - 1);
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">${idx + 1}</button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your 18:00 exam timer is safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Total Time Left: <strong>${formatMMSS(totalTimeRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   7. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++;
+    else unattempted++;
+    if (st.marked) marked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${TEST_META.chapterName}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Time Left</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td><strong>${formatMMSS(totalTimeRemaining)}</strong></td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+  if (!auto) playChime();
+
+  let right = 0, wrong = 0, skipped = 0;
+  const totalTime = totalExamSeconds - totalTimeRemaining;
+  const wrongQIds = [];
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    if (st.selected === null) skipped++;
+    else if (st.selected === q.ans) right++;
+    else { wrong++; wrongQIds.push("Q" + q.id); }
+  });
+
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const prevAttemptsForChap = db.records.filter(r => r.chapter === TEST_META.chapterName).length;
+  const attemptNum = prevAttemptsForChap + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${uniqueDates.size} • Self CBT`,
+    platform: "Self CBT",
+    chapter: TEST_META.chapterName,
+    right, wrong, attempted, unattempted: skipped,
+    score: rawScore, totalMarks, accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false, date: today, timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.join(", ")}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal();
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal() {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   8. SOLUTION REVIEW ENGINE
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) { solIdx = idx; updateSolCountsAndPalette(); renderSolutionQuestion(); }
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solPatternBadge").textContent = q.tag;
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = opts.map((opt, idx) => {
+    let cls = "", rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) { cls = "correct-opt"; rightIcon = `<span class="sol-mark-icon ok">✓</span>`; }
+      else if (idx === activeSelection && idx !== q.ans) { cls = "wrong-opt"; rightIcon = `<span class="sol-mark-icon bad">✕</span>`; }
+    } else { cls = "reattempt-click"; }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${escHTML(opt)}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the 10-second graphic Venn diagram solution.</div>`;
+  } else {
+    const solHtml = currentLang === "hi" ? q.sol_hi : q.sol_en;
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>10-Second Graphic Solution (Q${q.id} • ${escHTML(q.tag)})</span>
+        <span style="color:#15803d;">Correct Answer: (${letters[q.ans]}) ${escHTML(opts[q.ans])}</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-steps">
+          ${solHtml}
+          <div class="sol-trick">💡 Exam Shortcut: ${escHTML(q.trick)}</div>
+        </div>
+        ${q.svg ? `<div class="sol-svg-box">${q.svg}</div>` : ""}
+      </div>
+    `;
+  }
+}
+
+function retakeTest() { initTest(); }
+
+/* ============================================================================
+   9. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + 5 OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) { rec.analysed = !rec.analysed; saveTrackerDB(db); renderTrackerTab1(); }
+}
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) { rec.notes = val; saveTrackerDB(db); }
+}
+function deleteRecordConfirm(id) {
+  openModal("Delete Attempt Record?", `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button><button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`);
+}
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) { db.settings[field] = num; saveTrackerDB(db); renderTrackerTab2(); }
+}
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const diffDays = Math.round((new Date(dates[i] + "T00:00:00") - new Date(dates[i + 1] + "T00:00:00")) / 86400000);
+    if (diffDays === 1) streak++; else break;
+  }
+  return streak;
+}
+
+function renderTrackerTab1() {
+  const db = loadTrackerDB(), recs = db.records;
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `<div class="trk-card" style="text-align:center;padding:40px 20px;"><h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3><p style="color:#64748b;margin-bottom:16px;">Submit any mock test and your score will automatically appear here.</p><button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button></div>`;
+    return;
+  }
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${escHTML(r.dayLabel || r.platform || "Self CBT")}</td>
+      <td><strong>${escHTML(r.chapter)}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td><td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td><td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;"><button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button></td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${escHTML(r.notes || "")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>`).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title"><span>📋 Chapter-Wise &amp; Daily Attempt Log</span><span style="font-size:12px;color:#64748b;">Yellow Notes save instantly • Click ❌ to mark Analysis ✔</span></div>
+      <div class="table-wrap"><table class="trk-tbl">
+        <thead><tr><th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th><th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th><th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th><th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th></tr></thead>
+        <tbody>${rows}
+          <tr class="sum-row">
+            <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+            <td>${recs.reduce((a,r)=>a+r.right,0)}</td><td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+            <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td><td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+            <td colspan="2">Avg Score %:</td><td>${avgAcc}%</td><td>${avgPct}%</td>
+            <td style="text-align:center;">${analysedCnt} ✔</td>
+            <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>`;
+}
+
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t), y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) s.data.forEach((v, i) => { paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`; });
+  });
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => { if (i % step === 0 || i === n - 1) xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${escHTML(lbl)}</text>`; });
+  const legend = seriesList.map(s => `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${escHTML(s.name)}</span>`).join("");
+  return `<div>${legend}</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">${grid}${paths}${xLbls}</svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH, hW = (r.wrong / total) * plotH, hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;"><span><span class="dot g"></span> Right</span><span><span class="dot r"></span> Wrong</span><span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span></div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;"><line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>${bars}</svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt), R = 54, C = 2 * Math.PI * R;
+  const pR = (right / total) * C, pW = (wrong / total) * C, pU = (unatt / total) * C;
+  return `<div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div></div>`;
+}
+
+function renderTrackerTab2() {
+  const db = loadTrackerDB(), recs = db.records, target = db.settings.targetPct || 60;
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0), totW = recs.reduce((a, r) => a + r.wrong, 0), totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs), analysed = recs.filter(r => r.analysed).length;
+  const labels = recs.map((_, i) => `#${i + 1}`), scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => { const sl = scores.slice(Math.max(0, i - 2), i + 1); return Number((sl.reduce((a, b) => a + b, 0) / sl.length).toFixed(1)); });
+  const byChap = {};
+  recs.forEach(r => { if (!byChap[r.chapter]) byChap[r.chapter] = []; byChap[r.chapter].push(r.scorePct); });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;"><span>${escHTML(ch)} (${arr.length} att.)</span><span>${avg}%</span></div><div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;"><div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div></div></div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %: <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)"></label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-box"><h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>${buildLineChartSVG(labels, [{ name: "Actual %", data: scores, color: "#3b28cc" }, { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true }, { name: "Target", data: scores.map(()=>target), color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }])}</div>
+      <div class="chart-box"><h4>2. Accuracy % Trend</h4>${buildLineChartSVG(labels, [{ name: "Accuracy %", data: recs.map(r=>r.accuracy), color: "#0284c7" }, { name: "80% Goal", data: recs.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }])}</div>
+      <div class="chart-box"><h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>${buildStackedBarSVG(recs)}</div>
+      <div class="chart-box"><h4>4. Overall Question Mix (All Attempts)</h4>${buildDonutSVG(totR, totW, totU)}</div>
+      <div class="chart-box" style="grid-column:1 / -1;"><h4>5. Chapter-Wise Average Score %</h4>${chapBarHtml}</div>
+    </div>`;
+}
+
+function renderTrackerTab3() {
+  const db = loadTrackerDB(), recs = db.records, target = db.settings.targetPct || 60;
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    return {
+      n, avgScore,
+      high: Math.max(...arr.map(r => r.scorePct)),
+      low: Math.min(...arr.map(r => r.scorePct)),
+      avgAcc: arr.reduce((a, r) => a + r.accuracy, 0) / n,
+      avgR: arr.reduce((a, r) => a + r.right, 0) / n,
+      avgW: arr.reduce((a, r) => a + r.wrong, 0) / n,
+      gap: avgScore - target
+    };
+  };
+  const stAll = calcStats(recs), st5 = calcStats(recs.slice(-5)), st3 = calcStats(recs.slice(-3));
+  const chapTotals = {};
+  recs.forEach(r => { if (!chapTotals[r.chapter]) chapTotals[r.chapter] = []; chapTotals[r.chapter].push(r.scorePct); });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => { const avg = arr.reduce((a,b)=>a+b,0)/arr.length; if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; } });
+
+  const insights = [
+    { cls: stAll.gap >= 0 ? "good" : "warn", text: stAll.gap >= 0 ? `<strong>Target Status:</strong> Overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% target.` : `<strong>Target Status:</strong> Overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target.` }
+  ];
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({ cls: diff > 1 ? "good" : diff < -1 ? "bad" : "", text: diff > 1 ? `<strong>Recent Momentum (Last 3):</strong> Improving (+${diff.toFixed(1)}% above overall average).` : diff < -1 ? `<strong>Recent Momentum (Last 3):</strong> Dip detected (${Math.abs(diff).toFixed(1)}% below overall average).` : `<strong>Recent Momentum (Last 3):</strong> Steady consistency.` });
+  }
+  insights.push({ cls: stAll.avgAcc < 80 ? "bad" : "good", text: stAll.avgAcc < 80 ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Reduce guessing to avoid −0.33 penalties.` : `<strong>Accuracy Strength:</strong> Solid accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong>!` });
+  if (weakestChap) insights.push({ cls: "warn", text: `<strong>Focus Area:</strong> Lowest average is in <strong>${escHTML(weakestChap)}</strong> (${weakestAvg.toFixed(1)}%).` });
+
+  const last5Rows = recs.slice(-5).map(r => `<tr><td>${r.date}</td><td><strong>${escHTML(r.chapter)}</strong> (Att ${r.chapterAttempt || 1})</td><td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td><td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td></tr>`).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card"><div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap"><table class="trk-tbl">
+        <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+          <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+          <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+          <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+          <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+          <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="trk-card"><div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS</div><div class="insight-list">${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}</div></div>
+    <div class="trk-card"><div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div><div class="table-wrap"><table class="trk-tbl"><thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead><tbody>${last5Rows}</tbody></table></div></div>`;
+}
+
+function openExternalMockModal() {
+  openModal("+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="RBE"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 1"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="60"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="10"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. Syllogism"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button><button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`);
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong, unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1 / 3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({ id: "ext_" + Date.now(), attemptNo: db.records.length + 1, chapterAttempt: chapAtt, dayLabel: platform, platform, chapter, right, wrong, attempted, unattempted, score, totalMarks, accuracy, scorePct, analysed: false, date, timeSec: 0, notes });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    lines.push([i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`, r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct, r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`].join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  downloadBlob(JSON.stringify(loadTrackerDB(), null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => { if (!existingIds.has(r.id)) { db.records.push(r); added++; } });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) { showToast("Invalid tracker JSON file.", "warn"); }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   10. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${q.tag})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>`).join("");
+  openModal(`📄 Full Question Paper (${questions.length} Questions)`, list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Total Exam Timer (45s / Question = 18:00 Minutes):</strong> You have <strong>18 minutes 00 seconds (00:18:00)</strong> total for all 24 questions. Questions <strong>never lock</strong> and <strong>never auto-advance</strong> — navigate freely anytime until you submit.</li>
+      <li><strong>Per-Question Stopwatch:</strong> The top pill tracks elapsed time spent on the current question; the progress bar tracks overall remaining time (Indigo → Amber at ≤25% → Pulsing Red at ≤10%).</li>
+      <li><strong>Automatic Daily Tracker:</strong> Every submitted test auto-logs into <strong>📊 My Tracker</strong> (100% offline, shared key <code>sk_attarul_cbt_master_tracker_v1</code>) with 5 SVG charts and Last 3 vs Last 5 analysis.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+function closeModal() { document.getElementById("modalBackdrop").classList.add("hidden"); }
+
+// Start Test 15 (Syllogism — Part 1: Q1–Q24)
+initTest();
+</script>
+</body>
+</html>
