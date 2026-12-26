@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Calc 3: Fractions &amp; Magic Numbers — Speed CBT</title>
+<style>
+  /* ==========================================================================
+     DESIGN TOKENS & RESET (100% Offline Native CSS — Zero External CDNs)
+     ========================================================================== */
+  :root {
+    --navy-950: #0b1120;
+    --navy-900: #111827;
+    --navy-800: #1e293b;
+    --indigo-700: #3730a3;
+    --indigo-600: #4f46e5;
+    --indigo-500: #6366f1;
+    --indigo-100: #e0e7ff;
+    --indigo-50: #eef2ff;
+    --slate-900: #0f172a;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --white: #ffffff;
+    --green-600: #16a34a;
+    --green-500: #22c55e;
+    --green-100: #dcfce7;
+    --green-50: #f0fdf4;
+    --amber-600: #d97706;
+    --amber-500: #f59e0b;
+    --amber-100: #fef3c7;
+    --amber-50: #fffbeb;
+    --red-600: #dc2626;
+    --red-500: #ef4444;
+    --red-100: #fee2e2;
+    --red-50: #fef2f2;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.09);
+    --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.14);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--slate-100);
+    color: var(--slate-900);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-color: transparent; }
+
+  /* ==========================================================================
+     HEADER & TOP BAR
+     ========================================================================== */
+  .app-header {
+    background: linear-gradient(135deg, var(--navy-950) 0%, #1e1b4b 100%);
+    color: var(--white);
+    padding: 10px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: var(--shadow-md);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(99, 102, 241, 0.28);
+    border: 1px solid rgba(165, 180, 252, 0.35);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 14px;
+    color: #c7d2fe;
+  }
+  .brand-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: #c7d2fe; margin-top: 2px; }
+
+  .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .nav-pills {
+    display: flex;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 3px;
+    border-radius: 10px;
+    gap: 3px;
+  }
+  .nav-pill {
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 7px;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-pill.active {
+    background: var(--white);
+    color: var(--navy-950);
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-badge {
+    background: var(--amber-500);
+    color: var(--navy-950);
+    font-size: 10.5px;
+    font-weight: 800;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lang-toggle {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .lang-toggle:hover { background: rgba(255, 255, 255, 0.22); }
+
+  /* ==========================================================================
+     LAYOUT & CARDS
+     ========================================================================== */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 12px 40px;
+  }
+  .card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--slate-200);
+    box-shadow: var(--shadow-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .section-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--slate-500);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hidden { display: none !important; }
+
+  /* ==========================================================================
+     SUMMARY STRIP (START SCREEN)
+     ========================================================================== */
+  .summary-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+    border: 1px solid var(--indigo-100);
+    border-radius: var(--radius-md);
+    padding: 11px 14px;
+    margin-bottom: 12px;
+  }
+  .strip-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--slate-700);
+  }
+  .strip-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--white);
+    border: 1px solid var(--slate-200);
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-weight: 700;
+    color: var(--navy-900);
+  }
+  .strip-pill.amber {
+    background: var(--amber-50);
+    border-color: #fcd34d;
+    color: var(--amber-600);
+  }
+
+  /* ==========================================================================
+     CATEGORY CARDS & CONFIG CHIPS
+     ========================================================================== */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+  .mode-grid .mode-card.full-span { grid-column: 1 / -1; }
+  @media (max-width: 600px) {
+    .mode-grid { grid-template-columns: 1fr; }
+  }
+  .mode-card {
+    text-align: left;
+    padding: 11px 13px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200);
+    background: var(--slate-50);
+    transition: all 0.15s ease;
+  }
+  .mode-card:hover { border-color: var(--indigo-500); background: var(--white); }
+  .mode-card.selected {
+    border-color: var(--indigo-600);
+    background: var(--indigo-50);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  }
+  .mode-card-title { font-size: 13.5px; font-weight: 700; color: var(--slate-900); margin-bottom: 3px; }
+  .mode-card-desc { font-size: 11.8px; color: var(--slate-600); line-height: 1.35; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-btn {
+    flex: 1 1 auto;
+    min-width: 78px;
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--slate-200);
+    background: var(--white);
+    color: var(--slate-700);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+  .chip-btn:hover { border-color: var(--indigo-500); }
+  .chip-btn.selected {
+    border-color: var(--indigo-600);
+    background: var(--indigo-600);
+    color: var(--white);
+  }
+  .config-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) {
+    .config-two-col { grid-template-columns: 1fr; }
+  }
+
+  /* ==========================================================================
+     BUTTONS
+     ========================================================================== */
+  .btn-primary {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--indigo-600) 0%, var(--indigo-700) 100%);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    transition: transform 0.12s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-primary:active { transform: scale(0.985); }
+  .btn-secondary {
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--slate-100);
+    border: 1px solid var(--slate-300);
+    color: var(--slate-800);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-secondary:hover { background: var(--slate-200); }
+  .btn-amber {
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--amber-600);
+    color: var(--white);
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-amber:hover { background: #b45309; }
+  .btn-danger-outline {
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid #fca5a5;
+    background: var(--red-50);
+    color: var(--red-600);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .btn-danger-outline:hover { background: var(--red-100); }
+  .btn-danger-solid {
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--red-600);
+    color: var(--white);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  /* ==========================================================================
+     ACTIVE CBT EXAM SCREEN
+     ========================================================================== */
+  .exam-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+  }
+  .exam-left-meta { display: flex; align-items: center; gap: 8px; }
+  .q-counter {
+    font-size: 13.5px; font-weight: 800; color: var(--navy-900);
+    background: var(--slate-100); padding: 6px 11px; border-radius: 8px;
+  }
+  .live-score-pill {
+    font-family: var(--font-mono);
+    font-size: 12.5px; font-weight: 800; color: var(--indigo-700);
+    background: var(--indigo-50); border: 1px solid var(--indigo-100);
+    padding: 6px 10px; border-radius: 8px;
+  }
+  .timer-pill {
+    font-family: var(--font-mono);
+    font-size: 16px; font-weight: 800;
+    padding: 5px 14px; border-radius: 8px;
+    background: var(--green-100); color: var(--green-600);
+    min-width: 68px; text-align: center;
+    transition: background 0.2s, color 0.2s;
+  }
+  .timer-pill.amber { background: var(--amber-100); color: var(--amber-600); }
+  .timer-pill.red { background: var(--red-100); color: var(--red-600); }
+
+  .progress-track {
+    width: 100%; height: 8px;
+    background: var(--slate-200);
+    border-radius: 99px; overflow: hidden; margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%; width: 100%;
+    background: var(--green-500);
+    border-radius: 99px;
+    transition: width 0.25s linear, background-color 0.2s ease;
+  }
+  .progress-fill.amber { background: var(--amber-500); }
+  .progress-fill.red { background: var(--red-500); }
+
+  .question-stage {
+    text-align: center;
+    padding: 18px 12px 16px;
+    background: var(--slate-50);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    margin-bottom: 14px;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .question-stage.flash-correct { background: var(--green-50); border-color: var(--green-500); }
+  .question-stage.flash-wrong { background: var(--red-50); border-color: var(--red-500); }
+  .question-stage.flash-timeout { background: var(--amber-50); border-color: var(--amber-500); }
+
+  .stage-badges {
+    display: flex; justify-content: center; gap: 8px;
+    margin-bottom: 10px; min-height: 22px; flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700;
+    padding: 3px 9px; border-radius: 99px;
+  }
+  .badge-mode { background: var(--indigo-100); color: var(--indigo-700); }
+  .badge-weak { background: var(--amber-100); color: var(--amber-600); border: 1px solid #fcd34d; }
+  .badge-hint { background: var(--slate-200); color: var(--slate-700); }
+
+  .question-expr {
+    font-size: clamp(20px, 5vw, 30px);
+    font-weight: 800;
+    color: var(--navy-950);
+    line-height: 1.3;
+    word-break: break-word;
+  }
+  .question-expr sup { font-size: 0.62em; vertical-align: super; }
+
+  /* MCQ Options */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .option-btn {
+    padding: 14px 12px 14px 36px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200);
+    background: var(--white);
+    font-family: var(--font-mono);
+    font-size: clamp(16px, 4vw, 20px);
+    font-weight: 800;
+    color: var(--navy-900);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    transition: all 0.12s ease;
+    min-height: 58px;
+  }
+  .option-btn:hover { border-color: var(--indigo-500); background: var(--indigo-50); }
+  .option-btn:active { transform: scale(0.97); }
+  .option-key {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    font-family: var(--font-sans); font-size: 11px; font-weight: 700;
+    color: var(--slate-500); background: var(--slate-100);
+    width: 22px; height: 22px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option-btn.opt-correct { background: var(--green-100); border-color: var(--green-600); color: var(--green-600); }
+  .option-btn.opt-wrong { background: var(--red-100); border-color: var(--red-600); color: var(--red-600); }
+
+  .exam-footer-actions {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; margin-top: 14px;
+  }
+
+  /* Custom Numpad (0-9, ., /, :, Backspace, C, Enter) */
+  .type-display {
+    width: 100%; max-width: 360px; margin: 0 auto 10px;
+    padding: 10px 14px; border-radius: var(--radius-md);
+    border: 2px solid var(--indigo-500); background: var(--white);
+    font-family: var(--font-mono); font-size: 26px; font-weight: 800;
+    text-align: center; color: var(--navy-950);
+    min-height: 52px; letter-spacing: 0.04em;
+  }
+  .type-display.placeholder {
+    color: var(--slate-400); font-size: 14px; font-family: var(--font-sans);
+    font-weight: 600; display: flex; align-items: center; justify-content: center;
+  }
+  .numpad-grid {
+    max-width: 360px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px;
+  }
+  .num-key {
+    padding: 12px 6px; border-radius: var(--radius-sm);
+    background: var(--slate-100); border: 1px solid var(--slate-300);
+    font-family: var(--font-mono); font-size: 20px; font-weight: 700;
+    color: var(--navy-950);
+    transition: background 0.1s, transform 0.08s;
+  }
+  .num-key:active { background: var(--slate-200); transform: scale(0.96); }
+  .num-key.key-sym { background: var(--indigo-50); color: var(--indigo-700); border-color: var(--indigo-100); }
+  .num-key.key-clear { background: var(--red-50); color: var(--red-600); border-color: #fca5a5; font-family: var(--font-sans); font-size: 14px; }
+  .num-key.key-back { background: var(--amber-50); color: var(--amber-600); border-color: #fcd34d; font-family: var(--font-sans); font-size: 16px; }
+  .num-key.key-enter {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--indigo-600) 0%, var(--indigo-700) 100%);
+    color: var(--white); border: none; font-family: var(--font-sans); font-size: 14.5px; font-weight: 700;
+  }
+
+  /* ==========================================================================
+     RESULT & SHORTCUT REVIEW SCREEN
+     ========================================================================== */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 10px; margin-bottom: 14px;
+  }
+  @media (max-width: 640px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .kpi-card {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 11px 10px; text-align: center;
+  }
+  .kpi-val { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--navy-950); }
+  .kpi-val.green { color: var(--green-600); }
+  .kpi-val.indigo { color: var(--indigo-600); }
+  .kpi-label { font-size: 11px; font-weight: 600; color: var(--slate-500); margin-top: 3px; }
+
+  .result-badges-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 12px;
+  }
+  .sync-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 700; color: var(--green-600);
+    background: var(--green-50); border: 1px solid #86efac;
+    padding: 4px 10px; border-radius: 99px;
+  }
+  .result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .result-actions > button { flex: 1 1 140px; }
+
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .filter-pill {
+    padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600;
+    background: var(--slate-100); color: var(--slate-600); border: 1px solid var(--slate-200);
+  }
+  .filter-pill.active { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+
+  .review-item {
+    border: 1px solid var(--slate-200); border-radius: var(--radius-md);
+    padding: 12px 13px; margin-bottom: 10px; background: var(--white);
+  }
+  .review-item.st-wrong { border-left: 4px solid var(--red-500); }
+  .review-item.st-skipped { border-left: 4px solid var(--amber-500); }
+  .review-item.st-correct { border-left: 4px solid var(--green-500); }
+  .review-top {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 6px;
+  }
+  .review-expr { font-size: 15px; font-weight: 800; color: var(--navy-950); }
+  .review-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+  .st-tag { padding: 2px 8px; border-radius: 6px; font-size: 11px; }
+  .st-tag.correct { background: var(--green-100); color: var(--green-600); }
+  .st-tag.wrong { background: var(--red-100); color: var(--red-600); }
+  .st-tag.skipped { background: var(--amber-100); color: var(--amber-600); }
+
+  .review-ans-row {
+    display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--slate-700); margin-bottom: 8px;
+  }
+  .trick-box {
+    background: #f8fafc; border: 1px dashed var(--indigo-500);
+    border-radius: var(--radius-sm); padding: 8px 11px;
+    font-size: 12.5px; color: var(--slate-800); line-height: 1.5;
+  }
+  .trick-title { font-weight: 700; color: var(--indigo-700); margin-right: 4px; }
+
+  .celebrate-banner {
+    background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+    color: var(--white); border-radius: var(--radius-md);
+    padding: 12px 16px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  /* ==========================================================================
+     3-TAB TRACKER & ANALYTICS
+     ========================================================================== */
+  .tracker-tabs {
+    display: flex; gap: 6px; border-bottom: 2px solid var(--slate-200);
+    margin-bottom: 14px; overflow-x: auto;
+  }
+  .tracker-tab {
+    padding: 9px 14px; font-size: 13px; font-weight: 700;
+    color: var(--slate-500); border-bottom: 3px solid transparent;
+    margin-bottom: -2px; white-space: nowrap;
+  }
+  .tracker-tab.active { color: var(--indigo-600); border-bottom-color: var(--indigo-600); }
+
+  .milestone-box {
+    background: var(--indigo-50); border: 1px solid var(--indigo-100);
+    border-radius: var(--radius-md); padding: 11px 14px; margin-bottom: 14px;
+  }
+  .milestone-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12.5px; font-weight: 700; color: var(--indigo-700); margin-bottom: 6px;
+  }
+  .milestone-bar { height: 8px; background: var(--white); border-radius: 99px; overflow: hidden; }
+  .milestone-fill { height: 100%; background: var(--indigo-600); border-radius: 99px; transition: width 0.4s ease; }
+
+  .charts-grid-2 {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 12px; margin-bottom: 16px;
+  }
+  @media (max-width: 700px) {
+    .charts-grid-2 { grid-template-columns: 1fr; }
+  }
+  .chart-card {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 12px;
+  }
+  .chart-title { font-size: 12.5px; font-weight: 700; color: var(--slate-700); margin-bottom: 8px; }
+  .svg-chart { width: 100%; height: auto; display: block; }
+
+  /* Weak Locker Cards */
+  .weak-list-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px; margin-bottom: 14px;
+  }
+  .weak-chip-card {
+    background: var(--amber-50); border: 1px solid #fcd34d;
+    border-radius: var(--radius-sm); padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .weak-chip-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+  .weak-chip-expr { font-size: 13.5px; font-weight: 800; color: var(--navy-950); }
+  .weak-chip-trick { font-size: 11.5px; color: var(--slate-700); line-height: 1.4; }
+  .weak-remove-btn { font-size: 14px; color: var(--slate-500); padding: 0 4px; border-radius: 4px; }
+  .weak-remove-btn:hover { background: var(--red-100); color: var(--red-600); }
+  .weak-chip-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--slate-600); }
+  .streak-dots { display: inline-flex; align-items: center; gap: 4px; }
+  .streak-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--slate-300); border: 1px solid var(--slate-400); }
+  .streak-dot.filled { background: var(--green-500); border-color: var(--green-600); }
+
+  /* Table & Sync */
+  .table-wrap { overflow-x: auto; margin-bottom: 12px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .data-table th {
+    text-align: left; padding: 8px; background: var(--slate-100);
+    color: var(--slate-600); font-weight: 700; border-bottom: 1px solid var(--slate-200); white-space: nowrap;
+  }
+  .data-table td { padding: 8px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+  .note-input {
+    width: 100%; min-width: 130px; padding: 5px 8px;
+    border: 1px solid var(--slate-300); border-radius: 6px; font-size: 12px; background: var(--slate-50);
+  }
+  .note-input:focus { outline: none; border-color: var(--indigo-500); background: var(--white); }
+
+  .sync-log-box {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-sm); padding: 12px; margin-bottom: 14px; font-size: 12.5px;
+  }
+  .backup-bar { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--slate-200); align-items: center; }
+
+  /* ==========================================================================
+     INLINE MODAL & TOAST
+     ========================================================================== */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+    display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+  }
+  .modal-box {
+    background: var(--white); border-radius: var(--radius-lg);
+    max-width: 380px; width: 100%; padding: 20px; box-shadow: var(--shadow-lg);
+  }
+  .modal-title { font-size: 16px; font-weight: 800; color: var(--navy-950); margin-bottom: 8px; }
+  .modal-desc { font-size: 13.5px; color: var(--slate-600); margin-bottom: 18px; line-height: 1.45; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+  .toast-wrap {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 120; pointer-events: none;
+  }
+  .toast {
+    background: var(--navy-950); color: var(--white);
+    padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 600;
+    box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(12px);
+    transition: all 0.25s ease; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ==========================================================================
+     TOP BAR
+     ========================================================================== -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">%/Δ</div>
+      <div>
+        <div class="brand-title" data-i18n="appTitle">Calc 3: Fractions &amp; Magic Numbers</div>
+        <div class="brand-sub" data-i18n="appSub">Candidate: Sk Attarul • SSC CGL &amp; RRB NTPC 2026</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="nav-pills" role="tablist">
+        <button class="nav-pill active" id="navPractice" data-i18n="navPractice">Practice CBT</button>
+        <button class="nav-pill" id="navTracker">
+          <span data-i18n="navTracker">Tracker / Analytics</span>
+          <span class="nav-badge" id="headerWeakBadge">0</span>
+        </button>
+      </div>
+      <button class="lang-toggle" id="langToggle" title="Switch Language">EN / हिं</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ==========================================================================
+       VIEW 1: START / PRE-TEST CONFIGURATION
+       ========================================================================== -->
+  <section id="viewStart">
+    <div class="summary-strip">
+      <div class="strip-metrics">
+        <span class="strip-pill" id="stripRepeats">Repeats: 0 / 21</span>
+        <span class="strip-pill amber" id="stripWeak">Weak Locker: 0</span>
+        <span class="strip-pill" data-i18n="markingPill">Marking: +1 / −0.33</span>
+      </div>
+      <button class="btn-amber hidden" id="btnStartWeak" data-i18n="practiceWeakBtn">Practice Weak Locker</button>
+    </div>
+
+    <div class="card">
+      <div class="section-label" data-i18n="secCategory">1. Select Category / Mode</div>
+      <div class="mode-grid" id="categoryGrid">
+        <button class="mode-card selected full-span" data-cat="all_mix">
+          <div class="mode-card-title" data-i18n="catAllTitle">All Mix (Recommended)</div>
+          <div class="mode-card-desc" data-i18n="catAllDesc">Balanced dynamic mix of Fractions ↔ %, CI Multipliers, Pythagorean Triplets &amp; Magic Exam Numbers.</div>
+        </button>
+        <button class="mode-card" data-cat="fractions">
+          <div class="mode-card-title" data-i18n="catFracTitle">Fractions ↔ %</div>
+          <div class="mode-card-desc" data-i18n="catFracDesc">1/2 to 1/25, high-yield multiples (3/8, 5/6, 2/7, 5/12) + fast mental % of numbers.</div>
+        </button>
+        <button class="mode-card" data-cat="ci">
+          <div class="mode-card-title" data-i18n="catCiTitle">CI Multipliers &amp; Rates</div>
+          <div class="mode-card-desc" data-i18n="catCiDesc">2-yr &amp; 3-yr effective CI rates (5%, 10%, 4%, 8%, 12%, 20%) &amp; exact amount ratios.</div>
+        </button>
+        <button class="mode-card" data-cat="triplets">
+          <div class="mode-card-title" data-i18n="catTripTitle">Pythagorean Triplets</div>
+          <div class="mode-card-desc" data-i18n="catTripDesc">Find missing leg or hypotenuse for core SSC/RRB triplets &amp; ×2, ×3 scaled triplets.</div>
+        </button>
+        <button class="mode-card" data-cat="magic">
+          <div class="mode-card-title" data-i18n="catMagicTitle">Magic Exam Numbers</div>
+          <div class="mode-card-desc" data-i18n="catMagicDesc">1001 (7×11×13), 111 (3×37), 25×4 / 125×8 / 625×16, prime pairs &amp; 101×ab.</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="config-two-col">
+        <div>
+          <div class="section-label" data-i18n="secInputMode">2. Answer Input Mode</div>
+          <div class="chip-row" id="inputModeRow">
+            <button class="chip-btn selected" data-input="mcq" data-i18n="inputMcq">MCQ Mode</button>
+            <button class="chip-btn" data-input="type" data-i18n="inputType">Type Answer (Numpad)</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-label" data-i18n="secSpeedLevel">3. Speed Level (Auto-Advance)</div>
+          <div class="chip-row" id="speedLevelRow">
+            <button class="chip-btn" data-speed="12" data-i18n="speedLearn">Learn (12s)</button>
+            <button class="chip-btn selected" data-speed="7" data-i18n="speedExam">Exam (7s)</button>
+            <button class="chip-btn" data-speed="4" data-i18n="speedTopper">Topper (4s)</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <div class="section-label" data-i18n="secQCount">4. Question Count</div>
+        <div class="chip-row" id="qCountRow">
+          <button class="chip-btn" data-count="15">15 Qs</button>
+          <button class="chip-btn selected" data-count="20">20 Qs</button>
+          <button class="chip-btn" data-count="25">25 Qs</button>
+          <button class="chip-btn" data-count="30">30 Qs</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <button class="btn-primary" id="btnStartTest">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span data-i18n="startBtn">Start Speed Test</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 2: ACTIVE CBT EXAM SCREEN
+       ========================================================================== -->
+  <section id="viewExam" class="hidden">
+    <div class="card">
+      <div class="exam-topbar">
+        <div class="exam-left-meta">
+          <div class="q-counter" id="examQCounter">Q 1 / 20</div>
+          <div class="live-score-pill" id="examLiveScore">Score: 0</div>
+        </div>
+        <div class="timer-pill" id="examTimerPill">7s</div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="examProgressFill"></div>
+      </div>
+
+      <div class="question-stage" id="questionStage">
+        <div class="stage-badges">
+          <span class="badge badge-mode" id="badgeCategory">Fractions ↔ %</span>
+          <span class="badge badge-weak hidden" id="badgeWeakItem" data-i18n="weakRecallBadge">Weak Locker Recall</span>
+          <span class="badge badge-hint hidden" id="badgeFormatHint">Type number</span>
+        </div>
+        <div class="question-expr" id="questionExpr">3/8 = ? %</div>
+      </div>
+
+      <!-- MCQ Container -->
+      <div id="mcqContainer" class="options-grid"></div>
+
+      <!-- Custom Numpad Container -->
+      <div id="typeContainer" class="hidden">
+        <div class="type-display placeholder" id="typeDisplay" data-i18n="typePlaceholder">Type answer...</div>
+        <div class="numpad-grid" id="numpadGrid">
+          <button class="num-key" data-key="1">1</button>
+          <button class="num-key" data-key="2">2</button>
+          <button class="num-key" data-key="3">3</button>
+          <button class="num-key key-back" data-key="back">⌫</button>
+
+          <button class="num-key" data-key="4">4</button>
+          <button class="num-key" data-key="5">5</button>
+          <button class="num-key" data-key="6">6</button>
+          <button class="num-key key-clear" data-key="clear">C</button>
+
+          <button class="num-key" data-key="7">7</button>
+          <button class="num-key" data-key="8">8</button>
+          <button class="num-key" data-key="9">9</button>
+          <button class="num-key key-sym" data-key="/">/</button>
+
+          <button class="num-key key-sym" data-key=".">.</button>
+          <button class="num-key" data-key="0">0</button>
+          <button class="num-key key-sym" data-key=":">:</button>
+          <button class="num-key key-enter" style="grid-column: span 1;" data-key="enter">↵</button>
+        </div>
+      </div>
+
+      <div class="exam-footer-actions">
+        <button class="btn-secondary" id="btnSkipQ" data-i18n="skipBtn">Skip / Next</button>
+        <button class="btn-danger-outline" id="btnQuitExam" data-i18n="endSubmitBtn">End &amp; Submit</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 3: RESULT & SHORTCUT REVIEW SCREEN
+       ========================================================================== -->
+  <section id="viewResult" class="hidden">
+    <div id="celebrateBanner" class="celebrate-banner hidden">
+      <div>
+        <div style="font-size:15px;font-weight:800;" data-i18n="celebrateTitle">Outstanding Speed &amp; Recall!</div>
+        <div style="font-size:12px;opacity:0.92;" data-i18n="celebrateSub">80%+ Accuracy achieved. Your exam calculation speed is locking in!</div>
+      </div>
+      <div style="font-size:24px;">🏆</div>
+    </div>
+
+    <div class="card">
+      <div class="result-badges-row">
+        <span class="badge badge-mode" id="resRepeatBadge">Repeat #1</span>
+        <span class="sync-pill" data-i18n="syncPillText">● Synced to Local &amp; Ready for Sheet</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val indigo" id="resScore">0</div>
+          <div class="kpi-label" data-i18n="kpiScore">Net Score (+1/−0.33)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val green" id="resAccuracy">0%</div>
+          <div class="kpi-label" data-i18n="kpiAccuracy">Accuracy</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="resAvgSpeed">0.0s</div>
+          <div class="kpi-label" data-i18n="kpiSpeed">Avg Speed (sec/Q)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="resBreakdown">0/0/0</div>
+          <div class="kpi-label" data-i18n="kpiBreakdown">Correct / Wrong / Skip</div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-amber" id="btnRetryWrong" data-i18n="retryWrongBtn">Retry Wrong Only</button>
+        <button class="btn-primary" id="btnNewSame" data-i18n="newSameBtn">New Test (Same Settings)</button>
+        <button class="btn-secondary" id="btnHome" data-i18n="homeBtn">Home / Change Mode</button>
+        <button class="btn-secondary" id="btnOpenTracker" data-i18n="openTrackerBtn">Open Tracker</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" data-i18n="secReview">Shortcut Review</div>
+      <div class="filter-pills" id="reviewFilterPills">
+        <button class="filter-pill active" data-filter="all" data-i18n="filterAll">All</button>
+        <button class="filter-pill" data-filter="wrong_skip" data-i18n="filterWrong">Wrong &amp; Skipped</button>
+        <button class="filter-pill" data-filter="correct" data-i18n="filterCorrect">Correct</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 4: 3-TAB OFFLINE PERFORMANCE TRACKER & GOOGLE SHEETS SYNC
+       ========================================================================== -->
+  <section id="viewTracker" class="hidden">
+    <div class="card">
+      <div class="tracker-tabs" role="tablist">
+        <button class="tracker-tab active" data-tab="analytics" data-i18n="tabAnalytics">Analytics &amp; History</button>
+        <button class="tracker-tab" data-tab="weak" data-i18n="tabWeak">Weak Locker</button>
+        <button class="tracker-tab" data-tab="sync" data-i18n="tabSync">Sync &amp; Data</button>
+      </div>
+
+      <!-- TAB 1: ANALYTICS & HISTORY -->
+      <div id="trackerTabAnalytics">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val indigo" id="trTotalRepeats">0</div>
+            <div class="kpi-label" data-i18n="trRepeats">Total Repeats</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val green" id="trDailyStreak">0d</div>
+            <div class="kpi-label" data-i18n="trStreak">Daily Streak</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="trBestAcc">0%</div>
+            <div class="kpi-label" data-i18n="trBestAcc">Best Accuracy</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="trBestSpeed">—</div>
+            <div class="kpi-label" data-i18n="trBestSpd">Best Avg Speed</div>
+          </div>
+        </div>
+
+        <div class="milestone-box">
+          <div class="milestone-head">
+            <span data-i18n="trMilestoneTitle">21-Day &amp; 101-Day Mastery Milestone</span>
+            <span id="trMilestoneCount">0 / 21</span>
+          </div>
+          <div class="milestone-bar">
+            <div class="milestone-fill" id="trMilestoneFill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="charts-grid-2">
+          <div class="chart-card">
+            <div class="chart-title" data-i18n="chartAcc">Accuracy % Trend (Recent)</div>
+            <div id="chartAccSvg"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title" data-i18n="chartSpd">Avg Speed (sec/Q) Trend</div>
+            <div id="chartSpdSvg"></div>
+          </div>
+        </div>
+
+        <div class="section-label" data-i18n="secHistory">Attempt History &amp; Study Notes</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="thDate">Date</th>
+                <th data-i18n="thCat">Category</th>
+                <th data-i18n="thMode">Mode</th>
+                <th data-i18n="thScore">Score</th>
+                <th data-i18n="thAcc">Acc %</th>
+                <th data-i18n="thSpeed">Avg Spd</th>
+                <th data-i18n="thNotes">Study Note</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: WEAK LOCKER -->
+      <div id="trackerTabWeak" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <div style="font-size:14px;font-weight:700;" data-i18n="weakLockerHead">Locked Weak Items (3 Consecutive Correct to Graduate)</div>
+            <div style="font-size:12px;color:var(--slate-500);" data-i18n="weakLockerSub">Up to 30% of every new test automatically pulls from this locker.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button class="btn-amber" id="btnTrackerDrillWeak" data-i18n="practiceAllWeak">Practice All Weak Items</button>
+            <button class="btn-danger-outline" id="btnClearWeakStep1" data-i18n="clearWeakBtn">Clear Weak Locker</button>
+            <span id="clearWeakConfirmWrap" class="hidden" style="display:inline-flex;gap:6px;align-items:center;">
+              <button class="btn-danger-solid" id="btnClearWeakConfirm" data-i18n="confirmClear">Confirm Clear</button>
+              <button class="btn-secondary" id="btnClearWeakCancel" style="padding:6px 10px;font-size:12px;" data-i18n="cancelBtn">Cancel</button>
+            </span>
+          </div>
+        </div>
+        <div id="weakLockerGrid" class="weak-list-grid"></div>
+      </div>
+
+      <!-- TAB 3: SYNC & DATA -->
+      <div id="trackerTabSync" class="hidden">
+        <div class="sync-log-box">
+          <div style="font-weight:700;color:var(--navy-900);margin-bottom:6px;" data-i18n="syncLogHead">Google Sheets (Mock_Tracker) postMessage Sync Log</div>
+          <div id="syncLogText" style="color:var(--slate-600);">Ready to emit CBT_TEST_COMPLETE to parent play.html upon test completion.</div>
+        </div>
+
+        <div class="backup-bar">
+          <button class="btn-secondary" id="btnExportCsv" data-i18n="exportCsv">Export CSV</button>
+          <button class="btn-secondary" id="btnExportJson" data-i18n="exportJson">Export JSON Backup</button>
+          <button class="btn-secondary" id="btnImportJson" data-i18n="importJson">Import / Merge JSON Backup</button>
+          <input type="file" id="jsonFileInput" accept=".json" class="hidden">
+
+          <button class="btn-danger-outline" id="btnClearHistStep1" data-i18n="clearHistBtn">Clear Calc 3 History</button>
+          <span id="clearHistConfirmWrap" class="hidden" style="display:inline-flex;gap:6px;align-items:center;">
+            <button class="btn-danger-solid" id="btnClearHistConfirm" data-i18n="confirmClear">Confirm Clear</button>
+            <button class="btn-secondary" id="btnClearHistCancel" style="padding:6px 10px;font-size:12px;" data-i18n="cancelBtn">Cancel</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- INLINE QUIT MODAL (Zero browser confirm()) -->
+<div id="quitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-title" data-i18n="modalQuitTitle">End &amp; Submit Test Early?</div>
+    <div class="modal-desc" data-i18n="modalQuitDesc">Remaining unanswered questions will be marked as skipped. Your completed answers will be scored and saved.</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="btnModalCancel" data-i18n="modalCancel">Continue Test</button>
+      <button class="btn-danger-solid" id="btnModalConfirm" data-i18n="modalConfirm">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap"><div id="toastEl" class="toast"></div></div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ==========================================================================
+     CONSTANTS & STORAGE KEYS
+     ========================================================================== */
+  const TEST_ID = 'calc-3-fractions-magic';
+  const TEST_NAME = 'Calc 3: Fractions & Magic Numbers';
+  const SUBJECT = 'Calculation';
+  const CANDIDATE = 'Sk Attarul';
+  const WEAK_KEY = 'sk_attarul_weak_calc3_v1';
+  const MASTER_TRACKER_KEY = 'sk_attarul_cbt_master_tracker_v1';
+  const LANG_KEY = 'sk_attarul_calc3_lang_v1';
+
+  /* ==========================================================================
+     BILINGUAL DICTIONARY (EN / HI)
+     ========================================================================== */
+  const I18N = {
+    en: {
+      appTitle: 'Calc 3: Fractions & Magic Numbers',
+      appSub: 'Candidate: Sk Attarul • SSC CGL & RRB NTPC 2026',
+      navPractice: 'Practice CBT',
+      navTracker: 'Tracker / Analytics',
+      markingPill: 'Marking: +1 / −0.33',
+      practiceWeakBtn: 'Practice Weak Locker',
+      secCategory: '1. Select Category / Mode',
+      catAllTitle: 'All Mix (Recommended)',
+      catAllDesc: 'Balanced dynamic mix of Fractions ↔ %, CI Multipliers, Pythagorean Triplets & Magic Exam Numbers.',
+      catFracTitle: 'Fractions ↔ %',
+      catFracDesc: '1/2 to 1/25, high-yield multiples (3/8, 5/6, 2/7, 5/12) + fast mental % of numbers.',
+      catCiTitle: 'CI Multipliers & Rates',
+      catCiDesc: '2-yr & 3-yr effective CI rates (5%, 10%, 4%, 8%, 12%, 20%) & exact amount ratios.',
+      catTripTitle: 'Pythagorean Triplets',
+      catTripDesc: 'Find missing leg or hypotenuse for core SSC/RRB triplets & ×2, ×3 scaled triplets.',
+      catMagicTitle: 'Magic Exam Numbers',
+      catMagicDesc: '1001 (7×11×13), 111 (3×37), 25×4 / 125×8 / 625×16, prime pairs & 101×ab.',
+      secInputMode: '2. Answer Input Mode',
+      inputMcq: 'MCQ Mode',
+      inputType: 'Type Answer (Numpad)',
+      secSpeedLevel: '3. Speed Level (Auto-Advance)',
+      speedLearn: 'Learn (12s)',
+      speedExam: 'Exam (7s)',
+      speedTopper: 'Topper (4s)',
+      secQCount: '4. Question Count',
+      startBtn: 'Start Speed Test',
+      weakRecallBadge: 'Weak Locker Recall',
+      typePlaceholder: 'Type answer...',
+      skipBtn: 'Skip / Next',
+      endSubmitBtn: 'End & Submit',
+      celebrateTitle: 'Outstanding Speed & Recall!',
+      celebrateSub: '80%+ Accuracy achieved. Your exam calculation speed is locking in!',
+      syncPillText: '● Synced to Local & Ready for Sheet',
+      kpiScore: 'Net Score (+1/−0.33)',
+      kpiAccuracy: 'Accuracy',
+      kpiSpeed: 'Avg Speed (sec/Q)',
+      kpiBreakdown: 'Correct / Wrong / Skip',
+      retryWrongBtn: 'Retry Wrong Only',
+      newSameBtn: 'New Test (Same Settings)',
+      homeBtn: 'Home / Change Mode',
+      openTrackerBtn: 'Open Tracker',
+      secReview: 'Shortcut Review',
+      filterAll: 'All',
+      filterWrong: 'Wrong & Skipped',
+      filterCorrect: 'Correct',
+      tabAnalytics: 'Analytics & History',
+      tabWeak: 'Weak Locker',
+      tabSync: 'Sync & Data',
+      trRepeats: 'Total Repeats',
+      trStreak: 'Daily Streak',
+      trBestAcc: 'Best Accuracy',
+      trBestSpd: 'Best Avg Speed',
+      trMilestoneTitle: '21-Day & 101-Day Mastery Milestone',
+      chartAcc: 'Accuracy % Trend (Recent)',
+      chartSpd: 'Avg Speed (sec/Q) Trend',
+      secHistory: 'Attempt History & Study Notes',
+      thDate: 'Date',
+      thCat: 'Category',
+      thMode: 'Mode',
+      thScore: 'Score',
+      thAcc: 'Acc %',
+      thSpeed: 'Avg Spd',
+      thNotes: 'Study Note',
+      weakLockerHead: 'Locked Weak Items (3 Consecutive Correct to Graduate)',
+      weakLockerSub: 'Up to 30% of every new test automatically pulls from this locker.',
+      practiceAllWeak: 'Practice All Weak Items',
+      clearWeakBtn: 'Clear Weak Locker',
+      confirmClear: 'Confirm Clear',
+      cancelBtn: 'Cancel',
+      syncLogHead: 'Google Sheets (Mock_Tracker) postMessage Sync Log',
+      exportCsv: 'Export CSV',
+      exportJson: 'Export JSON Backup',
+      importJson: 'Import / Merge JSON Backup',
+      clearHistBtn: 'Clear Calc 3 History',
+      modalQuitTitle: 'End & Submit Test Early?',
+      modalQuitDesc: 'Remaining unanswered questions will be marked as skipped. Your completed answers will be scored and saved.',
+      modalCancel: 'Continue Test',
+      modalConfirm: 'Submit Now'
+    },
+    hi: {
+      appTitle: 'कैलकुलेशन 3: फ्रैक्शन और मैजिक नंबर्स',
+      appSub: 'अभ्यर्थी: Sk Attarul • SSC CGL & RRB NTPC 2026',
+      navPractice: 'प्रैक्टिस CBT',
+      navTracker: 'ट्रैकर / एनालिटिक्स',
+      markingPill: 'मार्किंग: +1 / −0.33',
+      practiceWeakBtn: 'Weak लॉकर अभ्यास करें',
+      secCategory: '1. कैटेगरी / मोड चुनें',
+      catAllTitle: 'ऑल मिक्स (सर्वश्रेष्ठ)',
+      catAllDesc: 'फ्रैक्शन ↔ %, CI मल्टीप्लायर, पाइथागोरस ट्रिप्लेट्स और मैजिक नंबर्स का संतुलित मिश्रण।',
+      catFracTitle: 'फ्रैक्शन ↔ %',
+      catFracDesc: '1/2 से 1/25, मुख्य मल्टीपल्स (3/8, 5/6, 2/7, 5/12) + तेज़ मानसिक प्रतिशत।',
+      catCiTitle: 'CI मल्टीप्लायर और दरें',
+      catCiDesc: '2 और 3 साल की प्रभावी CI दरें (5%, 10%, 4%, 8%, 12%, 20%) और अमाउंट रेशियो।',
+      catTripTitle: 'पाइथागोरस ट्रिप्लेट्स',
+      catTripDesc: 'मुख्य SSC/RRB ट्रिप्लेट्स और ×2, ×3 स्केल्ड ट्रिप्लेट्स की छूटी हुई भुजा निकालें।',
+      catMagicTitle: 'मैजिक एग्जाम नंबर्स',
+      catMagicDesc: '1001 (7×11×13), 111 (3×37), 25×4 / 125×8 / 625×16, प्राइम जोड़े और 101×ab।',
+      secInputMode: '2. उत्तर देने का तरीका',
+      inputMcq: 'MCQ मोड',
+      inputType: 'जवाब टाइप करें (Numpad)',
+      secSpeedLevel: '3. स्पीड लेवल (ऑटो-एडवांस टाइमर)',
+      speedLearn: 'लर्न (12 सेकंड)',
+      speedExam: 'एग्जाम (7 सेकंड)',
+      speedTopper: 'टॉपर (4 सेकंड)',
+      secQCount: '4. प्रश्नों की संख्या',
+      startBtn: 'स्पीड टेस्ट शुरू करें',
+      weakRecallBadge: 'Weak लॉकर रिकॉल',
+      typePlaceholder: 'उत्तर टाइप करें...',
+      skipBtn: 'छोड़ें / अगला',
+      endSubmitBtn: 'समाप्त व सबमिट करें',
+      celebrateTitle: 'शानदार स्पीड और रिकॉल!',
+      celebrateSub: '80%+ एक्यूरेसी हासिल की। आपकी एग्जाम कैलकुलेशन स्पीड पक्की हो रही है!',
+      syncPillText: '● लोकल में सेव व Google Sheet के लिए तैयार',
+      kpiScore: 'नेट स्कोर (+1/−0.33)',
+      kpiAccuracy: 'एक्यूरेसी',
+      kpiSpeed: 'औसत गति (सेकंड/प्रश्न)',
+      kpiBreakdown: 'सही / गलत / छोड़े',
+      retryWrongBtn: 'केवल गलत प्रश्न दोहराएं',
+      newSameBtn: 'नया टेस्ट (यही सेटिंग)',
+      homeBtn: 'होम / मोड बदलें',
+      openTrackerBtn: 'ट्रैकर खोलें',
+      secReview: 'शॉर्टकट रिव्यू',
+      filterAll: 'सभी',
+      filterWrong: 'गलत और छोड़े गए',
+      filterCorrect: 'सही',
+      tabAnalytics: 'एनालिटिक्स और इतिहास',
+      tabWeak: 'Weak लॉकर',
+      tabSync: 'सिंक और डेटा',
+      trRepeats: 'कुल रिपीट',
+      trStreak: 'डेली स्ट्रीक',
+      trBestAcc: 'सर्वश्रेष्ठ एक्यूरेसी',
+      trBestSpd: 'सबसे तेज़ गति',
+      trMilestoneTitle: '21-दिन और 101-दिन मास्टरी माइलस्टोन',
+      chartAcc: 'एक्यूरेसी % ट्रेंड (हालिया)',
+      chartSpd: 'औसत गति (सेकंड/प्रश्न) ट्रेंड',
+      secHistory: 'टेस्ट इतिहास और स्टडी नोट्स',
+      thDate: 'दिनांक',
+      thCat: 'कैटेगरी',
+      thMode: 'मोड',
+      thScore: 'स्कोर',
+      thAcc: 'एक्यूरेसी',
+      thSpeed: 'औसत गति',
+      thNotes: 'स्टडी नोट',
+      weakLockerHead: 'लॉक किए गए कमज़ोर सवाल (लगातार 3 सही पर अनलॉक)',
+      weakLockerSub: 'हर नए टेस्ट में 30% तक सवाल अपने आप इसी लॉकर से आते हैं।',
+      practiceAllWeak: 'सभी Weak सवालों का अभ्यास करें',
+      clearWeakBtn: 'Weak लॉकर साफ़ करें',
+      confirmClear: 'हाँ, साफ़ करें',
+      cancelBtn: 'रद्द करें',
+      syncLogHead: 'Google Sheets (Mock_Tracker) postMessage सिंक लॉग',
+      exportCsv: 'CSV एक्सपोर्ट',
+      exportJson: 'JSON बैकअप एक्सपोर्ट',
+      importJson: 'JSON बैकअप इम्पोर्ट / मर्ज',
+      clearHistBtn: 'Calc 3 इतिहास साफ़ करें',
+      modalQuitTitle: 'क्या टेस्ट अभी समाप्त करें?',
+      modalQuitDesc: 'बाकी बचे प्रश्न छोड़े गए (Skipped) माने जाएंगे। हल किए गए प्रश्नों का स्कोर सेव होगा।',
+      modalCancel: 'टेस्ट जारी रखें',
+      modalConfirm: 'अभी सबमिट करें'
+    }
+  };
+
+  /* ==========================================================================
+     MATHEMATICALLY VERIFIED QUESTION BANKS & DYNAMIC GENERATORS
+     ========================================================================== */
+  const BASE_FRACTIONS = [
+    { f: '1/2', p: '50%', acc: ['50', '50%'], wrongP: ['40%', '25%', '60%'], wrongF: ['1/4', '1/3', '2/5'] },
+    { f: '1/3', p: '33.33%', acc: ['33.33', '33.33%', '33.3', '33.3%'], wrongP: ['33.66%', '31.33%', '36.33%'], wrongF: ['1/4', '1/6', '2/3'] },
+    { f: '1/4', p: '25%', acc: ['25', '25%'], wrongP: ['20%', '24%', '15%'], wrongF: ['1/5', '1/6', '1/8'] },
+    { f: '1/5', p: '20%', acc: ['20', '20%'], wrongP: ['25%', '15%', '22%'], wrongF: ['1/4', '1/6', '1/8'] },
+    { f: '1/6', p: '16.66%', acc: ['16.66', '16.67', '16.66%', '16.67%'], wrongP: ['14.28%', '18.66%', '12.5%'], wrongF: ['1/7', '1/8', '1/9'] },
+    { f: '1/7', p: '14.28%', acc: ['14.28', '14.29', '14.28%', '14.29%'], wrongP: ['16.66%', '12.5%', '14.78%'], wrongF: ['1/8', '1/6', '1/9'] },
+    { f: '1/8', p: '12.5%', acc: ['12.5', '12.5%'], wrongP: ['11.5%', '14.5%', '16.5%'], wrongF: ['1/7', '1/9', '1/6'] },
+    { f: '1/9', p: '11.11%', acc: ['11.11', '11.11%', '11.1'], wrongP: ['9.09%', '12.11%', '11.5%'], wrongF: ['1/11', '1/8', '1/12'] },
+    { f: '1/11', p: '9.09%', acc: ['9.09', '9.09%'], wrongP: ['11.11%', '8.33%', '9.9%'], wrongF: ['1/9', '1/12', '1/13'] },
+    { f: '1/12', p: '8.33%', acc: ['8.33', '8.33%'], wrongP: ['9.09%', '7.69%', '8.66%'], wrongF: ['1/11', '1/13', '1/14'] },
+    { f: '1/13', p: '7.69%', acc: ['7.69', '7.69%'], wrongP: ['7.14%', '8.33%', '6.66%'], wrongF: ['1/14', '1/12', '1/15'] },
+    { f: '1/14', p: '7.14%', acc: ['7.14', '7.14%'], wrongP: ['7.69%', '6.66%', '6.25%'], wrongF: ['1/13', '1/15', '1/16'] },
+    { f: '1/15', p: '6.66%', acc: ['6.66', '6.67', '6.66%', '6.67%'], wrongP: ['6.25%', '7.14%', '5.88%'], wrongF: ['1/16', '1/14', '1/12'] },
+    { f: '1/16', p: '6.25%', acc: ['6.25', '6.25%'], wrongP: ['6.66%', '5.25%', '7.25%'], wrongF: ['1/15', '1/18', '1/14'] },
+    { f: '1/17', p: '5.88%', acc: ['5.88', '5.88%'], wrongP: ['5.55%', '5.26%', '6.25%'], wrongF: ['1/18', '1/19', '1/16'] },
+    { f: '1/18', p: '5.55%', acc: ['5.55', '5.56', '5.55%', '5.56%'], wrongP: ['5.88%', '5.26%', '4.54%'], wrongF: ['1/17', '1/19', '1/16'] },
+    { f: '1/19', p: '5.26%', acc: ['5.26', '5.26%'], wrongP: ['5.55%', '5.88%', '4.76%'], wrongF: ['1/18', '1/21', '1/17'] },
+    { f: '1/20', p: '5%', acc: ['5', '5%'], wrongP: ['4%', '6%', '5.5%'], wrongF: ['1/25', '1/16', '1/22'] },
+    { f: '1/21', p: '4.76%', acc: ['4.76', '4.76%'], wrongP: ['4.54%', '5.26%', '4.34%'], wrongF: ['1/22', '1/19', '1/23'] },
+    { f: '1/22', p: '4.54%', acc: ['4.54', '4.55', '4.54%', '4.55%'], wrongP: ['4.76%', '4.16%', '4.34%'], wrongF: ['1/21', '1/24', '1/23'] },
+    { f: '1/24', p: '4.16%', acc: ['4.16', '4.17', '4.16%', '4.17%'], wrongP: ['4.54%', '4.76%', '3.84%'], wrongF: ['1/22', '1/25', '1/21'] },
+    { f: '1/25', p: '4%', acc: ['4', '4%'], wrongP: ['5%', '4.5%', '2.5%'], wrongF: ['1/20', '1/24', '1/16'] },
+    // High-yield multiples
+    { f: '3/8', p: '37.5%', acc: ['37.5', '37.5%'], wrongP: ['36.5%', '38.5%', '32.5%'], wrongF: ['5/8', '3/7', '4/9'], trick: '3 × 12.5% = 37.5%' },
+    { f: '5/8', p: '62.5%', acc: ['62.5', '62.5%'], wrongP: ['67.5%', '57.5%', '64.5%'], wrongF: ['3/8', '7/8', '5/6'], trick: '5 × 12.5% = 62.5%' },
+    { f: '7/8', p: '87.5%', acc: ['87.5', '87.5%'], wrongP: ['82.5%', '85.5%', '83.33%'], wrongF: ['5/8', '5/6', '7/9'], trick: '100% − 12.5% = 87.5%' },
+    { f: '5/6', p: '83.33%', acc: ['83.33', '83.33%', '83.3'], wrongP: ['87.5%', '81.33%', '78.33%'], wrongF: ['7/8', '4/5', '5/7'], trick: '100% − 16.66% = 83.33%' },
+    { f: '2/7', p: '28.57%', acc: ['28.57', '28.56', '28.57%', '28.56%'], wrongP: ['28.28%', '24.57%', '32.57%'], wrongF: ['3/7', '2/9', '3/8'], trick: '2 × 14.285% = 28.57%' },
+    { f: '3/7', p: '42.85%', acc: ['42.85', '42.86', '42.85%', '42.86%'], wrongP: ['44.44%', '41.66%', '46.85%'], wrongF: ['4/9', '5/12', '2/7'], trick: '3 × 14.285% = 42.85%' },
+    { f: '4/9', p: '44.44%', acc: ['44.44', '44.44%'], wrongP: ['42.85%', '41.66%', '45.45%'], wrongF: ['3/7', '5/12', '5/11'], trick: '4 × 11.11% = 44.44%' },
+    { f: '5/12', p: '41.66%', acc: ['41.66', '41.67', '41.66%', '41.67%'], wrongP: ['42.85%', '44.44%', '38.33%'], wrongF: ['3/7', '4/9', '7/12'], trick: '5 × 8.33% = 41.66%' },
+    { f: '7/12', p: '58.33%', acc: ['58.33', '58.33%'], wrongP: ['56.33%', '55.55%', '62.5%'], wrongF: ['5/12', '5/8', '4/7'], trick: '7 × 8.33% = 58.33%' },
+    { f: '3/16', p: '18.75%', acc: ['18.75', '18.75%'], wrongP: ['16.75%', '19.75%', '21.25%'], wrongF: ['5/16', '3/14', '2/11'], trick: '3 × 6.25% = 18.75%' },
+    { f: '5/16', p: '31.25%', acc: ['31.25', '31.25%'], wrongP: ['33.25%', '28.75%', '37.5%'], wrongF: ['3/16', '3/8', '5/14'], trick: '5 × 6.25% = 31.25%' }
+  ];
+
+  const FRAC_APPS = [
+    { p: '37.5%', num: 3, den: 8, bases: [640, 480, 320, 720, 560, 800] },
+    { p: '62.5%', num: 5, den: 8, bases: [640, 480, 320, 560, 240] },
+    { p: '87.5%', num: 7, den: 8, bases: [640, 480, 320, 160, 560] },
+    { p: '14.28%', num: 1, den: 7, bases: [490, 630, 350, 560, 420, 770] },
+    { p: '28.57%', num: 2, den: 7, bases: [490, 350, 630, 280, 420] },
+    { p: '16.66%', num: 1, den: 6, bases: [540, 480, 360, 720, 420, 660] },
+    { p: '83.33%', num: 5, den: 6, bases: [480, 360, 540, 600, 240] },
+    { p: '12.5%', num: 1, den: 8, bases: [640, 720, 560, 480, 880] },
+    { p: '11.11%', num: 1, den: 9, bases: [720, 810, 630, 540, 450] },
+    { p: '9.09%', num: 1, den: 11, bases: [550, 660, 770, 880, 990] },
+    { p: '8.33%', num: 1, den: 12, bases: [480, 600, 720, 840, 960] },
+    { p: '41.66%', num: 5, den: 12, bases: [480, 600, 720, 360, 240] },
+    { p: '6.25%', num: 1, den: 16, bases: [640, 480, 320, 800, 960] },
+    { p: '18.75%', num: 3, den: 16, bases: [640, 480, 320, 800] }
+  ];
+
+  const CI_BANK = [
+    { sig: 'ci_5_2r', qEn: 'Effective CI rate for 5% (2 yrs) = ?', qHi: '5% की दर से 2 वर्ष का प्रभावी CI % = ?', ans: '10.25%', acc: ['10.25', '10.25%'], opts: ['10.25%', '10.5%', '10.15%', '11.25%'], hint: 'pct', trickEn: 'x + y + xy/100 = 5 + 5 + 0.25 = 10.25%', trickHi: '5 + 5 + (5×5)/100 = 10.25%' },
+    { sig: 'ci_5_3r', qEn: 'Effective CI rate for 5% (3 yrs) = ?', qHi: '5% की दर से 3 वर्ष का प्रभावी CI % = ?', ans: '15.7625%', acc: ['15.7625', '15.7625%', '15.76', '15.76%'], opts: ['15.7625%', '15.5%', '15.625%', '16.25%'], hint: 'pct', trickEn: '3a . 3a² . a³ → 15 . 75 . 125 → 15.7625%', trickHi: '3a.3a².a³ ट्रिक से 15.7625%' },
+    { sig: 'ci_5_2rat', qEn: 'CI Amount Ratio (P:A) at 5% for 2 yrs?', qHi: '5% दर पर 2 वर्ष का मूलधन:मिश्रधन (P:A) अनुपात?', ans: '400:441', acc: ['400:441'], opts: ['400:441', '400:421', '400:484', '625:676'], hint: 'ratio', trickEn: '5% = 1/20 → 20² : 21² = 400 : 441', trickHi: '5% = 1/20 → 20² : 21² = 400 : 441' },
+    { sig: 'ci_5_3rat', qEn: 'CI Amount Ratio (P:A) at 5% for 3 yrs?', qHi: '5% दर पर 3 वर्ष का P:A अनुपात?', ans: '8000:9261', acc: ['8000:9261'], opts: ['8000:9261', '8000:9161', '8000:9621', '8000:9061'], hint: 'ratio', trickEn: '5% = 1/20 → 20³ : 21³ = 8000 : 9261', trickHi: '5% = 1/20 → 20³ : 21³ = 8000 : 9261' },
+    { sig: 'ci_10_2r', qEn: 'Effective CI rate for 10% (2 yrs) = ?', qHi: '10% की दर से 2 वर्ष का प्रभावी CI % = ?', ans: '21%', acc: ['21', '21%'], opts: ['21%', '20%', '22%', '21.5%'], hint: 'pct', trickEn: '10 + 10 + (10×10)/100 = 21%', trickHi: '10 + 10 + 1 = 21%' },
+    { sig: 'ci_10_3r', qEn: 'Effective CI rate for 10% (3 yrs) = ?', qHi: '10% की दर से 3 वर्ष का प्रभावी CI % = ?', ans: '33.1%', acc: ['33.1', '33.1%'], opts: ['33.1%', '33.3%', '32.1%', '34.1%'], hint: 'pct', trickEn: '1.1³ = 1.331 → CI = 33.1%', trickHi: '1.1³ = 1.331 → प्रभावी CI = 33.1%' },
+    { sig: 'ci_10_4r', qEn: 'Effective CI rate for 10% (4 yrs) = ?', qHi: '10% की दर से 4 वर्ष का प्रभावी CI % = ?', ans: '46.41%', acc: ['46.41', '46.41%'], opts: ['46.41%', '44.41%', '46.61%', '45.41%'], hint: 'pct', trickEn: '1.1⁴ = 1.4641 → CI = 46.41%', trickHi: '1.1⁴ = 1.4641 → प्रभावी CI = 46.41%' },
+    { sig: 'ci_10_3m', qEn: 'Exact CI Multiplier 1.1³ = ?', qHi: '10% पर 3 वर्ष का CI मल्टीप्लायर 1.1³ = ?', ans: '1.331', acc: ['1.331'], opts: ['1.331', '1.313', '1.321', '1.341'], hint: 'num', trickEn: '11³ = 1331 → 1.1³ = 1.331', trickHi: '11³ = 1331 → 1.1³ = 1.331' },
+    { sig: 'ci_10_4m', qEn: 'Exact CI Multiplier 1.1⁴ = ?', qHi: '10% पर 4 वर्ष का CI मल्टीप्लायर 1.1⁴ = ?', ans: '1.4641', acc: ['1.4641'], opts: ['1.4641', '1.4441', '1.4661', '1.4541'], hint: 'num', trickEn: '11⁴ = 14641 → 1.1⁴ = 1.4641', trickHi: '11⁴ = 14641 → 1.1⁴ = 1.4641' },
+    { sig: 'ci_4_2r', qEn: 'Effective CI rate for 4% (2 yrs) = ?', qHi: '4% की दर से 2 वर्ष का प्रभावी CI % = ?', ans: '8.16%', acc: ['8.16', '8.16%'], opts: ['8.16%', '8.06%', '8.24%', '8.32%'], hint: 'pct', trickEn: '4 + 4 + 16/100 = 8.16%', trickHi: '4 + 4 + 0.16 = 8.16%' },
+    { sig: 'ci_4_2rat', qEn: 'CI Amount Ratio (P:A) at 4% for 2 yrs?', qHi: '4% दर पर 2 वर्ष का P:A अनुपात?', ans: '625:676', acc: ['625:676'], opts: ['625:676', '625:656', '625:686', '400:441'], hint: 'ratio', trickEn: '4% = 1/25 → 25² : 26² = 625 : 676', trickHi: '4% = 1/25 → 25² : 26² = 625 : 676' },
+    { sig: 'ci_4_3rat', qEn: 'CI Amount Ratio (P:A) at 4% for 3 yrs?', qHi: '4% दर पर 3 वर्ष का P:A अनुपात?', ans: '15625:17576', acc: ['15625:17576'], opts: ['15625:17576', '15625:17476', '15625:17676', '15625:16576'], hint: 'ratio', trickEn: '4% = 1/25 → 25³ : 26³ = 15625 : 17576', trickHi: '4% = 1/25 → 25³ : 26³ = 15625 : 17576' },
+    { sig: 'ci_8_2r', qEn: 'Effective CI rate for 8% (2 yrs) = ?', qHi: '8% की दर से 2 वर्ष का प्रभावी CI % = ?', ans: '16.64%', acc: ['16.64', '16.64%'], opts: ['16.64%', '16.48%', '16.84%', '16.32%'], hint: 'pct', trickEn: '8 + 8 + 64/100 = 16.64%', trickHi: '8 + 8 + 0.64 = 16.64%' },
+    { sig: 'ci_12_2r', qEn: 'Effective CI rate for 12% (2 yrs) = ?', qHi: '12% की दर से 2 वर्ष का प्रभावी CI % = ?', ans: '25.44%', acc: ['25.44', '25.44%'], opts: ['25.44%', '24.44%', '25.24%', '26.44%'], hint: 'pct', trickEn: '12 + 12 + 144/100 = 25.44%', trickHi: '24 + 1.44 = 25.44%' },
+    { sig: 'ci_15_2r', qEn: 'Effective CI rate for 15% (2 yrs) = ?', qHi: '15% की दर से 2 वर्ष का प्रभावी CI % = ?', ans: '32.25%', acc: ['32.25', '32.25%'], opts: ['32.25%', '31.25%', '32.75%', '30.25%'], hint: 'pct', trickEn: '15 + 15 + 225/100 = 32.25%', trickHi: '30 + 2.25 = 32.25%' },
+    { sig: 'ci_20_2r', qEn: 'Effective CI rate for 20% (2 yrs) = ?', qHi: '20% की दर से 2 वर्ष का प्रभावी CI % = ?', ans: '44%', acc: ['44', '44%'], opts: ['44%', '42%', '40%', '46%'], hint: 'pct', trickEn: '20 + 20 + 400/100 = 44%', trickHi: '20 + 20 + 4 = 44%' },
+    { sig: 'ci_20_3r', qEn: 'Effective CI rate for 20% (3 yrs) = ?', qHi: '20% की दर से 3 वर्ष का प्रभावी CI % = ?', ans: '72.8%', acc: ['72.8', '72.8%'], opts: ['72.8%', '72.4%', '71.8%', '74.8%'], hint: 'pct', trickEn: '1.2³ = 1.728 → CI = 72.8%', trickHi: '1.2³ = 1.728 → प्रभावी CI = 72.8%' },
+    { sig: 'ci_20_3rat', qEn: 'CI Amount Ratio (P:A) at 20% for 3 yrs?', qHi: '20% दर पर 3 वर्ष का P:A अनुपात?', ans: '125:216', acc: ['125:216'], opts: ['125:216', '125:225', '125:196', '64:125'], hint: 'ratio', trickEn: '20% = 1/5 → 5³ : 6³ = 125 : 216', trickHi: '20% = 1/5 → 5³ : 6³ = 125 : 216' },
+    { sig: 'ci_25_2r', qEn: 'Effective CI rate for 25% (2 yrs) = ?', qHi: '25% की दर से 2 वर्ष का प्रभावी CI % = ?', ans: '56.25%', acc: ['56.25', '56.25%'], opts: ['56.25%', '55.25%', '52.25%', '58.25%'], hint: 'pct', trickEn: '25 + 25 + 625/100 = 56.25%', trickHi: '50 + 6.25 = 56.25%' },
+    { sig: 'ci_25_3rat', qEn: 'CI Amount Ratio (P:A) at 25% for 3 yrs?', qHi: '25% दर पर 3 वर्ष का P:A अनुपात?', ans: '64:125', acc: ['64:125'], opts: ['64:125', '64:121', '64:135', '125:216'], hint: 'ratio', trickEn: '25% = 1/4 → 4³ : 5³ = 64 : 125', trickHi: '25% = 1/4 → 4³ : 5³ = 64 : 125' },
+    { sig: 'ci_125_2rat', qEn: 'CI Ratio (P:A) at 12.5% for 2 yrs?', qHi: '12.5% दर पर 2 वर्ष का P:A अनुपात?', ans: '64:81', acc: ['64:81'], opts: ['64:81', '64:85', '49:64', '81:100'], hint: 'ratio', trickEn: '12.5% = 1/8 → 8² : 9² = 64 : 81', trickHi: '12.5% = 1/8 → 8² : 9² = 64 : 81' },
+    { sig: 'ci_125_3rat', qEn: 'CI Ratio (P:A) at 12.5% for 3 yrs?', qHi: '12.5% दर पर 3 वर्ष का P:A अनुपात?', ans: '512:729', acc: ['512:729'], opts: ['512:729', '512:719', '343:512', '729:1000'], hint: 'ratio', trickEn: '12.5% = 1/8 → 8³ : 9³ = 512 : 729', trickHi: '12.5% = 1/8 → 8³ : 9³ = 512 : 729' },
+    { sig: 'ci_166_3rat', qEn: 'CI Ratio (P:A) at 16.66% for 3 yrs?', qHi: '16.66% दर पर 3 वर्ष का P:A अनुपात?', ans: '216:343', acc: ['216:343'], opts: ['216:343', '216:333', '343:512', '125:216'], hint: 'ratio', trickEn: '16.66% = 1/6 → 6³ : 7³ = 216 : 343', trickHi: '16.66% = 1/6 → 6³ : 7³ = 216 : 343' },
+    { sig: 'ci_142_3rat', qEn: 'CI Ratio (P:A) at 14.28% for 3 yrs?', qHi: '14.28% दर पर 3 वर्ष का P:A अनुपात?', ans: '343:512', acc: ['343:512'], opts: ['343:512', '343:522', '216:343', '512:729'], hint: 'ratio', trickEn: '14.28% = 1/7 → 7³ : 8³ = 343 : 512', trickHi: '14.28% = 1/7 → 7³ : 8³ = 343 : 512' },
+    { sig: 'ci_111_3rat', qEn: 'CI Ratio (P:A) at 11.11% for 3 yrs?', qHi: '11.11% दर पर 3 वर्ष का P:A अनुपात?', ans: '729:1000', acc: ['729:1000'], opts: ['729:1000', '512:729', '729:990', '1000:1331'], hint: 'ratio', trickEn: '11.11% = 1/9 → 9³ : 10³ = 729 : 1000', trickHi: '11.11% = 1/9 → 9³ : 10³ = 729 : 1000' },
+    { sig: 'ci_909_3rat', qEn: 'CI Ratio (P:A) at 9.09% for 3 yrs?', qHi: '9.09% दर पर 3 वर्ष का P:A अनुपात?', ans: '1331:1728', acc: ['1331:1728'], opts: ['1331:1728', '1331:1718', '1000:1331', '121:144'], hint: 'ratio', trickEn: '9.09% = 1/11 → 11³ : 12³ = 1331 : 1728', trickHi: '9.09% = 1/11 → 11³ : 12³ = 1331 : 1728' }
+  ];
+
+  const CORE_TRIPLETS = [
+    [3, 4, 5], [5, 12, 13], [7, 24, 25], [8, 15, 17], [9, 40, 41],
+    [11, 60, 61], [12, 35, 37], [13, 84, 85], [16, 63, 65], [20, 21, 29],
+    [28, 45, 53], [33, 56, 65], [36, 77, 85], [39, 80, 89], [48, 55, 73]
+  ];
+  const SCALED_TRIPLETS = [
+    { base: [8, 15, 17], k: 2 },
+    { base: [7, 24, 25], k: 2 },
+    { base: [5, 12, 13], k: 3 },
+    { base: [20, 21, 29], k: 2 },
+    { base: [5, 12, 13], k: 2 },
+    { base: [9, 40, 41], k: 2 }
+  ];
+
+  const MAGIC_BANK = [
+    { sig: 'mag_1001_7', qEn: '1001 ÷ 7 = ?', qHi: '1001 ÷ 7 = ?', ans: '143', opts: ['143', '133', '147', '153'], trickEn: '1001 = 7 × 11 × 13 → 1001 ÷ 7 = 11 × 13 = 143', trickHi: '1001 = 7 × 11 × 13 → 1001 ÷ 7 = 143' },
+    { sig: 'mag_1001_11', qEn: '1001 ÷ 11 = ?', qHi: '1001 ÷ 11 = ?', ans: '91', opts: ['91', '81', '93', '77'], trickEn: '1001 = 7 × 11 × 13 → 1001 ÷ 11 = 7 × 13 = 91', trickHi: '1001 = 7 × 11 × 13 → 1001 ÷ 11 = 91' },
+    { sig: 'mag_1001_13', qEn: '1001 ÷ 13 = ?', qHi: '1001 ÷ 13 = ?', ans: '77', opts: ['77', '73', '87', '91'], trickEn: '1001 = 7 × 11 × 13 → 1001 ÷ 13 = 7 × 11 = 77', trickHi: '1001 = 7 × 11 × 13 → 1001 ÷ 13 = 77' },
+    { sig: 'mag_7_13', qEn: '7 × 13 = ?', qHi: '7 × 13 = ?', ans: '91', opts: ['91', '81', '97', '89'], trickEn: 'Prime pair: 7 × 13 = 91 (factor of 1001)', trickHi: 'प्राइम जोड़ा: 7 × 13 = 91' },
+    { sig: 'mag_11_13', qEn: '11 × 13 = ?', qHi: '11 × 13 = ?', ans: '143', opts: ['143', '133', '153', '147'], trickEn: '12² − 1² = 144 − 1 = 143 (also 1001 ÷ 7)', trickHi: '12² − 1² = 143' },
+    { sig: 'mag_13_17', qEn: '13 × 17 = ?', qHi: '13 × 17 = ?', ans: '221', opts: ['221', '211', '231', '227'], trickEn: '15² − 2² = 225 − 4 = 221', trickHi: '15² − 2² = 225 − 4 = 221' },
+    { sig: 'mag_17_19', qEn: '17 × 19 = ?', qHi: '17 × 19 = ?', ans: '323', opts: ['323', '313', '333', '327'], trickEn: '18² − 1² = 324 − 1 = 323', trickHi: '18² − 1² = 324 − 1 = 323' },
+    { sig: 'mag_19_23', qEn: '19 × 23 = ?', qHi: '19 × 23 = ?', ans: '437', opts: ['437', '427', '447', '417'], trickEn: '21² − 2² = 441 − 4 = 437', trickHi: '21² − 2² = 441 − 4 = 437' },
+    { sig: 'mag_23_29', qEn: '23 × 29 = ?', qHi: '23 × 29 = ?', ans: '667', opts: ['667', '657', '677', '647'], trickEn: '26² − 3² = 676 − 9 = 667', trickHi: '26² − 3² = 676 − 9 = 667' },
+    { sig: 'mag_625_16', qEn: '625 × 16 = ?', qHi: '625 × 16 = ?', ans: '10000', opts: ['10000', '1000', '12000', '8000'], trickEn: '625 = 5⁴, 16 = 2⁴ → 10⁴ = 10000', trickHi: '625 × 16 = 5⁴ × 2⁴ = 10000' }
+  ];
+
+  /* ==========================================================================
+     APPLICATION STATE
+     ========================================================================== */
+  const state = {
+    lang: localStorage.getItem(LANG_KEY) || 'en',
+    view: 'start', // start | exam | result | tracker
+    config: {
+      cat: 'all_mix',
+      inputMode: 'mcq',
+      speedSec: 7,
+      qCount: 20
+    },
+    exam: {
+      active: false,
+      isRetryWrong: false,
+      isWeakDrill: false,
+      questions: [],
+      currentIndex: 0,
+      responses: [],
+      liveScore: 0,
+      timeLeft: 7,
+      qStartPerf: 0,
+      tickerId: null,
+      isTransitioning: false, // Mutex lock
+      typedVal: ''
+    },
+    lastResult: null,
+    reviewFilter: 'all',
+    trackerTab: 'analytics',
+    syncLog: []
+  };
+
+  const $ = (id) => document.getElementById(id);
+  let toastTimer = null;
+
+  function showToast(msg) {
+    const el = $('toastEl');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function applyLanguage() {
+    const dict = I18N[state.lang] || I18N.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    $('langToggle').textContent = state.lang === 'en' ? 'EN / हिं' : 'हिं / EN';
+    renderStartSummary();
+    if (state.view === 'exam' && state.exam.active) {
+      const q = state.exam.questions[state.exam.currentIndex];
+      if (q) {
+        $('questionExpr').innerHTML = state.lang === 'hi' ? q.qHi : q.qEn;
+        $('badgeFormatHint').textContent = state.lang === 'hi' ? q.formatHintHi : q.formatHintEn;
+      }
+    }
+    if (state.view === 'result' && state.lastResult) renderReviewList();
+  }
+
+  /* ==========================================================================
+     STORAGE: WEAK LOCKER & SHARED MASTER TRACKER
+     ========================================================================== */
+  function loadWeakMap() {
+    try {
+      const raw = localStorage.getItem(WEAK_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+    } catch (e) { return {}; }
+  }
+
+  function saveWeakMap(map) {
+    try { localStorage.setItem(WEAK_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+
+  function updateWeakBadge() {
+    const count = Object.keys(loadWeakMap()).length;
+    $('headerWeakBadge').textContent = count;
+  }
+
+  function recordWeakOutcome(q, isCorrect) {
+    const map = loadWeakMap();
+    let graduated = false;
+    if (isCorrect) {
+      if (map[q.sig]) {
+        map[q.sig].streak = (map[q.sig].streak || 0) + 1;
+        if (map[q.sig].streak >= 3) {
+          delete map[q.sig];
+          graduated = true;
+        }
+        saveWeakMap(map);
+      }
+    } else {
+      map[q.sig] = {
+        sig: q.sig,
+        cat: q.cat,
+        qEn: q.qEn,
+        qHi: q.qHi,
+        ans: q.ans,
+        accept: q.accept,
+        options: q.options,
+        formatHintEn: q.formatHintEn,
+        formatHintHi: q.formatHintHi,
+        trickEn: q.trickEn,
+        trickHi: q.trickHi,
+        streak: 0,
+        lastMissed: Date.now()
+      };
+      saveWeakMap(map);
+    }
+    updateWeakBadge();
+    return graduated;
+  }
+
+  function readMasterTrackerRaw() {
+    try {
+      const raw = localStorage.getItem(MASTER_TRACKER_KEY);
+      if (!raw) return { attempts: [] };
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return { _isArrayRoot: true, attempts: parsed };
+      if (parsed && typeof parsed === 'object') {
+        if (!Array.isArray(parsed.attempts)) parsed.attempts = [];
+        return parsed;
+      }
+      return { attempts: [] };
+    } catch (e) { return { attempts: [] }; }
+  }
+
+  function writeMasterTrackerRaw(wrapper) {
+    try {
+      if (wrapper._isArrayRoot) {
+        localStorage.setItem(MASTER_TRACKER_KEY, JSON.stringify(wrapper.attempts));
+      } else {
+        const copy = Object.assign({}, wrapper);
+        delete copy._isArrayRoot;
+        localStorage.setItem(MASTER_TRACKER_KEY, JSON.stringify(copy));
+      }
+    } catch (e) {}
+  }
+
+  function getCalc3Attempts() {
+    return readMasterTrackerRaw().attempts.filter(a => a && a.testId === TEST_ID);
+  }
+
+  function appendAttemptToMaster(record) {
+    const data = readMasterTrackerRaw();
+    data.attempts.push(record);
+    writeMasterTrackerRaw(data);
+  }
+
+  function updateAttemptNote(attemptId, noteText) {
+    const data = readMasterTrackerRaw();
+    const found = data.attempts.find(a => a && a.id === attemptId);
+    if (found) {
+      found.note = noteText;
+      writeMasterTrackerRaw(data);
+    }
+  }
+
+  /* ==========================================================================
+     DYNAMIC QUESTION GENERATORS (4 CATEGORIES + ALL MIX)
+     ========================================================================== */
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function genCloseNumOptions(ans) {
+    const set = new Set([String(ans)]);
+    const step = ans >= 500 ? 10 : (ans >= 100 ? 10 : 2);
+    const cands = [ans + step, ans - step, ans + step * 2, ans - step * 2, ans + 1, ans - 1, ans + 4, ans - 4]
+      .filter(v => v > 0 && v !== ans);
+    for (const c of shuffle(cands)) {
+      if (set.size >= 4) break;
+      set.add(String(c));
+    }
+    return shuffle(Array.from(set));
+  }
+
+  function genFractionQuestion() {
+    const r = Math.random();
+    if (r < 0.35) {
+      // Mental Application: e.g. 37.5% of 640
+      const item = pick(FRAC_APPS);
+      const base = pick(item.bases);
+      const ansNum = (base / item.den) * item.num;
+      return {
+        sig: `fapp_${item.num}_${item.den}_${base}`,
+        cat: 'fractions',
+        qEn: `${item.p} of ${base} = ?`,
+        qHi: `${base} का ${item.p} = ?`,
+        ans: String(ansNum),
+        accept: [String(ansNum)],
+        options: genCloseNumOptions(ansNum),
+        formatHintEn: 'Type number',
+        formatHintHi: 'संख्या टाइप करें',
+        trickEn: `${item.p} = ${item.num}/${item.den} → (${item.num}/${item.den}) × ${base} = ${item.num} × ${base / item.den} = ${ansNum}`,
+        trickHi: `${item.p} = ${item.num}/${item.den} → (${item.num}/${item.den}) × ${base} = ${ansNum}`
+      };
+    }
+    const item = pick(BASE_FRACTIONS);
+    if (r < 0.68) {
+      // Fraction -> %
+      return {
+        sig: `f2p_${item.f}`,
+        cat: 'fractions',
+        qEn: `${item.f} = ? %`,
+        qHi: `${item.f} को प्रतिशत (%) में बदलें`,
+        ans: item.p,
+        accept: item.acc,
+        options: shuffle([item.p, ...item.wrongP]),
+        formatHintEn: 'Type % (e.g. 37.5)',
+        formatHintHi: '% टाइप करें (जैसे 37.5)',
+        trickEn: item.trick ? `${item.f} → ${item.trick}` : `Direct memory: ${item.f} = ${item.p}`,
+        trickHi: item.trick ? `${item.f} → ${item.trick}` : `सीधा याद रखें: ${item.f} = ${item.p}`
+      };
+    }
+    // % -> Fraction
+    return {
+      sig: `p2f_${item.f}`,
+      cat: 'fractions',
+      qEn: `${item.p} = ? (Fraction)`,
+      qHi: `${item.p} का भिन्न (Fraction) मान = ?`,
+      ans: item.f,
+      accept: [item.f],
+      options: shuffle([item.f, ...item.wrongF]),
+      formatHintEn: 'Type fraction (e.g. 3/8)',
+      formatHintHi: 'भिन्न टाइप करें (जैसे 3/8)',
+      trickEn: item.trick ? `${item.p} = ${item.f} (${item.trick})` : `Direct memory: ${item.p} = ${item.f}`,
+      trickHi: item.trick ? `${item.p} = ${item.f} (${item.trick})` : `सीधा याद रखें: ${item.p} = ${item.f}`
+    };
+  }
+
+  function genCIQuestion() {
+    const item = pick(CI_BANK);
+    const hintMapEn = { pct: 'Type % (e.g. 10.25)', ratio: 'Type ratio (e.g. 8000:9261)', num: 'Type decimal (e.g. 1.331)' };
+    const hintMapHi = { pct: '% टाइप करें (जैसे 10.25)', ratio: 'अनुपात टाइप करें (जैसे 8000:9261)', num: 'दशमलव टाइप करें (जैसे 1.331)' };
+    return {
+      sig: item.sig,
+      cat: 'ci',
+      qEn: item.qEn,
+      qHi: item.qHi,
+      ans: item.ans,
+      accept: item.acc,
+      options: shuffle(item.opts),
+      formatHintEn: hintMapEn[item.hint],
+      formatHintHi: hintMapHi[item.hint],
+      trickEn: item.trickEn,
+      trickHi: item.trickHi
+    };
+  }
+
+  function genTripletQuestion() {
+    let t, scaleNote = '';
+    if (Math.random() < 0.28) {
+      const sc = pick(SCALED_TRIPLETS);
+      t = sc.base.map(x => x * sc.k);
+      scaleNote = `(${sc.base.join(', ')}) × ${sc.k} → (${t.join(', ')})`;
+    } else {
+      t = pick(CORE_TRIPLETS);
+      scaleNote = `Core SSC/RRB Triplet: (${t.join(', ')})`;
+    }
+    const hideIdx = Math.random() < 0.55 ? 2 : pick([0, 1]);
+    const ans = t[hideIdx];
+    const disp = t.map((v, i) => (i === hideIdx ? '?' : v)).join(', ');
+    const opts = new Set([String(ans)]);
+    for (const d of shuffle([ans + 2, ans - 2, ans + 1, ans - 1, ans + 4, ans - 4, ans + 6])) {
+      if (opts.size >= 4) break;
+      if (d > 0 && d !== ans) opts.add(String(d));
+    }
+    return {
+      sig: `trip_${t.join('_')}_h${hideIdx}`,
+      cat: 'triplets',
+      qEn: `Pythagorean Triplet: (${disp})`,
+      qHi: `पाइथागोरस ट्रिप्लेट: (${disp})`,
+      ans: String(ans),
+      accept: [String(ans)],
+      options: shuffle(Array.from(opts)),
+      formatHintEn: 'Type number',
+      formatHintHi: 'संख्या टाइप करें',
+      trickEn: `${scaleNote} — verify: ${t[0]}² + ${t[1]}² = ${t[2]}²`,
+      trickHi: `${scaleNote} — जाँच: ${t[0]}² + ${t[1]}² = ${t[2]}²`
+    };
+  }
+
+  function genMagicQuestion() {
+    const r = Math.random();
+    if (r < 0.25) {
+      // 37 × (6,9,12,15,18,21,24,27) or reverse division
+      const k = pick([2, 3, 4, 5, 6, 7, 8, 9]);
+      const mult = k * 3;
+      const prod = k * 111;
+      if (Math.random() < 0.5) {
+        return {
+          sig: `mag_37m_${mult}`,
+          cat: 'magic',
+          qEn: `37 × ${mult} = ?`,
+          qHi: `37 × ${mult} = ?`,
+          ans: String(prod),
+          accept: [String(prod)],
+          options: shuffle([String(prod), String(prod + 111), String(Math.max(111, prod - 111)), String(prod + 10)]),
+          formatHintEn: 'Type number',
+          formatHintHi: 'संख्या टाइप करें',
+          trickEn: `37 × 3 = 111 → 37 × ${mult} = 111 × ${k} = ${prod}`,
+          trickHi: `37 × 3 = 111 → 37 × ${mult} = 111 × ${k} = ${prod}`
+        };
+      }
+      return {
+        sig: `mag_37d_${prod}`,
+        cat: 'magic',
+        qEn: `${prod} ÷ 37 = ?`,
+        qHi: `${prod} ÷ 37 = ?`,
+        ans: String(mult),
+        accept: [String(mult)],
+        options: shuffle([String(mult), String(mult + 3), String(Math.max(3, mult - 3)), String(mult + 1)]),
+        formatHintEn: 'Type number',
+        formatHintHi: 'संख्या टाइप करें',
+        trickEn: `${prod} = ${k} × 111 = ${k} × (3 × 37) → Ans: ${k} × 3 = ${mult}`,
+        trickHi: `${prod} = ${k} × 111 → ${k} × 3 = ${mult}`
+      };
+    }
+    if (r < 0.50) {
+      // 25×4=100 or 125×8=1000 shortcuts
+      if (Math.random() < 0.5) {
+        const k = pick([3, 4, 6, 7, 8, 9]);
+        const n = k * 8;
+        const prod = k * 1000;
+        return {
+          sig: `mag_125_${n}`,
+          cat: 'magic',
+          qEn: `125 × ${n} = ?`,
+          qHi: `125 × ${n} = ?`,
+          ans: String(prod),
+          accept: [String(prod)],
+          options: shuffle([String(prod), String(prod + 1000), String(prod - 1000), String(prod + 500)]),
+          formatHintEn: 'Type number',
+          formatHintHi: 'संख्या टाइप करें',
+          trickEn: `125 × 8 = 1000 → (${n} ÷ 8) × 1000 = ${k} × 1000 = ${prod}`,
+          trickHi: `125 × 8 = 1000 → (${n} ÷ 8) × 1000 = ${prod}`
+        };
+      }
+      const k = pick([6, 7, 8, 9, 11, 12, 13]);
+      const n = k * 4;
+      const prod = k * 100;
+      return {
+        sig: `mag_25_${n}`,
+        cat: 'magic',
+        qEn: `25 × ${n} = ?`,
+        qHi: `25 × ${n} = ?`,
+        ans: String(prod),
+        accept: [String(prod)],
+        options: shuffle([String(prod), String(prod + 100), String(prod - 100), String(prod + 50)]),
+        formatHintEn: 'Type number',
+        formatHintHi: 'संख्या टाइप करें',
+        trickEn: `25 × 4 = 100 → (${n} ÷ 4) × 100 = ${k} × 100 = ${prod}`,
+        trickHi: `25 × 4 = 100 → (${n} ÷ 4) × 100 = ${prod}`
+      };
+    }
+    if (r < 0.65) {
+      // 101 × ab = abab or 1001 × abc = abcabc
+      if (Math.random() < 0.55) {
+        const ab = randInt(23, 89);
+        const prod = ab * 101;
+        return {
+          sig: `mag_101_${ab}`,
+          cat: 'magic',
+          qEn: `101 × ${ab} = ?`,
+          qHi: `101 × ${ab} = ?`,
+          ans: String(prod),
+          accept: [String(prod)],
+          options: shuffle([String(prod), String(prod + 10), String(prod + 100), String(prod - 10)]),
+          formatHintEn: 'Type number',
+          formatHintHi: 'संख्या टाइप करें',
+          trickEn: `101 × ab = abab → 101 × ${ab} = ${prod}`,
+          trickHi: `101 × ab = abab → 101 × ${ab} = ${prod}`
+        };
+      }
+      const abc = randInt(123, 489);
+      const prod = abc * 1001;
+      return {
+        sig: `mag_1001_${abc}`,
+        cat: 'magic',
+        qEn: `${abc} × 1001 = ?`,
+        qHi: `${abc} × 1001 = ?`,
+        ans: String(prod),
+        accept: [String(prod)],
+        options: shuffle([String(prod), String(prod + 1000), String(prod - 1000), String(prod + 100)]),
+        formatHintEn: 'Type number',
+        formatHintHi: 'संख्या टाइप करें',
+        trickEn: `abc × 1001 = abcabc → ${abc} × 1001 = ${prod}`,
+        trickHi: `abc × 1001 = abcabc → ${abc} × 1001 = ${prod}`
+      };
+    }
+    const item = pick(MAGIC_BANK);
+    return {
+      sig: item.sig,
+      cat: 'magic',
+      qEn: item.qEn,
+      qHi: item.qHi,
+      ans: item.ans,
+      accept: [item.ans],
+      options: shuffle(item.opts),
+      formatHintEn: 'Type number',
+      formatHintHi: 'संख्या टाइप करें',
+      trickEn: item.trickEn,
+      trickHi: item.trickHi
+    };
+  }
+
+  function generateOneQuestion(cat) {
+    let c = cat;
+    if (c === 'all_mix') c = pick(['fractions', 'ci', 'triplets', 'magic']);
+    if (c === 'fractions') return genFractionQuestion();
+    if (c === 'ci') return genCIQuestion();
+    if (c === 'triplets') return genTripletQuestion();
+    return genMagicQuestion();
+  }
+
+  function buildQuestionSet(cat, count, customList) {
+    if (customList && customList.length > 0) {
+      return shuffle(customList.map(item => Object.assign({}, item, { options: shuffle(item.options || []) })));
+    }
+    const questions = [];
+    const usedSigs = new Set();
+
+    // Up to 30% from Weak Locker
+    const weakPool = Object.values(loadWeakMap()).filter(w => cat === 'all_mix' || w.cat === cat);
+    const maxWeak = Math.min(weakPool.length, Math.floor(count * 0.30));
+    for (const w of shuffle(weakPool).slice(0, maxWeak)) {
+      questions.push(Object.assign({}, w, { fromWeak: true, options: shuffle(w.options || []) }));
+      usedSigs.add(w.sig);
+    }
+
+    let guard = 0;
+    while (questions.length < count && guard < 400) {
+      guard++;
+      const q = generateOneQuestion(cat);
+      if (!usedSigs.has(q.sig)) {
+        usedSigs.add(q.sig);
+        q.fromWeak = false;
+        questions.push(q);
+      }
+    }
+    return shuffle(questions);
+  }
+
+  /* ==========================================================================
+     SMART FLEXIBLE ANSWER MATCHING (FOR TYPE ANSWER MODE)
+     ========================================================================== */
+  function normalizeAns(str) {
+    return String(str || '').trim().replace(/\s+/g, '').replace(/%$/, '');
+  }
+
+  function isAnswerMatch(userStr, q) {
+    const u = normalizeAns(userStr);
+    if (!u) return false;
+    const accepted = (q.accept && q.accept.length ? q.accept : [q.ans]).map(normalizeAns);
+    if (accepted.includes(u)) return true;
+    // Numeric fallback for decimals like 10.50 vs 10.5
+    if (/^\d+(\.\d+)?$/.test(u)) {
+      const uNum = parseFloat(u);
+      for (const a of accepted) {
+        if (/^\d+(\.\d+)?$/.test(a) && Math.abs(parseFloat(a) - uNum) < 0.0001) return true;
+      }
+    }
+    return false;
+  }
+
+  /* ==========================================================================
+     VIEW ROUTING & START SUMMARY
+     ========================================================================== */
+  function getCatLabel(code) {
+    const map = {
+      all_mix: 'All Mix',
+      fractions: 'Fractions ↔ %',
+      ci: 'CI Multipliers',
+      triplets: 'Pythagorean Triplets',
+      magic: 'Magic Numbers',
+      weak_drill: 'Weak Locker',
+      retry_wrong: 'Retry Wrong'
+    };
+    return map[code] || code;
+  }
+
+  function switchView(name) {
+    state.view = name;
+    $('viewStart').classList.toggle('hidden', name !== 'start');
+    $('viewExam').classList.toggle('hidden', name !== 'exam');
+    $('viewResult').classList.toggle('hidden', name !== 'result');
+    $('viewTracker').classList.toggle('hidden', name !== 'tracker');
+
+    $('navPractice').classList.toggle('active', name !== 'tracker');
+    $('navTracker').classList.toggle('active', name === 'tracker');
+
+    if (name === 'start') renderStartSummary();
+    if (name === 'tracker') renderTracker();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderStartSummary() {
+    const repeats = getCalc3Attempts().length;
+    const target = repeats < 21 ? 21 : 101;
+    const weakCount = Object.keys(loadWeakMap()).length;
+    const hi = state.lang === 'hi';
+    $('stripRepeats').textContent = hi ? `रिपीट: ${repeats} / ${target}` : `Repeats: ${repeats} / ${target}`;
+    $('stripWeak').textContent = hi ? `Weak लॉकर: ${weakCount}` : `Weak Locker: ${weakCount}`;
+    $('btnStartWeak').classList.toggle('hidden', weakCount === 0);
+    updateWeakBadge();
+  }
+
+  /* ==========================================================================
+     ACTIVE CBT ENGINE (Single 1000ms Master Ticker + Mutex Lock)
+     ========================================================================== */
+  function stopTicker() {
+    if (state.exam.tickerId !== null) {
+      clearInterval(state.exam.tickerId);
+      state.exam.tickerId = null;
+    }
+  }
+
+  function startExam(opts = {}) {
+    stopTicker();
+    const { customList = null, isRetryWrong = false, isWeakDrill = false } = opts;
+    const questions = buildQuestionSet(state.config.cat, state.config.qCount, customList);
+    if (!questions.length) { showToast('No questions available.'); return; }
+
+    state.exam = {
+      active: true,
+      isRetryWrong,
+      isWeakDrill,
+      questions,
+      currentIndex: 0,
+      responses: [],
+      liveScore: 0,
+      timeLeft: state.config.speedSec,
+      qStartPerf: 0,
+      tickerId: null,
+      isTransitioning: false,
+      typedVal: ''
+    };
+    switchView('exam');
+    renderCurrentQuestion();
+  }
+
+  function renderCurrentQuestion() {
+    stopTicker();
+    const ex = state.exam;
+    if (ex.currentIndex >= ex.questions.length) {
+      finishExam(false);
+      return;
+    }
+
+    const q = ex.questions[ex.currentIndex];
+    ex.isTransitioning = false;
+    ex.typedVal = '';
+    ex.timeLeft = state.config.speedSec;
+    ex.qStartPerf = performance.now();
+
+    $('examQCounter').textContent = `Q ${ex.currentIndex + 1} / ${ex.questions.length}`;
+    $('examLiveScore').textContent = `Score: ${Number(ex.liveScore.toFixed(2))}`;
+    $('badgeCategory').textContent = getCatLabel(q.cat);
+    $('badgeWeakItem').classList.toggle('hidden', !q.fromWeak);
+    $('questionExpr').innerHTML = state.lang === 'hi' ? q.qHi : q.qEn;
+
+    const stage = $('questionStage');
+    stage.classList.remove('flash-correct', 'flash-wrong', 'flash-timeout');
+    updateTimerUI();
+
+    if (state.config.inputMode === 'mcq') {
+      $('badgeFormatHint').classList.add('hidden');
+      $('mcqContainer').classList.remove('hidden');
+      $('typeContainer').classList.add('hidden');
+      $('mcqContainer').innerHTML = q.options.map((opt, idx) => `
+        <button class="option-btn" data-opt="${opt}">
+          <span class="option-key">${idx + 1}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+      $('mcqContainer').querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleAnswerSubmit(btn.getAttribute('data-opt'), btn));
+      });
+    } else {
+      $('badgeFormatHint').classList.remove('hidden');
+      $('badgeFormatHint').textContent = state.lang === 'hi' ? q.formatHintHi : q.formatHintEn;
+      $('mcqContainer').classList.add('hidden');
+      $('typeContainer').classList.remove('hidden');
+      updateTypeDisplay();
+    }
+
+    ex.tickerId = setInterval(() => {
+      if (!state.exam.active || state.exam.isTransitioning) return;
+      state.exam.timeLeft -= 1;
+      updateTimerUI();
+      if (state.exam.timeLeft <= 0) handleTimeout(false);
+    }, 1000);
+  }
+
+  function updateTimerUI() {
+    const total = state.config.speedSec;
+    const left = Math.max(0, state.exam.timeLeft);
+    const pct = (left / total) * 100;
+    const pill = $('examTimerPill');
+    const fill = $('examProgressFill');
+    pill.textContent = `${left}s`;
+    fill.style.width = `${pct}%`;
+    pill.classList.remove('amber', 'red');
+    fill.classList.remove('amber', 'red');
+    if (pct <= 25) { pill.classList.add('red'); fill.classList.add('red'); }
+    else if (pct <= 55) { pill.classList.add('amber'); fill.classList.add('amber'); }
+  }
+
+  function updateTypeDisplay() {
+    const disp = $('typeDisplay');
+    const dict = I18N[state.lang] || I18N.en;
+    if (!state.exam.typedVal) {
+      disp.textContent = dict.typePlaceholder;
+      disp.classList.add('placeholder');
+    } else {
+      disp.textContent = state.exam.typedVal;
+      disp.classList.remove('placeholder');
+    }
+  }
+
+  function handleAnswerSubmit(userVal, clickedBtn) {
+    const ex = state.exam;
+    if (!ex.active || ex.isTransitioning) return;
+    ex.isTransitioning = true;
+    stopTicker();
+
+    const q = ex.questions[ex.currentIndex];
+    const timeSpent = Math.min(state.config.speedSec, Math.max(0.1, Number(((performance.now() - ex.qStartPerf) / 1000).toFixed(1))));
+    const isCorrect = isAnswerMatch(userVal, q);
+
+    ex.liveScore += isCorrect ? 1 : -0.33;
+    ex.responses.push({ q, userAnswer: userVal, status: isCorrect ? 'correct' : 'wrong', timeSpent });
+
+    const graduated = recordWeakOutcome(q, isCorrect);
+    if (graduated) {
+      showToast(state.lang === 'hi' ? '🎉 3/3 सही! Weak Locker से अनलॉक!' : '🎉 3/3 Streak! Graduated from Weak Locker!');
+    }
+
+    $('questionStage').classList.add(isCorrect ? 'flash-correct' : 'flash-wrong');
+    if (clickedBtn) clickedBtn.classList.add(isCorrect ? 'opt-correct' : 'opt-wrong');
+
+    setTimeout(() => {
+      if (!state.exam.active) return;
+      state.exam.currentIndex++;
+      renderCurrentQuestion();
+    }, 250);
+  }
+
+  function handleTimeout(manualSkip) {
+    const ex = state.exam;
+    if (!ex.active || ex.isTransitioning) return;
+    ex.isTransitioning = true;
+    stopTicker();
+
+    const q = ex.questions[ex.currentIndex];
+    const timeSpent = manualSkip
+      ? Math.min(state.config.speedSec, Math.max(0.1, Number(((performance.now() - ex.qStartPerf) / 1000).toFixed(1))))
+      : state.config.speedSec;
+
+    ex.responses.push({ q, userAnswer: null, status: 'skipped', timeSpent });
+    recordWeakOutcome(q, false);
+    $('questionStage').classList.add('flash-timeout');
+
+    setTimeout(() => {
+      if (!state.exam.active) return;
+      state.exam.currentIndex++;
+      renderCurrentQuestion();
+    }, manualSkip ? 200 : 300);
+  }
+
+  function emitPostMessage(record) {
+    const payload = {
+      type: 'CBT_TEST_COMPLETE',
+      testId: TEST_ID,
+      testName: TEST_NAME,
+      subject: SUBJECT,
+      candidate: CANDIDATE,
+      score: record.score,
+      maxScore: record.total,
+      correct: record.correct,
+      wrong: record.wrong,
+      skipped: record.skipped,
+      accuracy: record.accuracy,
+      avgSpeed: record.avgSpeed,
+      timeTaken: record.timeTaken,
+      mode: record.inputMode,
+      speedLevel: `${record.speedSec}s`,
+      timestamp: record.timestamp
+    };
+    try {
+      window.parent.postMessage(payload, '*');
+      state.syncLog.unshift(`${new Date().toLocaleTimeString()} — Emitted CBT_TEST_COMPLETE (Score: ${record.score}/${record.total}, Acc: ${record.accuracy}%)`);
+    } catch (e) {}
+  }
+
+  function finishExam(earlyQuit) {
+    stopTicker();
+    const ex = state.exam;
+    ex.active = false;
+
+    if (earlyQuit) {
+      for (let i = ex.responses.length; i < ex.questions.length; i++) {
+        ex.responses.push({ q: ex.questions[i], userAnswer: null, status: 'skipped', timeSpent: 0 });
+      }
+    }
+
+    const total = ex.questions.length;
+    let correct = 0, wrong = 0, skipped = 0, totalTime = 0, timedCount = 0;
+    for (const r of ex.responses) {
+      if (r.status === 'correct') correct++;
+      else if (r.status === 'wrong') wrong++;
+      else skipped++;
+      if (r.timeSpent > 0) { totalTime += r.timeSpent; timedCount++; }
+    }
+
+    const score = Number((correct - wrong * 0.33).toFixed(2));
+    const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+    const avgSpeed = timedCount > 0 ? Number((totalTime / timedCount).toFixed(1)) : 0;
+    const timestamp = new Date().toISOString();
+
+    const record = {
+      id: `${TEST_ID}_${Date.now()}`,
+      testId: TEST_ID,
+      testName: TEST_NAME,
+      subject: SUBJECT,
+      candidate: CANDIDATE,
+      cat: ex.isWeakDrill ? 'weak_drill' : (ex.isRetryWrong ? 'retry_wrong' : state.config.cat),
+      inputMode: state.config.inputMode,
+      speedSec: state.config.speedSec,
+      score, total, correct, wrong, skipped, accuracy, avgSpeed,
+      timeTaken: Number(totalTime.toFixed(1)),
+      timestamp,
+      note: ''
+    };
+
+    appendAttemptToMaster(record);
+    emitPostMessage(record);
+
+    state.lastResult = { record, responses: ex.responses };
+    state.reviewFilter = 'all';
+    renderResultScreen();
+    switchView('result');
+  }
+
+  /* ==========================================================================
+     RESULT & SHORTCUT REVIEW
+     ========================================================================== */
+  function renderResultScreen() {
+    const { record, responses } = state.lastResult;
+    const repeatCount = getCalc3Attempts().length;
+
+    $('celebrateBanner').classList.toggle('hidden', record.accuracy < 80);
+    $('resRepeatBadge').textContent = `Repeat #${repeatCount} • ${getCatLabel(record.cat)} (${record.inputMode.toUpperCase()} ${record.speedSec}s)`;
+    $('resScore').textContent = `${record.score} / ${record.total}`;
+    $('resAccuracy').textContent = `${record.accuracy}%`;
+    $('resAvgSpeed').textContent = `${record.avgSpeed}s`;
+    $('resBreakdown').textContent = `${record.correct} / ${record.wrong} / ${record.skipped}`;
+
+    const missedCount = responses.filter(r => r.status !== 'correct').length;
+    $('btnRetryWrong').classList.toggle('hidden', missedCount === 0);
+    renderReviewList();
+  }
+
+  function renderReviewList() {
+    const { responses } = state.lastResult;
+    let filtered = responses;
+    if (state.reviewFilter === 'wrong_skip') filtered = responses.filter(r => r.status !== 'correct');
+    else if (state.reviewFilter === 'correct') filtered = responses.filter(r => r.status === 'correct');
+
+    $('reviewFilterPills').querySelectorAll('.filter-pill').forEach(p => {
+      p.classList.toggle('active', p.getAttribute('data-filter') === state.reviewFilter);
+    });
+
+    if (!filtered.length) {
+      $('reviewList').innerHTML = `<div style="text-align:center;padding:18px;color:var(--slate-500);font-size:13px;">No questions match this filter.</div>`;
+      return;
+    }
+
+    const hi = state.lang === 'hi';
+    $('reviewList').innerHTML = filtered.map((r, i) => {
+      const qText = hi ? r.q.qHi : r.q.qEn;
+      const trick = hi ? r.q.trickHi : r.q.trickEn;
+      const stLabel = r.status === 'correct' ? (hi ? 'सही' : 'Correct') : (r.status === 'wrong' ? (hi ? 'गलत' : 'Wrong') : (hi ? 'छोड़ा गया' : 'Skipped'));
+      return `
+        <div class="review-item st-${r.status}">
+          <div class="review-top">
+            <div class="review-expr">#${i + 1} &nbsp; ${qText}</div>
+            <div class="review-meta">
+              <span style="color:var(--slate-500);">${r.timeSpent}s</span>
+              <span class="st-tag ${r.status}">${stLabel}</span>
+            </div>
+          </div>
+          <div class="review-ans-row">
+            <span>${hi ? 'आपका उत्तर' : 'Your Answer'}: <strong>${r.userAnswer === null ? '—' : r.userAnswer}</strong></span>
+            <span>${hi ? 'सही उत्तर' : 'Correct'}: <strong style="color:var(--green-600);">${r.q.ans}</strong></span>
+          </div>
+          <div class="trick-box">
+            <span class="trick-title">${hi ? 'शॉर्टकट ट्रिक:' : 'Shortcut Trick:'}</span>${trick}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* ==========================================================================
+     3-TAB TRACKER & INLINE SVG CHARTS
+     ========================================================================== */
+  function computeDailyStreak(attempts) {
+    if (!attempts.length) return 0;
+    const days = new Set(attempts.map(a => (a.timestamp || '').slice(0, 10)).filter(Boolean));
+    let streak = 0;
+    const d = new Date();
+    for (let i = 0; i < 365; i++) {
+      const key = d.toISOString().slice(0, 10);
+      if (days.has(key)) { streak++; d.setDate(d.getDate() - 1); }
+      else if (i === 0) d.setDate(d.getDate() - 1);
+      else break;
+    }
+    return streak;
+  }
+
+  function renderLineSVG(values, maxCeil, color, unit) {
+    if (!values.length) {
+      return `<div style="padding:26px 8px;text-align:center;color:var(--slate-400);font-size:12px;">Complete a test to view trend</div>`;
+    }
+    const w = 320, h = 124, pad = 22;
+    const hi = Math.max(maxCeil, ...values, 1);
+    const pts = values.map((v, i) => {
+      const x = values.length === 1 ? w / 2 : pad + (i * (w - pad * 2)) / (values.length - 1);
+      const y = h - pad - (v / hi) * (h - pad * 2);
+      return { x, y, v };
+    });
+    const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    const dots = pts.map(p => `
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="${color}" stroke="#fff" stroke-width="1.5"/>
+      <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" font-size="9" fill="#475569" font-weight="700">${p.v}${unit}</text>
+    `).join('');
+    return `
+      <svg class="svg-chart" viewBox="0 0 ${w} ${h}">
+        <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#cbd5e1" stroke-width="1"/>
+        <polyline fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>
+        ${dots}
+      </svg>
+    `;
+  }
+
+  function renderTracker() {
+    const attempts = getCalc3Attempts();
+    const total = attempts.length;
+    const streak = computeDailyStreak(attempts);
+    const bestAcc = total ? Math.max(...attempts.map(a => a.accuracy || 0)) : 0;
+    const speeds = attempts.map(a => a.avgSpeed).filter(v => v > 0);
+    const bestSpd = speeds.length ? `${Math.min(...speeds)}s` : '—';
+
+    $('trTotalRepeats').textContent = total;
+    $('trDailyStreak').textContent = `${streak}d`;
+    $('trBestAcc').textContent = `${bestAcc}%`;
+    $('trBestSpeed').textContent = bestSpd;
+
+    const target = total < 21 ? 21 : 101;
+    $('trMilestoneCount').textContent = `${total} / ${target}`;
+    $('trMilestoneFill').style.width = `${Math.min(100, Math.round((total / target) * 100))}%`;
+
+    const last12 = attempts.slice(-12);
+    $('chartAccSvg').innerHTML = renderLineSVG(last12.map(a => a.accuracy || 0), 100, '#4f46e5', '%');
+    $('chartSpdSvg').innerHTML = renderLineSVG(last12.map(a => a.avgSpeed || 0), 12, '#16a34a', 's');
+
+    // History table
+    const tbody = $('historyTableBody');
+    if (!attempts.length) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--slate-400);padding:18px;">No attempts recorded yet.</td></tr>`;
+    } else {
+      tbody.innerHTML = attempts.slice().reverse().map(a => {
+        const dt = a.timestamp ? new Date(a.timestamp).toLocaleDateString() : '—';
+        const safeNote = (a.note || '').replace(/"/g, '&quot;');
+        return `
+          <tr>
+            <td>${dt}</td>
+            <td>${getCatLabel(a.cat)}</td>
+            <td>${(a.inputMode || 'mcq').toUpperCase()} (${a.speedSec || 7}s)</td>
+            <td><strong>${a.score}/${a.total}</strong></td>
+            <td>${a.accuracy}%</td>
+            <td>${a.avgSpeed}s</td>
+            <td><input class="note-input" data-aid="${a.id}" value="${safeNote}" placeholder="Add note..."></td>
+          </tr>
+        `;
+      }).join('');
+      tbody.querySelectorAll('.note-input').forEach(inp => {
+        inp.addEventListener('change', () => {
+          updateAttemptNote(inp.getAttribute('data-aid'), inp.value.trim());
+          showToast('Note saved');
+        });
+      });
+    }
+
+    // Tab 2: Weak Locker
+    const weakList = Object.values(loadWeakMap());
+    $('btnTrackerDrillWeak').classList.toggle('hidden', weakList.length === 0);
+    $('btnClearWeakStep1').classList.toggle('hidden', weakList.length === 0);
+    $('clearWeakConfirmWrap').classList.add('hidden');
+
+    const hi = state.lang === 'hi';
+    if (!weakList.length) {
+      $('weakLockerGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--slate-500);font-size:13px;">Weak Locker is empty! Great job.</div>`;
+    } else {
+      $('weakLockerGrid').innerHTML = weakList.map(w => {
+        const s = w.streak || 0;
+        const dots = [0, 1, 2].map(idx => `<span class="streak-dot ${idx < s ? 'filled' : ''}"></span>`).join('');
+        return `
+          <div class="weak-chip-card">
+            <div class="weak-chip-top">
+              <div class="weak-chip-expr">${hi ? w.qHi : w.qEn} → <span style="color:var(--green-600);">${w.ans}</span></div>
+              <button class="weak-remove-btn" data-wid="${w.sig}" title="Remove">✕</button>
+            </div>
+            <div class="weak-chip-trick">${hi ? w.trickHi : w.trickEn}</div>
+            <div class="weak-chip-bottom">
+              <span>${getCatLabel(w.cat)}</span>
+              <span class="streak-dots">${dots} <strong>${s}/3</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      $('weakLockerGrid').querySelectorAll('.weak-remove-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const map = loadWeakMap();
+          delete map[btn.getAttribute('data-wid')];
+          saveWeakMap(map);
+          updateWeakBadge();
+          renderTracker();
+          showToast('Removed from Weak Locker');
+        });
+      });
+    }
+
+    // Tab 3: Sync Log
+    if (state.syncLog.length) {
+      $('syncLogText').innerHTML = state.syncLog.slice(0, 5).map(l => `<div>• ${l}</div>`).join('');
+    }
+    $('clearHistConfirmWrap').classList.add('hidden');
+    $('btnClearHistStep1').classList.remove('hidden');
+  }
+
+  /* ==========================================================================
+     BACKUP: CSV EXPORT, JSON EXPORT & SAFE MERGE IMPORT
+     ========================================================================== */
+  function downloadFile(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportCSV() {
+    const attempts = getCalc3Attempts();
+    if (!attempts.length) { showToast('No attempts to export'); return; }
+    const header = ['Date', 'Category', 'InputMode', 'SpeedSec', 'Score', 'Total', 'Correct', 'Wrong', 'Skipped', 'Accuracy%', 'AvgSpeed', 'Note'];
+    const rows = attempts.map(a => [
+      a.timestamp, a.cat, a.inputMode, a.speedSec, a.score, a.total, a.correct, a.wrong, a.skipped, a.accuracy, a.avgSpeed, `"${(a.note || '').replace(/"/g, '""')}"`
+    ]);
+    downloadFile([header.join(','), ...rows.map(r => r.join(','))].join('\n'), 'calc_3_fractions_magic_history.csv', 'text/csv');
+    showToast('CSV exported');
+  }
+
+  function exportJSON() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      testId: TEST_ID,
+      weakList: loadWeakMap(),
+      attempts: getCalc3Attempts()
+    };
+    downloadFile(JSON.stringify(payload, null, 2), 'calc_3_fractions_magic_backup.json', 'application/json');
+    showToast('JSON backup downloaded');
+  }
+
+  function handleJsonImport(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        let added = 0;
+        if (Array.isArray(parsed.attempts)) {
+          const master = readMasterTrackerRaw();
+          const existing = new Set(master.attempts.map(x => x && x.id));
+          for (const item of parsed.attempts) {
+            if (item && item.id && !existing.has(item.id)) {
+              master.attempts.push(item);
+              added++;
+            }
+          }
+          writeMasterTrackerRaw(master);
+        }
+        if (parsed.weakList && typeof parsed.weakList === 'object') {
+          saveWeakMap(Object.assign({}, parsed.weakList, loadWeakMap()));
+        }
+        updateWeakBadge();
+        renderTracker();
+        showToast(`Merged ${added} new attempts safely`);
+      } catch (e) { showToast('Invalid JSON backup file'); }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ==========================================================================
+     EVENT LISTENERS
+     ========================================================================== */
+  $('navPractice').addEventListener('click', () => {
+    if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; }
+    switchView('start');
+  });
+  $('navTracker').addEventListener('click', () => {
+    if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; }
+    switchView('tracker');
+  });
+  $('langToggle').addEventListener('click', () => {
+    state.lang = state.lang === 'en' ? 'hi' : 'en';
+    localStorage.setItem(LANG_KEY, state.lang);
+    applyLanguage();
+  });
+
+  // Config selectors
+  $('categoryGrid').querySelectorAll('.mode-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('categoryGrid').querySelectorAll('.mode-card').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.cat = btn.getAttribute('data-cat');
+    });
+  });
+  $('inputModeRow').querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('inputModeRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.inputMode = btn.getAttribute('data-input');
+    });
+  });
+  $('speedLevelRow').querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('speedLevelRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.speedSec = Number(btn.getAttribute('data-speed'));
+    });
+  });
+  $('qCountRow').querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('qCountRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.qCount = Number(btn.getAttribute('data-count'));
+    });
+  });
+
+  $('btnStartTest').addEventListener('click', () => startExam());
+
+  function startWeakDrill() {
+    const list = Object.values(loadWeakMap()).map(w => Object.assign({}, w, { fromWeak: true }));
+    if (!list.length) { showToast('Weak Locker is empty'); return; }
+    startExam({ customList: list, isWeakDrill: true });
+  }
+  $('btnStartWeak').addEventListener('click', startWeakDrill);
+  $('btnTrackerDrillWeak').addEventListener('click', startWeakDrill);
+
+  // Numpad clicks
+  $('numpadGrid').querySelectorAll('.num-key').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!state.exam.active || state.exam.isTransitioning) return;
+      const k = btn.getAttribute('data-key');
+      if (k === 'clear') state.exam.typedVal = '';
+      else if (k === 'back') state.exam.typedVal = state.exam.typedVal.slice(0, -1);
+      else if (k === 'enter') {
+        if (state.exam.typedVal) handleAnswerSubmit(state.exam.typedVal, null);
+        return;
+      } else if (state.exam.typedVal.length < 14) {
+        state.exam.typedVal += k;
+      }
+      updateTypeDisplay();
+    });
+  });
+
+  $('btnSkipQ').addEventListener('click', () => handleTimeout(true));
+  $('btnQuitExam').addEventListener('click', () => $('quitModal').classList.remove('hidden'));
+  $('btnModalCancel').addEventListener('click', () => $('quitModal').classList.add('hidden'));
+  $('btnModalConfirm').addEventListener('click', () => {
+    $('quitModal').classList.add('hidden');
+    finishExam(true);
+  });
+
+  // Physical Keyboard support
+  document.addEventListener('keydown', (e) => {
+    if (!state.exam.active || state.exam.isTransitioning) return;
+    if (state.config.inputMode === 'mcq') {
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        const btns = $('mcqContainer').querySelectorAll('.option-btn');
+        const idx = Number(e.key) - 1;
+        if (btns[idx]) btns[idx].click();
+      }
+    } else {
+      if (/^[0-9./:]$/.test(e.key) && state.exam.typedVal.length < 14) {
+        state.exam.typedVal += e.key;
+        updateTypeDisplay();
+      } else if (e.key === 'Backspace') {
+        state.exam.typedVal = state.exam.typedVal.slice(0, -1);
+        updateTypeDisplay();
+      } else if (e.key === 'Enter' && state.exam.typedVal) {
+        handleAnswerSubmit(state.exam.typedVal, null);
+      }
+    }
+  });
+
+  // Result buttons
+  $('btnRetryWrong').addEventListener('click', () => {
+    const missed = state.lastResult.responses.filter(r => r.status !== 'correct').map(r => r.q);
+    startExam({ customList: missed, isRetryWrong: true });
+  });
+  $('btnNewSame').addEventListener('click', () => startExam());
+  $('btnHome').addEventListener('click', () => switchView('start'));
+  $('btnOpenTracker').addEventListener('click', () => switchView('tracker'));
+
+  $('reviewFilterPills').querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      state.reviewFilter = pill.getAttribute('data-filter');
+      renderReviewList();
+    });
+  });
+
+  // Tracker tabs
+  document.querySelectorAll('.tracker-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      state.trackerTab = tab.getAttribute('data-tab');
+      document.querySelectorAll('.tracker-tab').forEach(t => t.classList.toggle('active', t === tab));
+      $('trackerTabAnalytics').classList.toggle('hidden', state.trackerTab !== 'analytics');
+      $('trackerTabWeak').classList.toggle('hidden', state.trackerTab !== 'weak');
+      $('trackerTabSync').classList.toggle('hidden', state.trackerTab !== 'sync');
+    });
+  });
+
+  // Inline Clear Weak Locker
+  $('btnClearWeakStep1').addEventListener('click', () => {
+    $('btnClearWeakStep1').classList.add('hidden');
+    $('clearWeakConfirmWrap').classList.remove('hidden');
+  });
+  $('btnClearWeakCancel').addEventListener('click', () => {
+    $('clearWeakConfirmWrap').classList.add('hidden');
+    $('btnClearWeakStep1').classList.remove('hidden');
+  });
+  $('btnClearWeakConfirm').addEventListener('click', () => {
+    saveWeakMap({});
+    updateWeakBadge();
+    renderTracker();
+    showToast('Weak Locker cleared');
+  });
+
+  // Inline Clear Calc 3 History
+  $('btnClearHistStep1').addEventListener('click', () => {
+    $('btnClearHistStep1').classList.add('hidden');
+    $('clearHistConfirmWrap').classList.remove('hidden');
+  });
+  $('btnClearHistCancel').addEventListener('click', () => {
+    $('clearHistConfirmWrap').classList.add('hidden');
+    $('btnClearHistStep1').classList.remove('hidden');
+  });
+  $('btnClearHistConfirm').addEventListener('click', () => {
+    const master = readMasterTrackerRaw();
+    master.attempts = master.attempts.filter(a => !a || a.testId !== TEST_ID);
+    writeMasterTrackerRaw(master);
+    renderTracker();
+    showToast('Calc 3 history cleared');
+  });
+
+  // Backup buttons
+  $('btnExportCsv').addEventListener('click', exportCSV);
+  $('btnExportJson').addEventListener('click', exportJSON);
+  $('btnImportJson').addEventListener('click', () => $('jsonFileInput').click());
+  $('jsonFileInput').addEventListener('change', (e) => {
+    handleJsonImport(e.target.files[0]);
+    e.target.value = '';
+  });
+
+  // Initialize
+  applyLanguage();
+  renderStartSummary();
+})();
+</script>
+</body>
+</html>
