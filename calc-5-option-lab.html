@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Calc 5: Option Scanning Lab — Speed CBT</title>
+<style>
+  /* ==========================================================================
+     DESIGN TOKENS & RESET (100% Offline Native CSS — Zero External CDNs)
+     ========================================================================== */
+  :root {
+    --navy-950: #0b1120;
+    --navy-900: #111827;
+    --navy-800: #1e293b;
+    --indigo-700: #3730a3;
+    --indigo-600: #4f46e5;
+    --indigo-500: #6366f1;
+    --indigo-100: #e0e7ff;
+    --indigo-50: #eef2ff;
+    --blue-600: #2563eb;
+    --blue-100: #dbeafe;
+    --purple-700: #7e22ce;
+    --purple-100: #f3e8ff;
+    --teal-700: #0f766e;
+    --teal-100: #ccfbf1;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --white: #ffffff;
+    --green-600: #16a34a;
+    --green-500: #22c55e;
+    --green-100: #dcfce7;
+    --green-50: #f0fdf4;
+    --amber-600: #d97706;
+    --amber-500: #f59e0b;
+    --amber-100: #fef3c7;
+    --amber-50: #fffbeb;
+    --red-600: #dc2626;
+    --red-500: #ef4444;
+    --red-100: #fee2e2;
+    --red-50: #fef2f2;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.09);
+    --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.14);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--slate-100);
+    color: var(--slate-900);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-color: transparent; }
+
+  /* ==========================================================================
+     HEADER & TOP BAR
+     ========================================================================== */
+  .app-header {
+    background: linear-gradient(135deg, var(--navy-950) 0%, #1e1b4b 100%);
+    color: var(--white);
+    padding: 10px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: var(--shadow-md);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(99, 102, 241, 0.28);
+    border: 1px solid rgba(165, 180, 252, 0.35);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: #c7d2fe;
+  }
+  .brand-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: #c7d2fe; margin-top: 2px; }
+
+  .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .nav-pills {
+    display: flex;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 3px;
+    border-radius: 10px;
+    gap: 3px;
+  }
+  .nav-pill {
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 7px;
+    transition: all 0.15s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .nav-pill.active {
+    background: var(--white);
+    color: var(--navy-950);
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-badge {
+    background: var(--amber-500);
+    color: var(--navy-950);
+    font-size: 10.5px;
+    font-weight: 800;
+    min-width: 18px; height: 18px;
+    padding: 0 5px;
+    border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .lang-toggle {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .lang-toggle:hover { background: rgba(255, 255, 255, 0.22); }
+
+  /* ==========================================================================
+     LAYOUT & CARDS
+     ========================================================================== */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 12px 44px;
+  }
+  .card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--slate-200);
+    box-shadow: var(--shadow-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .section-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--slate-500);
+    margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .hidden { display: none !important; }
+
+  /* ==========================================================================
+     1-SECOND RULE BANNER & SUMMARY STRIP
+     ========================================================================== */
+  .rule-banner {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    border: 1px solid #a5b4fc;
+    border-radius: var(--radius-md);
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .rule-left { display: flex; align-items: center; gap: 10px; }
+  .rule-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--indigo-600); color: var(--white);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .rule-title { font-size: 13.5px; font-weight: 800; color: var(--indigo-700); }
+  .rule-sub { font-size: 11.5px; color: var(--slate-600); margin-top: 2px; }
+
+  .summary-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 12px;
+  }
+  .strip-metrics { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; }
+  .strip-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--white); border: 1px solid var(--slate-200);
+    padding: 4px 10px; border-radius: 99px; font-weight: 700; color: var(--navy-900);
+  }
+  .strip-pill.amber { background: var(--amber-50); border-color: #fcd34d; color: var(--amber-600); }
+
+  /* ==========================================================================
+     MODULE CARDS & CONFIG CHIPS
+     ========================================================================== */
+  .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .mode-grid .mode-card.full-span { grid-column: 1 / -1; }
+  @media (max-width: 600px) { .mode-grid { grid-template-columns: 1fr; } }
+
+  .mode-card {
+    text-align: left; padding: 11px 13px; border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200); background: var(--slate-50);
+    transition: all 0.15s ease;
+  }
+  .mode-card:hover { border-color: var(--indigo-500); background: var(--white); }
+  .mode-card.selected {
+    border-color: var(--indigo-600); background: var(--indigo-50);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  }
+  .mode-card-title { font-size: 13.5px; font-weight: 700; color: var(--slate-900); margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+  .mode-card-desc { font-size: 11.8px; color: var(--slate-600); line-height: 1.35; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-btn {
+    flex: 1 1 auto; min-width: 76px; padding: 9px 10px; border-radius: var(--radius-sm);
+    border: 2px solid var(--slate-200); background: var(--white); color: var(--slate-700);
+    font-size: 12.5px; font-weight: 600; text-align: center; transition: all 0.15s ease;
+  }
+  .chip-btn:hover { border-color: var(--indigo-500); }
+  .chip-btn.selected { border-color: var(--indigo-600); background: var(--indigo-600); color: var(--white); }
+  .config-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .config-two-col { grid-template-columns: 1fr; } }
+
+  /* ==========================================================================
+     BUTTONS
+     ========================================================================== */
+  .btn-primary {
+    width: 100%; padding: 13px 18px; border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--indigo-600) 0%, var(--indigo-700) 100%);
+    color: var(--white); font-size: 15px; font-weight: 700;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    transition: transform 0.12s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-primary:active { transform: scale(0.985); }
+  .btn-secondary {
+    padding: 9px 14px; border-radius: var(--radius-sm);
+    background: var(--slate-100); border: 1px solid var(--slate-300);
+    color: var(--slate-800); font-size: 13px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-secondary:hover { background: var(--slate-200); }
+  .btn-amber {
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    background: var(--amber-600); color: var(--white);
+    font-size: 12.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-amber:hover { background: #b45309; }
+  .btn-danger-outline {
+    padding: 7px 12px; border-radius: var(--radius-sm);
+    border: 1px solid #fca5a5; background: var(--red-50); color: var(--red-600);
+    font-size: 12px; font-weight: 700;
+  }
+  .btn-danger-outline:hover { background: var(--red-100); }
+  .btn-danger-solid {
+    padding: 7px 12px; border-radius: var(--radius-sm);
+    background: var(--red-600); color: var(--white); font-size: 12.5px; font-weight: 700;
+  }
+
+  /* ==========================================================================
+     WEAPON BADGES
+     ========================================================================== */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+  }
+  .badge-ud { background: var(--blue-100); color: var(--blue-600); }
+  .badge-ds { background: var(--purple-100); color: var(--purple-700); }
+  .badge-div { background: var(--teal-100); color: var(--teal-700); }
+  .badge-app { background: var(--amber-100); color: var(--amber-600); }
+  .badge-mystery { background: var(--slate-200); color: var(--slate-700); }
+  .badge-weak { background: var(--amber-100); color: var(--amber-600); border: 1px solid #fcd34d; }
+
+  /* ==========================================================================
+     ACTIVE CBT EXAM SCREEN
+     ========================================================================== */
+  .exam-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+  }
+  .exam-left-meta { display: flex; align-items: center; gap: 8px; }
+  .q-counter {
+    font-size: 13.5px; font-weight: 800; color: var(--navy-900);
+    background: var(--slate-100); padding: 6px 11px; border-radius: 8px;
+  }
+  .live-score-pill {
+    font-family: var(--font-mono); font-size: 12.5px; font-weight: 800;
+    color: var(--indigo-700); background: var(--indigo-50);
+    border: 1px solid var(--indigo-100); padding: 6px 10px; border-radius: 8px;
+  }
+  .timer-pill {
+    font-family: var(--font-mono); font-size: 16px; font-weight: 800;
+    padding: 5px 14px; border-radius: 8px;
+    background: var(--green-100); color: var(--green-600);
+    min-width: 68px; text-align: center; transition: background 0.2s, color 0.2s;
+  }
+  .timer-pill.amber { background: var(--amber-100); color: var(--amber-600); }
+  .timer-pill.red { background: var(--red-100); color: var(--red-600); }
+
+  .progress-track {
+    width: 100%; height: 8px; background: var(--slate-200);
+    border-radius: 99px; overflow: hidden; margin-bottom: 12px;
+  }
+  .progress-fill {
+    height: 100%; width: 100%; background: var(--green-500);
+    border-radius: 99px; transition: width 0.25s linear, background-color 0.2s ease;
+  }
+  .progress-fill.amber { background: var(--amber-500); }
+  .progress-fill.red { background: var(--red-500); }
+
+  .exam-rule-chip {
+    text-align: center; font-size: 11.5px; font-weight: 700;
+    color: var(--indigo-700); background: var(--indigo-50);
+    border: 1px solid var(--indigo-100); border-radius: 8px;
+    padding: 5px 10px; margin-bottom: 12px;
+  }
+
+  .question-stage {
+    text-align: center; padding: 18px 14px 16px;
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); margin-bottom: 14px;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .question-stage.flash-correct { background: var(--green-50); border-color: var(--green-500); }
+  .question-stage.flash-wrong { background: var(--red-50); border-color: var(--red-500); }
+  .question-stage.flash-timeout { background: var(--amber-50); border-color: var(--amber-500); }
+
+  .stage-badges {
+    display: flex; justify-content: center; gap: 8px;
+    margin-bottom: 10px; min-height: 22px; flex-wrap: wrap;
+  }
+  .question-expr {
+    font-size: clamp(19px, 4.6vw, 27px);
+    font-weight: 800; color: var(--navy-950);
+    line-height: 1.35; word-break: break-word;
+  }
+  .question-expr sup { font-size: 0.62em; vertical-align: super; }
+
+  /* MCQ Options */
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 480px) { .options-grid { grid-template-columns: 1fr; } }
+  .option-btn {
+    padding: 15px 14px 15px 42px; border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200); background: var(--white);
+    font-family: var(--font-mono); font-size: clamp(17px, 4.2vw, 21px);
+    font-weight: 800; color: var(--navy-900);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; transition: all 0.12s ease; min-height: 58px;
+  }
+  .option-btn:hover { border-color: var(--indigo-500); background: var(--indigo-50); }
+  .option-btn:active { transform: scale(0.98); }
+  .option-key {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    font-family: var(--font-sans); font-size: 11.5px; font-weight: 800;
+    color: var(--slate-600); background: var(--slate-100);
+    width: 24px; height: 24px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option-btn.opt-correct { background: var(--green-100); border-color: var(--green-600); color: var(--green-600); }
+  .option-btn.opt-wrong { background: var(--red-100); border-color: var(--red-600); color: var(--red-600); }
+
+  .exam-footer-actions {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; margin-top: 14px;
+  }
+  .kbd-hint {
+    text-align: center; font-size: 11px; color: var(--slate-400); margin-top: 10px;
+  }
+
+  /* ==========================================================================
+     RESULT & WEAPON BREAKDOWN SCREEN
+     ========================================================================== */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi-card {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 11px 10px; text-align: center;
+  }
+  .kpi-val { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--navy-950); }
+  .kpi-val.green { color: var(--green-600); }
+  .kpi-val.indigo { color: var(--indigo-600); }
+  .kpi-label { font-size: 11px; font-weight: 600; color: var(--slate-500); margin-top: 3px; }
+
+  .weapon-breakdown-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
+  }
+  @media (max-width: 640px) { .weapon-breakdown-grid { grid-template-columns: repeat(2, 1fr); } }
+  .wb-card {
+    border: 1px solid var(--slate-200); border-radius: var(--radius-sm);
+    padding: 9px 10px; background: var(--white); text-align: center;
+  }
+  .wb-name { font-size: 11px; font-weight: 700; color: var(--slate-600); margin-bottom: 4px; }
+  .wb-stat { font-family: var(--font-mono); font-size: 15px; font-weight: 800; color: var(--navy-950); }
+  .wb-sub { font-size: 10.5px; color: var(--slate-500); }
+
+  .result-badges-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 12px;
+  }
+  .sync-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 700; color: var(--green-600);
+    background: var(--green-50); border: 1px solid #86efac;
+    padding: 4px 10px; border-radius: 99px;
+  }
+  .result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .result-actions > button { flex: 1 1 140px; }
+
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .filter-pill {
+    padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600;
+    background: var(--slate-100); color: var(--slate-600); border: 1px solid var(--slate-200);
+  }
+  .filter-pill.active { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+
+  .review-item {
+    border: 1px solid var(--slate-200); border-radius: var(--radius-md);
+    padding: 13px 14px; margin-bottom: 10px; background: var(--white);
+  }
+  .review-item.st-wrong { border-left: 4px solid var(--red-500); }
+  .review-item.st-skipped { border-left: 4px solid var(--amber-500); }
+  .review-item.st-correct { border-left: 4px solid var(--green-500); }
+  .review-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 6px;
+  }
+  .review-expr { font-size: 15px; font-weight: 800; color: var(--navy-950); }
+  .review-meta { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; flex-wrap: wrap; }
+  .st-tag { padding: 2px 8px; border-radius: 6px; font-size: 11px; }
+  .st-tag.correct { background: var(--green-100); color: var(--green-600); }
+  .st-tag.wrong { background: var(--red-100); color: var(--red-600); }
+  .st-tag.skipped { background: var(--amber-100); color: var(--amber-600); }
+
+  .review-ans-row {
+    display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--slate-700); margin-bottom: 8px;
+  }
+  .trick-box {
+    background: #f8fafc; border: 1px dashed var(--indigo-500);
+    border-radius: var(--radius-sm); padding: 9px 11px;
+    font-size: 12.5px; color: var(--slate-800); line-height: 1.5;
+  }
+  .trick-title { font-weight: 700; color: var(--indigo-700); margin-right: 4px; }
+
+  .celebrate-banner {
+    background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+    color: var(--white); border-radius: var(--radius-md);
+    padding: 12px 16px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  /* ==========================================================================
+     3-TAB MASTER TRACKER
+     ========================================================================== */
+  .tracker-tabs {
+    display: flex; gap: 6px; border-bottom: 2px solid var(--slate-200);
+    margin-bottom: 14px; overflow-x: auto;
+  }
+  .tracker-tab {
+    padding: 9px 14px; font-size: 13px; font-weight: 700;
+    color: var(--slate-500); border-bottom: 3px solid transparent;
+    margin-bottom: -2px; white-space: nowrap;
+  }
+  .tracker-tab.active { color: var(--indigo-600); border-bottom-color: var(--indigo-600); }
+
+  .milestone-box {
+    background: var(--indigo-50); border: 1px solid var(--indigo-100);
+    border-radius: var(--radius-md); padding: 11px 14px; margin-bottom: 14px;
+  }
+  .milestone-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12.5px; font-weight: 700; color: var(--indigo-700); margin-bottom: 6px;
+  }
+  .milestone-bar { height: 8px; background: var(--white); border-radius: 99px; overflow: hidden; }
+  .milestone-fill { height: 100%; background: var(--indigo-600); border-radius: 99px; transition: width 0.4s ease; }
+
+  .charts-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 700px) { .charts-grid-2 { grid-template-columns: 1fr; } }
+  .chart-card {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 12px;
+  }
+  .chart-title { font-size: 12px; font-weight: 700; color: var(--slate-700); margin-bottom: 8px; }
+  .svg-chart { width: 100%; height: auto; display: block; }
+
+  .weak-list-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px; margin-bottom: 14px;
+  }
+  .weak-chip-card {
+    background: var(--amber-50); border: 1px solid #fcd34d;
+    border-radius: var(--radius-sm); padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .weak-chip-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+  .weak-chip-expr { font-size: 13px; font-weight: 800; color: var(--navy-950); }
+  .weak-remove-btn { font-size: 14px; color: var(--slate-500); padding: 0 4px; border-radius: 4px; }
+  .weak-remove-btn:hover { background: var(--red-100); color: var(--red-600); }
+  .weak-chip-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--slate-600); }
+  .streak-dots { display: inline-flex; align-items: center; gap: 4px; }
+  .streak-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--slate-300); border: 1px solid var(--slate-400); }
+  .streak-dot.filled { background: var(--green-500); border-color: var(--green-600); }
+
+  .table-wrap { overflow-x: auto; margin-bottom: 12px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .data-table th {
+    text-align: left; padding: 8px; background: var(--slate-100);
+    color: var(--slate-600); font-weight: 700; border-bottom: 1px solid var(--slate-200); white-space: nowrap;
+  }
+  .data-table td { padding: 8px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+
+  .sync-log-box {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-sm); padding: 12px; margin-bottom: 14px; font-size: 12.5px;
+  }
+  .backup-bar { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--slate-200); align-items: center; }
+
+  /* ==========================================================================
+     INLINE MODAL & TOAST
+     ========================================================================== */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+    display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+  }
+  .modal-box {
+    background: var(--white); border-radius: var(--radius-lg);
+    max-width: 380px; width: 100%; padding: 20px; box-shadow: var(--shadow-lg);
+  }
+  .modal-title { font-size: 16px; font-weight: 800; color: var(--navy-950); margin-bottom: 8px; }
+  .modal-desc { font-size: 13.5px; color: var(--slate-600); margin-bottom: 18px; line-height: 1.45; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+  .toast-wrap {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 120; pointer-events: none;
+  }
+  .toast {
+    background: var(--navy-950); color: var(--white);
+    padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 600;
+    box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(12px);
+    transition: all 0.25s ease; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ==========================================================================
+     HEADER
+     ========================================================================== -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M8 11h6"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title" data-i18n="appTitle">Calc 5: Option Scanning Lab</div>
+        <div class="brand-sub" data-i18n="appSub">SSC CGL &amp; RRB NTPC 2026 • Speed Elimination CBT</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="nav-pills" role="tablist">
+        <button class="nav-pill active" id="navPractice" data-i18n="navPractice">Practice CBT</button>
+        <button class="nav-pill" id="navTracker">
+          <span data-i18n="navTracker">Tracker / Analytics</span>
+          <span class="nav-badge" id="headerWeakBadge">0</span>
+        </button>
+      </div>
+      <button class="lang-toggle" id="langToggle" title="Switch Language">EN / हिं</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ==========================================================================
+       VIEW 1: START / CONFIG SCREEN
+       ========================================================================== -->
+  <section id="viewStart">
+    <div class="rule-banner">
+      <div class="rule-left">
+        <div class="rule-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="rule-title" data-i18n="ruleTitle">1-Second Rule: Scan Options First!</div>
+          <div class="rule-sub" data-i18n="ruleSub">Strictly MCQ Mode — Eliminate 3 wrong options in 2–4 seconds without full calculation.</div>
+        </div>
+      </div>
+      <button class="btn-amber hidden" id="btnStartWeak" data-i18n="practiceWeakBtn">Practice Weak List</button>
+    </div>
+
+    <div class="summary-strip">
+      <div class="strip-metrics">
+        <span class="strip-pill" id="stripRepeats">Repeats: 0 / 21</span>
+        <span class="strip-pill amber" id="stripWeak">Weak Locker: 0</span>
+        <span class="strip-pill" id="stripMarking">RRB (+1 / −0.33)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" data-i18n="secModule">1. Select Scanning Weapon Module</div>
+      <div class="mode-grid" id="moduleGrid">
+        <button class="mode-card selected full-span" data-mod="all_mix">
+          <div class="mode-card-title" data-i18n="modAllTitle">All Mix (Exam Lab — Mystery Weapon)</div>
+          <div class="mode-card-desc" data-i18n="modAllDesc">Mixes all 4 weapons. Weapon name is HIDDEN during the test so you genuinely scan options first!</div>
+        </button>
+        <button class="mode-card" data-mod="ud">
+          <div class="mode-card-title"><span class="badge badge-ud">UD</span> <span data-i18n="modUdTitle">Unit Digit</span></div>
+          <div class="mode-card-desc" data-i18n="modUdDesc">4 distinct last digits — solve heavy products &amp; squares in 2 seconds using only the last digit.</div>
+        </button>
+        <button class="mode-card" data-mod="ds">
+          <div class="mode-card-title"><span class="badge badge-ds">Mod 9</span> <span data-i18n="modDsTitle">Digital Sum</span></div>
+          <div class="mode-card-desc" data-i18n="modDsDesc">All 4 options share the SAME unit digit (UD fails!). Cast out 9s to nail the exact answer.</div>
+        </button>
+        <button class="mode-card" data-mod="div">
+          <div class="mode-card-title"><span class="badge badge-div">÷ Rule</span> <span data-i18n="modDivTitle">Divisibility Rules</span></div>
+          <div class="mode-card-desc" data-i18n="modDivDesc">Mensuration (π = 22/7 → 11) &amp; Number System (72, 88, 99, 7, 11, 13, 37) checks.</div>
+        </button>
+        <button class="mode-card" data-mod="app">
+          <div class="mode-card-title"><span class="badge badge-app">≈</span> <span data-i18n="modAppTitle">Approximation</span></div>
+          <div class="mode-card-desc" data-i18n="modAppDesc">DI &amp; Simplification messy decimals with spaced options — round mentally &amp; pick fast.</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="config-two-col">
+        <div>
+          <div class="section-label" data-i18n="secSpeed">2. Speed Level (Auto-Advance)</div>
+          <div class="chip-row" id="speedRow">
+            <button class="chip-btn" data-speed="15" data-i18n="speedLearn">Learn (15s)</button>
+            <button class="chip-btn selected" data-speed="10" data-i18n="speedExam">Exam (10s)</button>
+            <button class="chip-btn" data-speed="6" data-i18n="speedTopper">Topper (6s)</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-label" data-i18n="secMarking">3. Marking Scheme</div>
+          <div class="chip-row" id="markingRow">
+            <button class="chip-btn selected" data-mark="rrb">RRB (+1 / −0.33)</button>
+            <button class="chip-btn" data-mark="ssc">SSC (+2 / −0.5)</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px;">
+        <div class="section-label" data-i18n="secQCount">4. Question Count</div>
+        <div class="chip-row" id="qCountRow">
+          <button class="chip-btn" data-count="15">15 Qs</button>
+          <button class="chip-btn selected" data-count="20">20 Qs</button>
+          <button class="chip-btn" data-count="25">25 Qs</button>
+          <button class="chip-btn" data-count="30">30 Qs</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <button class="btn-primary" id="btnStartTest">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span data-i18n="startBtn">Start Option Scanning Lab</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 2: ACTIVE CBT EXAM SCREEN (STRICTLY MCQ)
+       ========================================================================== -->
+  <section id="viewExam" class="hidden">
+    <div class="card">
+      <div class="exam-topbar">
+        <div class="exam-left-meta">
+          <div class="q-counter" id="examQCounter">Q 1 / 20</div>
+          <div class="live-score-pill" id="examLiveScore">Score: 0</div>
+        </div>
+        <div class="timer-pill" id="examTimerPill">10s</div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="examProgressFill"></div>
+      </div>
+
+      <div class="exam-rule-chip" data-i18n="examRuleChip">👁 1-Second Rule: Scan Options First!</div>
+
+      <div class="question-stage" id="questionStage">
+        <div class="stage-badges">
+          <span class="badge badge-mystery" id="badgeWeapon">Scan Options First</span>
+          <span class="badge badge-weak hidden" id="badgeWeakItem" data-i18n="weakBadge">Weak Locker</span>
+        </div>
+        <div class="question-expr" id="questionExpr">487 × 364 = ?</div>
+      </div>
+
+      <div id="mcqContainer" class="options-grid"></div>
+
+      <div class="exam-footer-actions">
+        <button class="btn-secondary" id="btnSkipQ" data-i18n="skipBtn">Skip / Next</button>
+        <button class="btn-danger-outline" id="btnQuitExam" data-i18n="submitEndBtn">Submit / End</button>
+      </div>
+      <div class="kbd-hint" data-i18n="kbdHint">Shortcuts: Keys A/B/C/D or 1/2/3/4 to answer • Space/Enter to Skip</div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 3: RESULT & SHORTCUT REVIEW SCREEN
+       ========================================================================== -->
+  <section id="viewResult" class="hidden">
+    <div id="celebrateBanner" class="celebrate-banner hidden">
+      <div>
+        <div style="font-size:15px;font-weight:800;" data-i18n="celebrateTitle">Sharp Option Scanning!</div>
+        <div style="font-size:12px;opacity:0.92;" data-i18n="celebrateSub">80%+ Accuracy achieved. You are eliminating options like a topper!</div>
+      </div>
+      <div style="font-size:24px;">🎯</div>
+    </div>
+
+    <div class="card">
+      <div class="result-badges-row">
+        <span class="badge badge-ud" id="resRepeatBadge">Repeat #1</span>
+        <span class="sync-pill" data-i18n="syncPillText">● Saved Locally &amp; Synced to play.html</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val indigo" id="resScore">0</div>
+          <div class="kpi-label" id="resScoreLabel">Score (+1/−0.33)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val green" id="resAccuracy">0%</div>
+          <div class="kpi-label" data-i18n="kpiAccuracy">Accuracy</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="resAvgSpeed">0.0s</div>
+          <div class="kpi-label" data-i18n="kpiSpeed">Avg Speed (sec/Q)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="resBreakdown">0/0/0</div>
+          <div class="kpi-label" data-i18n="kpiBreakdown">C / W / S</div>
+        </div>
+      </div>
+
+      <div class="section-label" data-i18n="secWeaponBreakdown">Weapon-Wise Accuracy Breakdown</div>
+      <div class="weapon-breakdown-grid" id="weaponBreakdownGrid"></div>
+
+      <div class="result-actions">
+        <button class="btn-amber" id="btnRetryWrong" data-i18n="retryWrongBtn">Retry Wrong Only</button>
+        <button class="btn-primary" id="btnNewSame" data-i18n="newSameBtn">New Random Test</button>
+        <button class="btn-secondary" id="btnHome" data-i18n="homeBtn">Home / Module</button>
+        <button class="btn-secondary" id="btnOpenTracker" data-i18n="openTrackerBtn">Tracker / Analytics</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" data-i18n="secReview">Shortcut Review Cards</div>
+      <div class="filter-pills" id="reviewFilterPills">
+        <button class="filter-pill active" data-filter="all" data-i18n="filterAll">All</button>
+        <button class="filter-pill" data-filter="wrong_skip" data-i18n="filterWrong">Wrong &amp; Skipped</button>
+        <button class="filter-pill" data-filter="correct" data-i18n="filterCorrect">Correct</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 4: 3-TAB MASTER TRACKER
+       ========================================================================== -->
+  <section id="viewTracker" class="hidden">
+    <div class="card">
+      <div class="tracker-tabs" role="tablist">
+        <button class="tracker-tab active" data-tab="history" data-i18n="tabHistory">History &amp; Progress</button>
+        <button class="tracker-tab" data-tab="weak" data-i18n="tabWeak">Weak Locker</button>
+        <button class="tracker-tab" data-tab="sync" data-i18n="tabSync">Sync &amp; Data</button>
+      </div>
+
+      <!-- TAB 1: HISTORY & PROGRESS -->
+      <div id="trackerTabHistory">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val indigo" id="trTotalRepeats">0</div>
+            <div class="kpi-label" data-i18n="trRepeats">Total Repeats</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val green" id="trBestScore">0</div>
+            <div class="kpi-label" data-i18n="trBestScore">Best Score</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="trBestAcc">0%</div>
+            <div class="kpi-label" data-i18n="trBestAcc">Best Accuracy</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="trBestSpeed">—</div>
+            <div class="kpi-label" data-i18n="trBestSpd">Best Avg Speed</div>
+          </div>
+        </div>
+
+        <div class="milestone-box">
+          <div class="milestone-head">
+            <span data-i18n="trMilestoneTitle">21-Repeat &amp; 101-Repeat Mastery Milestone</span>
+            <span id="trMilestoneCount">0 / 21</span>
+          </div>
+          <div class="milestone-bar">
+            <div class="milestone-fill" id="trMilestoneFill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="charts-grid-2">
+          <div class="chart-card">
+            <div class="chart-title" data-i18n="chartAcc">Recent Accuracy % Trend</div>
+            <div id="chartAccSvg"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title" data-i18n="chartSpd">Recent Avg Speed (sec/Q)</div>
+            <div id="chartSpdSvg"></div>
+          </div>
+        </div>
+
+        <div class="section-label" data-i18n="secAttemptTable">Attempt History</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="thDate">Date</th>
+                <th data-i18n="thMod">Module</th>
+                <th data-i18n="thSpeedLvl">Timer</th>
+                <th data-i18n="thScore">Score</th>
+                <th data-i18n="thAcc">Acc %</th>
+                <th data-i18n="thAvgSpd">Avg Spd</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: WEAK LOCKER -->
+      <div id="trackerTabWeak" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <div style="font-size:14px;font-weight:700;" data-i18n="weakLockerHead">Locked Weak Questions (3/3 Consecutive Correct to Graduate)</div>
+            <div style="font-size:12px;color:var(--slate-500);" data-i18n="weakLockerSub">Up to 30% of every new test automatically pulls from this locker.</div>
+          </div>
+          <button class="btn-amber" id="btnTrackerDrillWeak" data-i18n="practiceWeakNow">Practice Weak List Now</button>
+        </div>
+        <div id="weakLockerGrid" class="weak-list-grid"></div>
+      </div>
+
+      <!-- TAB 3: SYNC & DATA -->
+      <div id="trackerTabSync" class="hidden">
+        <div class="sync-log-box">
+          <div style="font-weight:700;color:var(--navy-900);margin-bottom:6px;" data-i18n="syncLogHead">Google Sheets (play.html / Mock_Tracker) Auto-Sync Status</div>
+          <div id="syncLogText" style="color:var(--slate-600);">Ready to send CBT_TEST_COMPLETE to parent play.html upon test completion.</div>
+        </div>
+
+        <div class="backup-bar">
+          <button class="btn-secondary" id="btnExportJson" data-i18n="exportJson">Export JSON Backup</button>
+          <button class="btn-secondary" id="btnImportJson" data-i18n="importJson">Import JSON Backup</button>
+          <input type="file" id="jsonFileInput" accept=".json" class="hidden">
+
+          <button class="btn-danger-outline" id="btnResetStep1" data-i18n="resetBtn">Reset Calc 5 Data</button>
+          <span id="resetConfirmWrap" class="hidden" style="display:inline-flex;gap:6px;align-items:center;">
+            <button class="btn-danger-solid" id="btnResetConfirm" data-i18n="confirmReset">Confirm Reset</button>
+            <button class="btn-secondary" id="btnResetCancel" style="padding:6px 10px;font-size:12px;" data-i18n="cancelBtn">Cancel</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- INLINE QUIT MODAL (Zero browser confirm()) -->
+<div id="quitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-title" data-i18n="modalQuitTitle">Submit / End Test Early?</div>
+    <div class="modal-desc" data-i18n="modalQuitDesc">Remaining unanswered questions will be marked as skipped. Completed answers will be scored and saved.</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="btnModalCancel" data-i18n="modalCancel">Continue Test</button>
+      <button class="btn-danger-solid" id="btnModalConfirm" data-i18n="modalConfirm">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap"><div id="toastEl" class="toast"></div></div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ==========================================================================
+     CONSTANTS & STORAGE KEYS
+     ========================================================================== */
+  const TEST_ID = 'calc-5-option-lab.html';
+  const TEST_NAME = 'Calc 5: Option Scanning Lab';
+  const SUBJECT = 'Calculation';
+  const WEAK_KEY = 'calc5_option_lab_weak_v1';
+  const MASTER_TRACKER_KEY = 'sk_attarul_cbt_master_tracker_v1';
+  const LANG_KEY = 'calc5_option_lab_lang_v1';
+
+  /* ==========================================================================
+     BILINGUAL DICTIONARY (EN / HI)
+     ========================================================================== */
+  const I18N = {
+    en: {
+      appTitle: 'Calc 5: Option Scanning Lab',
+      appSub: 'SSC CGL & RRB NTPC 2026 • Speed Elimination CBT',
+      navPractice: 'Practice CBT',
+      navTracker: 'Tracker / Analytics',
+      ruleTitle: '1-Second Rule: Scan Options First!',
+      ruleSub: 'Strictly MCQ Mode — Eliminate 3 wrong options in 2–4 seconds without full calculation.',
+      practiceWeakBtn: 'Practice Weak List',
+      secModule: '1. Select Scanning Weapon Module',
+      modAllTitle: 'All Mix (Exam Lab — Mystery Weapon)',
+      modAllDesc: 'Mixes all 4 weapons. Weapon name is HIDDEN during the test so you genuinely scan options first!',
+      modUdTitle: 'Unit Digit (UD)',
+      modUdDesc: '4 distinct last digits — solve heavy products & squares in 2 seconds using only the last digit.',
+      modDsTitle: 'Digital Sum (Mod 9)',
+      modDsDesc: 'All 4 options share the SAME unit digit (UD fails!). Cast out 9s to nail the exact answer.',
+      modDivTitle: 'Divisibility Rules',
+      modDivDesc: 'Mensuration (π = 22/7 → 11) & Number System (72, 88, 99, 7, 11, 13, 37) checks.',
+      modAppTitle: 'Approximation',
+      modAppDesc: 'DI & Simplification messy decimals with spaced options — round mentally & pick fast.',
+      secSpeed: '2. Speed Level (Auto-Advance)',
+      speedLearn: 'Learn (15s)',
+      speedExam: 'Exam (10s)',
+      speedTopper: 'Topper (6s)',
+      secMarking: '3. Marking Scheme',
+      secQCount: '4. Question Count',
+      startBtn: 'Start Option Scanning Lab',
+      examRuleChip: '👁 1-Second Rule: Scan Options First!',
+      weakBadge: 'Weak Locker',
+      skipBtn: 'Skip / Next',
+      submitEndBtn: 'Submit / End',
+      kbdHint: 'Shortcuts: Keys A/B/C/D or 1/2/3/4 to answer • Space/Enter to Skip',
+      celebrateTitle: 'Sharp Option Scanning!',
+      celebrateSub: '80%+ Accuracy achieved. You are eliminating options like a topper!',
+      syncPillText: '● Saved Locally & Synced to play.html',
+      kpiAccuracy: 'Accuracy',
+      kpiSpeed: 'Avg Speed (sec/Q)',
+      kpiBreakdown: 'C / W / S',
+      secWeaponBreakdown: 'Weapon-Wise Accuracy Breakdown',
+      retryWrongBtn: 'Retry Wrong Only',
+      newSameBtn: 'New Random Test',
+      homeBtn: 'Home / Module',
+      openTrackerBtn: 'Tracker / Analytics',
+      secReview: 'Shortcut Review Cards',
+      filterAll: 'All',
+      filterWrong: 'Wrong & Skipped',
+      filterCorrect: 'Correct',
+      tabHistory: 'History & Progress',
+      tabWeak: 'Weak Locker',
+      tabSync: 'Sync & Data',
+      trRepeats: 'Total Repeats',
+      trBestScore: 'Best Score',
+      trBestAcc: 'Best Accuracy',
+      trBestSpd: 'Best Avg Speed',
+      trMilestoneTitle: '21-Repeat & 101-Repeat Mastery Milestone',
+      chartAcc: 'Recent Accuracy % Trend',
+      chartSpd: 'Recent Avg Speed (sec/Q)',
+      secAttemptTable: 'Attempt History',
+      thDate: 'Date',
+      thMod: 'Module',
+      thSpeedLvl: 'Timer',
+      thScore: 'Score',
+      thAcc: 'Acc %',
+      thAvgSpd: 'Avg Spd',
+      weakLockerHead: 'Locked Weak Questions (3/3 Consecutive Correct to Graduate)',
+      weakLockerSub: 'Up to 30% of every new test automatically pulls from this locker.',
+      practiceWeakNow: 'Practice Weak List Now',
+      syncLogHead: 'Google Sheets (play.html / Mock_Tracker) Auto-Sync Status',
+      exportJson: 'Export JSON Backup',
+      importJson: 'Import JSON Backup',
+      resetBtn: 'Reset Calc 5 Data',
+      confirmReset: 'Confirm Reset',
+      cancelBtn: 'Cancel',
+      modalQuitTitle: 'Submit / End Test Early?',
+      modalQuitDesc: 'Remaining unanswered questions will be marked as skipped. Completed answers will be scored and saved.',
+      modalCancel: 'Continue Test',
+      modalConfirm: 'Submit Now'
+    },
+    hi: {
+      appTitle: 'कैलकुलेशन 5: ऑप्शन स्कैनिंग लैब',
+      appSub: 'SSC CGL & RRB NTPC 2026 • स्पीड एलिमिनेशन CBT',
+      navPractice: 'प्रैक्टिस CBT',
+      navTracker: 'ट्रैकर / एनालिटिक्स',
+      ruleTitle: '1-सेकंड नियम: पहले चारों ऑप्शन देखें!',
+      ruleSub: 'केवल MCQ मोड — पूरा हल किए बिना 2–4 सेकंड में 3 गलत ऑप्शन हटाएं।',
+      practiceWeakBtn: 'Weak लिस्ट अभ्यास करें',
+      secModule: '1. स्कैनिंग हथियार मॉड्यूल चुनें',
+      modAllTitle: 'ऑल मिक्स (एग्जाम लैब — हिडन हथियार)',
+      modAllDesc: 'सभी 4 हथियारों का मिश्रण। टेस्ट के दौरान हथियार का नाम छिपा रहेगा ताकि आप खुद ऑप्शन स्कैन करें!',
+      modUdTitle: 'यूनिट डिजिट (UD)',
+      modUdDesc: '4 अलग-अलग आखिरी अंक — बड़े गुणा और वर्ग को केवल इकाई अंक से 2 सेकंड में हल करें।',
+      modDsTitle: 'डिजिटल सम (Mod 9)',
+      modDsDesc: 'सभी 4 ऑप्शन का इकाई अंक समान होगा (UD फेल!)। 9 हटाकर (Mod 9) सटीक उत्तर पकड़ें।',
+      modDivTitle: 'विभाज्यता नियम (Divisibility)',
+      modDivDesc: 'मेंसुरेशन (π = 22/7 → 11) और नंबर सिस्टम (72, 88, 99, 7, 11, 13, 37) के नियम।',
+      modAppTitle: 'एप्रोक्सिमेशन (Approximation)',
+      modAppDesc: 'DI और सिम्प्लिफिकेशन के दशमलव सवाल — मन में राउंड करके तुरंत सही ऑप्शन चुनें।',
+      secSpeed: '2. स्पीड लेवल (ऑटो-एडवांस टाइमर)',
+      speedLearn: 'लर्न (15 सेकंड)',
+      speedExam: 'एग्जाम (10 सेकंड)',
+      speedTopper: 'टॉपर (6 सेकंड)',
+      secMarking: '3. मार्किंग स्कीम',
+      secQCount: '4. प्रश्नों की संख्या',
+      startBtn: 'ऑप्शन स्कैनिंग लैब शुरू करें',
+      examRuleChip: '👁 1-सेकंड नियम: पहले चारों ऑप्शन देखें!',
+      weakBadge: 'कमज़ोर सूची',
+      skipBtn: 'छोड़ें / अगला',
+      submitEndBtn: 'समाप्त / सबमिट करें',
+      kbdHint: 'शॉर्टकट: उत्तर के लिए A/B/C/D या 1/2/3/4 • छोड़ने के लिए Space/Enter',
+      celebrateTitle: 'शानदार ऑप्शन स्कैनिंग!',
+      celebrateSub: '80%+ एक्यूरेसी हासिल की। आप टॉपर की तरह ऑप्शन एलिमिनेट कर रहे हैं!',
+      syncPillText: '● लोकल में सेव और play.html पर सिंक',
+      kpiAccuracy: 'एक्यूरेसी',
+      kpiSpeed: 'औसत गति (सेकंड/प्रश्न)',
+      kpiBreakdown: 'सही / गलत / छोड़े',
+      secWeaponBreakdown: 'हथियार के अनुसार एक्यूरेसी',
+      retryWrongBtn: 'केवल गलत प्रश्न दोहराएं',
+      newSameBtn: 'नया रैंडम टेस्ट दें',
+      homeBtn: 'होम / मॉड्यूल',
+      openTrackerBtn: 'ट्रैकर / एनालिटिक्स',
+      secReview: 'शॉर्टकट रिव्यू कार्ड्स',
+      filterAll: 'सभी',
+      filterWrong: 'गलत और छोड़े गए',
+      filterCorrect: 'सही',
+      tabHistory: 'इतिहास और प्रोग्रेस',
+      tabWeak: 'Weak लॉकर',
+      tabSync: 'सिंक और डेटा',
+      trRepeats: 'कुल रिपीट',
+      trBestScore: 'सर्वश्रेष्ठ स्कोर',
+      trBestAcc: 'सर्वश्रेष्ठ एक्यूरेसी',
+      trBestSpd: 'सबसे तेज़ गति',
+      trMilestoneTitle: '21-रिपीट और 101-रिपीट मास्टरी माइलस्टोन',
+      chartAcc: 'हालिया एक्यूरेसी % ट्रेंड',
+      chartSpd: 'हालिया औसत गति (सेकंड/प्रश्न)',
+      secAttemptTable: 'अटेम्प्ट इतिहास',
+      thDate: 'दिनांक',
+      thMod: 'मॉड्यूल',
+      thSpeedLvl: 'टाइमर',
+      thScore: 'स्कोर',
+      thAcc: 'एक्यूरेसी',
+      thAvgSpd: 'औसत गति',
+      weakLockerHead: 'लॉक किए गए कमज़ोर सवाल (लगातार 3 सही पर अनलॉक)',
+      weakLockerSub: 'हर नए टेस्ट में 30% तक सवाल अपने आप इसी लॉकर से आते हैं।',
+      practiceWeakNow: 'अभी Weak लिस्ट अभ्यास करें',
+      syncLogHead: 'Google Sheets (play.html / Mock_Tracker) ऑटो-सिंक स्टेटस',
+      exportJson: 'JSON बैकअप एक्सपोर्ट',
+      importJson: 'JSON बैकअप इम्पोर्ट',
+      resetBtn: 'Calc 5 डेटा रीसेट करें',
+      confirmReset: 'हाँ, रीसेट करें',
+      cancelBtn: 'रद्द करें',
+      modalQuitTitle: 'क्या टेस्ट अभी समाप्त करें?',
+      modalQuitDesc: 'बाकी बचे प्रश्न छोड़े गए (Skipped) माने जाएंगे। हल किए गए प्रश्नों का स्कोर सेव होगा।',
+      modalCancel: 'टेस्ट जारी रखें',
+      modalConfirm: 'अभी सबमिट करें'
+    }
+  };
+
+  /* ==========================================================================
+     APPLICATION STATE
+     ========================================================================== */
+  const state = {
+    lang: localStorage.getItem(LANG_KEY) || 'en',
+    view: 'start', // start | exam | result | tracker
+    config: {
+      module: 'all_mix',
+      speedSec: 10,
+      marking: 'rrb', // rrb (+1/-0.33) | ssc (+2/-0.5)
+      qCount: 20
+    },
+    exam: {
+      active: false,
+      isRetryWrong: false,
+      isWeakDrill: false,
+      hideWeapon: true,
+      questions: [],
+      currentIndex: 0,
+      responses: [],
+      liveScore: 0,
+      timeLeft: 10,
+      qStartPerf: 0,
+      tickerId: null,
+      isLocked: false
+    },
+    lastResult: null,
+    reviewFilter: 'all',
+    trackerTab: 'history',
+    syncLog: []
+  };
+
+  const $ = (id) => document.getElementById(id);
+  let toastTimer = null;
+
+  function showToast(msg) {
+    const el = $('toastEl');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  /* ==========================================================================
+     MATH HELPERS (STRICTLY VERIFIED)
+     ========================================================================== */
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function ds(n) {
+    const abs = Math.abs(Math.round(n));
+    if (abs === 0) return 0;
+    const m = abs % 9;
+    return m === 0 ? 9 : m;
+  }
+
+  /* ==========================================================================
+     WEAPON 1: UNIT DIGIT (UD) GENERATOR
+     Guarantees 4 STRICTLY DISTINCT unit digits with realistic close magnitudes
+     ========================================================================== */
+  function genUnitDigitQ() {
+    const type = pick(['mul', 'sum_prod', 'sq_diff']);
+    let promptEn = '', promptHi = '', ans = 0, trickEn = '', trickHi = '';
+
+    if (type === 'mul') {
+      const a = randInt(231, 899);
+      const b = randInt(142, 789);
+      ans = a * b;
+      const ua = a % 10, ub = b % 10, uAns = ans % 10;
+      promptEn = `${a} × ${b} = ?`;
+      promptHi = `${a} × ${b} = ?`;
+      trickEn = `Unit Digit: ${ua} × ${ub} = ${ua * ub} → Last digit is ${uAns}. Only ${ans} ends in ${uAns}!`;
+      trickHi = `इकाई अंक: ${ua} × ${ub} = ${ua * ub} → अंतिम अंक ${uAns}। केवल ${ans} के अंत में ${uAns} है!`;
+    } else if (type === 'sum_prod') {
+      const a = randInt(312, 789), b = randInt(213, 687);
+      const c = randInt(214, 589), d = randInt(123, 478);
+      ans = a * b + c * d;
+      const u1 = (a * b) % 10, u2 = (c * d) % 10, uAns = ans % 10;
+      promptEn = `${a} × ${b} + ${c} × ${d} = ?`;
+      promptHi = `${a} × ${b} + ${c} × ${d} = ?`;
+      trickEn = `Unit Digit: (${a % 10}×${b % 10} → ${u1}) + (${c % 10}×${d % 10} → ${u2}) = ${u1 + u2} → Last digit is ${uAns}. Only ${ans} ends in ${uAns}!`;
+      trickHi = `इकाई अंक: (${a % 10}×${b % 10} → ${u1}) + (${c % 10}×${d % 10} → ${u2}) = ${u1 + u2} → अंतिम अंक ${uAns}। केवल ${ans} सही है!`;
+    } else {
+      const a = randInt(231, 489);
+      const b = randInt(112, a - 45);
+      ans = a * a - b * b;
+      const u1 = (a * a) % 10, u2 = (b * b) % 10, uAns = ans % 10;
+      promptEn = `${a}<sup>2</sup> − ${b}<sup>2</sup> = ?`;
+      promptHi = `${a}<sup>2</sup> − ${b}<sup>2</sup> = ?`;
+      trickEn = `Unit Digit: ${a % 10}² → ${u1}, ${b % 10}² → ${u2}. (${u1} − ${u2}) mod 10 = ${uAns}. Only ${ans} ends in ${uAns}!`;
+      trickHi = `इकाई अंक: ${a % 10}² → ${u1}, ${b % 10}² → ${u2}। (${u1} − ${u2}) से अंतिम अंक ${uAns}। केवल ${ans} सही है!`;
+    }
+
+    // Build 3 distractors with STRICTLY DISTINCT unit digits and similar leading digits
+    const usedUD = new Set([ans % 10]);
+    const opts = [ans];
+    const deltas = shuffle([-18, -17, -14, -13, -12, -11, -9, -8, -7, -6, -4, -3, -2, -1, 1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13, 14, 17, 18]);
+    for (const d of deltas) {
+      if (opts.length >= 4) break;
+      const cand = ans + d;
+      if (cand > 0 && !usedUD.has(cand % 10)) {
+        usedUD.add(cand % 10);
+        opts.push(cand);
+      }
+    }
+
+    return {
+      sig: `ud_${type}_${ans}`,
+      weapon: 'ud',
+      promptEn, promptHi,
+      answer: ans,
+      options: shuffle(opts),
+      trickEn, trickHi
+    };
+  }
+
+  /* ==========================================================================
+     WEAPON 2: DIGITAL SUM (MOD 9) GENERATOR
+     ALL 4 options share the SAME unit digit (UD fails!),
+     and have 4 STRICTLY DISTINCT Digital Sums (100% unique elimination!)
+     ========================================================================== */
+  function genDigitalSumQ() {
+    const type = pick(['mul', 'mul_add', 'sq_sum', 'pct_sum']);
+    let promptEn = '', promptHi = '', ans = 0, exprDsNoteEn = '', exprDsNoteHi = '';
+
+    if (type === 'mul') {
+      const a = randInt(312, 887);
+      const b = randInt(214, 786);
+      ans = a * b;
+      const da = ds(a), db = ds(b), dAns = ds(ans);
+      promptEn = `${a} × ${b} = ?`;
+      promptHi = `${a} × ${b} = ?`;
+      exprDsNoteEn = `DS(${a})=${da}, DS(${b})=${db} → DS = DS(${da}×${db}) = ${dAns}`;
+      exprDsNoteHi = `DS(${a})=${da}, DS(${b})=${db} → DS(${da}×${db}) = ${dAns}`;
+    } else if (type === 'mul_add') {
+      const a = randInt(234, 678), b = randInt(142, 487), c = randInt(215, 895);
+      ans = a * b + c;
+      const da = ds(a), db = ds(b), dc = ds(c), dAns = ds(ans);
+      promptEn = `${a} × ${b} + ${c} = ?`;
+      promptHi = `${a} × ${b} + ${c} = ?`;
+      exprDsNoteEn = `DS = DS(${da}×${db}) + ${dc} = ${ds(da * db)} + ${dc} → ${dAns}`;
+      exprDsNoteHi = `DS = DS(${da}×${db}) + ${dc} = ${ds(da * db)} + ${dc} → ${dAns}`;
+    } else if (type === 'sq_sum') {
+      const a = randInt(142, 389), b = randInt(113, 297);
+      ans = a * a + b * b;
+      const da = ds(a), db = ds(b), dAns = ds(ans);
+      promptEn = `${a}<sup>2</sup> + ${b}<sup>2</sup> = ?`;
+      promptHi = `${a}<sup>2</sup> + ${b}<sup>2</sup> = ?`;
+      exprDsNoteEn = `DS(${a})=${da}→${ds(da * da)}, DS(${b})=${db}→${ds(db * db)} → Sum DS = ${dAns}`;
+      exprDsNoteHi = `DS(${a})=${da}→${ds(da * da)}, DS(${b})=${db}→${ds(db * db)} → योग DS = ${dAns}`;
+    } else {
+      // Exact integer percentage sum: e.g. 35% of 840 + 42% of 650
+      const p1 = pick([15, 25, 35, 45, 55, 65]), n1 = randInt(12, 48) * 20;
+      const p2 = pick([12, 16, 24, 32, 42, 48]), n2 = randInt(11, 35) * 25;
+      ans = (p1 * n1) / 100 + (p2 * n2) / 100;
+      const d1 = ds(ds(p1) * ds(n1)), d2 = ds(ds(p2) * ds(n2)), dAns = ds(ans);
+      promptEn = `${p1}% of ${n1} + ${p2}% of ${n2} = ?`;
+      promptHi = `${n1} का ${p1}% + ${n2} का ${p2}% = ?`;
+      exprDsNoteEn = `DS(${p1}×${n1})=${d1}, DS(${p2}×${n2})=${d2} → Total DS = ${dAns}`;
+      exprDsNoteHi = `DS(${p1}×${n1})=${d1}, DS(${p2}×${n2})=${d2} → कुल DS = ${dAns}`;
+    }
+
+    // Generate 3 distractors by adding multiples of 10 (keeps SAME unit digit!)
+    // and guarantee 4 STRICTLY DISTINCT digital sums
+    const usedDS = new Set([ds(ans)]);
+    const opts = [ans];
+    const tenOffsets = shuffle([-40, -30, -20, -10, 10, 20, 30, 40, -110, 110, -210, 210, 120, -120]);
+    for (const off of tenOffsets) {
+      if (opts.length >= 4) break;
+      const cand = ans + off;
+      if (cand > 0 && !usedDS.has(ds(cand))) {
+        usedDS.add(ds(cand));
+        opts.push(cand);
+      }
+    }
+
+    const shuffled = shuffle(opts);
+    const optBreakdown = shuffled.map(o => `${o}(DS=${ds(o)})`).join(', ');
+    const trickEn = `All options end in ${ans % 10} (UD fails!). Use Digital Sum: ${exprDsNoteEn}. Options: ${optBreakdown} → Only ${ans} matches DS=${ds(ans)}!`;
+    const trickHi = `सभी ऑप्शन का इकाई अंक ${ans % 10} है (UD फेल!)। डिजिटल सम: ${exprDsNoteHi}। ऑप्शन: ${optBreakdown} → केवल ${ans} (DS=${ds(ans)}) सही है!`;
+
+    return {
+      sig: `ds_${type}_${ans}`,
+      weapon: 'ds',
+      promptEn, promptHi,
+      answer: ans,
+      options: shuffled,
+      trickEn, trickHi
+    };
+  }
+
+  /* ==========================================================================
+     WEAPON 3: DIVISIBILITY RULES GENERATOR
+     Programmatically guarantees ONLY answer % d === 0 and all 3 distractors FAIL
+     ========================================================================== */
+  function genDivisibilityQ() {
+    const mode = pick(['mens_circle', 'mens_cyl', 'mens_cone', 'ns_72', 'ns_88', 'ns_99', 'ns_11', 'ns_37']);
+    let promptEn = '', promptHi = '', ans = 0, div = 11, ruleEn = '', ruleHi = '';
+
+    if (mode === 'mens_circle') {
+      const k = pick([2, 3, 4, 5, 6, 7]);
+      const r = k * 7;
+      ans = 22 * k * r; // (22/7) * r * r
+      div = 11;
+      promptEn = `Area of a circle with radius r = ${r} cm (π = 22/7)?`;
+      promptHi = `त्रिज्या r = ${r} cm वाले वृत्त का क्षेत्रफल (π = 22/7)?`;
+      ruleEn = `Formula πr² has π = 22/7 (multiple of 11). Check divisibility by 11 (alternating digit sum diff = 0 or 11).`;
+      ruleHi = `सूत्र πr² में π = 22/7 (11 का गुणज) है। 11 की विभाज्यता (विषम व सम स्थानों के अंकों का अंतर 0 या 11) चेक करें।`;
+    } else if (mode === 'mens_cyl') {
+      const k = pick([1, 2, 3, 4]);
+      const r = k * 7;
+      const h = randInt(8, 22);
+      ans = 22 * k * r * h; // (22/7) * r^2 * h
+      div = 11;
+      promptEn = `Volume of a cylinder: r = ${r} cm, h = ${h} cm (π = 22/7)?`;
+      promptHi = `बेलन (Cylinder) का आयतन: r = ${r} cm, h = ${h} cm (π = 22/7)?`;
+      ruleEn = `Volume = πr²h → must be divisible by 11 (from 22/7).`;
+      ruleHi = `आयतन = πr²h → उत्तर 11 से विभाज्य होना ही चाहिए (π = 22/7 से)।`;
+    } else if (mode === 'mens_cone') {
+      const k = pick([1, 2, 3]);
+      const r = k * 7;
+      const h = pick([9, 12, 15, 18, 21, 24]);
+      ans = (22 * k * r * h) / 3;
+      div = 11;
+      promptEn = `Volume of a cone: r = ${r} cm, h = ${h} cm (π = 22/7)?`;
+      promptHi = `शंकु (Cone) का आयतन: r = ${r} cm, h = ${h} cm (π = 22/7)?`;
+      ruleEn = `Volume = (1/3)πr²h → must be divisible by 11 (from 22/7).`;
+      ruleHi = `आयतन = (1/3)πr²h → उत्तर 11 से विभाज्य होना चाहिए।`;
+    } else if (mode === 'ns_72') {
+      const k = randInt(14, 95);
+      ans = 72 * k;
+      div = 72;
+      promptEn = `Which of the following is completely divisible by 72?`;
+      promptHi = `निम्नलिखित में से कौन-सी संख्या 72 से पूर्णतः विभाज्य है?`;
+      ruleEn = `72 = 8 × 9. Check Digital Sum = 9 (divisible by 9) AND last 3 digits divisible by 8.`;
+      ruleHi = `72 = 8 × 9। अंकों का योग 9 से कटे और अंतिम 3 अंक 8 से विभाज्य हों।`;
+    } else if (mode === 'ns_88') {
+      const k = randInt(15, 89);
+      ans = 88 * k;
+      div = 88;
+      promptEn = `Which of the following is completely divisible by 88?`;
+      promptHi = `निम्नलिखित में से कौन-सी संख्या 88 से पूर्णतः विभाज्य है?`;
+      ruleEn = `88 = 8 × 11. Check divisibility by 8 (last 3 digits) AND by 11 (alternating sum).`;
+      ruleHi = `88 = 8 × 11। अंतिम 3 अंक 8 से कटें और 11 का नियम लगे।`;
+    } else if (mode === 'ns_99') {
+      const k = randInt(14, 88);
+      ans = 99 * k;
+      div = 99;
+      promptEn = `Which of the following is completely divisible by 99?`;
+      promptHi = `निम्नलिखित में से कौन-सी संख्या 99 से पूर्णतः विभाज्य है?`;
+      ruleEn = `99 = 9 × 11. Digit sum must be 9 AND alternating digit sum must be divisible by 11.`;
+      ruleHi = `99 = 9 × 11। अंकों का योग 9 से कटे और 11 की विभाज्यता पूरी हो।`;
+    } else if (mode === 'ns_11') {
+      const k = randInt(125, 780);
+      ans = 11 * k;
+      div = 11;
+      promptEn = `Which of the following numbers is divisible by 11?`;
+      promptHi = `निम्नलिखित में से कौन-सी संख्या 11 से विभाज्य है?`;
+      ruleEn = `Divisibility by 11: Difference of sum of odd-place & even-place digits is 0 or 11.`;
+      ruleHi = `11 का नियम: विषम और सम स्थानों के अंकों के योग का अंतर 0 या 11 होना चाहिए।`;
+    } else {
+      const k = randInt(32, 189);
+      ans = 37 * k;
+      div = 37;
+      promptEn = `Which of the following is a multiple of 37?`;
+      promptHi = `निम्नलिखित में से कौन-सी संख्या 37 का गुणज है?`;
+      ruleEn = `37 × 3 = 111. Only ${ans} satisfies ${ans} ÷ 37 = ${k} exactly.`;
+      ruleHi = `37 × 3 = 111। केवल ${ans} ही 37 से पूर्णतः (${k} बार) विभाज्य है।`;
+    }
+
+    // Generate 3 distractors that STRICTLY FAIL `cand % div !== 0`, keeping same unit digit where possible
+    const opts = [ans];
+    const offsets = shuffle([-40, -30, -20, -10, 10, 20, 30, 40, -100, 100, -200, 200, 50, -50]);
+    for (const off of offsets) {
+      if (opts.length >= 4) break;
+      const cand = ans + off;
+      if (cand > 0 && cand % div !== 0 && !opts.includes(cand)) {
+        opts.push(cand);
+      }
+    }
+    let fallback = 2;
+    while (opts.length < 4) {
+      const cand = ans + fallback;
+      if (cand % div !== 0 && !opts.includes(cand)) opts.push(cand);
+      fallback += 2;
+    }
+
+    const trickEn = `${ruleEn} Only ${ans} is divisible by ${div} (${ans} ÷ ${div} = ${ans / div}); all other 3 options leave a remainder.`;
+    const trickHi = `${ruleHi} केवल ${ans} ही ${div} से पूर्णतः विभाज्य है (${ans} ÷ ${div} = ${ans / div}); बाकी तीनों में शेषफल बचता है।`;
+
+    return {
+      sig: `div_${mode}_${ans}`,
+      weapon: 'div',
+      promptEn, promptHi,
+      answer: ans,
+      options: shuffle(opts),
+      trickEn, trickHi
+    };
+  }
+
+  /* ==========================================================================
+     WEAPON 4: APPROXIMATION GENERATOR
+     Messy decimal DI/Simplification expressions with clearly spaced options
+     ========================================================================== */
+  function genApproximationQ() {
+    const type = pick(['pct_add', 'mul_div', 'mul_sub', 'sqrt_mul']);
+    let promptEn = '', promptHi = '', approxAns = 0, trickEn = '', trickHi = '';
+
+    if (type === 'pct_add') {
+      const p1 = pick([25, 50, 75]), b1 = pick([400, 800, 1200, 1600]);
+      const p2 = pick([20, 25, 40]), b2 = pick([500, 600, 800, 1000]);
+      const mp1 = (p1 + pick([-0.2, -0.1, 0.1, 0.2])).toFixed(1);
+      const mb1 = b1 + pick([-3, -2, 2, 4]);
+      const mp2 = (p2 + pick([-0.2, -0.1, 0.1, 0.2])).toFixed(1);
+      const mb2 = b2 + pick([-4, -2, 2, 3]);
+      approxAns = Math.round((p1 * b1) / 100 + (p2 * b2) / 100);
+      promptEn = `Approx: ${mp1}% of ${mb1} + ${mp2}% of ${mb2} ≈ ?`;
+      promptHi = `लगभग मान: ${mb1} का ${mp1}% + ${mb2} का ${mp2}% ≈ ?`;
+      trickEn = `Round mentally: ${p1}% of ${b1} (${(p1 * b1) / 100}) + ${p2}% of ${b2} (${(p2 * b2) / 100}) = ${approxAns}.`;
+      trickHi = `राउंड करें: ${b1} का ${p1}% (${(p1 * b1) / 100}) + ${b2} का ${p2}% (${(p2 * b2) / 100}) = ${approxAns}।`;
+    } else if (type === 'mul_div') {
+      const divBase = pick([20, 30, 40, 50, 60]);
+      const qBase = randInt(40, 120);
+      const numBase = divBase * qBase;
+      const multBase = pick([15, 20, 25, 30]);
+      const mNum = numBase + pick([-12, -8, 9, 14]);
+      const mMult = (multBase + pick([-0.2, -0.1, 0.1, 0.2])).toFixed(1);
+      const mDiv = (divBase + pick([-0.2, -0.1, 0.1, 0.2])).toFixed(1);
+      approxAns = qBase * multBase;
+      promptEn = `Approx: (${mNum} × ${mMult}) ÷ ${mDiv} ≈ ?`;
+      promptHi = `लगभग मान: (${mNum} × ${mMult}) ÷ ${mDiv} ≈ ?`;
+      trickEn = `Round: (${numBase} ÷ ${divBase}) × ${multBase} = ${qBase} × ${multBase} = ${approxAns}.`;
+      trickHi = `राउंड करें: (${numBase} ÷ ${divBase}) × ${multBase} = ${qBase} × ${multBase} = ${approxAns}।`;
+    } else if (type === 'mul_sub') {
+      const a = pick([30, 40, 50, 60, 70]), b = pick([30, 40, 50, 60]);
+      const c = pick([200, 300, 400, 500]);
+      const ma = (a + pick([-0.3, -0.2, 0.2, 0.3])).toFixed(1);
+      const mb = (b + pick([-0.3, -0.2, 0.2, 0.3])).toFixed(1);
+      const mc = (c + pick([-1.4, -0.8, 0.9, 1.6])).toFixed(1);
+      approxAns = a * b - c;
+      promptEn = `Approx: ${ma} × ${mb} − ${mc} ≈ ?`;
+      promptHi = `लगभग मान: ${ma} × ${mb} − ${mc} ≈ ?`;
+      trickEn = `Round: (${a} × ${b}) − ${c} = ${a * b} − ${c} = ${approxAns}.`;
+      trickHi = `राउंड करें: (${a} × ${b}) − ${c} = ${a * b} − ${c} = ${approxAns}।`;
+    } else {
+      const root = pick([20, 25, 30, 35, 40, 50]);
+      const mult = pick([15, 20, 25, 30, 40]);
+      const mSq = root * root + pick([-4, -2, 2, 3]);
+      const mMult = (mult + pick([-0.08, -0.05, 0.05, 0.09])).toFixed(2);
+      approxAns = root * mult;
+      promptEn = `Approx: √${mSq} × ${mMult} ≈ ?`;
+      promptHi = `लगभग मान: √${mSq} × ${mMult} ≈ ?`;
+      trickEn = `Round: √${root * root} × ${mult} = ${root} × ${mult} = ${approxAns}.`;
+      trickHi = `राउंड करें: √${root * root} × ${mult} = ${root} × ${mult} = ${approxAns}।`;
+    }
+
+    // 3 clearly spaced distractors (±14% to ±28% away)
+    const pcts = shuffle([-0.26, -0.16, 0.16, 0.26, -0.22, 0.22]);
+    const opts = [approxAns];
+    for (const p of pcts) {
+      if (opts.length >= 4) break;
+      const raw = Math.round((approxAns * (1 + p)) / 10) * 10;
+      if (raw > 0 && Math.abs(raw - approxAns) >= Math.max(20, approxAns * 0.1) && !opts.includes(raw)) {
+        opts.push(raw);
+      }
+    }
+    let step = Math.max(30, Math.round(approxAns * 0.18));
+    while (opts.length < 4) {
+      opts.push(approxAns + step);
+      step += Math.max(30, Math.round(approxAns * 0.15));
+    }
+
+    return {
+      sig: `app_${type}_${approxAns}`,
+      weapon: 'app',
+      promptEn, promptHi,
+      answer: approxAns,
+      options: shuffle(opts),
+      trickEn, trickHi
+    };
+  }
+
+  function generateOneQ(mod) {
+    let m = mod;
+    if (m === 'all_mix') m = pick(['ud', 'ds', 'div', 'app']);
+    let q;
+    if (m === 'ud') q = genUnitDigitQ();
+    else if (m === 'ds') q = genDigitalSumQ();
+    else if (m === 'div') q = genDivisibilityQ();
+    else q = genApproximationQ();
+    q.fromWeak = false;
+    return q;
+  }
+
+  function buildQuestionSet(mod, count, customList) {
+    if (customList && customList.length > 0) {
+      return shuffle(customList.map(item => Object.assign({}, item, { options: shuffle(item.options) })));
+    }
+    const questions = [];
+    const usedSigs = new Set();
+
+    // Pull up to 30% from Weak Locker
+    const weakPool = Object.values(loadWeakMap()).filter(w => mod === 'all_mix' || w.weapon === mod);
+    const maxWeak = Math.min(weakPool.length, Math.floor(count * 0.30));
+    for (const w of shuffle(weakPool).slice(0, maxWeak)) {
+      questions.push(Object.assign({}, w, { fromWeak: true, options: shuffle(w.options) }));
+      usedSigs.add(w.sig);
+    }
+
+    let guard = 0;
+    while (questions.length < count && guard < 400) {
+      guard++;
+      const q = generateOneQ(mod);
+      if (!usedSigs.has(q.sig)) {
+        usedSigs.add(q.sig);
+        questions.push(q);
+      }
+    }
+    return shuffle(questions);
+  }
+
+  /* ==========================================================================
+     STORAGE: WEAK LOCKER & SHARED MASTER TRACKER
+     ========================================================================== */
+  function loadWeakMap() {
+    try {
+      const raw = localStorage.getItem(WEAK_KEY);
+      if (!raw) return {};
+      const p = JSON.parse(raw);
+      return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {};
+    } catch (e) { return {}; }
+  }
+  function saveWeakMap(map) {
+    try { localStorage.setItem(WEAK_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function updateWeakBadge() {
+    $('headerWeakBadge').textContent = Object.keys(loadWeakMap()).length;
+  }
+
+  function recordWeakOutcome(q, isCorrect) {
+    const map = loadWeakMap();
+    let graduated = false;
+    if (isCorrect) {
+      if (map[q.sig]) {
+        map[q.sig].streak = (map[q.sig].streak || 0) + 1;
+        if (map[q.sig].streak >= 3) {
+          delete map[q.sig];
+          graduated = true;
+        }
+        saveWeakMap(map);
+      }
+    } else {
+      map[q.sig] = {
+        sig: q.sig,
+        weapon: q.weapon,
+        promptEn: q.promptEn,
+        promptHi: q.promptHi,
+        options: q.options,
+        answer: q.answer,
+        trickEn: q.trickEn,
+        trickHi: q.trickHi,
+        streak: 0,
+        lastMissed: Date.now()
+      };
+      saveWeakMap(map);
+    }
+    updateWeakBadge();
+    return graduated;
+  }
+
+  function readMasterTrackerRaw() {
+    try {
+      const raw = localStorage.getItem(MASTER_TRACKER_KEY);
+      if (!raw) return { attempts: [] };
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return { _isArrayRoot: true, attempts: parsed };
+      if (parsed && typeof parsed === 'object') {
+        if (!Array.isArray(parsed.attempts)) parsed.attempts = [];
+        return parsed;
+      }
+      return { attempts: [] };
+    } catch (e) { return { attempts: [] }; }
+  }
+
+  function writeMasterTrackerRaw(wrapper) {
+    try {
+      if (wrapper._isArrayRoot) {
+        localStorage.setItem(MASTER_TRACKER_KEY, JSON.stringify(wrapper.attempts));
+      } else {
+        const copy = Object.assign({}, wrapper);
+        delete copy._isArrayRoot;
+        localStorage.setItem(MASTER_TRACKER_KEY, JSON.stringify(copy));
+      }
+    } catch (e) {}
+  }
+
+  function getCalc5Attempts() {
+    return readMasterTrackerRaw().attempts.filter(a => a && a.testId === TEST_ID);
+  }
+
+  function appendAttemptToMaster(record) {
+    const data = readMasterTrackerRaw();
+    data.attempts.push(record);
+    writeMasterTrackerRaw(data);
+  }
+
+  /* ==========================================================================
+     WEAPON LABELS & UI HELPERS
+     ========================================================================== */
+  function getWeaponInfo(code) {
+    const hi = state.lang === 'hi';
+    const map = {
+      ud: { label: hi ? 'हथियार: यूनिट डिजिट (UD)' : 'Weapon: Unit Digit (UD)', short: 'Unit Digit', cls: 'badge-ud' },
+      ds: { label: hi ? 'हथियार: डिजिटल सम (Mod 9)' : 'Weapon: Digital Sum (Mod 9)', short: 'Digital Sum', cls: 'badge-ds' },
+      div: { label: hi ? 'हथियार: विभाज्यता नियम' : 'Weapon: Divisibility Rule', short: 'Divisibility', cls: 'badge-div' },
+      app: { label: hi ? 'हथियार: एप्रोक्सिमेशन' : 'Weapon: Approximation', short: 'Approximation', cls: 'badge-app' },
+      all_mix: { label: hi ? 'ऑल मिक्स (एग्जाम लैब)' : 'All Mix (Exam Lab)', short: 'All Mix', cls: 'badge-mystery' }
+    };
+    return map[code] || map.all_mix;
+  }
+
+  function applyLanguage() {
+    const dict = I18N[state.lang] || I18N.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    $('langToggle').textContent = state.lang === 'en' ? 'EN / हिं' : 'हिं / EN';
+    renderStartSummary();
+    if (state.view === 'exam' && state.exam.active) {
+      const q = state.exam.questions[state.exam.currentIndex];
+      if (q) $('questionExpr').innerHTML = state.lang === 'hi' ? q.promptHi : q.promptEn;
+    }
+    if (state.view === 'result' && state.lastResult) renderReviewList();
+    if (state.view === 'tracker') renderTracker();
+  }
+
+  function switchView(name) {
+    state.view = name;
+    $('viewStart').classList.toggle('hidden', name !== 'start');
+    $('viewExam').classList.toggle('hidden', name !== 'exam');
+    $('viewResult').classList.toggle('hidden', name !== 'result');
+    $('viewTracker').classList.toggle('hidden', name !== 'tracker');
+
+    $('navPractice').classList.toggle('active', name !== 'tracker');
+    $('navTracker').classList.toggle('active', name === 'tracker');
+
+    if (name === 'start') renderStartSummary();
+    if (name === 'tracker') renderTracker();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderStartSummary() {
+    const repeats = getCalc5Attempts().length;
+    const target = repeats < 21 ? 21 : 101;
+    const weakCount = Object.keys(loadWeakMap()).length;
+    const hi = state.lang === 'hi';
+    $('stripRepeats').textContent = hi ? `रिपीट: ${repeats} / ${target}` : `Repeats: ${repeats} / ${target}`;
+    $('stripWeak').textContent = hi ? `Weak लॉकर: ${weakCount}` : `Weak Locker: ${weakCount}`;
+    $('stripMarking').textContent = state.config.marking === 'rrb' ? 'RRB (+1 / −0.33)' : 'SSC (+2 / −0.5)';
+    $('btnStartWeak').classList.toggle('hidden', weakCount === 0);
+    updateWeakBadge();
+  }
+
+  /* ==========================================================================
+     ACTIVE CBT ENGINE (STRICTLY MCQ + SINGLE 1000ms TICKER)
+     ========================================================================== */
+  function stopTicker() {
+    if (state.exam.tickerId !== null) {
+      clearInterval(state.exam.tickerId);
+      state.exam.tickerId = null;
+    }
+  }
+
+  function startExam(opts = {}) {
+    stopTicker();
+    const { customList = null, isRetryWrong = false, isWeakDrill = false } = opts;
+    const questions = buildQuestionSet(state.config.module, state.config.qCount, customList);
+    if (!questions.length) { showToast('No questions available.'); return; }
+
+    state.exam = {
+      active: true,
+      isRetryWrong,
+      isWeakDrill,
+      hideWeapon: (state.config.module === 'all_mix' || isWeakDrill || isRetryWrong),
+      questions,
+      currentIndex: 0,
+      responses: [],
+      liveScore: 0,
+      timeLeft: state.config.speedSec,
+      qStartPerf: 0,
+      tickerId: null,
+      isLocked: false
+    };
+
+    switchView('exam');
+    renderCurrentQuestion();
+  }
+
+  function renderCurrentQuestion() {
+    stopTicker();
+    const ex = state.exam;
+    if (ex.currentIndex >= ex.questions.length) {
+      finishExam(false);
+      return;
+    }
+
+    const q = ex.questions[ex.currentIndex];
+    ex.isLocked = false;
+    ex.timeLeft = state.config.speedSec;
+    ex.qStartPerf = performance.now();
+
+    $('examQCounter').textContent = `Q ${ex.currentIndex + 1} / ${ex.questions.length}`;
+    $('examLiveScore').textContent = `Score: ${Number(ex.liveScore.toFixed(2))}`;
+
+    const wBadge = $('badgeWeapon');
+    wBadge.className = 'badge';
+    if (ex.hideWeapon) {
+      wBadge.classList.add('badge-mystery');
+      wBadge.textContent = state.lang === 'hi' ? '🔍 ऑप्शन स्कैन करें (हिडन)' : '🔍 Scan Options (Mystery Weapon)';
+    } else {
+      const wi = getWeaponInfo(q.weapon);
+      wBadge.classList.add(wi.cls);
+      wBadge.textContent = wi.label;
+    }
+
+    $('badgeWeakItem').classList.toggle('hidden', !q.fromWeak);
+    $('questionExpr').innerHTML = state.lang === 'hi' ? q.promptHi : q.promptEn;
+
+    const stage = $('questionStage');
+    stage.classList.remove('flash-correct', 'flash-wrong', 'flash-timeout');
+    updateTimerUI();
+
+    const keys = ['A', 'B', 'C', 'D'];
+    $('mcqContainer').innerHTML = q.options.map((opt, idx) => `
+      <button class="option-btn" data-opt="${opt}">
+        <span class="option-key">${keys[idx]}</span>
+        <span>${opt}</span>
+      </button>
+    `).join('');
+
+    $('mcqContainer').querySelectorAll('.option-btn').forEach(btn => {
+      btn.addEventListener('click', () => handleAnswerSubmit(Number(btn.getAttribute('data-opt')), btn));
+    });
+
+    ex.tickerId = setInterval(() => {
+      if (!state.exam.active || state.exam.isLocked) return;
+      state.exam.timeLeft -= 1;
+      updateTimerUI();
+      if (state.exam.timeLeft <= 0) handleTimeout(false);
+    }, 1000);
+  }
+
+  function updateTimerUI() {
+    const total = state.config.speedSec;
+    const left = Math.max(0, state.exam.timeLeft);
+    const pct = (left / total) * 100;
+    const pill = $('examTimerPill');
+    const fill = $('examProgressFill');
+    pill.textContent = `${left}s`;
+    fill.style.width = `${pct}%`;
+    pill.classList.remove('amber', 'red');
+    fill.classList.remove('amber', 'red');
+    if (pct <= 25) { pill.classList.add('red'); fill.classList.add('red'); }
+    else if (pct <= 55) { pill.classList.add('amber'); fill.classList.add('amber'); }
+  }
+
+  function handleAnswerSubmit(userVal, clickedBtn) {
+    const ex = state.exam;
+    if (!ex.active || ex.isLocked) return;
+    ex.isLocked = true;
+    stopTicker();
+
+    const q = ex.questions[ex.currentIndex];
+    const timeSpent = Math.min(state.config.speedSec, Math.max(0.1, Number(((performance.now() - ex.qStartPerf) / 1000).toFixed(1))));
+    const isCorrect = userVal === q.answer;
+    const pos = state.config.marking === 'ssc' ? 2 : 1;
+    const neg = state.config.marking === 'ssc' ? 0.5 : 0.33;
+
+    ex.liveScore += isCorrect ? pos : -neg;
+    ex.responses.push({ q, userAnswer: userVal, status: isCorrect ? 'correct' : 'wrong', timeSpent });
+
+    const graduated = recordWeakOutcome(q, isCorrect);
+    if (graduated) {
+      showToast(state.lang === 'hi' ? '🎉 3/3 सही! Weak Locker से अनलॉक!' : '🎉 3/3 Streak! Graduated from Weak Locker!');
+    }
+
+    $('questionStage').classList.add(isCorrect ? 'flash-correct' : 'flash-wrong');
+    if (clickedBtn) clickedBtn.classList.add(isCorrect ? 'opt-correct' : 'opt-wrong');
+
+    setTimeout(() => {
+      if (!state.exam.active) return;
+      state.exam.currentIndex++;
+      renderCurrentQuestion();
+    }, 260);
+  }
+
+  function handleTimeout(manualSkip) {
+    const ex = state.exam;
+    if (!ex.active || ex.isLocked) return;
+    ex.isLocked = true;
+    stopTicker();
+
+    const q = ex.questions[ex.currentIndex];
+    const timeSpent = manualSkip
+      ? Math.min(state.config.speedSec, Math.max(0.1, Number(((performance.now() - ex.qStartPerf) / 1000).toFixed(1))))
+      : state.config.speedSec;
+
+    ex.responses.push({ q, userAnswer: null, status: 'skipped', timeSpent });
+    recordWeakOutcome(q, false);
+    $('questionStage').classList.add('flash-timeout');
+
+    setTimeout(() => {
+      if (!state.exam.active) return;
+      state.exam.currentIndex++;
+      renderCurrentQuestion();
+    }, manualSkip ? 200 : 300);
+  }
+
+  function emitPostMessage(record) {
+    const payload = {
+      type: 'CBT_TEST_COMPLETE',
+      testFile: TEST_ID,
+      testName: TEST_NAME,
+      subject: SUBJECT,
+      score: record.score,
+      maxScore: record.maxScore,
+      correct: record.correct,
+      wrong: record.wrong,
+      skipped: record.skipped,
+      total: record.total,
+      accuracy: record.accuracy,
+      avgSpeed: record.avgSpeed,
+      timestamp: record.timestamp
+    };
+    try {
+      window.parent.postMessage(payload, '*');
+      state.syncLog.unshift(`${new Date().toLocaleTimeString()} — Sent CBT_TEST_COMPLETE (Score: ${record.score}/${record.maxScore}, Acc: ${record.accuracy}%)`);
+    } catch (e) {}
+  }
+
+  function finishExam(earlyQuit) {
+    stopTicker();
+    const ex = state.exam;
+    ex.active = false;
+
+    if (earlyQuit) {
+      for (let i = ex.responses.length; i < ex.questions.length; i++) {
+        ex.responses.push({ q: ex.questions[i], userAnswer: null, status: 'skipped', timeSpent: 0 });
+      }
+    }
+
+    const total = ex.questions.length;
+    const pos = state.config.marking === 'ssc' ? 2 : 1;
+    const neg = state.config.marking === 'ssc' ? 0.5 : 0.33;
+    const maxScore = total * pos;
+
+    let correct = 0, wrong = 0, skipped = 0, totalTime = 0, timedCount = 0;
+    const wStats = { ud: { c: 0, t: 0 }, ds: { c: 0, t: 0 }, div: { c: 0, t: 0 }, app: { c: 0, t: 0 } };
+
+    for (const r of ex.responses) {
+      if (r.status === 'correct') correct++;
+      else if (r.status === 'wrong') wrong++;
+      else skipped++;
+      if (r.timeSpent > 0) { totalTime += r.timeSpent; timedCount++; }
+      const w = r.q.weapon;
+      if (wStats[w]) {
+        wStats[w].t++;
+        if (r.status === 'correct') wStats[w].c++;
+      }
+    }
+
+    const score = Number((correct * pos - wrong * neg).toFixed(2));
+    const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+    const avgSpeed = timedCount > 0 ? Number((totalTime / timedCount).toFixed(1)) : 0;
+    const timestamp = new Date().toISOString();
+
+    const record = {
+      id: `calc5_${Date.now()}`,
+      testId: TEST_ID,
+      testName: TEST_NAME,
+      subject: SUBJECT,
+      module: ex.isWeakDrill ? 'weak_drill' : (ex.isRetryWrong ? 'retry_wrong' : state.config.module),
+      speedSec: state.config.speedSec,
+      marking: state.config.marking,
+      score, maxScore, total, correct, wrong, skipped, accuracy, avgSpeed,
+      wStats,
+      timestamp
+    };
+
+    if (!ex.isRetryWrong) {
+      appendAttemptToMaster(record);
+      emitPostMessage(record);
+    }
+
+    state.lastResult = { record, responses: ex.responses };
+    state.reviewFilter = 'all';
+    renderResultScreen();
+    switchView('result');
+  }
+
+  /* ==========================================================================
+     RESULT & SHORTCUT REVIEW RENDERER
+     ========================================================================== */
+  function renderResultScreen() {
+    const { record, responses } = state.lastResult;
+    const repeatCount = getCalc5Attempts().length;
+
+    $('celebrateBanner').classList.toggle('hidden', record.accuracy < 80);
+    $('resRepeatBadge').textContent = `Repeat #${repeatCount} • ${getWeaponInfo(record.module).short} (${record.speedSec}s)`;
+    $('resScore').textContent = `${record.score} / ${record.maxScore}`;
+    $('resScoreLabel').textContent = record.marking === 'ssc' ? 'Score (+2 / −0.5)' : 'Score (+1 / −0.33)';
+    $('resAccuracy').textContent = `${record.accuracy}%`;
+    $('resAvgSpeed').textContent = `${record.avgSpeed}s`;
+    $('resBreakdown').textContent = `${record.correct} / ${record.wrong} / ${record.skipped}`;
+
+    // Weapon-wise accuracy breakdown
+    const weapons = ['ud', 'ds', 'div', 'app'];
+    $('weaponBreakdownGrid').innerHTML = weapons.map(w => {
+      const st = record.wStats[w] || { c: 0, t: 0 };
+      const pct = st.t > 0 ? `${Math.round((st.c / st.t) * 100)}%` : '—';
+      const wi = getWeaponInfo(w);
+      return `
+        <div class="wb-card">
+          <div class="wb-name"><span class="badge ${wi.cls}">${wi.short}</span></div>
+          <div class="wb-stat">${pct}</div>
+          <div class="wb-sub">${st.c} / ${st.t}</div>
+        </div>
+      `;
+    }).join('');
+
+    const missedCount = responses.filter(r => r.status !== 'correct').length;
+    $('btnRetryWrong').classList.toggle('hidden', missedCount === 0);
+    renderReviewList();
+  }
+
+  function renderReviewList() {
+    const { responses } = state.lastResult;
+    let filtered = responses;
+    if (state.reviewFilter === 'wrong_skip') filtered = responses.filter(r => r.status !== 'correct');
+    else if (state.reviewFilter === 'correct') filtered = responses.filter(r => r.status === 'correct');
+
+    $('reviewFilterPills').querySelectorAll('.filter-pill').forEach(p => {
+      p.classList.toggle('active', p.getAttribute('data-filter') === state.reviewFilter);
+    });
+
+    if (!filtered.length) {
+      $('reviewList').innerHTML = `<div style="text-align:center;padding:18px;color:var(--slate-500);font-size:13px;">No questions match this filter.</div>`;
+      return;
+    }
+
+    const hi = state.lang === 'hi';
+    $('reviewList').innerHTML = filtered.map((r, i) => {
+      const wi = getWeaponInfo(r.q.weapon);
+      const qText = hi ? r.q.promptHi : r.q.promptEn;
+      const trick = hi ? r.q.trickHi : r.q.trickEn;
+      const stLabel = r.status === 'correct' ? (hi ? 'सही' : 'Correct') : (r.status === 'wrong' ? (hi ? 'गलत' : 'Wrong') : (hi ? 'छोड़ा गया' : 'Skipped'));
+      return `
+        <div class="review-item st-${r.status}">
+          <div class="review-top">
+            <div class="review-expr">#${i + 1} &nbsp; ${qText}</div>
+            <div class="review-meta">
+              <span class="badge ${wi.cls}">${wi.label}</span>
+              <span style="color:var(--slate-500);">${r.timeSpent}s</span>
+              <span class="st-tag ${r.status}">${stLabel}</span>
+            </div>
+          </div>
+          <div class="review-ans-row">
+            <span>${hi ? 'आपका उत्तर' : 'Your Answer'}: <strong>${r.userAnswer === null ? '—' : r.userAnswer}</strong></span>
+            <span>${hi ? 'सही उत्तर' : 'Correct'}: <strong style="color:var(--green-600);">${r.q.answer}</strong></span>
+            <span>${hi ? 'ऑप्शंस' : 'Options'}: ${r.q.options.join(', ')}</span>
+          </div>
+          <div class="trick-box">
+            <span class="trick-title">${hi ? 'एलिमिनेशन ट्रिक:' : 'Elimination Shortcut:'}</span>${trick}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* ==========================================================================
+     3-TAB MASTER TRACKER & INLINE SVG CHARTS
+     ========================================================================== */
+  function renderLineSVG(values, maxCeil, color, unit) {
+    if (!values.length) {
+      return `<div style="padding:26px 8px;text-align:center;color:var(--slate-400);font-size:12px;">Complete a test to view trend</div>`;
+    }
+    const w = 320, h = 124, pad = 22;
+    const hi = Math.max(maxCeil, ...values, 1);
+    const pts = values.map((v, i) => {
+      const x = values.length === 1 ? w / 2 : pad + (i * (w - pad * 2)) / (values.length - 1);
+      const y = h - pad - (v / hi) * (h - pad * 2);
+      return { x, y, v };
+    });
+    const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    const dots = pts.map(p => `
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="${color}" stroke="#fff" stroke-width="1.5"/>
+      <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" font-size="9" fill="#475569" font-weight="700">${p.v}${unit}</text>
+    `).join('');
+    return `
+      <svg class="svg-chart" viewBox="0 0 ${w} ${h}">
+        <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#cbd5e1" stroke-width="1"/>
+        <polyline fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>
+        ${dots}
+      </svg>
+    `;
+  }
+
+  function renderTracker() {
+    const attempts = getCalc5Attempts();
+    const total = attempts.length;
+    const bestScore = total ? Math.max(...attempts.map(a => a.score || 0)) : 0;
+    const bestAcc = total ? Math.max(...attempts.map(a => a.accuracy || 0)) : 0;
+    const speeds = attempts.map(a => a.avgSpeed).filter(v => v > 0);
+    const bestSpd = speeds.length ? `${Math.min(...speeds)}s` : '—';
+
+    $('trTotalRepeats').textContent = total;
+    $('trBestScore').textContent = bestScore;
+    $('trBestAcc').textContent = `${bestAcc}%`;
+    $('trBestSpeed').textContent = bestSpd;
+
+    const target = total < 21 ? 21 : 101;
+    $('trMilestoneCount').textContent = `${total} / ${target}`;
+    $('trMilestoneFill').style.width = `${Math.min(100, Math.round((total / target) * 100))}%`;
+
+    const last12 = attempts.slice(-12);
+    $('chartAccSvg').innerHTML = renderLineSVG(last12.map(a => a.accuracy || 0), 100, '#4f46e5', '%');
+    $('chartSpdSvg').innerHTML = renderLineSVG(last12.map(a => a.avgSpeed || 0), 15, '#16a34a', 's');
+
+    const tbody = $('historyTableBody');
+    if (!attempts.length) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--slate-400);padding:18px;">No attempts recorded yet.</td></tr>`;
+    } else {
+      tbody.innerHTML = attempts.slice().reverse().map(a => {
+        const dt = a.timestamp ? new Date(a.timestamp).toLocaleDateString() : '—';
+        return `
+          <tr>
+            <td>${dt}</td>
+            <td>${getWeaponInfo(a.module).short}</td>
+            <td>${a.speedSec || 10}s</td>
+            <td><strong>${a.score}/${a.maxScore || a.total}</strong></td>
+            <td>${a.accuracy}%</td>
+            <td>${a.avgSpeed}s</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Tab 2: Weak Locker
+    const weakList = Object.values(loadWeakMap());
+    $('btnTrackerDrillWeak').classList.toggle('hidden', weakList.length === 0);
+    const hi = state.lang === 'hi';
+    if (!weakList.length) {
+      $('weakLockerGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--slate-500);font-size:13px;">Weak Locker is empty! Great job.</div>`;
+    } else {
+      $('weakLockerGrid').innerHTML = weakList.map(w => {
+        const s = w.streak || 0;
+        const wi = getWeaponInfo(w.weapon);
+        const dots = [0, 1, 2].map(idx => `<span class="streak-dot ${idx < s ? 'filled' : ''}"></span>`).join('');
+        return `
+          <div class="weak-chip-card">
+            <div class="weak-chip-top">
+              <div class="weak-chip-expr">${hi ? w.promptHi : w.promptEn} → <span style="color:var(--green-600);">${w.answer}</span></div>
+              <button class="weak-remove-btn" data-wid="${w.sig}" title="Remove">✕</button>
+            </div>
+            <div class="weak-chip-bottom">
+              <span class="badge ${wi.cls}">${wi.short}</span>
+              <span class="streak-dots">${dots} <strong>${s}/3</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      $('weakLockerGrid').querySelectorAll('.weak-remove-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const map = loadWeakMap();
+          delete map[btn.getAttribute('data-wid')];
+          saveWeakMap(map);
+          updateWeakBadge();
+          renderTracker();
+          showToast('Removed from Weak Locker');
+        });
+      });
+    }
+
+    // Tab 3: Sync Log
+    if (state.syncLog.length) {
+      $('syncLogText').innerHTML = state.syncLog.slice(0, 5).map(l => `<div>• ${l}</div>`).join('');
+    }
+    $('resetConfirmWrap').classList.add('hidden');
+    $('btnResetStep1').classList.remove('hidden');
+  }
+
+  /* ==========================================================================
+     JSON BACKUP EXPORT & SAFE MERGE IMPORT
+     ========================================================================== */
+  function exportJSON() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      testId: TEST_ID,
+      weakList: loadWeakMap(),
+      attempts: getCalc5Attempts()
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'calc_5_option_lab_backup.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    showToast('JSON backup downloaded');
+  }
+
+  function handleJsonImport(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        let added = 0;
+        if (Array.isArray(parsed.attempts)) {
+          const master = readMasterTrackerRaw();
+          const existing = new Set(master.attempts.map(x => x && x.id));
+          for (const item of parsed.attempts) {
+            if (item && item.id && !existing.has(item.id)) {
+              master.attempts.push(item);
+              added++;
+            }
+          }
+          writeMasterTrackerRaw(master);
+        }
+        if (parsed.weakList && typeof parsed.weakList === 'object') {
+          saveWeakMap(Object.assign({}, parsed.weakList, loadWeakMap()));
+        }
+        updateWeakBadge();
+        renderTracker();
+        showToast(`Merged ${added} new attempts safely`);
+      } catch (e) { showToast('Invalid JSON backup file'); }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ==========================================================================
+     EVENT LISTENERS
+     ========================================================================== */
+  $('navPractice').addEventListener('click', () => {
+    if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; }
+    switchView('start');
+  });
+  $('navTracker').addEventListener('click', () => {
+    if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; }
+    switchView('tracker');
+  });
+  $('langToggle').addEventListener('click', () => {
+    state.lang = state.lang === 'en' ? 'hi' : 'en';
+    localStorage.setItem(LANG_KEY, state.lang);
+    applyLanguage();
+  });
+
+  // Config selectors
+  $('moduleGrid').querySelectorAll('.mode-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('moduleGrid').querySelectorAll('.mode-card').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.module = btn.getAttribute('data-mod');
+    });
+  });
+  $('speedRow').querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('speedRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.speedSec = Number(btn.getAttribute('data-speed'));
+    });
+  });
+  $('markingRow').querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('markingRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.marking = btn.getAttribute('data-mark');
+      renderStartSummary();
+    });
+  });
+  $('qCountRow').querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('qCountRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.qCount = Number(btn.getAttribute('data-count'));
+    });
+  });
+
+  $('btnStartTest').addEventListener('click', () => startExam());
+
+  function startWeakDrill() {
+    const list = Object.values(loadWeakMap()).map(w => Object.assign({}, w, { fromWeak: true }));
+    if (!list.length) { showToast('Weak Locker is empty'); return; }
+    startExam({ customList: list, isWeakDrill: true });
+  }
+  $('btnStartWeak').addEventListener('click', startWeakDrill);
+  $('btnTrackerDrillWeak').addEventListener('click', startWeakDrill);
+
+  $('btnSkipQ').addEventListener('click', () => handleTimeout(true));
+  $('btnQuitExam').addEventListener('click', () => $('quitModal').classList.remove('hidden'));
+  $('btnModalCancel').addEventListener('click', () => $('quitModal').classList.add('hidden'));
+  $('btnModalConfirm').addEventListener('click', () => {
+    $('quitModal').classList.add('hidden');
+    finishExam(true);
+  });
+
+  // Keyboard shortcuts (A/B/C/D or 1/2/3/4 to answer, Space/Enter to Skip)
+  document.addEventListener('keydown', (e) => {
+    if (!state.exam.active || state.exam.isLocked) return;
+    const k = e.key.toLowerCase();
+    const map = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+    if (k in map) {
+      const btns = $('mcqContainer').querySelectorAll('.option-btn');
+      if (btns[map[k]]) btns[map[k]].click();
+    } else if (e.key === ' ' || e.key === 'Enter') {
+      e.preventDefault();
+      handleTimeout(true);
+    }
+  });
+
+  // Result buttons
+  $('btnRetryWrong').addEventListener('click', () => {
+    const missed = state.lastResult.responses.filter(r => r.status !== 'correct').map(r => r.q);
+    startExam({ customList: missed, isRetryWrong: true });
+  });
+  $('btnNewSame').addEventListener('click', () => startExam());
+  $('btnHome').addEventListener('click', () => switchView('start'));
+  $('btnOpenTracker').addEventListener('click', () => switchView('tracker'));
+
+  $('reviewFilterPills').querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      state.reviewFilter = pill.getAttribute('data-filter');
+      renderReviewList();
+    });
+  });
+
+  // Tracker tabs
+  document.querySelectorAll('.tracker-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      state.trackerTab = tab.getAttribute('data-tab');
+      document.querySelectorAll('.tracker-tab').forEach(t => t.classList.toggle('active', t === tab));
+      $('trackerTabHistory').classList.toggle('hidden', state.trackerTab !== 'history');
+      $('trackerTabWeak').classList.toggle('hidden', state.trackerTab !== 'weak');
+      $('trackerTabSync').classList.toggle('hidden', state.trackerTab !== 'sync');
+    });
+  });
+
+  // Reset Calc 5 Data (inline confirmation)
+  $('btnResetStep1').addEventListener('click', () => {
+    $('btnResetStep1').classList.add('hidden');
+    $('resetConfirmWrap').classList.remove('hidden');
+  });
+  $('btnResetCancel').addEventListener('click', () => {
+    $('resetConfirmWrap').classList.add('hidden');
+    $('btnResetStep1').classList.remove('hidden');
+  });
+  $('btnResetConfirm').addEventListener('click', () => {
+    const master = readMasterTrackerRaw();
+    master.attempts = master.attempts.filter(a => !a || a.testId !== TEST_ID);
+    writeMasterTrackerRaw(master);
+    saveWeakMap({});
+    updateWeakBadge();
+    renderTracker();
+    showToast('Calc 5 data reset');
+  });
+
+  $('btnExportJson').addEventListener('click', exportJSON);
+  $('btnImportJson').addEventListener('click', () => $('jsonFileInput').click());
+  $('jsonFileInput').addEventListener('change', (e) => {
+    handleJsonImport(e.target.files[0]);
+    e.target.value = '';
+  });
+
+  // Initialize
+  applyLanguage();
+  renderStartSummary();
+})();
+</script>
+</body>
+</html>
