@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>M3D 3: Prism, Pyramid, Tetrahedron &amp; Melting — Visual CBT</title>
+<style>
+  /* ==========================================================================
+     DESIGN TOKENS & RESET (100% Offline Native CSS — Zero External CDNs)
+     ========================================================================== */
+  :root {
+    --navy-950: #0f172a;
+    --navy-900: #111827;
+    --indigo-900: #1e1b4b;
+    --indigo-700: #3730a3;
+    --indigo-600: #4f46e5;
+    --indigo-500: #6366f1;
+    --indigo-100: #e0e7ff;
+    --indigo-50: #eef2ff;
+    --blue-600: #2563eb;
+    --blue-100: #dbeafe;
+    --green-600: #16a34a;
+    --green-500: #22c55e;
+    --green-100: #dcfce7;
+    --green-50: #f0fdf4;
+    --amber-600: #d97706;
+    --amber-500: #f59e0b;
+    --amber-100: #fef3c7;
+    --amber-50: #fffbeb;
+    --gold-500: #eab308;
+    --gold-100: #fef9c3;
+    --red-600: #dc2626;
+    --red-500: #ef4444;
+    --red-100: #fee2e2;
+    --red-50: #fef2f2;
+    --teal-700: #0f766e;
+    --teal-100: #ccfbf1;
+    --purple-700: #7e22ce;
+    --purple-100: #f3e8ff;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --white: #ffffff;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.09);
+    --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.14);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--slate-100);
+    color: var(--slate-900);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-color: transparent; }
+  .hidden { display: none !important; }
+
+  /* Stacked Native HTML Math Fractions */
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; line-height: 1.1; font-size: 0.88em;
+  }
+  .frac .num { border-bottom: 1.8px solid currentColor; padding: 0 4px 2px; }
+  .frac .den { padding: 2px 4px 0; }
+  sup { font-size: 0.68em; vertical-align: super; line-height: 0; }
+  sub { font-size: 0.68em; vertical-align: sub; line-height: 0; }
+
+  /* Confetti Canvas */
+  #confettiCanvas {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 95;
+  }
+
+  /* ==========================================================================
+     STICKY HEADER & NAVIGATION
+     ========================================================================== */
+  .app-header {
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--indigo-900) 100%);
+    color: var(--white);
+    padding: 10px 14px;
+    position: sticky; top: 0; z-index: 40;
+    box-shadow: var(--shadow-md);
+  }
+  .header-inner {
+    max-width: 980px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(99, 102, 241, 0.28);
+    border: 1px solid rgba(165, 180, 252, 0.35);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: #c7d2fe; margin-top: 2px; }
+
+  .header-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .nav-pills {
+    display: flex; background: rgba(255, 255, 255, 0.12);
+    padding: 3px; border-radius: 10px; gap: 3px;
+  }
+  .nav-pill {
+    color: #cbd5e1; font-size: 12px; font-weight: 700;
+    padding: 6px 10px; border-radius: 7px; transition: all 0.15s ease;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .nav-pill.active { background: var(--white); color: var(--navy-950); box-shadow: var(--shadow-sm); }
+  .nav-badge {
+    background: var(--amber-500); color: var(--navy-950);
+    font-size: 10px; font-weight: 800; min-width: 18px; height: 18px;
+    padding: 0 5px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .icon-toggle {
+    background: rgba(255, 255, 255, 0.14); color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 12px; font-weight: 700; padding: 6px 9px; border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .icon-toggle:hover { background: rgba(255, 255, 255, 0.22); }
+  .icon-toggle.muted { opacity: 0.6; }
+
+  /* ==========================================================================
+     LAYOUT, CARDS & BADGES
+     ========================================================================== */
+  .container { max-width: 980px; margin: 0 auto; padding: 12px 12px 48px; }
+  .card {
+    background: var(--white); border-radius: var(--radius-lg);
+    border: 1px solid var(--slate-200); box-shadow: var(--shadow-sm);
+    padding: 16px; margin-bottom: 12px;
+  }
+  .section-label {
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--slate-500); margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+
+  .summary-strip {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    border: 1px solid #a5b4fc; border-radius: var(--radius-md);
+    padding: 11px 14px; margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .strip-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .strip-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--white); border: 1px solid var(--slate-200);
+    padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--slate-800);
+  }
+  .strip-pill.target { background: var(--navy-950); color: #fde047; border-color: var(--navy-950); }
+  .strip-pill.amber { background: var(--amber-50); border-color: #fcd34d; color: var(--amber-600); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+  }
+  .b-prism { background: var(--amber-100); color: #b45309; }
+  .b-pyr { background: var(--green-100); color: var(--green-600); }
+  .b-tetra { background: var(--purple-100); color: var(--purple-700); }
+  .b-melt { background: var(--blue-100); color: var(--blue-600); }
+  .b-mode { background: var(--slate-200); color: var(--slate-700); }
+  .b-weak { background: var(--amber-100); color: var(--amber-600); border: 1px solid #fcd34d; }
+
+  /* ==========================================================================
+     CONFIG SELECTORS & BUTTONS
+     ========================================================================== */
+  .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  @media (max-width: 600px) { .mode-grid { grid-template-columns: 1fr; } }
+  .mode-card {
+    text-align: left; padding: 11px 13px; border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200); background: var(--slate-50);
+    transition: all 0.15s ease;
+  }
+  .mode-card:hover { border-color: var(--indigo-500); background: var(--white); }
+  .mode-card.selected {
+    border-color: var(--indigo-600); background: var(--indigo-50);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  }
+  .mode-card-title { font-size: 13.5px; font-weight: 800; color: var(--slate-900); margin-bottom: 3px; }
+  .mode-card-desc { font-size: 11.8px; color: var(--slate-600); line-height: 1.35; }
+
+  .topic-chips-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 640px) { .topic-chips-grid { grid-template-columns: repeat(2, 1fr); } }
+  .topic-chip {
+    padding: 10px 11px; border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200); background: var(--slate-50);
+    text-align: left; transition: all 0.15s ease;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 12.5px; font-weight: 700; color: var(--slate-800);
+  }
+  .topic-chip.active { border-color: var(--indigo-600); background: var(--indigo-50); color: var(--indigo-700); }
+  .topic-check {
+    width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--slate-300);
+    display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--white); flex-shrink: 0;
+  }
+  .topic-chip.active .topic-check { background: var(--indigo-600); border-color: var(--indigo-600); }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-btn {
+    flex: 1 1 auto; min-width: 72px; padding: 9px 10px; border-radius: var(--radius-sm);
+    border: 2px solid var(--slate-200); background: var(--white); color: var(--slate-700);
+    font-size: 12.5px; font-weight: 700; text-align: center; transition: all 0.15s ease;
+  }
+  .chip-btn:hover { border-color: var(--indigo-500); }
+  .chip-btn.selected { border-color: var(--indigo-600); background: var(--indigo-600); color: var(--white); }
+  .config-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .config-grid-2 { grid-template-columns: 1fr; } }
+
+  .btn-primary {
+    width: 100%; padding: 13px 18px; border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--indigo-600) 0%, var(--indigo-700) 100%);
+    color: var(--white); font-size: 15px; font-weight: 800;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    transition: transform 0.12s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-primary:active { transform: scale(0.985); }
+  .btn-secondary {
+    padding: 9px 14px; border-radius: var(--radius-sm);
+    background: var(--slate-100); border: 1px solid var(--slate-300);
+    color: var(--slate-800); font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-secondary:hover { background: var(--slate-200); }
+  .btn-amber {
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    background: var(--amber-600); color: var(--white);
+    font-size: 12.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-amber:hover { background: #b45309; }
+  .btn-danger-outline {
+    padding: 7px 12px; border-radius: var(--radius-sm);
+    border: 1px solid #fca5a5; background: var(--red-50); color: var(--red-600);
+    font-size: 12px; font-weight: 700;
+  }
+  .btn-danger-outline:hover { background: var(--red-100); }
+  .btn-danger-solid {
+    padding: 7px 12px; border-radius: var(--radius-sm);
+    background: var(--red-600); color: var(--white); font-size: 12.5px; font-weight: 700;
+  }
+
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .filter-pill {
+    padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    background: var(--slate-100); color: var(--slate-600); border: 1px solid var(--slate-200);
+  }
+  .filter-pill.active { background: var(--navy-950); color: var(--white); border-color: var(--navy-950); }
+
+  /* ==========================================================================
+     VIEW 2: INTERACTIVE VISUAL FORMULA FLIP DECK (12 CARDS)
+     ========================================================================== */
+  .deck-stage { max-width: 560px; margin: 0 auto; }
+  .deck-card {
+    background: var(--white); border: 2px solid var(--indigo-100);
+    border-radius: var(--radius-lg); padding: 18px;
+    box-shadow: var(--shadow-md); cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+    min-height: 320px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .deck-card.flipped { border-color: var(--green-500); background: var(--green-50); }
+  .deck-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .deck-counter { font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--slate-500); }
+  .deck-svg-box {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 10px;
+    display: flex; align-items: center; justify-content: center; height: 155px; margin-bottom: 12px;
+  }
+  .deck-svg-box svg { max-height: 138px; width: auto; max-width: 100%; }
+  .deck-title { font-size: 16px; font-weight: 800; color: var(--navy-950); text-align: center; margin-bottom: 6px; }
+  .deck-tap-hint { font-size: 12px; color: var(--indigo-600); font-weight: 700; text-align: center; padding: 8px 0; }
+  .deck-back {
+    background: var(--white); border: 1.5px dashed var(--green-600);
+    border-radius: var(--radius-md); padding: 12px; text-align: center;
+  }
+  .deck-formula { font-size: 16.5px; font-weight: 800; color: var(--navy-950); line-height: 1.5; margin-bottom: 6px; }
+  .deck-hook { font-size: 12.5px; color: var(--slate-700); line-height: 1.45; }
+  .deck-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .deck-controls > button { flex: 1 1 auto; }
+
+  /* ==========================================================================
+     VIEW 3: LIVE CBT EXAM SCREEN
+     ========================================================================== */
+  .exam-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .exam-left-meta { display: flex; align-items: center; gap: 8px; }
+  .q-counter {
+    font-size: 13.5px; font-weight: 800; color: var(--navy-950);
+    background: var(--slate-100); padding: 6px 11px; border-radius: 8px;
+  }
+  .live-score-pill {
+    font-family: var(--font-mono); font-size: 12.5px; font-weight: 800;
+    color: var(--indigo-700); background: var(--indigo-50);
+    border: 1px solid var(--indigo-100); padding: 6px 10px; border-radius: 8px;
+  }
+  .timer-pill {
+    font-family: var(--font-mono); font-size: 16px; font-weight: 800;
+    padding: 5px 14px; border-radius: 8px;
+    background: var(--green-100); color: var(--green-600);
+    min-width: 68px; text-align: center; transition: background 0.2s, color 0.2s;
+  }
+  .timer-pill.amber { background: var(--amber-100); color: var(--amber-600); }
+  .timer-pill.red { background: var(--red-100); color: var(--red-600); }
+  .timer-pill.calm { background: var(--slate-100); color: var(--slate-600); }
+
+  .progress-track { width: 100%; height: 8px; background: var(--slate-200); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; width: 100%; background: var(--green-500); border-radius: 99px; transition: width 0.25s linear, background-color 0.2s ease; }
+  .progress-fill.amber { background: var(--amber-500); }
+  .progress-fill.red { background: var(--red-500); }
+
+  .question-stage {
+    text-align: center; padding: 15px 14px;
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); margin-bottom: 14px;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .question-stage.flash-correct { background: var(--green-50); border-color: var(--green-500); }
+  .question-stage.flash-wrong { background: var(--red-50); border-color: var(--red-500); }
+  .question-stage.flash-timeout { background: var(--amber-50); border-color: var(--amber-500); }
+
+  .stage-badges { display: flex; justify-content: center; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; }
+  .exam-svg-wrap { display: flex; justify-content: center; align-items: center; margin: 4px auto 10px; max-height: 145px; }
+  .exam-svg-wrap svg { max-height: 138px; width: auto; max-width: 100%; }
+  .question-text {
+    font-size: clamp(15.5px, 4vw, 19.5px); font-weight: 800; color: var(--navy-950);
+    line-height: 1.4; max-width: 720px; margin: 0 auto;
+  }
+
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 520px) { .options-grid { grid-template-columns: 1fr; } }
+  .option-btn {
+    padding: 13px 14px 13px 40px; border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200); background: var(--white);
+    font-size: clamp(14.5px, 3.8vw, 17px); font-weight: 800; color: var(--navy-950);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; transition: all 0.12s ease; min-height: 56px;
+  }
+  .option-btn:hover { border-color: var(--indigo-500); background: var(--indigo-50); }
+  .option-btn:active { transform: scale(0.98); }
+  .option-key {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    font-size: 11.5px; font-weight: 800; color: var(--slate-600);
+    background: var(--slate-100); width: 24px; height: 24px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option-btn.opt-correct { background: var(--green-100); border-color: var(--green-600); color: var(--green-600); }
+  .option-btn.opt-wrong { background: var(--red-100); border-color: var(--red-600); color: var(--red-600); }
+
+  /* Custom Numpad */
+  .type-display {
+    width: 100%; max-width: 340px; margin: 0 auto 10px;
+    padding: 10px 14px; border-radius: var(--radius-md);
+    border: 2px solid var(--indigo-500); background: var(--white);
+    font-family: var(--font-mono); font-size: 25px; font-weight: 800;
+    text-align: center; color: var(--navy-950); min-height: 50px; letter-spacing: 0.04em;
+  }
+  .type-display.placeholder {
+    color: var(--slate-400); font-size: 14px; font-family: var(--font-sans);
+    font-weight: 600; display: flex; align-items: center; justify-content: center;
+  }
+  .numpad-grid { max-width: 340px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .num-key {
+    padding: 12px 6px; border-radius: var(--radius-sm);
+    background: var(--slate-100); border: 1px solid var(--slate-300);
+    font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--navy-950);
+  }
+  .num-key:active { background: var(--slate-200); transform: scale(0.96); }
+  .num-key.key-sym { background: var(--indigo-50); color: var(--indigo-700); border-color: var(--indigo-100); }
+  .num-key.key-clear { background: var(--red-50); color: var(--red-600); border-color: #fca5a5; font-family: var(--font-sans); font-size: 14px; }
+  .num-key.key-back { background: var(--amber-50); color: var(--amber-600); border-color: #fcd34d; font-family: var(--font-sans); font-size: 16px; }
+  .num-key.key-enter {
+    background: linear-gradient(135deg, var(--indigo-600) 0%, var(--indigo-700) 100%);
+    color: var(--white); border: none; font-family: var(--font-sans); font-size: 15px; font-weight: 800;
+  }
+
+  .exam-footer-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+  .kbd-hint { text-align: center; font-size: 11px; color: var(--slate-400); margin-top: 8px; }
+
+  /* ==========================================================================
+     VIEW 4: RESULT SCREEN & 5-COLOR SCORE BAR (96% TARGET)
+     ========================================================================== */
+  .celebrate-banner {
+    background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+    color: var(--white); border-radius: var(--radius-md);
+    padding: 13px 16px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .celebrate-banner.gold {
+    background: linear-gradient(135deg, #ca8a04 0%, #eab308 50%, #a16207 100%);
+    box-shadow: 0 4px 16px rgba(234, 179, 8, 0.35);
+  }
+
+  .score-bar-box {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 14px;
+  }
+  .score-bar-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: var(--slate-700); margin-bottom: 8px; }
+  .score-bar-track { position: relative; height: 14px; background: var(--slate-200); border-radius: 99px; overflow: visible; }
+  .score-bar-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+  .target-marker { position: absolute; top: -5px; left: 96%; transform: translateX(-50%); width: 3px; height: 24px; background: var(--navy-950); border-radius: 2px; }
+  .target-marker::after { content: '96%'; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 9.5px; font-weight: 800; color: var(--navy-950); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 11px 10px; text-align: center; }
+  .kpi-val { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--navy-950); }
+  .kpi-val.green { color: var(--green-600); }
+  .kpi-val.indigo { color: var(--indigo-600); }
+  .kpi-label { font-size: 11px; font-weight: 600; color: var(--slate-500); margin-top: 3px; }
+
+  .topic-breakdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .topic-breakdown-grid { grid-template-columns: repeat(2, 1fr); } }
+  .tb-card { border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 9px 10px; background: var(--white); text-align: center; }
+  .tb-stat { font-family: var(--font-mono); font-size: 16px; font-weight: 800; color: var(--navy-950); margin-top: 4px; }
+  .tb-sub { font-size: 10.5px; color: var(--slate-500); }
+
+  .result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .result-actions > button { flex: 1 1 140px; }
+
+  .review-item { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 12px 13px; margin-bottom: 10px; background: var(--white); }
+  .review-item.st-wrong { border-left: 4px solid var(--red-500); }
+  .review-item.st-skipped { border-left: 4px solid var(--amber-500); }
+  .review-item.st-correct { border-left: 4px solid var(--green-500); }
+  .review-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .review-body-flex { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .review-svg-mini {
+    width: 108px; height: 80px; background: var(--slate-50);
+    border: 1px solid var(--slate-200); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 4px;
+  }
+  .review-svg-mini svg { max-height: 70px; max-width: 100%; width: auto; }
+  .review-q-text { font-size: 14px; font-weight: 800; color: var(--navy-950); flex: 1 1 220px; }
+  .st-tag { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+  .st-tag.correct { background: var(--green-100); color: var(--green-600); }
+  .st-tag.wrong { background: var(--red-100); color: var(--red-600); }
+  .st-tag.skipped { background: var(--amber-100); color: var(--amber-600); }
+  .review-ans-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--slate-700); margin-bottom: 8px; }
+  .trick-box { background: var(--slate-50); border: 1px dashed var(--indigo-500); border-radius: var(--radius-sm); padding: 8px 11px; font-size: 12.5px; color: var(--slate-800); line-height: 1.5; }
+  .trick-title { font-weight: 800; color: var(--indigo-700); margin-right: 4px; }
+
+  /* ==========================================================================
+     VIEW 5: 3-TAB MASTER TRACKER
+     ========================================================================== */
+  .tracker-tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--slate-200); margin-bottom: 14px; overflow-x: auto; }
+  .tracker-tab { padding: 9px 14px; font-size: 13px; font-weight: 700; color: var(--slate-500); border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; }
+  .tracker-tab.active { color: var(--indigo-600); border-bottom-color: var(--indigo-600); }
+
+  .milestone-box { background: var(--indigo-50); border: 1px solid var(--indigo-100); border-radius: var(--radius-md); padding: 11px 14px; margin-bottom: 14px; }
+  .milestone-head { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--indigo-700); margin-bottom: 6px; }
+  .milestone-bar { height: 8px; background: var(--white); border-radius: 99px; overflow: hidden; }
+  .milestone-fill { height: 100%; background: var(--indigo-600); border-radius: 99px; transition: width 0.4s ease; }
+
+  .charts-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 700px) { .charts-grid-2 { grid-template-columns: 1fr; } }
+  .chart-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 12px; }
+  .chart-title { font-size: 12px; font-weight: 700; color: var(--slate-700); margin-bottom: 8px; }
+  .svg-chart { width: 100%; height: auto; display: block; }
+
+  .weak-list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .weak-chip-card { background: var(--amber-50); border: 1px solid #fcd34d; border-radius: var(--radius-sm); padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+  .weak-chip-head { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
+  .weak-mini-icon { width: 48px; height: 38px; background: var(--white); border: 1px solid #fde68a; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 2px; }
+  .weak-mini-icon svg { max-height: 34px; max-width: 100%; width: auto; }
+  .weak-chip-expr { font-size: 12.5px; font-weight: 800; color: var(--navy-950); line-height: 1.3; flex: 1; }
+  .weak-remove-btn { font-size: 14px; color: var(--slate-500); padding: 0 4px; border-radius: 4px; }
+  .weak-remove-btn:hover { background: var(--red-100); color: var(--red-600); }
+  .weak-chip-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--slate-600); }
+  .streak-dots { display: inline-flex; align-items: center; gap: 4px; }
+  .streak-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--slate-300); border: 1px solid var(--slate-400); }
+  .streak-dot.filled { background: var(--green-500); border-color: var(--green-600); }
+
+  .table-wrap { overflow-x: auto; margin-bottom: 12px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .data-table th { text-align: left; padding: 8px; background: var(--slate-100); color: var(--slate-600); font-weight: 700; border-bottom: 1px solid var(--slate-200); white-space: nowrap; }
+  .data-table td { padding: 8px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+  .note-input { width: 100%; min-width: 130px; padding: 5px 8px; border: 1px solid var(--slate-300); border-radius: 6px; font-size: 12px; background: var(--slate-50); }
+  .note-input:focus { outline: none; border-color: var(--indigo-500); background: var(--white); }
+
+  .sync-log-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 14px; font-size: 12.5px; }
+  .backup-bar { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--slate-200); align-items: center; }
+
+  /* Inline Modal & Toast */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+  .modal-box { background: var(--white); border-radius: var(--radius-lg); max-width: 380px; width: 100%; padding: 20px; box-shadow: var(--shadow-lg); }
+  .modal-title { font-size: 16px; font-weight: 800; color: var(--navy-950); margin-bottom: 8px; }
+  .modal-desc { font-size: 13.5px; color: var(--slate-600); margin-bottom: 18px; line-height: 1.45; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+  .toast-wrap { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 120; pointer-events: none; }
+  .toast { background: var(--navy-950); color: var(--white); padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(12px); transition: all 0.25s ease; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas" class="hidden"></canvas>
+
+<!-- ==========================================================================
+     STICKY HEADER
+     ========================================================================== -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c7d2fe" stroke-width="2" stroke-linejoin="round">
+          <polygon points="12 2 3 18 12 22 21 18"/>
+          <line x1="12" y1="2" x2="12" y2="22"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title" data-i18n="appTitle">M3D 3: Prism, Pyramid, Tetrahedron &amp; Melting</div>
+        <div class="brand-sub" data-i18n="appSub">Candidate: Sk Attarul • Mensuration-3D Visual CBT (Pages 117–120)</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="nav-pills" role="tablist">
+        <button class="nav-pill active" id="navPractice" data-i18n="navPractice">Practice CBT</button>
+        <button class="nav-pill" id="navCards" data-i18n="navCards">Formula Cards</button>
+        <button class="nav-pill" id="navTracker">
+          <span data-i18n="navTracker">Tracker</span>
+          <span class="nav-badge" id="headerWeakBadge">0</span>
+        </button>
+      </div>
+      <button class="icon-toggle" id="soundToggle" title="Toggle Sound FX">🔊</button>
+      <button class="icon-toggle" id="langToggle" title="Switch Language">EN / हिं</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ==========================================================================
+       VIEW 1: PRACTICE CBT CONFIG SCREEN
+       ========================================================================== -->
+  <section id="viewStart">
+    <div class="summary-strip">
+      <div class="strip-pills">
+        <span class="strip-pill" id="stripRepeats">Repeats: 0 / 21</span>
+        <span class="strip-pill amber" id="stripWeak">Weak Locker: 0</span>
+        <span class="strip-pill target" data-i18n="targetPill">🎯 Target: 96%</span>
+      </div>
+      <button class="btn-amber hidden" id="btnStartWeak" data-i18n="practiceWeakBtn">Practice Weak Locker</button>
+    </div>
+
+    <div class="card">
+      <div class="section-label" data-i18n="secMode">1. Select Practice Mode</div>
+      <div class="mode-grid" id="modeGrid">
+        <button class="mode-card selected" data-mode="all_mix">
+          <div class="mode-card-title" data-i18n="modeAllTitle">All Mix (Recommended)</div>
+          <div class="mode-card-desc" data-i18n="modeAllDesc">Balanced mix of Formula Recall, Dynamic Apply &amp; PDF Examples + 30% Weak Locker.</div>
+        </button>
+        <button class="mode-card" data-mode="formula_recall">
+          <div class="mode-card-title" data-i18n="modeFormTitle">Formula Recall (Visual Traps)</div>
+          <div class="mode-card-desc" data-i18n="modeFormDesc">16 traps: Prism LSA+2B vs Pyramid LSA+B, Tetrahedron a√(2/3) vs (√3/2)a &amp; a³/(12√2).</div>
+        </button>
+        <button class="mode-card" data-mode="dynamic_apply">
+          <div class="mode-card-title" data-i18n="modeDynTitle">Dynamic Apply (Live Numbers)</div>
+          <div class="mode-card-desc" data-i18n="modeDynDesc">14 verified live generators (Prisms, Triplet Pyramids, Tetrahedron, Melting) — MCQ &amp; Numpad!</div>
+        </button>
+        <button class="mode-card" data-mode="pdf_examples">
+          <div class="mode-card-title" data-i18n="modePdfTitle">PDF Examples &amp; Exam Twins (8 Qs)</div>
+          <div class="mode-card-desc" data-i18n="modePdfDesc">Both verbatim GP Publication examples (pp. 118–120) + 6 high-yield exam twins.</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">
+        <span data-i18n="secTopics">2. Solid Topic Filter</span>
+        <span style="font-size:11px;color:var(--indigo-600);" id="activeTopicCount">4 / 4 Active</span>
+      </div>
+      <div class="topic-chips-grid" id="topicChipsGrid">
+        <button class="topic-chip active" data-topic="prism">
+          <span data-i18n="topPrism">Prism</span><span class="topic-check">✓</span>
+        </button>
+        <button class="topic-chip active" data-topic="pyr">
+          <span data-i18n="topPyr">Pyramid</span><span class="topic-check">✓</span>
+        </button>
+        <button class="topic-chip active" data-topic="tetra">
+          <span data-i18n="topTetra">Tetrahedron</span><span class="topic-check">✓</span>
+        </button>
+        <button class="topic-chip active" data-topic="melt">
+          <span data-i18n="topMelt">Melting</span><span class="topic-check">✓</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="config-grid-2">
+        <div>
+          <div class="section-label" data-i18n="secInput">3. Answer Input (Dynamic Apply)</div>
+          <div class="chip-row" id="inputModeRow">
+            <button class="chip-btn selected" data-input="mcq" data-i18n="inputMcq">MCQ Mode</button>
+            <button class="chip-btn" data-input="type" data-i18n="inputType">Type Answer (Numpad)</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-label" data-i18n="secSpeed">4. Speed Level</div>
+          <div class="chip-row" id="speedRow">
+            <button class="chip-btn" data-speed="20" data-i18n="spdLearn">Learn (20s)</button>
+            <button class="chip-btn selected" data-speed="12" data-i18n="spdExam">Exam (12s)</button>
+            <button class="chip-btn" data-speed="7" data-i18n="spdTopper">Topper (7s)</button>
+            <button class="chip-btn" data-speed="0" data-i18n="spdNone">No Timer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-grid-2" style="margin-top: 14px;">
+        <div>
+          <div class="section-label" data-i18n="secMarking">5. Marking Scheme</div>
+          <div class="chip-row" id="markingRow">
+            <button class="chip-btn selected" data-mark="rrb">RRB (+1 / −0.33)</button>
+            <button class="chip-btn" data-mark="ssc">SSC (+2 / −0.5)</button>
+          </div>
+        </div>
+        <div id="qCountWrap">
+          <div class="section-label" data-i18n="secQCount">6. Question Count</div>
+          <div class="chip-row" id="qCountRow">
+            <button class="chip-btn" data-count="10">10 Qs</button>
+            <button class="chip-btn" data-count="15">15 Qs</button>
+            <button class="chip-btn selected" data-count="20">20 Qs</button>
+            <button class="chip-btn" data-count="25">25 Qs</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px;">
+        <button class="btn-primary" id="btnStartTest">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span data-i18n="startBtn">Start Prism, Pyramid &amp; Melting CBT</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 2: INTERACTIVE VISUAL FORMULA FLIP DECK (12 CARDS)
+       ========================================================================== -->
+  <section id="viewCards" class="hidden">
+    <div class="card">
+      <div class="section-label" data-i18n="fcHeader">Visual Formula Flip-Cards Deck (Pages 117–120)</div>
+      <div class="filter-pills" id="fcFilterRow">
+        <button class="filter-pill active" data-fcat="all" data-i18n="fcAll">All (12)</button>
+        <button class="filter-pill" data-fcat="prism" data-i18n="topPrism">Prism</button>
+        <button class="filter-pill" data-fcat="pyr" data-i18n="topPyr">Pyramid</button>
+        <button class="filter-pill" data-fcat="tetra" data-i18n="topTetra">Tetrahedron</button>
+        <button class="filter-pill" data-fcat="melt" data-i18n="topMelt">Melting</button>
+      </div>
+
+      <div class="deck-stage">
+        <div class="deck-card" id="deckCard">
+          <div class="deck-top">
+            <span class="badge b-prism" id="deckCatBadge">Prism</span>
+            <span class="deck-counter" id="deckCounter">1 / 12</span>
+          </div>
+          <div class="deck-svg-box" id="deckSvgBox"></div>
+          <div class="deck-title" id="deckTitle">Prism: Volume &amp; LSA</div>
+          <div class="deck-tap-hint" id="deckTapHint" data-i18n="tapReveal">👆 Tap card to flip &amp; reveal formula</div>
+          <div class="deck-back hidden" id="deckBack">
+            <div class="deck-formula" id="deckFormula"></div>
+            <div class="deck-hook" id="deckHook"></div>
+          </div>
+        </div>
+
+        <div class="deck-controls">
+          <button class="btn-secondary" id="btnDeckPrev" data-i18n="prevBtn">← Prev</button>
+          <button class="btn-secondary" id="btnDeckFlip" data-i18n="flipBtn">🔄 Flip</button>
+          <button class="btn-secondary" id="btnDeckShuffle" data-i18n="shuffleBtn">🔀 Shuffle</button>
+          <button class="btn-amber" id="btnDeckMarkWeak" data-i18n="markWeakBtn">🔒 Mark Weak</button>
+          <button class="btn-secondary" id="btnDeckNext" data-i18n="nextBtn">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 3: LIVE CBT EXAM SCREEN
+       ========================================================================== -->
+  <section id="viewExam" class="hidden">
+    <div class="card">
+      <div class="exam-topbar">
+        <div class="exam-left-meta">
+          <div class="q-counter" id="examQCounter">Q 1 / 20</div>
+          <div class="live-score-pill" id="examLiveScore">Score: 0</div>
+        </div>
+        <div class="timer-pill" id="examTimerPill">12s</div>
+      </div>
+
+      <div class="progress-track" id="examProgressTrack">
+        <div class="progress-fill" id="examProgressFill"></div>
+      </div>
+
+      <div class="question-stage" id="questionStage">
+        <div class="stage-badges">
+          <span class="badge b-prism" id="badgeTopic">Prism</span>
+          <span class="badge b-mode" id="badgeQType">Formula Recall</span>
+          <span class="badge b-weak hidden" id="badgeWeakItem" data-i18n="weakBadge">Weak Locker</span>
+        </div>
+        <div class="exam-svg-wrap" id="examSvgWrap"></div>
+        <div class="question-text" id="questionText"></div>
+      </div>
+
+      <!-- MCQ Options -->
+      <div id="mcqContainer" class="options-grid"></div>
+
+      <!-- Custom Numpad -->
+      <div id="typeContainer" class="hidden">
+        <div class="type-display placeholder" id="typeDisplay" data-i18n="typePlaceholder">Type numeric answer...</div>
+        <div class="numpad-grid" id="numpadGrid">
+          <button class="num-key" data-key="1">1</button>
+          <button class="num-key" data-key="2">2</button>
+          <button class="num-key" data-key="3">3</button>
+          <button class="num-key key-back" data-key="back">⌫</button>
+
+          <button class="num-key" data-key="4">4</button>
+          <button class="num-key" data-key="5">5</button>
+          <button class="num-key" data-key="6">6</button>
+          <button class="num-key key-clear" data-key="clear">C</button>
+
+          <button class="num-key" data-key="7">7</button>
+          <button class="num-key" data-key="8">8</button>
+          <button class="num-key" data-key="9">9</button>
+          <button class="num-key key-sym" data-key=".">.</button>
+
+          <button class="num-key" style="grid-column: span 2;" data-key="0">0</button>
+          <button class="num-key key-enter" style="grid-column: span 2;" data-key="enter">Check ↵</button>
+        </div>
+      </div>
+
+      <div class="exam-footer-actions">
+        <button class="btn-secondary" id="btnSkipQ" data-i18n="skipBtn">Skip / Next</button>
+        <button class="btn-danger-outline" id="btnQuitExam" data-i18n="submitEndBtn">End &amp; Submit</button>
+      </div>
+      <div class="kbd-hint" data-i18n="kbdHint">Shortcuts: Keys A/B/C/D or 1/2/3/4 (MCQ) • Digits/./Enter (Numpad)</div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 4: RESULT & SHORTCUT REVIEW SCREEN
+       ========================================================================== -->
+  <section id="viewResult" class="hidden">
+    <div id="celebrateBanner" class="celebrate-banner hidden">
+      <div>
+        <div style="font-size:15px;font-weight:800;" id="celTitle">Superb 3D Visual Recall!</div>
+        <div style="font-size:12px;opacity:0.95;" id="celSub">80%+ Accuracy achieved!</div>
+      </div>
+      <div style="font-size:28px;" id="celIcon">🏆</div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">
+        <span id="resHeaderTag">Result Summary</span>
+        <span style="color:var(--green-600);font-size:11px;" data-i18n="syncPill">● Saved &amp; Synced to play.html</span>
+      </div>
+
+      <!-- 5-Color Score Progress Bar with 96% Target Marker -->
+      <div class="score-bar-box">
+        <div class="score-bar-head">
+          <span id="scoreBarZone">Accuracy Progress</span>
+          <span id="scoreBarPct">0% (Target: 96%)</span>
+        </div>
+        <div class="score-bar-track">
+          <div class="score-bar-fill" id="scoreBarFill" style="width:0%;background:#dc2626;"></div>
+          <div class="target-marker" title="96% Mastery Target"></div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val indigo" id="resScore">0</div>
+          <div class="kpi-label" id="resScoreLabel">Net Score (+1/−0.33)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val green" id="resAccuracy">0%</div>
+          <div class="kpi-label" data-i18n="kpiAccuracy">Accuracy</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="resAvgSpeed">0.0s</div>
+          <div class="kpi-label" data-i18n="kpiSpeed">Avg Speed / Q</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="resBreakdown">0/0/0</div>
+          <div class="kpi-label" data-i18n="kpiBreakdown">C / W / S</div>
+        </div>
+      </div>
+
+      <div class="section-label" data-i18n="secTopicPerf">Topic-Wise Accuracy Breakdown</div>
+      <div class="topic-breakdown-grid" id="topicBreakdownGrid"></div>
+
+      <div class="result-actions">
+        <button class="btn-amber" id="btnRetryWrong" data-i18n="retryWrongBtn">Retry Wrong Only</button>
+        <button class="btn-primary" id="btnNewSame" data-i18n="newSameBtn">New Random Test</button>
+        <button class="btn-secondary" id="btnHome" data-i18n="homeBtn">Home</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" data-i18n="secReview">Bilingual Shortcut Review</div>
+      <div class="filter-pills" id="reviewFilterPills">
+        <button class="filter-pill active" data-filter="all" data-i18n="filterAll">All</button>
+        <button class="filter-pill" data-filter="wrong_skip" data-i18n="filterWrong">Wrong &amp; Skipped</button>
+        <button class="filter-pill" data-filter="correct" data-i18n="filterCorrect">Correct</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 5: 3-TAB OFFLINE MASTER TRACKER
+       ========================================================================== -->
+  <section id="viewTracker" class="hidden">
+    <div class="card">
+      <div class="tracker-tabs" role="tablist">
+        <button class="tracker-tab active" data-tab="analytics" data-i18n="tabAnalytics">Analytics &amp; History</button>
+        <button class="tracker-tab" data-tab="weak" data-i18n="tabWeak">Weak Locker</button>
+        <button class="tracker-tab" data-tab="sync" data-i18n="tabSync">Sync &amp; Data</button>
+      </div>
+
+      <!-- TAB 1: ANALYTICS & HISTORY -->
+      <div id="trackerTabAnalytics">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val indigo" id="trTotalAttempts">0</div>
+            <div class="kpi-label" data-i18n="trAttempts">Attempts</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val green" id="trDailyStreak">0d</div>
+            <div class="kpi-label" data-i18n="trStreak">Daily Streak</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="trBestAcc">0%</div>
+            <div class="kpi-label" data-i18n="trBestAcc">Best Accuracy</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="trAvgSpeed">—</div>
+            <div class="kpi-label" data-i18n="trAvgSpd">Avg Speed</div>
+          </div>
+        </div>
+
+        <div class="milestone-box">
+          <div class="milestone-head">
+            <span data-i18n="trMilestoneTitle">21 / 50 / 101 Repeat Mastery Milestone</span>
+            <span id="trMilestoneCount">0 / 21</span>
+          </div>
+          <div class="milestone-bar">
+            <div class="milestone-fill" id="trMilestoneFill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div class="charts-grid-2">
+          <div class="chart-card">
+            <div class="chart-title" data-i18n="chartAcc">Accuracy % Trend (Last 12)</div>
+            <div id="chartAccSvg"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title" data-i18n="chartSpd">Avg Speed (sec/Q) Trend</div>
+            <div id="chartSpdSvg"></div>
+          </div>
+        </div>
+
+        <div class="section-label" data-i18n="secHistory">Attempt History &amp; Inline Study Notes</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="thDate">Date</th>
+                <th data-i18n="thMode">Mode</th>
+                <th data-i18n="thScore">Score</th>
+                <th data-i18n="thAcc">Acc %</th>
+                <th data-i18n="thSpd">Avg Spd</th>
+                <th data-i18n="thNotes">Study Note</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: WEAK LOCKER -->
+      <div id="trackerTabWeak" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <div style="font-size:14px;font-weight:700;" data-i18n="weakHead">Locked Weak Formulas (3/3 Consecutive Correct to Graduate)</div>
+            <div style="font-size:12px;color:var(--slate-500);" data-i18n="weakSub">Up to 30% of every new All Mix test pulls automatically from this locker.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button class="btn-amber" id="btnTrackerDrillWeak" data-i18n="drillWeakNow">Drill Weak List Now</button>
+            <button class="btn-danger-outline" id="btnClearWeakStep1" data-i18n="clearAll">Clear All</button>
+            <span id="clearWeakConfirmWrap" class="hidden" style="display:inline-flex;gap:6px;align-items:center;">
+              <button class="btn-danger-solid" id="btnClearWeakConfirm" data-i18n="confirmClear">Confirm Clear</button>
+              <button class="btn-secondary" id="btnClearWeakCancel" style="padding:6px 10px;font-size:12px;" data-i18n="cancelBtn">Cancel</button>
+            </span>
+          </div>
+        </div>
+        <div id="weakLockerGrid" class="weak-list-grid"></div>
+      </div>
+
+      <!-- TAB 3: SYNC & DATA -->
+      <div id="trackerTabSync" class="hidden">
+        <div class="sync-log-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <div style="font-weight:700;color:var(--navy-950);" data-i18n="syncHead">Google Sheets (play.html / Mock_Tracker) postMessage Sync Log</div>
+            <button class="btn-secondary" id="btnManualResync" style="padding:5px 10px;font-size:12px;" data-i18n="resyncBtn">Manual Resync Last</button>
+          </div>
+          <div id="syncLogText" style="color:var(--slate-600);">Ready to emit CBT_TEST_COMPLETE to parent play.html on test submission.</div>
+        </div>
+
+        <div class="backup-bar">
+          <button class="btn-secondary" id="btnExportCsv" data-i18n="exportCsv">Export CSV</button>
+          <button class="btn-secondary" id="btnExportJson" data-i18n="exportJson">Export JSON Backup</button>
+          <button class="btn-secondary" id="btnImportJson" data-i18n="importJson">Safe Merge JSON Import</button>
+          <input type="file" id="jsonFileInput" accept=".json" class="hidden">
+
+          <button class="btn-danger-outline" id="btnResetStep1" data-i18n="resetBtn">Reset M3D 3 Data</button>
+          <span id="resetConfirmWrap" class="hidden" style="display:inline-flex;gap:6px;align-items:center;">
+            <button class="btn-danger-solid" id="btnResetConfirm" data-i18n="confirmReset">Confirm Reset</button>
+            <button class="btn-secondary" id="btnResetCancel" style="padding:6px 10px;font-size:12px;" data-i18n="cancelBtn">Cancel</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- INLINE QUIT MODAL -->
+<div id="quitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-title" data-i18n="modalQuitTitle">End &amp; Submit Test Early?</div>
+    <div class="modal-desc" data-i18n="modalQuitDesc">Remaining unanswered questions will be marked as skipped. Completed answers will be scored and saved.</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="btnModalCancel" data-i18n="modalCancel">Continue Test</button>
+      <button class="btn-danger-solid" id="btnModalConfirm" data-i18n="modalConfirm">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap"><div id="toastEl" class="toast"></div></div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ==========================================================================
+     CONSTANTS & STORAGE KEYS
+     ========================================================================== */
+  const TEST_ID = 'mens3d-3-prism-pyramid';
+  const TEST_FILE = 'mens3d-3-prism-pyramid.html';
+  const TEST_NAME = 'M3D 3: Prism, Pyramid, Tetrahedron & Melting';
+  const SUBJECT = 'Formulas';
+  const CANDIDATE = 'Sk Attarul';
+  const WEAK_KEY = 'sk_attarul_mens3d_3_weak_v1';
+  const MASTER_TRACKER_KEY = 'sk_attarul_cbt_master_tracker_v1';
+  const LANG_KEY = 'sk_attarul_mens3d_3_lang_v1';
+  const SOUND_KEY = 'sk_attarul_mens3d_3_sound_v1';
+
+  function F(num, den) {
+    return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+  }
+
+  /* ==========================================================================
+     BILINGUAL DICTIONARY (EN / HI)
+     ========================================================================== */
+  const I18N = {
+    en: {
+      appTitle: 'M3D 3: Prism, Pyramid, Tetrahedron & Melting',
+      appSub: 'Candidate: Sk Attarul • Mensuration-3D Visual CBT (Pages 117–120)',
+      navPractice: 'Practice CBT',
+      navCards: 'Formula Cards',
+      navTracker: 'Tracker',
+      targetPill: '🎯 Target: 96%',
+      practiceWeakBtn: 'Practice Weak Locker',
+      secMode: '1. Select Practice Mode',
+      modeAllTitle: 'All Mix (Recommended)',
+      modeAllDesc: 'Balanced mix of Formula Recall, Dynamic Apply & PDF Examples + 30% Weak Locker.',
+      modeFormTitle: 'Formula Recall (Visual Traps)',
+      modeFormDesc: '16 traps: Prism LSA+2B vs Pyramid LSA+B, Tetrahedron a√(2/3) vs (√3/2)a & a³/(12√2).',
+      modeDynTitle: 'Dynamic Apply (Live Numbers)',
+      modeDynDesc: '14 verified live generators (Prisms, Triplet Pyramids, Tetrahedron, Melting) — MCQ & Numpad!',
+      modePdfTitle: 'PDF Examples & Exam Twins (8 Qs)',
+      modePdfDesc: 'Both verbatim GP Publication examples (pp. 118–120) + 6 high-yield exam twins.',
+      secTopics: '2. Solid Topic Filter',
+      topPrism: 'Prism',
+      topPyr: 'Pyramid',
+      topTetra: 'Tetrahedron',
+      topMelt: 'Melting',
+      secInput: '3. Answer Input (Dynamic Apply)',
+      inputMcq: 'MCQ Mode',
+      inputType: 'Type Answer (Numpad)',
+      secSpeed: '4. Speed Level',
+      spdLearn: 'Learn (20s)',
+      spdExam: 'Exam (12s)',
+      spdTopper: 'Topper (7s)',
+      spdNone: 'No Timer',
+      secMarking: '5. Marking Scheme',
+      secQCount: '6. Question Count',
+      startBtn: 'Start Prism, Pyramid & Melting CBT',
+      fcHeader: 'Visual Formula Flip-Cards Deck (Pages 117–120)',
+      fcAll: 'All (12)',
+      tapReveal: '👆 Tap card to flip & reveal formula',
+      prevBtn: '← Prev',
+      flipBtn: '🔄 Flip',
+      shuffleBtn: '🔀 Shuffle',
+      markWeakBtn: '🔒 Mark Weak',
+      nextBtn: 'Next →',
+      weakBadge: 'Weak Locker',
+      typePlaceholder: 'Type numeric answer...',
+      skipBtn: 'Skip / Next',
+      submitEndBtn: 'End & Submit',
+      kbdHint: 'Shortcuts: Keys A/B/C/D or 1/2/3/4 (MCQ) • Digits/./Enter (Numpad)',
+      syncPill: '● Saved & Synced to play.html',
+      kpiAccuracy: 'Accuracy',
+      kpiSpeed: 'Avg Speed / Q',
+      kpiBreakdown: 'C / W / S',
+      secTopicPerf: 'Topic-Wise Accuracy Breakdown',
+      retryWrongBtn: 'Retry Wrong Only',
+      newSameBtn: 'New Random Test',
+      homeBtn: 'Home',
+      secReview: 'Bilingual Shortcut Review',
+      filterAll: 'All',
+      filterWrong: 'Wrong & Skipped',
+      filterCorrect: 'Correct',
+      tabAnalytics: 'Analytics & History',
+      tabWeak: 'Weak Locker',
+      tabSync: 'Sync & Data',
+      trAttempts: 'Attempts',
+      trStreak: 'Daily Streak',
+      trBestAcc: 'Best Accuracy',
+      trAvgSpd: 'Avg Speed',
+      trMilestoneTitle: '21 / 50 / 101 Repeat Mastery Milestone',
+      chartAcc: 'Accuracy % Trend (Last 12)',
+      chartSpd: 'Avg Speed (sec/Q) Trend',
+      secHistory: 'Attempt History & Inline Study Notes',
+      thDate: 'Date',
+      thMode: 'Mode',
+      thScore: 'Score',
+      thAcc: 'Acc %',
+      thSpd: 'Avg Spd',
+      thNotes: 'Study Note',
+      weakHead: 'Locked Weak Formulas (3/3 Consecutive Correct to Graduate)',
+      weakSub: 'Up to 30% of every new All Mix test pulls automatically from this locker.',
+      drillWeakNow: 'Drill Weak List Now',
+      clearAll: 'Clear All',
+      confirmClear: 'Confirm Clear',
+      cancelBtn: 'Cancel',
+      syncHead: 'Google Sheets (play.html / Mock_Tracker) postMessage Sync Log',
+      resyncBtn: 'Manual Resync Last',
+      exportCsv: 'Export CSV',
+      exportJson: 'Export JSON Backup',
+      importJson: 'Safe Merge JSON Import',
+      resetBtn: 'Reset M3D 3 Data',
+      confirmReset: 'Confirm Reset',
+      modalQuitTitle: 'End & Submit Test Early?',
+      modalQuitDesc: 'Remaining unanswered questions will be marked as skipped. Completed answers will be scored and saved.',
+      modalCancel: 'Continue Test',
+      modalConfirm: 'Submit Now'
+    },
+    hi: {
+      appTitle: 'M3D 3: प्रिज्म, पिरामिड, चतुष्फलक व पिघलाना',
+      appSub: 'अभ्यर्थी: Sk Attarul • मेंसुरेशन-3D विज़ुअल CBT (पेज 117–120)',
+      navPractice: 'प्रैक्टिस CBT',
+      navCards: 'फॉर्मूला कार्ड्स',
+      navTracker: 'ट्रैकर',
+      targetPill: '🎯 लक्ष्य: 96%',
+      practiceWeakBtn: 'Weak लॉकर अभ्यास करें',
+      secMode: '1. प्रैक्टिस मोड चुनें',
+      modeAllTitle: 'ऑल मिक्स (सर्वश्रेष्ठ)',
+      modeAllDesc: 'फॉर्मूला रिकॉल, डायनामिक अभ्यास और PDF उदाहरण + 30% Weak लॉकर।',
+      modeFormTitle: 'फॉर्मूला रिकॉल (विज़ुअल ट्रैप)',
+      modeFormDesc: '16 ट्रैप: प्रिज्म LSA+2B बनाम पिरामिड LSA+B, चतुष्फलक a√(2/3) व a³/(12√2)।',
+      modeDynTitle: 'डायनामिक न्यूमेरिकल अभ्यास',
+      modeDynDesc: '14 लाइव जनरेटर (प्रिज्म, पिरामिड, चतुष्फलक, पिघलाना) — MCQ और Numpad दोनों!',
+      modePdfTitle: 'PDF उदाहरण व एग्जाम ट्विन्स (8 प्रश्न)',
+      modePdfDesc: 'GP Publication (पेज 118–120) के दोनों उदाहरण + 6 महत्वपूर्ण एग्जाम ट्विन्स।',
+      secTopics: '2. ठोस आकृति (Topic) फ़िल्टर',
+      topPrism: 'प्रिज्म (Prism)',
+      topPyr: 'पिरामिड (Pyramid)',
+      topTetra: 'चतुष्फलक (Tetra)',
+      topMelt: 'पिघलाना (Melting)',
+      secInput: '3. उत्तर इनपुट (डायनामिक अभ्यास)',
+      inputMcq: 'MCQ मोड',
+      inputType: 'टाइप उत्तर (Numpad)',
+      secSpeed: '4. स्पीड लेवल',
+      spdLearn: 'लर्न (20s)',
+      spdExam: 'एग्जाम (12s)',
+      spdTopper: 'टॉपर (7s)',
+      spdNone: 'बिना टाइमर',
+      secMarking: '5. मार्किंग स्कीम',
+      secQCount: '6. प्रश्नों की संख्या',
+      startBtn: 'प्रिज्म, पिरामिड व पिघलाना CBT शुरू करें',
+      fcHeader: 'विज़ुअल फॉर्मूला फ्लिप-कार्ड्स डेक (पेज 117–120)',
+      fcAll: 'सभी (12)',
+      tapReveal: '👆 सूत्र देखने के लिए कार्ड पर टैप करें',
+      prevBtn: '← पिछला',
+      flipBtn: '🔄 पलटें',
+      shuffleBtn: '🔀 शफल',
+      markWeakBtn: '🔒 Weak में डालें',
+      nextBtn: 'अगला →',
+      weakBadge: 'कमज़ोर सूची',
+      typePlaceholder: 'संख्यात्मक उत्तर टाइप करें...',
+      skipBtn: 'छोड़ें / अगला',
+      submitEndBtn: 'समाप्त व सबमिट करें',
+      kbdHint: 'शॉर्टकट: MCQ के लिए A/B/C/D या 1/2/3/4 • Numpad में अंक/./Enter',
+      syncPill: '● सेव व play.html पर सिंक',
+      kpiAccuracy: 'एक्यूरेसी',
+      kpiSpeed: 'औसत गति / प्रश्न',
+      kpiBreakdown: 'सही / गलत / छोड़े',
+      secTopicPerf: 'टॉपिक-वाइज़ एक्यूरेसी विश्लेषण',
+      retryWrongBtn: 'केवल गलत प्रश्न दोहराएं',
+      newSameBtn: 'नया रैंडम टेस्ट दें',
+      homeBtn: 'होम',
+      secReview: 'द्विभाषी शॉर्टकट रिव्यू',
+      filterAll: 'सभी',
+      filterWrong: 'गलत और छोड़े गए',
+      filterCorrect: 'सही',
+      tabAnalytics: 'एनालिटिक्स और इतिहास',
+      tabWeak: 'Weak लॉकर',
+      tabSync: 'सिंक और डेटा',
+      trAttempts: 'कुल अटेम्प्ट',
+      trStreak: 'डेली स्ट्रीक',
+      trBestAcc: 'सर्वश्रेष्ठ एक्यूरेसी',
+      trAvgSpd: 'औसत गति',
+      trMilestoneTitle: '21 / 50 / 101 रिपीट मास्टरी माइलस्टोन',
+      chartAcc: 'एक्यूरेसी % ट्रेंड (पिछले 12)',
+      chartSpd: 'औसत गति (सेकंड/प्रश्न) ट्रेंड',
+      secHistory: 'अटेम्प्ट इतिहास और इनलाइन स्टडी नोट्स',
+      thDate: 'दिनांक',
+      thMode: 'मोड',
+      thScore: 'स्कोर',
+      thAcc: 'एक्यूरेसी',
+      thSpd: 'औसत गति',
+      thNotes: 'स्टडी नोट',
+      weakHead: 'लॉक किए गए कमज़ोर सूत्र (3/3 सही पर अनलॉक)',
+      weakSub: 'हर नए ऑल मिक्स टेस्ट में 30% तक सवाल अपने आप इसी लॉकर से आते हैं।',
+      drillWeakNow: 'अभी Weak लिस्ट ड्रिल करें',
+      clearAll: 'सब साफ़ करें',
+      confirmClear: 'हाँ, साफ़ करें',
+      cancelBtn: 'रद्द करें',
+      syncHead: 'Google Sheets (play.html / Mock_Tracker) postMessage सिंक लॉग',
+      resyncBtn: 'अंतिम टेस्ट री-सिंक करें',
+      exportCsv: 'CSV एक्सपोर्ट',
+      exportJson: 'JSON बैकअप एक्सपोर्ट',
+      importJson: 'JSON सुरक्षित इम्पोर्ट',
+      resetBtn: 'M3D 3 डेटा रीसेट करें',
+      confirmReset: 'हाँ, रीसेट करें',
+      modalQuitTitle: 'क्या टेस्ट अभी समाप्त करें?',
+      modalQuitDesc: 'बाकी बचे प्रश्न छोड़े गए (Skipped) माने जाएंगे। हल किए गए प्रश्नों का स्कोर सेव होगा।',
+      modalCancel: 'टेस्ट जारी रखें',
+      modalConfirm: 'अभी सबमिट करें'
+    }
+  };
+
+  /* ==========================================================================
+     7 CRISP 3D ISOMETRIC INLINE SVG DIAGRAMS (viewBox="0 0 220 140")
+     ========================================================================== */
+  const SVGS = {
+    prism_gen: `
+      <svg viewBox="0 0 220 140" aria-label="Right Polygonal Prism">
+        <polygon points="78,34 110,16 142,34 110,50" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+        <polygon points="78,34 110,50 110,122 78,106" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+        <polygon points="110,50 142,34 142,106 110,122" fill="#fcd34d" stroke="#b45309" stroke-width="2"/>
+        <line x1="110" y1="16" x2="110" y2="90" stroke="#b45309" stroke-width="1.3" stroke-dasharray="3 3"/>
+        <line x1="156" y1="34" x2="156" y2="106" stroke="#4f46e5" stroke-width="2"/>
+        <line x1="151" y1="34" x2="161" y2="34" stroke="#4f46e5" stroke-width="1.8"/>
+        <line x1="151" y1="106" x2="161" y2="106" stroke="#4f46e5" stroke-width="1.8"/>
+        <text x="166" y="74" font-size="13" font-weight="800" fill="#4f46e5">h</text>
+        <text x="110" y="135" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">V = Base Area × h</text>
+      </svg>`,
+    prism_hex: `
+      <svg viewBox="0 0 220 140" aria-label="Regular Hexagonal Prism">
+        <polygon points="64,34 106,34 127,70 106,106 64,106 43,70" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+        <line x1="64" y1="34" x2="106" y2="106" stroke="#d97706" stroke-width="1.3"/>
+        <line x1="106" y1="34" x2="64" y2="106" stroke="#d97706" stroke-width="1.3"/>
+        <line x1="43" y1="70" x2="127" y2="70" stroke="#d97706" stroke-width="1.3"/>
+        <text x="85" y="28" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">a</text>
+        <text x="85" y="122" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">6 × Eq. Δ</text>
+        <rect x="148" y="34" width="32" height="72" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.8"/>
+        <text x="164" y="74" text-anchor="middle" font-size="12" font-weight="800" fill="#4f46e5">h</text>
+        <text x="164" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#4f46e5">Prism</text>
+      </svg>`,
+    pyramid_sq: `
+      <svg viewBox="0 0 220 140" aria-label="Square-Based Pyramid">
+        <polygon points="44,106 116,124 184,96 112,78" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+        <polygon points="110,16 44,106 116,124" fill="#dcfce7" fill-opacity="0.82" stroke="#15803d" stroke-width="2"/>
+        <polygon points="110,16 116,124 184,96" fill="#86efac" fill-opacity="0.78" stroke="#15803d" stroke-width="2"/>
+        <line x1="110" y1="16" x2="112" y2="78" stroke="#15803d" stroke-width="1.3" stroke-dasharray="3 3"/>
+        <line x1="110" y1="16" x2="114" y2="101" stroke="#e11d48" stroke-width="2.2"/>
+        <line x1="110" y1="16" x2="150" y2="110" stroke="#2563eb" stroke-width="2"/>
+        <text x="103" y="72" font-size="12" font-weight="800" fill="#e11d48">h</text>
+        <text x="142" y="64" font-size="12" font-weight="800" fill="#2563eb">l</text>
+        <text x="166" y="124" font-size="10.5" font-weight="800" fill="#166534">Base</text>
+      </svg>`,
+    pyramid_cut: `
+      <svg viewBox="0 0 220 140" aria-label="Pyramid Cross Section Triangle">
+        <rect x="44" y="24" width="96" height="96" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2"/>
+        <circle cx="92" cy="72" r="3.2" fill="#0f172a"/>
+        <polygon points="92,72 140,72 92,16" fill="#dbeafe" fill-opacity="0.85" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="92" y="62" width="10" height="10" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="82" y="48" font-size="12" font-weight="800" fill="#e11d48">h</text>
+        <text x="116" y="86" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">a/2</text>
+        <text x="128" y="44" font-size="12.5" font-weight="800" fill="#2563eb">l</text>
+        <text x="92" y="134" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">Side = a</text>
+        <text x="176" y="74" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4f46e5">l²=h²+(a/2)²</text>
+      </svg>`,
+    tetrahedron: `
+      <svg viewBox="0 0 220 140" aria-label="Regular Tetrahedron">
+        <polygon points="110,14 42,110 178,104" fill="#fef08a" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/>
+        <polygon points="42,110 124,90 178,104" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+        <line x1="110" y1="14" x2="124" y2="90" stroke="#b45309" stroke-width="1.8"/>
+        <line x1="110" y1="14" x2="110" y2="98" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+        <line x1="110" y1="98" x2="178" y2="104" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="3 2"/>
+        <text x="64" y="60" font-size="12" font-weight="800" fill="#92400e">a</text>
+        <text x="154" y="56" font-size="12" font-weight="800" fill="#92400e">a</text>
+        <text x="98" y="66" font-size="11.5" font-weight="800" fill="#dc2626">h</text>
+        <text x="148" y="124" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4f46e5">R = a/√3</text>
+      </svg>`,
+    melting_spheres: `
+      <svg viewBox="0 0 220 140" aria-label="Melting Sphere into n Small Spheres">
+        <circle cx="56" cy="68" r="36" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2.2"/>
+        <line x1="56" y1="68" x2="92" y2="68" stroke="#dc2626" stroke-width="2"/>
+        <text x="74" y="62" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">R</text>
+        <path d="M 102,68 L 128,68" stroke="#0f172a" stroke-width="2.5"/>
+        <polygon points="126,63 135,68 126,73" fill="#0f172a"/>
+        <circle cx="156" cy="52" r="13" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+        <circle cx="186" cy="52" r="13" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+        <circle cx="156" cy="84" r="13" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+        <circle cx="186" cy="84" r="13" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+        <text x="171" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#15803d">n balls (r)</text>
+        <text x="110" y="132" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4f46e5">V_orig = n × V_new → n = (R/r)³</text>
+      </svg>`,
+    melting_blocks: `
+      <svg viewBox="0 0 220 140" aria-label="Recasting Cuboid into n Cubes">
+        <polygon points="24,42 78,42 94,54 40,54" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+        <polygon points="40,54 94,54 94,94 40,94" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+        <polygon points="24,42 40,54 40,94 24,82" fill="#fcd34d" stroke="#b45309" stroke-width="1.8"/>
+        <text x="66" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">V₁</text>
+        <path d="M 104,70 L 128,70" stroke="#0f172a" stroke-width="2.5"/>
+        <polygon points="126,65 135,70 126,75" fill="#0f172a"/>
+        <rect x="144" y="46" width="22" height="22" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.8"/>
+        <rect x="172" y="46" width="22" height="22" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.8"/>
+        <rect x="144" y="74" width="22" height="22" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.8"/>
+        <rect x="172" y="74" width="22" height="22" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.8"/>
+        <text x="110" y="128" text-anchor="middle" font-size="11" font-weight="800" fill="#4f46e5">n = V₁ / V₂ (Zero Wastage)</text>
+      </svg>`
+  };
+
+  /* ==========================================================================
+     12 INTERACTIVE VISUAL FORMULA FLIP-CARDS (PAGES 117–120)
+     ========================================================================== */
+  const FORMULA_CARDS = [
+    { id: 'c1', cat: 'prism', svg: 'prism_gen', titleEn: 'Prism: Volume & LSA', titleHi: 'प्रिज्म: आयतन और पार्श्व पृष्ठ (LSA)', formula: `V = Area of base × h<br>LSA = Perimeter of base × h`, hookEn: 'Uniform cross-section from bottom to top — just like a cylinder or cuboid!', hookHi: 'नीचे से ऊपर तक समान आधार — बिल्कुल बेलन या घनाभ की तरह!' },
+    { id: 'c2', cat: 'prism', svg: 'prism_gen', titleEn: 'Prism: Total Surface Area (TSA)', titleHi: 'प्रिज्म: कुल पृष्ठीय क्षेत्रफल (TSA)', formula: `TSA = LSA + 2 × Area of base`, hookEn: 'Trap alert: Prism has TWO identical bases (+ 2 × Base Area), unlike a pyramid!', hookHi: 'ध्यान दें: प्रिज्म में 2 आधार होते हैं (+ 2 × आधार का क्षेत्रफल)!' },
+    { id: 'c3', cat: 'prism', svg: 'prism_hex', titleEn: 'Regular Hexagonal Base Area', titleHi: 'समषट्भुज (Regular Hexagon) का क्षेत्रफल', formula: `Base Area = 6 × ${F('√3', '4')}a<sup>2</sup> = ${F('3√3', '2')}a<sup>2</sup>`, hookEn: 'A regular hexagon is simply 6 identical equilateral triangles of side a!', hookHi: 'समषट्भुज में भुजा a के 6 समान समबाहु त्रिभुज होते हैं।' },
+    { id: 'c4', cat: 'pyr', svg: 'pyramid_sq', titleEn: 'Pyramid: Volume (V)', titleHi: 'पिरामिड: आयतन (V)', formula: `V = ${F('1', '3')} × Area of base × Height`, hookEn: 'Always has the 1/3 factor (just like a cone is 1/3 of a cylinder).', hookHi: 'पिरामिड के आयतन में हमेशा 1/3 का गुणक होता है।' },
+    { id: 'c5', cat: 'pyr', svg: 'pyramid_sq', titleEn: 'Pyramid: Lateral Surface Area (LSA)', titleHi: 'पिरामिड: पार्श्व पृष्ठीय क्षेत्रफल (LSA)', formula: `LSA = ${F('1', '2')} × Perimeter of base × Slant height (l)`, hookEn: 'Uses 1/2 and SLANT height l (NOT vertical height h)!', hookHi: 'ध्यान दें: 1/2 और तिर्यक ऊँचाई (l) का उपयोग होता है, सीधी ऊँचाई h का नहीं!' },
+    { id: 'c6', cat: 'pyr', svg: 'pyramid_sq', titleEn: 'Pyramid: Total Surface Area (TSA)', titleHi: 'पिरामिड: कुल पृष्ठीय क्षेत्रफल (TSA)', formula: `TSA = LSA + Area of base`, hookEn: 'Only ONE base (top meets at a single apex)!', hookHi: 'पिरामिड में केवल एक आधार होता है (+ 1 × आधार का क्षेत्रफल)।' },
+    { id: 'c7', cat: 'pyr', svg: 'pyramid_cut', titleEn: 'Square Pyramid: Slant Height (l)', titleHi: 'वर्गाकार पिरामिड: तिर्यक ऊँचाई (l)', formula: `l = √[h<sup>2</sup> + (${F('a', '2')})<sup>2</sup>]`, hookEn: 'Right triangle legs are vertical height h and half-side (a/2)!', hookHi: 'समकोण त्रिभुज की भुजाएँ h और आधी भुजा (a/2) होती हैं।' },
+    { id: 'c8', cat: 'tetra', svg: 'tetrahedron', titleEn: 'Regular Tetrahedron: Height & Slant Height', titleHi: 'समचतुष्फलक: ऊँचाई (h) व तिर्यक ऊँचाई (l)', formula: `h = a√(${F('2', '3')}) &nbsp;|&nbsp; l = ${F('√3', '2')}a &nbsp;(R = ${F('a', '√3')})`, hookEn: 'Made of 4 identical equilateral triangles of side a.', hookHi: '4 समान समबाहु त्रिभुजों से बना होता है: h = a√(2/3), l = (√3/2)a।' },
+    { id: 'c9', cat: 'tetra', svg: 'tetrahedron', titleEn: 'Regular Tetrahedron: Volume (V)', titleHi: 'समचतुष्फलक: आयतन (V)', formula: `V = ${F('a<sup>3</sup>', '12√2')}`, hookEn: 'Derived from (1/3) × (√3/4)a² × a√(2/3) = a³ / (12√2).', hookHi: 'याद रखें: समचतुष्फलक का आयतन = a³ / (12√2)।' },
+    { id: 'c10', cat: 'tetra', svg: 'tetrahedron', titleEn: 'Regular Tetrahedron: LSA & TSA', titleHi: 'समचतुष्फलक: LSA और TSA', formula: `LSA (3 faces) = ${F('3√3', '4')}a<sup>2</sup> &nbsp;|&nbsp; TSA (4 faces) = √3 a<sup>2</sup>`, hookEn: '4 equilateral triangles × (√3/4)a² = √3 a²!', hookHi: '3 फलक (LSA) = (3√3/4)a², 4 फलक (TSA) = √3 a²।' },
+    { id: 'c11', cat: 'melt', svg: 'melting_blocks', titleEn: '3D Shape Conversion (Melting / Recasting)', titleHi: '3D आकृति रूपांतरण (पिघलाना / ढालना)', formula: `V<sub>orig</sub> = n × V<sub>new</sub> &nbsp;⇒&nbsp; n = ${F('V<sub>orig</sub>', 'V<sub>new</sub>')}`, hookEn: 'Total volume of material remains strictly constant (assuming zero wastage).', hookHi: 'पिघलाने पर कुल आयतन हमेशा बराबर रहता है: n = V_orig / V_new।' },
+    { id: 'c12', cat: 'melt', svg: 'melting_spheres', titleEn: 'Fast Melting Scaling Ratios', titleHi: 'तेज़ पिघलाने के शॉर्टकट अनुपात', formula: `Spheres: n = (${F('R', 'r')})<sup>3</sup> | Cubes: n = (${F('A', 'a')})<sup>3</sup><br>Cylinder → Same-r,h Cones: n = 3`, hookEn: 'Cancel π and constants immediately — never compute full volumes!', hookHi: 'π और स्थिरांक को तुरंत काट दें — पूरा आयतन निकालने की ज़रूरत नहीं!' }
+  ];
+
+  /* ==========================================================================
+     16 FORMULA RECALL VISUAL TRAPS
+     ========================================================================== */
+  const FORMULA_BANK = [
+    { id: 'f_pr_v', topic: 'prism', qType: 'Formula Recall', svg: 'prism_gen', qEn: 'Volume of a right Prism with polygonal base and height h:', qHi: 'ऊँचाई h वाले सम प्रिज्म (Right Prism) का आयतन:', ans: 'Area of base × Height', wrongs: [`${F('1', '3')} × Area of base × Height`, 'Perimeter of base × Height', `${F('1', '2')} × Area of base × Height`], solEn: 'Prism Volume = Area of base × Height.', solHi: 'प्रिज्म का आयतन = आधार का क्षेत्रफल × ऊँचाई।' },
+    { id: 'f_pr_lsa', topic: 'prism', qType: 'Formula Recall', svg: 'prism_gen', qEn: 'Lateral Surface Area (LSA) of a right Prism:', qHi: 'सम प्रिज्म का पार्श्व पृष्ठीय क्षेत्रफल (LSA):', ans: 'Perimeter of base × Height', wrongs: [`${F('1', '2')} × Perimeter of base × Height`, 'Area of base × Height', '2 × Perimeter of base × Height'], solEn: 'Prism LSA = Perimeter of base × Height.', solHi: 'प्रिज्म का LSA = आधार का परिमाप × ऊँचाई।' },
+    { id: 'f_pr_tsa', topic: 'prism', qType: 'Formula Recall', svg: 'prism_gen', qEn: 'Total Surface Area (TSA) of a right Prism:', qHi: 'सम प्रिज्म का कुल पृष्ठीय क्षेत्रफल (TSA):', ans: 'LSA + 2 × Area of base', wrongs: ['LSA + Area of base', '2 × LSA + Area of base', 'LSA + Perimeter of base'], solEn: 'Prism has 2 identical bases (top & bottom) → TSA = LSA + 2 × Base Area.', solHi: 'प्रिज्म के 2 आधार होते हैं → TSA = LSA + 2 × आधार का क्षेत्रफल।' },
+    { id: 'f_pr_hex', topic: 'prism', qType: 'Formula Recall', svg: 'prism_hex', qEn: 'Base Area of a regular hexagonal prism of side "a":', qHi: 'भुजा "a" वाले समषट्भुज आधार का क्षेत्रफल:', ans: `6 × ${F('√3', '4')}a<sup>2</sup> = ${F('3√3', '2')}a<sup>2</sup>`, wrongs: [`${F('√3', '4')}a<sup>2</sup>`, `6a<sup>2</sup>`, `${F('3√3', '4')}a<sup>2</sup>`], solEn: 'Regular hexagon = 6 equilateral triangles → 6 × (√3/4)a² = (3√3/2)a².', solHi: 'समषट्भुज = 6 × (√3/4)a² = (3√3/2)a²।' },
+    { id: 'f_py_v', topic: 'pyr', qType: 'Formula Recall', svg: 'pyramid_sq', qEn: 'Volume (V) of a right Pyramid:', qHi: 'सम पिरामिड का आयतन (V):', ans: `${F('1', '3')} × Area of base × Height`, wrongs: ['Area of base × Height', `${F('1', '2')} × Area of base × Height`, `${F('1', '3')} × Perimeter × Height`], solEn: 'Pyramid Volume = (1/3) × Area of base × Height.', solHi: 'पिरामिड का आयतन = (1/3) × आधार का क्षेत्रफल × ऊँचाई।' },
+    { id: 'f_py_lsa', topic: 'pyr', qType: 'Formula Recall', svg: 'pyramid_sq', qEn: 'Lateral Surface Area (LSA) of a right Pyramid (slant height l):', qHi: 'सम पिरामिड (तिर्यक ऊँचाई l) का पार्श्व पृष्ठीय क्षेत्रफल (LSA):', ans: `${F('1', '2')} × Perimeter of base × l`, wrongs: ['Perimeter of base × l', `${F('1', '2')} × Perimeter of base × h`, `${F('1', '3')} × Perimeter of base × l`], solEn: 'Pyramid LSA = (1/2) × Perimeter of base × Slant height (l).', solHi: 'पिरामिड का LSA = (1/2) × आधार का परिमाप × तिर्यक ऊँचाई (l)।' },
+    { id: 'f_py_tsa', topic: 'pyr', qType: 'Formula Recall', svg: 'pyramid_sq', qEn: 'Total Surface Area (TSA) of a Pyramid:', qHi: 'पिरामिड का कुल पृष्ठीय क्षेत्रफल (TSA):', ans: 'LSA + Area of base', wrongs: ['LSA + 2 × Area of base', '2 × LSA + Area of base', 'LSA × Area of base'], solEn: 'Pyramid has only 1 base → TSA = LSA + Area of base.', solHi: 'पिरामिड में केवल 1 आधार होता है → TSA = LSA + आधार का क्षेत्रफल।' },
+    { id: 'f_py_l', topic: 'pyr', qType: 'Formula Recall', svg: 'pyramid_cut', qEn: 'In a square-based pyramid (base side a, height h), Slant Height (l) =', qHi: 'वर्गाकार आधार (भुजा a, ऊँचाई h) वाले पिरामिड की तिर्यक ऊँचाई (l) =', ans: `√[h<sup>2</sup> + (${F('a', '2')})<sup>2</sup>]`, wrongs: ['√(h² + a²)', `√[h<sup>2</sup> − (${F('a', '2')})<sup>2</sup>]`, `h + ${F('a', '2')}`], solEn: 'Cross-section right triangle has legs h and a/2 → l = √[h² + (a/2)²].', solHi: 'l = √[h² + (a/2)²]।' },
+    { id: 'f_te_h', topic: 'tetra', qType: 'Formula Recall', svg: 'tetrahedron', qEn: 'Vertical Height (h) of a Regular Tetrahedron of edge "a":', qHi: 'भुजा "a" वाले समचतुष्फलक (Regular Tetrahedron) की ऊँचाई (h):', ans: `a√(${F('2', '3')})`, wrongs: [`${F('√3', '2')}a`, `a√(${F('3', '2')})`, `${F('a', '√3')}`], solEn: 'Height h = a√(2/3). (Do not confuse with slant height l = (√3/2)a!)', solHi: 'ऊँचाई h = a√(2/3)। (तिर्यक ऊँचाई l = (√3/2)a होती है)।' },
+    { id: 'f_te_l', topic: 'tetra', qType: 'Formula Recall', svg: 'tetrahedron', qEn: 'Slant Height (l) of a Regular Tetrahedron of edge "a":', qHi: 'भुजा "a" वाले समचतुष्फलक की तिर्यक ऊँचाई (l):', ans: `${F('√3', '2')}a`, wrongs: [`a√(${F('2', '3')})`, `${F('a', '√3')}`, `${F('√3', '4')}a`], solEn: 'Slant height l is simply the altitude of one equilateral face = (√3/2)a.', solHi: 'तिर्यक ऊँचाई l = समबाहु त्रिभुज की ऊँचाई = (√3/2)a।' },
+    { id: 'f_te_v', topic: 'tetra', qType: 'Formula Recall', svg: 'tetrahedron', qEn: 'Volume (V) of a Regular Tetrahedron of edge "a":', qHi: 'भुजा "a" वाले समचतुष्फलक का आयतन (V):', ans: `${F('a<sup>3</sup>', '12√2')}`, wrongs: [`${F('a<sup>3</sup>', '6√2')}`, `${F('a<sup>3</sup>', '12√3')}`, `${F('√2', '4')}a<sup>3</sup>`], solEn: 'Regular Tetrahedron Volume = a³ / (12√2).', solHi: 'समचतुष्फलक का आयतन = a³ / (12√2)।' },
+    { id: 'f_te_lsa', topic: 'tetra', qType: 'Formula Recall', svg: 'tetrahedron', qEn: 'Lateral Surface Area (LSA — 3 faces) of a Regular Tetrahedron of edge "a":', qHi: 'भुजा "a" वाले समचतुष्फलक का पार्श्व पृष्ठीय क्षेत्रफल (3 फलक):', ans: `${F('3√3', '4')}a<sup>2</sup>`, wrongs: ['√3 a²', `${F('√3', '4')}a<sup>2</sup>`, `${F('3√3', '2')}a<sup>2</sup>`], solEn: '3 equilateral triangles → LSA = 3 × (√3/4)a² = (3√3/4)a².', solHi: '3 समबाहु त्रिभुज → LSA = (3√3/4)a²।' },
+    { id: 'f_te_tsa', topic: 'tetra', qType: 'Formula Recall', svg: 'tetrahedron', qEn: 'Total Surface Area (TSA — all 4 faces) of a Regular Tetrahedron of edge "a":', qHi: 'भुजा "a" वाले समचतुष्फलक का कुल पृष्ठीय क्षेत्रफल (4 फलक):', ans: '√3 a²', wrongs: [`${F('3√3', '4')}a<sup>2</sup>`, '4√3 a²', `${F('√3', '2')}a<sup>2</sup>`], solEn: '4 equilateral triangles → 4 × (√3/4)a² = √3 a².', solHi: '4 समबाहु त्रिभुज → TSA = √3 a²।' },
+    { id: 'f_me_n', topic: 'melt', qType: 'Formula Recall', svg: 'melting_blocks', qEn: 'When a solid is melted and recast into "n" identical smaller solids (zero wastage), n =', qHi: 'जब एक ठोस को पिघलाकर "n" छोटे समान ठोस बनाए जाते हैं (बिना बर्बादी के), तो n =', ans: `${F('Volume of original shape', 'Volume of new shape')}`, wrongs: [`${F('TSA of original shape', 'TSA of new shape')}`, `${F('Volume of new shape', 'Volume of original shape')}`, 'V_orig − V_new'], solEn: 'Volume is conserved during melting/recasting: n = V_orig / V_new.', solHi: 'पिघलाने पर आयतन समान रहता है: n = V_orig / V_new।' },
+    { id: 'f_me_sp', topic: 'melt', qType: 'Formula Recall', svg: 'melting_spheres', qEn: 'A solid sphere of radius R is melted into small spheres of radius r. Number of small spheres (n) =', qHi: 'त्रिज्या R के गोले को पिघलाकर त्रिज्या r की छोटी गोलियाँ बनाई गईं। गोलियों की संख्या (n) =', ans: `(${F('R', 'r')})<sup>3</sup>`, wrongs: [`(${F('R', 'r')})<sup>2</sup>`, `${F('R', 'r')}`, `3(${F('R', 'r')})<sup>3</sup>`], solEn: '[(4/3)πR³] / [(4/3)πr³] = (R/r)³.', solHi: 'n = (R / r)³।' },
+    { id: 'f_me_cc', topic: 'melt', qType: 'Formula Recall', svg: 'melting_blocks', qEn: 'A solid cylinder is melted into solid cones of the SAME base radius and SAME height. How many cones are formed?', qHi: 'एक ठोस बेलन को पिघलाकर समान त्रिज्या और समान ऊँचाई के कितने ठोस शंकु बनाए जा सकते हैं?', ans: '3', wrongs: ['2', '4', '6'], solEn: 'πr²h ÷ [(1/3)πr²h] = 3 cones.', solHi: 'πr²h ÷ [(1/3)πr²h] = 3 शंकु।' }
+  ];
+
+  /* ==========================================================================
+     PDF EXAMPLES (BOTH VERBATIM PP. 118–120) + 6 HIGH-YIELD EXAM TWINS
+     ========================================================================== */
+  const PDF_EXAMPLES = [
+    {
+      id: 'm33p_1', topic: 'prism', qType: 'PDF Example #1 (p.118)', svg: 'prism_hex',
+      qEn: 'The base of a right prism is a regular hexagon whose side length is 8 cm. The height of the prism is 15 cm. Find the volume of the prism.',
+      qHi: 'एक सम प्रिज्म का आधार 8 cm भुजा वाला समषट्भुज है। प्रिज्म की ऊँचाई 15 cm है। प्रिज्म का आयतन ज्ञात करें।',
+      ans: '2494 cm³', wrongs: ['1536 cm³', '2048 cm³', '2304 cm³'],
+      solEn: 'V = Base Area × h = 6 × (√3/4) × 8² × 15 = 1440√3 ≈ 1440 × 1.732 = 2494 cm³.',
+      solHi: 'V = 6 × (√3/4) × 64 × 15 = 1440√3 ≈ 2494 cm³।'
+    },
+    {
+      id: 'm33p_2', topic: 'pyr', qType: 'PDF Example #2 (p.119)', svg: 'pyramid_cut',
+      qEn: 'The base area of a square-based pyramid is 324 cm². Its volume is 1296 cm³. Find its lateral surface area (in cm²).',
+      qHi: 'एक वर्गाकार आधार वाले पिरामिड का आधार क्षेत्रफल 324 cm² और आयतन 1296 cm³ है। इसका पार्श्व पृष्ठीय क्षेत्रफल (LSA) ज्ञात करें।',
+      ans: '540 cm²', wrongs: ['432 cm²', '720 cm²', '450 cm²'],
+      solEn: 'a² = 324 → a = 18 (a/2 = 9). (1/3)×324×h = 1296 → h = 12. Triplet (9, 12, 15) → l = 15. LSA = (1/2) × 72 × 15 = 540 cm².',
+      solHi: 'a = 18 (a/2 = 9), h = 12 → ट्रिप्लेट (9, 12, 15) से l = 15। LSA = (1/2) × 72 × 15 = 540 cm²।'
+    },
+    {
+      id: 'm33t_1', topic: 'tetra', qType: 'Exam Twin #1', svg: 'tetrahedron',
+      qEn: 'Find the Total Surface Area (TSA) of a regular tetrahedron of side 12 cm.',
+      qHi: '12 cm भुजा वाले समचतुष्फलक का कुल पृष्ठीय क्षेत्रफल (TSA) ज्ञात करें।',
+      ans: '144√3 cm²', wrongs: ['108√3 cm²', '72√3 cm²', '36√3 cm²'],
+      solEn: 'TSA = √3 a² = √3 × 12² = 144√3 cm².', solHi: 'TSA = √3 × 12² = 144√3 cm²।'
+    },
+    {
+      id: 'm33t_2', topic: 'tetra', qType: 'Exam Twin #2', svg: 'tetrahedron',
+      qEn: 'Find the Lateral Surface Area (LSA) of a regular tetrahedron of side 12 cm.',
+      qHi: '12 cm भुजा वाले समचतुष्फलक का पार्श्व पृष्ठीय क्षेत्रफल (LSA) ज्ञात करें।',
+      ans: '108√3 cm²', wrongs: ['144√3 cm²', '72√3 cm²', '96√3 cm²'],
+      solEn: 'LSA = (3√3/4)a² = (3√3/4) × 144 = 108√3 cm².', solHi: 'LSA = (3√3/4) × 144 = 108√3 cm²।'
+    },
+    {
+      id: 'm33t_3', topic: 'prism', qType: 'Exam Twin #3', svg: 'prism_hex',
+      qEn: 'A regular hexagonal right prism has base side 8 cm and height 15 cm. Find its Lateral Surface Area (LSA).',
+      qHi: '8 cm भुजा वाले समषट्भुज आधार और 15 cm ऊँचाई वाले प्रिज्म का LSA ज्ञात करें।',
+      ans: '720 cm²', wrongs: ['640 cm²', '480 cm²', '840 cm²'],
+      solEn: 'Perimeter = 6 × 8 = 48 cm → LSA = 48 × 15 = 720 cm².', solHi: 'परिमाप = 48 cm → LSA = 48 × 15 = 720 cm²।'
+    },
+    {
+      id: 'm33t_4', topic: 'pyr', qType: 'Exam Twin #4', svg: 'pyramid_sq',
+      qEn: 'A square-based pyramid has base side 18 cm and slant height 15 cm. Find its Total Surface Area (TSA).',
+      qHi: '18 cm आधार भुजा और 15 cm तिर्यक ऊँचाई वाले वर्गाकार पिरामिड का TSA ज्ञात करें।',
+      ans: '864 cm²', wrongs: ['540 cm²', '720 cm²', '924 cm²'],
+      solEn: 'LSA = (1/2)(72)(15) = 540; Base = 18² = 324 → TSA = 540 + 324 = 864 cm².', solHi: 'TSA = 540 + 324 = 864 cm²।'
+    },
+    {
+      id: 'm33t_5', topic: 'melt', qType: 'Exam Twin #5', svg: 'melting_spheres',
+      qEn: 'A solid metallic sphere of radius 12 cm is melted and recast into small spheres of radius 3 cm. How many small spheres are formed?',
+      qHi: '12 cm त्रिज्या के ठोस गोले को पिघलाकर 3 cm त्रिज्या की कितनी छोटी गोलियाँ बनाई जा सकती हैं?',
+      ans: '64', wrongs: ['16', '27', '32'],
+      solEn: 'n = (R/r)³ = (12/3)³ = 4³ = 64.', solHi: 'n = (12/3)³ = 4³ = 64।'
+    },
+    {
+      id: 'm33t_6', topic: 'melt', qType: 'Exam Twin #6', svg: 'melting_blocks',
+      qEn: 'A solid cuboid of 18 cm × 12 cm × 8 cm is melted to form cubes of edge 4 cm. How many cubes are formed?',
+      qHi: '18 cm × 12 cm × 8 cm के ठोस घनाभ को पिघलाकर 4 cm किनारे वाले कितने घन बनाए जा सकते हैं?',
+      ans: '27', wrongs: ['24', '36', '18'],
+      solEn: 'n = (18 × 12 × 8) / (4 × 4 × 4) = 1728 / 64 = 27.', solHi: 'n = 1728 / 64 = 27।'
+    }
+  ];
+
+  /* ==========================================================================
+     14 LIVE VERIFIED DYNAMIC APPLY GENERATORS (MCQ + NUMPAD)
+     ========================================================================== */
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function closeOpts(ans, unit = '') {
+    const set = new Set([`${ans}${unit}`]);
+    const step = ans >= 400 ? 12 : (ans >= 60 ? 6 : 2);
+    for (const d of shuffle([-step * 2, -step, step, step * 2, 1, -1, 4, -4])) {
+      if (set.size >= 4) break;
+      const v = Number((ans + d).toFixed(2));
+      if (v > 0 && v !== ans) set.add(`${v}${unit}`);
+    }
+    return shuffle(Array.from(set));
+  }
+
+  function genDynamicQ(topic) {
+    if (topic === 'prism') {
+      const kind = pick(['sq_vol', 'sq_tsa', 'hex_lsa', 'tri_vol']);
+      if (kind === 'sq_vol') {
+        const a = pick([5, 6, 7, 8, 9, 10, 12]), h = pick([8, 10, 12, 15, 20]);
+        const vol = a * a * h;
+        return {
+          id: `d3_psv_${a}_${h}`, topic: 'prism', qType: 'Dynamic Apply', svg: 'prism_gen', numAns: vol,
+          qEn: `A right square prism has base side ${a} cm and height ${h} cm. Find its volume (cm³).`,
+          qHi: `वर्गाकार आधार (भुजा ${a} cm) और ऊँचाई ${h} cm वाले प्रिज्म का आयतन (cm³) ज्ञात करें।`,
+          ans: `${vol} cm³`, options: closeOpts(vol, ' cm³'),
+          solEn: `V = Base Area × h = ${a}² × ${h} = ${vol} cm³.`, solHi: `V = ${a}² × ${h} = ${vol} cm³।`
+        };
+      }
+      if (kind === 'sq_tsa') {
+        const a = pick([4, 5, 6, 8, 10]), h = pick([6, 8, 10, 12, 15]);
+        const tsa = 4 * a * h + 2 * a * a;
+        return {
+          id: `d3_psts_${a}_${h}`, topic: 'prism', qType: 'Dynamic Apply', svg: 'prism_gen', numAns: tsa,
+          qEn: `A right square prism has base side ${a} cm and height ${h} cm. Find its TSA (cm²).`,
+          qHi: `वर्गाकार प्रिज्म की आधार भुजा ${a} cm और ऊँचाई ${h} cm है। TSA (cm²) ज्ञात करें।`,
+          ans: `${tsa} cm²`, options: closeOpts(tsa, ' cm²'),
+          solEn: `TSA = LSA + 2(Base) = (4×${a}×${h}) + 2(${a}²) = ${4 * a * h} + ${2 * a * a} = ${tsa} cm².`,
+          solHi: `TSA = ${4 * a * h} + ${2 * a * a} = ${tsa} cm²।`
+        };
+      }
+      if (kind === 'hex_lsa') {
+        const a = pick([4, 5, 6, 8, 10, 12]), h = pick([8, 10, 12, 15, 20]);
+        const lsa = 6 * a * h;
+        return {
+          id: `d3_phl_${a}_${h}`, topic: 'prism', qType: 'Dynamic Apply', svg: 'prism_hex', numAns: lsa,
+          qEn: `A regular hexagonal prism has base side ${a} cm and height ${h} cm. Find its LSA (cm²).`,
+          qHi: `${a} cm भुजा वाले समषट्भुज आधार और ${h} cm ऊँचाई वाले प्रिज्म का LSA (cm²) ज्ञात करें।`,
+          ans: `${lsa} cm²`, options: closeOpts(lsa, ' cm²'),
+          solEn: `LSA = Perimeter × h = (6 × ${a}) × ${h} = ${lsa} cm².`, solHi: `LSA = 6 × ${a} × ${h} = ${lsa} cm²।`
+        };
+      }
+      const [b, p, areaB] = pick([[6, 8, 24], [5, 12, 30], [8, 15, 60], [9, 12, 54]]);
+      const h = pick([10, 12, 15, 20]), vol = areaB * h;
+      return {
+        id: `d3_ptv_${areaB}_${h}`, topic: 'prism', qType: 'Dynamic Apply', svg: 'prism_gen', numAns: vol,
+        qEn: `A right prism has a right-triangular base (legs ${b} cm, ${p} cm) and height ${h} cm. Find its volume (cm³).`,
+        qHi: `समकोण त्रिभुज आधार (भुजाएँ ${b}, ${p} cm) और ऊँचाई ${h} cm वाले प्रिज्म का आयतन (cm³) ज्ञात करें।`,
+        ans: `${vol} cm³`, options: closeOpts(vol, ' cm³'),
+        solEn: `Base Area = (1/2)×${b}×${p} = ${areaB}. V = ${areaB} × ${h} = ${vol} cm³.`, solHi: `आधार = ${areaB}, V = ${areaB} × ${h} = ${vol} cm³।`
+      };
+    }
+
+    if (topic === 'pyr') {
+      // Exact Pythagorean triplets [a/2, h, l] where a²*h is always divisible by 3
+      const [hb, h, l] = pick([[3, 4, 5], [6, 8, 10], [9, 12, 15], [5, 12, 13], [8, 15, 17]]);
+      const a = hb * 2;
+      const kind = pick(['vol', 'slant', 'lsa', 'tsa']);
+      if (kind === 'vol') {
+        const vol = (a * a * h) / 3;
+        return {
+          id: `d3_pyv_${a}_${h}`, topic: 'pyr', qType: 'Dynamic Apply', svg: 'pyramid_sq', numAns: vol,
+          qEn: `A square-based pyramid has base side ${a} cm and height ${h} cm. Find its volume (cm³).`,
+          qHi: `${a} cm वर्गाकार आधार और ${h} cm ऊँचाई वाले पिरामिड का आयतन (cm³) ज्ञात करें।`,
+          ans: `${vol} cm³`, options: closeOpts(vol, ' cm³'),
+          solEn: `V = (1/3) × ${a}² × ${h} = ${vol} cm³.`, solHi: `V = (1/3) × ${a * a} × ${h} = ${vol} cm³।`
+        };
+      }
+      if (kind === 'slant') {
+        return {
+          id: `d3_pys_${a}_${h}`, topic: 'pyr', qType: 'Dynamic Apply', svg: 'pyramid_cut', numAns: l,
+          qEn: `A square-based pyramid has base side ${a} cm and vertical height ${h} cm. Find its slant height l (cm).`,
+          qHi: `${a} cm आधार भुजा और ${h} cm सीधी ऊँचाई वाले वर्गाकार पिरामिड की तिर्यक ऊँचाई l (cm) ज्ञात करें।`,
+          ans: `${l} cm`, options: closeOpts(l, ' cm'),
+          solEn: `Half-side = ${hb}, h = ${h} → Triplet (${hb}, ${h}, ${l}) → l = ${l} cm.`, solHi: `आधी भुजा = ${hb}, h = ${h} → l = ${l} cm।`
+        };
+      }
+      if (kind === 'lsa') {
+        const lsa = 2 * a * l; // (1/2)*(4a)*l
+        return {
+          id: `d3_pyl_${a}_${l}`, topic: 'pyr', qType: 'Dynamic Apply', svg: 'pyramid_sq', numAns: lsa,
+          qEn: `A square-based pyramid has base side ${a} cm and slant height ${l} cm. Find its LSA (cm²).`,
+          qHi: `${a} cm आधार भुजा और ${l} cm तिर्यक ऊँचाई वाले वर्गाकार पिरामिड का LSA (cm²) ज्ञात करें।`,
+          ans: `${lsa} cm²`, options: closeOpts(lsa, ' cm²'),
+          solEn: `LSA = (1/2) × (4 × ${a}) × ${l} = ${2 * a} × ${l} = ${lsa} cm².`, solHi: `LSA = (1/2) × ${4 * a} × ${l} = ${lsa} cm²।`
+        };
+      }
+      const tsa = 2 * a * l + a * a;
+      return {
+        id: `d3_pyt_${a}_${l}`, topic: 'pyr', qType: 'Dynamic Apply', svg: 'pyramid_sq', numAns: tsa,
+        qEn: `A square-based pyramid has base side ${a} cm and slant height ${l} cm. Find its TSA (cm²).`,
+        qHi: `${a} cm आधार भुजा और ${l} cm तिर्यक ऊँचाई वाले वर्गाकार पिरामिड का TSA (cm²) ज्ञात करें।`,
+        ans: `${tsa} cm²`, options: closeOpts(tsa, ' cm²'),
+        solEn: `TSA = LSA (${2 * a * l}) + Base (${a * a}) = ${tsa} cm².`, solHi: `TSA = ${2 * a * l} + ${a * a} = ${tsa} cm²।`
+      };
+    }
+
+    if (topic === 'tetra') {
+      const kind = pick(['height', 'vol', 'tsa']);
+      if (kind === 'height') {
+        const k = pick([2, 3, 4, 5, 6, 7]);
+        const h = 2 * k; // a = k√6 → h = k√6 * √(2/3) = 2k
+        return {
+          id: `d3_teh_${k}`, topic: 'tetra', qType: 'Dynamic Apply', svg: 'tetrahedron', numAns: h,
+          qEn: `A regular tetrahedron has edge a = ${k}√6 cm. Find its vertical height h (cm).`,
+          qHi: `भुजा a = ${k}√6 cm वाले समचतुष्फलक की ऊँचाई h (cm) ज्ञात करें।`,
+          ans: `${h} cm`, options: closeOpts(h, ' cm'),
+          solEn: `h = a√(2/3) = (${k}√6) × √(2/3) = ${k} × 2 = ${h} cm.`, solHi: `h = ${k}√6 × √(2/3) = ${h} cm।`
+        };
+      }
+      if (kind === 'vol') {
+        const k = pick([6, 12, 18]);
+        const vol = (k * k * k) / 6; // a = k√2 → a³/(12√2) = k³/6
+        return {
+          id: `d3_tev_${k}`, topic: 'tetra', qType: 'Dynamic Apply', svg: 'tetrahedron', numAns: vol,
+          qEn: `A regular tetrahedron has edge a = ${k}√2 cm. Find its volume (cm³).`,
+          qHi: `भुजा a = ${k}√2 cm वाले समचतुष्फलक का आयतन (cm³) ज्ञात करें।`,
+          ans: `${vol} cm³`, options: closeOpts(vol, ' cm³'),
+          solEn: `V = (${k}√2)³ / (12√2) = (2√2 × ${k}³) / (12√2) = ${k}³ / 6 = ${vol} cm³.`, solHi: `V = ${k}³ / 6 = ${vol} cm³।`
+        };
+      }
+      const a = pick([4, 6, 8, 10, 12, 14]);
+      const coeff = a * a;
+      return {
+        id: `d3_tets_${a}`, topic: 'tetra', qType: 'Dynamic Apply', svg: 'tetrahedron', numAns: null,
+        qEn: `Find the Total Surface Area (TSA) of a regular tetrahedron of edge ${a} cm.`,
+        qHi: `${a} cm किनारे वाले समचतुष्फलक का कुल पृष्ठीय क्षेत्रफल (TSA) ज्ञात करें।`,
+        ans: `${coeff}√3 cm²`, options: closeOpts(coeff, '√3 cm²'),
+        solEn: `TSA = √3 × a² = ${coeff}√3 cm².`, solHi: `TSA = √3 × ${a}² = ${coeff}√3 cm²।`
+      };
+    }
+
+    // Melting / Recasting
+    const kind = pick(['spheres', 'cubes', 'cuboid_cubes', 'cyl_cones']);
+    if (kind === 'spheres') {
+      const r = pick([2, 3, 4]), k = pick([2, 3, 4, 5]), R = r * k, n = k * k * k;
+      return {
+        id: `d3_msp_${R}_${r}`, topic: 'melt', qType: 'Dynamic Apply', svg: 'melting_spheres', numAns: n,
+        qEn: `A solid sphere of radius ${R} cm is melted into small spheres of radius ${r} cm. How many small spheres are formed?`,
+        qHi: `${R} cm त्रिज्या के ठोस गोले को पिघलाकर ${r} cm त्रिज्या की कितनी छोटी गोलियाँ बनाई जा सकती हैं?`,
+        ans: String(n), options: closeOpts(n),
+        solEn: `n = (R / r)³ = (${R} / ${r})³ = ${k}³ = ${n}.`, solHi: `n = (${R}/${r})³ = ${k}³ = ${n}।`
+      };
+    }
+    if (kind === 'cubes') {
+      const a = pick([2, 3, 4, 5]), k = pick([2, 3, 4, 5]), A = a * k, n = k * k * k;
+      return {
+        id: `d3_mcb_${A}_${a}`, topic: 'melt', qType: 'Dynamic Apply', svg: 'melting_blocks', numAns: n,
+        qEn: `A solid cube of edge ${A} cm is melted into smaller cubes of edge ${a} cm. How many smaller cubes are formed?`,
+        qHi: `${A} cm किनारे के ठोस घन को पिघलाकर ${a} cm किनारे के कितने छोटे घन बनाए जा सकते हैं?`,
+        ans: String(n), options: closeOpts(n),
+        solEn: `n = (A / a)³ = (${A} / ${a})³ = ${k}³ = ${n}.`, solHi: `n = (${A}/${a})³ = ${k}³ = ${n}।`
+      };
+    }
+    if (kind === 'cuboid_cubes') {
+      const a = pick([2, 3, 4]), c1 = pick([2, 3, 4]), c2 = pick([2, 3]), c3 = pick([3, 4, 5]);
+      const l = a * c1, b = a * c2, h = a * c3, n = c1 * c2 * c3;
+      return {
+        id: `d3_mcc_${l}_${b}_${h}`, topic: 'melt', qType: 'Dynamic Apply', svg: 'melting_blocks', numAns: n,
+        qEn: `A solid cuboid (${l} cm × ${b} cm × ${h} cm) is melted into cubes of side ${a} cm. Find the number of cubes.`,
+        qHi: `${l} × ${b} × ${h} cm के घनाभ को पिघलाकर ${a} cm भुजा के कितने घन बनेंगे?`,
+        ans: String(n), options: closeOpts(n),
+        solEn: `n = (${l}×${b}×${h}) / ${a}³ = ${c1} × ${c2} × ${c3} = ${n}.`, solHi: `n = ${c1} × ${c2} × ${c3} = ${n}।`
+      };
+    }
+    const r = pick([2, 3, 4]), h = pick([4, 5, 6]), k1 = pick([2, 3]), k2 = pick([2, 3]);
+    const R = r * k1, H = h * k2, n = 3 * k1 * k1 * k2;
+    return {
+      id: `d3_mcy_${R}_${H}`, topic: 'melt', qType: 'Dynamic Apply', svg: 'melting_blocks', numAns: n,
+      qEn: `A solid cylinder (R = ${R} cm, H = ${H} cm) is melted into cones (r = ${r} cm, h = ${h} cm). Find the number of cones.`,
+      qHi: `बेलन (R=${R}, H=${H} cm) को पिघलाकर शंकु (r=${r}, h=${h} cm) बनाए गए। शंकुओं की संख्या ज्ञात करें।`,
+      ans: String(n), options: closeOpts(n),
+      solEn: `n = 3 × (R/r)² × (H/h) = 3 × ${k1}² × ${k2} = ${n}.`, solHi: `n = 3 × ${k1}² × ${k2} = ${n}।`
+    };
+  }
+
+  /* ==========================================================================
+     WEB AUDIO API SOUND FX & CANVAS CONFETTI
+     ========================================================================== */
+  let audioCtx = null;
+  function playTone(type) {
+    if (!state.soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      if (type === 'correct') {
+        osc.type = 'sine'; osc.frequency.setValueAtTime(660, now); osc.frequency.exponentialRampToValueAtTime(990, now + 0.11);
+        gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.start(now); osc.stop(now + 0.14);
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now); osc.frequency.linearRampToValueAtTime(145, now + 0.16);
+        gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+        osc.start(now); osc.stop(now + 0.17);
+      } else {
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(340, now);
+        gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.start(now); osc.stop(now + 0.12);
+      }
+    } catch (e) {}
+  }
+
+  function fireConfetti() {
+    const canvas = $('confettiCanvas');
+    canvas.classList.remove('hidden');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    const colors = ['#4f46e5', '#16a34a', '#eab308', '#dc2626', '#2563eb'];
+    const pieces = Array.from({ length: 85 }, () => ({
+      x: Math.random() * canvas.width, y: -20 - Math.random() * 140,
+      r: 4 + Math.random() * 5, vx: (Math.random() - 0.5) * 4.2, vy: 3 + Math.random() * 4,
+      color: colors[Math.floor(Math.random() * colors.length)], rot: Math.random() * 360
+    }));
+    let frames = 0;
+    function step() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of pieces) {
+        p.x += p.vx; p.y += p.vy; p.rot += 6;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+        ctx.restore();
+      }
+      if (++frames < 115) requestAnimationFrame(step);
+      else canvas.classList.add('hidden');
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ==========================================================================
+     STATE & STORAGE LAYER
+     ========================================================================== */
+  const state = {
+    lang: localStorage.getItem(LANG_KEY) || 'en',
+    soundOn: localStorage.getItem(SOUND_KEY) !== 'off',
+    view: 'start',
+    deck: { filter: 'all', list: FORMULA_CARDS.slice(), idx: 0, flipped: false },
+    config: {
+      mode: 'all_mix',
+      topics: new Set(['prism', 'pyr', 'tetra', 'melt']),
+      inputMode: 'mcq',
+      speedSec: 12,
+      marking: 'rrb',
+      qCount: 20
+    },
+    exam: {
+      active: false, isRetryWrong: false, isWeakDrill: false,
+      questions: [], currentIndex: 0, responses: [], liveScore: 0,
+      timeLeft: 12, qStartPerf: 0, tickerId: null, isLocked: false, typedVal: ''
+    },
+    lastResult: null,
+    reviewFilter: 'all',
+    trackerTab: 'analytics',
+    syncLog: []
+  };
+
+  const $ = (id) => document.getElementById(id);
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('toastEl'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  function loadWeakMap() {
+    try { const p = JSON.parse(localStorage.getItem(WEAK_KEY) || '{}'); return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {}; } catch (e) { return {}; }
+  }
+  function saveWeakMap(m) { try { localStorage.setItem(WEAK_KEY, JSON.stringify(m)); } catch (e) {} }
+  function updateWeakBadge() { $('headerWeakBadge').textContent = Object.keys(loadWeakMap()).length; }
+
+  function recordWeakOutcome(q, isCorrect) {
+    const map = loadWeakMap();
+    let grad = false;
+    if (isCorrect) {
+      if (map[q.id]) {
+        map[q.id].streak = (map[q.id].streak || 0) + 1;
+        if (map[q.id].streak >= 3) { delete map[q.id]; grad = true; }
+        saveWeakMap(map);
+      }
+    } else {
+      map[q.id] = {
+        id: q.id, topic: q.topic, qType: q.qType, svg: q.svg,
+        qEn: q.qEn, qHi: q.qHi, ans: q.ans, numAns: q.numAns || null,
+        options: q.options, solEn: q.solEn, solHi: q.solHi,
+        streak: 0, lastMissed: Date.now()
+      };
+      saveWeakMap(map);
+    }
+    updateWeakBadge();
+    return grad;
+  }
+
+  function readMasterTrackerRaw() {
+    try {
+      const raw = localStorage.getItem(MASTER_TRACKER_KEY);
+      if (!raw) return { attempts: [] };
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return { _isArrayRoot: true, attempts: parsed };
+      if (parsed && typeof parsed === 'object') { if (!Array.isArray(parsed.attempts)) parsed.attempts = []; return parsed; }
+      return { attempts: [] };
+    } catch (e) { return { attempts: [] }; }
+  }
+  function writeMasterTrackerRaw(w) {
+    try {
+      if (w._isArrayRoot) localStorage.setItem(MASTER_TRACKER_KEY, JSON.stringify(w.attempts));
+      else { const c = Object.assign({}, w); delete c._isArrayRoot; localStorage.setItem(MASTER_TRACKER_KEY, JSON.stringify(c)); }
+    } catch (e) {}
+  }
+  function getM3D3Attempts() { return readMasterTrackerRaw().attempts.filter(a => a && a.testId === TEST_ID); }
+  function appendAttemptToMaster(rec) { const d = readMasterTrackerRaw(); d.attempts.push(rec); writeMasterTrackerRaw(d); }
+  function updateAttemptNote(id, note) {
+    const d = readMasterTrackerRaw();
+    const f = d.attempts.find(a => a && a.id === id);
+    if (f) { f.note = note; writeMasterTrackerRaw(d); }
+  }
+
+  /* ==========================================================================
+     TOPIC META & ROUTING
+     ========================================================================== */
+  function getTopicMeta(code) {
+    const hi = state.lang === 'hi';
+    const m = {
+      prism: { name: hi ? 'प्रिज्म' : 'Prism', cls: 'b-prism' },
+      pyr: { name: hi ? 'पिरामिड' : 'Pyramid', cls: 'b-pyr' },
+      tetra: { name: hi ? 'चतुष्फलक' : 'Tetrahedron', cls: 'b-tetra' },
+      melt: { name: hi ? 'पिघलाना' : 'Melting', cls: 'b-melt' }
+    };
+    return m[code] || m.prism;
+  }
+
+  function applyLanguage() {
+    const dict = I18N[state.lang] || I18N.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    $('langToggle').textContent = state.lang === 'en' ? 'EN / हिं' : 'हिं / EN';
+    $('soundToggle').textContent = state.soundOn ? '🔊' : '🔇';
+    $('soundToggle').classList.toggle('muted', !state.soundOn);
+    renderStartSummary();
+    if (state.view === 'cards') renderDeckCard();
+    if (state.view === 'exam' && state.exam.active) {
+      const q = state.exam.questions[state.exam.currentIndex];
+      if (q) $('questionText').innerHTML = state.lang === 'hi' ? q.qHi : q.qEn;
+    }
+    if (state.view === 'result' && state.lastResult) renderResultScreen();
+    if (state.view === 'tracker') renderTracker();
+  }
+
+  function switchView(name) {
+    state.view = name;
+    $('viewStart').classList.toggle('hidden', name !== 'start');
+    $('viewCards').classList.toggle('hidden', name !== 'cards');
+    $('viewExam').classList.toggle('hidden', name !== 'exam');
+    $('viewResult').classList.toggle('hidden', name !== 'result');
+    $('viewTracker').classList.toggle('hidden', name !== 'tracker');
+
+    $('navPractice').classList.toggle('active', name === 'start' || name === 'exam' || name === 'result');
+    $('navCards').classList.toggle('active', name === 'cards');
+    $('navTracker').classList.toggle('active', name === 'tracker');
+
+    if (name === 'start') renderStartSummary();
+    if (name === 'cards') renderDeckCard();
+    if (name === 'tracker') renderTracker();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderStartSummary() {
+    const repeats = getM3D3Attempts().length;
+    const target = repeats < 21 ? 21 : (repeats < 50 ? 50 : 101);
+    const weakCount = Object.keys(loadWeakMap()).length;
+    const hi = state.lang === 'hi';
+    $('stripRepeats').textContent = hi ? `रिपीट: ${repeats} / ${target}` : `Repeats: ${repeats} / ${target}`;
+    $('stripWeak').textContent = hi ? `Weak लॉकर: ${weakCount}` : `Weak Locker: ${weakCount}`;
+    $('btnStartWeak').classList.toggle('hidden', weakCount === 0);
+    updateWeakBadge();
+  }
+
+  /* ==========================================================================
+     VIEW 2: FLIP-CARDS DECK ENGINE
+     ========================================================================== */
+  function renderDeckCard() {
+    const d = state.deck;
+    if (!d.list.length) return;
+    if (d.idx >= d.list.length) d.idx = 0;
+    const c = d.list[d.idx];
+    const tm = getTopicMeta(c.cat);
+    const hi = state.lang === 'hi';
+
+    $('fcFilterRow').querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p.getAttribute('data-fcat') === d.filter));
+    const b = $('deckCatBadge'); b.className = `badge ${tm.cls}`; b.textContent = tm.name;
+    $('deckCounter').textContent = `${d.idx + 1} / ${d.list.length}`;
+    $('deckSvgBox').innerHTML = SVGS[c.svg] || '';
+    $('deckTitle').textContent = hi ? c.titleHi : c.titleEn;
+    $('deckFormula').innerHTML = c.formula;
+    $('deckHook').textContent = hi ? c.hookHi : c.hookEn;
+
+    $('deckCard').classList.toggle('flipped', d.flipped);
+    $('deckTapHint').classList.toggle('hidden', d.flipped);
+    $('deckBack').classList.toggle('hidden', !d.flipped);
+  }
+
+  /* ==========================================================================
+     QUESTION SET BUILDER & LIVE EXAM ENGINE
+     ========================================================================== */
+  function normStatic(item) {
+    return Object.assign({}, item, {
+      options: item.options ? shuffle(item.options) : shuffle([item.ans, ...item.wrongs]),
+      fromWeak: false
+    });
+  }
+
+  function buildQuestionSet(customList) {
+    if (customList && customList.length) {
+      return shuffle(customList.map(q => Object.assign({}, q, { options: shuffle(q.options) })));
+    }
+    const topics = Array.from(state.config.topics);
+    const mode = state.config.mode;
+    if (mode === 'pdf_examples') {
+      return shuffle(PDF_EXAMPLES.filter(q => topics.includes(q.topic)).map(normStatic));
+    }
+
+    const count = state.config.qCount;
+    const questions = [];
+    const usedIds = new Set();
+
+    const weakPool = Object.values(loadWeakMap()).filter(w => topics.includes(w.topic));
+    const maxWeak = Math.min(weakPool.length, Math.floor(count * 0.30));
+    for (const w of shuffle(weakPool).slice(0, maxWeak)) {
+      if (mode === 'dynamic_apply' && state.config.inputMode === 'type' && typeof w.numAns !== 'number') continue;
+      questions.push(Object.assign({}, w, { fromWeak: true, options: shuffle(w.options) }));
+      usedIds.add(w.id);
+    }
+
+    const fPool = shuffle(FORMULA_BANK.filter(q => topics.includes(q.topic)));
+    const pPool = shuffle(PDF_EXAMPLES.filter(q => topics.includes(q.topic)));
+    let fi = 0, pi = 0, guard = 0;
+
+    while (questions.length < count && guard < 400) {
+      guard++;
+      let q = null;
+      if (mode === 'formula_recall') q = fi < fPool.length ? normStatic(fPool[fi++]) : genDynamicQ(pick(topics));
+      else if (mode === 'dynamic_apply') q = genDynamicQ(pick(topics));
+      else {
+        const r = Math.random();
+        if (r < 0.42 && fi < fPool.length) q = normStatic(fPool[fi++]);
+        else if (r < 0.65 && pi < pPool.length) q = normStatic(pPool[pi++]);
+        else q = genDynamicQ(pick(topics));
+      }
+      if (q && !usedIds.has(q.id)) { usedIds.add(q.id); questions.push(q); }
+    }
+    return shuffle(questions);
+  }
+
+  function stopTicker() { if (state.exam.tickerId !== null) { clearInterval(state.exam.tickerId); state.exam.tickerId = null; } }
+
+  function startExam(opts = {}) {
+    stopTicker();
+    const { customList = null, isRetryWrong = false, isWeakDrill = false } = opts;
+    const questions = buildQuestionSet(customList);
+    if (!questions.length) { showToast('No questions available.'); return; }
+    state.exam = {
+      active: true, isRetryWrong, isWeakDrill, questions,
+      currentIndex: 0, responses: [], liveScore: 0,
+      timeLeft: state.config.speedSec, qStartPerf: 0,
+      tickerId: null, isLocked: false, typedVal: ''
+    };
+    switchView('exam');
+    renderCurrentQuestion();
+  }
+
+  function isTypeModeForQ(q) {
+    return state.config.inputMode === 'type' && typeof q.numAns === 'number';
+  }
+
+  function renderCurrentQuestion() {
+    stopTicker();
+    const ex = state.exam;
+    if (ex.currentIndex >= ex.questions.length) { finishExam(false); return; }
+
+    const q = ex.questions[ex.currentIndex];
+    ex.isLocked = false; ex.typedVal = ''; ex.timeLeft = state.config.speedSec; ex.qStartPerf = performance.now();
+
+    $('examQCounter').textContent = `Q ${ex.currentIndex + 1} / ${ex.questions.length}`;
+    $('examLiveScore').textContent = `Score: ${Number(ex.liveScore.toFixed(2))}`;
+
+    const tm = getTopicMeta(q.topic);
+    const bt = $('badgeTopic'); bt.className = `badge ${tm.cls}`; bt.textContent = tm.name;
+    $('badgeQType').textContent = q.qType;
+    $('badgeWeakItem').classList.toggle('hidden', !q.fromWeak);
+    $('examSvgWrap').innerHTML = SVGS[q.svg] || '';
+    $('questionText').innerHTML = state.lang === 'hi' ? q.qHi : q.qEn;
+
+    $('questionStage').classList.remove('flash-correct', 'flash-wrong', 'flash-timeout');
+    updateTimerUI();
+
+    if (isTypeModeForQ(q)) {
+      $('mcqContainer').classList.add('hidden');
+      $('typeContainer').classList.remove('hidden');
+      updateTypeDisplay();
+    } else {
+      $('mcqContainer').classList.remove('hidden');
+      $('typeContainer').classList.add('hidden');
+      const keys = ['A', 'B', 'C', 'D'];
+      $('mcqContainer').innerHTML = q.options.map((opt, idx) => `
+        <button class="option-btn" data-idx="${idx}"><span class="option-key">${keys[idx]}</span><span>${opt}</span></button>
+      `).join('');
+      $('mcqContainer').querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleMcq(q.options[Number(btn.getAttribute('data-idx'))], btn));
+      });
+    }
+
+    if (state.config.speedSec > 0) {
+      $('examProgressTrack').classList.remove('hidden');
+      ex.tickerId = setInterval(() => {
+        if (!state.exam.active || state.exam.isLocked) return;
+        state.exam.timeLeft -= 1;
+        updateTimerUI();
+        if (state.exam.timeLeft <= 0) handleTimeout(false);
+      }, 1000);
+    } else {
+      $('examProgressTrack').classList.add('hidden');
+    }
+  }
+
+  function updateTimerUI() {
+    const pill = $('examTimerPill'), fill = $('examProgressFill');
+    if (state.config.speedSec === 0) {
+      pill.textContent = '∞'; pill.className = 'timer-pill calm';
+      return;
+    }
+    const pct = (Math.max(0, state.exam.timeLeft) / state.config.speedSec) * 100;
+    pill.textContent = `${Math.max(0, state.exam.timeLeft)}s`;
+    fill.style.width = `${pct}%`;
+    pill.className = 'timer-pill'; fill.className = 'progress-fill';
+    if (pct <= 25) { pill.classList.add('red'); fill.classList.add('red'); }
+    else if (pct <= 55) { pill.classList.add('amber'); fill.classList.add('amber'); }
+  }
+
+  function updateTypeDisplay() {
+    const disp = $('typeDisplay'), dict = I18N[state.lang] || I18N.en;
+    if (!state.exam.typedVal) { disp.textContent = dict.typePlaceholder; disp.classList.add('placeholder'); }
+    else { disp.textContent = state.exam.typedVal; disp.classList.remove('placeholder'); }
+  }
+
+  function recordAndAdvance(ok, userDisp, btn) {
+    const ex = state.exam, q = ex.questions[ex.currentIndex];
+    const rawSec = Number(((performance.now() - ex.qStartPerf) / 1000).toFixed(1));
+    const timeSpent = state.config.speedSec > 0 ? Math.min(state.config.speedSec, Math.max(0.1, rawSec)) : Math.max(0.1, rawSec);
+    const pos = state.config.marking === 'ssc' ? 2 : 1, neg = state.config.marking === 'ssc' ? 0.5 : 0.33;
+    ex.liveScore += ok ? pos : -neg;
+    ex.responses.push({ q, userAnswer: userDisp, status: ok ? 'correct' : 'wrong', timeSpent });
+    playTone(ok ? 'correct' : 'wrong');
+
+    if (recordWeakOutcome(q, ok)) showToast(state.lang === 'hi' ? '🎉 3/3 सही! Weak Locker से अनलॉक!' : '🎉 3/3 Streak! Graduated from Weak Locker!');
+    $('questionStage').classList.add(ok ? 'flash-correct' : 'flash-wrong');
+    if (btn) btn.classList.add(ok ? 'opt-correct' : 'opt-wrong');
+
+    setTimeout(() => { if (!state.exam.active) return; state.exam.currentIndex++; renderCurrentQuestion(); }, 270);
+  }
+
+  function handleMcq(opt, btn) {
+    if (!state.exam.active || state.exam.isLocked) return;
+    state.exam.isLocked = true; stopTicker();
+    recordAndAdvance(opt === state.exam.questions[state.exam.currentIndex].ans, opt, btn);
+  }
+
+  function handleTypeSubmit() {
+    const ex = state.exam;
+    if (!ex.active || ex.isLocked || !ex.typedVal || ex.typedVal === '.') return;
+    ex.isLocked = true; stopTicker();
+    const q = ex.questions[ex.currentIndex];
+    const ok = Math.abs(Number(ex.typedVal) - q.numAns) < 0.05;
+    recordAndAdvance(ok, ex.typedVal, null);
+  }
+
+  function handleTimeout(manualSkip) {
+    const ex = state.exam;
+    if (!ex.active || ex.isLocked) return;
+    ex.isLocked = true; stopTicker();
+    const q = ex.questions[ex.currentIndex];
+    const rawSec = Number(((performance.now() - ex.qStartPerf) / 1000).toFixed(1));
+    const timeSpent = manualSkip ? Math.max(0.1, rawSec) : state.config.speedSec;
+    ex.responses.push({ q, userAnswer: null, status: 'skipped', timeSpent });
+    playTone('timeout'); recordWeakOutcome(q, false);
+    $('questionStage').classList.add('flash-timeout');
+    setTimeout(() => { if (!state.exam.active) return; state.exam.currentIndex++; renderCurrentQuestion(); }, manualSkip ? 200 : 300);
+  }
+
+  function emitPostMessage(rec) {
+    const payload = {
+      type: 'CBT_TEST_COMPLETE', testId: TEST_ID, testFile: TEST_FILE, testName: TEST_NAME,
+      subject: SUBJECT, candidate: CANDIDATE, score: rec.score, maxScore: rec.maxScore,
+      correct: rec.correct, wrong: rec.wrong, skipped: rec.skipped, total: rec.total,
+      accuracy: rec.accuracy, avgSpeed: rec.avgSpeed, avgTime: rec.avgSpeed, timestamp: rec.timestamp
+    };
+    try {
+      window.parent.postMessage(payload, '*');
+      state.syncLog.unshift(`${new Date().toLocaleTimeString()} — Emitted CBT_TEST_COMPLETE (Score: ${rec.score}/${rec.maxScore}, Acc: ${rec.accuracy}%)`);
+    } catch (e) {}
+  }
+
+  function finishExam(earlyQuit) {
+    stopTicker();
+    const ex = state.exam; ex.active = false;
+    if (earlyQuit) {
+      for (let i = ex.responses.length; i < ex.questions.length; i++) ex.responses.push({ q: ex.questions[i], userAnswer: null, status: 'skipped', timeSpent: 0 });
+    }
+    const total = ex.questions.length, pos = state.config.marking === 'ssc' ? 2 : 1, neg = state.config.marking === 'ssc' ? 0.5 : 0.33, maxScore = total * pos;
+    let correct = 0, wrong = 0, skipped = 0, totalTime = 0, timedCount = 0;
+    const tStats = { prism: { c: 0, t: 0 }, pyr: { c: 0, t: 0 }, tetra: { c: 0, t: 0 }, melt: { c: 0, t: 0 } };
+
+    for (const r of ex.responses) {
+      if (r.status === 'correct') correct++; else if (r.status === 'wrong') wrong++; else skipped++;
+      if (r.timeSpent > 0) { totalTime += r.timeSpent; timedCount++; }
+      if (tStats[r.q.topic]) { tStats[r.q.topic].t++; if (r.status === 'correct') tStats[r.q.topic].c++; }
+    }
+
+    const score = Number((correct * pos - wrong * neg).toFixed(2));
+    const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+    const avgSpeed = timedCount > 0 ? Number((totalTime / timedCount).toFixed(1)) : 0;
+    const timestamp = new Date().toISOString();
+
+    const record = {
+      id: `${TEST_ID}_${Date.now()}`, testId: TEST_ID, testName: TEST_NAME, subject: SUBJECT, candidate: CANDIDATE,
+      mode: ex.isRetryWrong ? 'Retry Wrong' : (ex.isWeakDrill ? 'Weak Drill' : `${state.config.mode} (${state.config.speedSec === 0 ? '∞' : state.config.speedSec + 's'})`),
+      marking: state.config.marking, score, maxScore, total, correct, wrong, skipped, accuracy, avgSpeed, tStats, timestamp, note: ''
+    };
+
+    if (!ex.isRetryWrong) { appendAttemptToMaster(record); emitPostMessage(record); }
+    state.lastResult = { record, responses: ex.responses };
+    state.reviewFilter = 'all';
+    renderResultScreen();
+    switchView('result');
+    if (accuracy >= 80) fireConfetti();
+  }
+
+  /* ==========================================================================
+     RESULT SCREEN & 5-COLOR SCORE BAR (96% TARGET)
+     ========================================================================== */
+  function getScoreZone(pct) {
+    if (pct >= 95) return { color: '#eab308', label: '🥇 Gold Mastery (95–100%)' };
+    if (pct >= 86) return { color: '#16a34a', label: 'Green Zone (86–95%)' };
+    if (pct >= 66) return { color: '#2563eb', label: 'Blue Zone (66–85%)' };
+    if (pct >= 46) return { color: '#d97706', label: 'Yellow Zone (46–65%)' };
+    return { color: '#dc2626', label: 'Red Zone (0–45%)' };
+  }
+
+  function renderResultScreen() {
+    const { record, responses } = state.lastResult;
+    const repeats = getM3D3Attempts().length;
+    const hi = state.lang === 'hi';
+
+    const banner = $('celebrateBanner');
+    banner.classList.toggle('hidden', record.accuracy < 80);
+    banner.classList.toggle('gold', record.accuracy >= 95);
+    if (record.accuracy >= 95) {
+      $('celTitle').textContent = hi ? '🥇 गोल्ड ट्रॉफी! 95%+ मास्टरी!' : '🥇 Gold Trophy! 95%+ Mastery Achieved!';
+      $('celSub').textContent = hi ? 'प्रिज्म, पिरामिड, चतुष्फलक और पिघलाने के सभी सूत्र पक्के हैं!' : 'Prism, Pyramid, Tetrahedron & Melting formulas are locked in!';
+      $('celIcon').textContent = '🥇';
+    } else {
+      $('celTitle').textContent = hi ? 'शानदार 3D विज़ुअल रिकॉल!' : 'Superb 3D Visual Recall!';
+      $('celSub').textContent = hi ? '80%+ एक्यूरेसी! 96% लक्ष्य के बहुत करीब हैं।' : '80%+ Accuracy achieved! Closing in on the 96% target.';
+      $('celIcon').textContent = '🏆';
+    }
+
+    $('resHeaderTag').textContent = `Repeat #${repeats} • ${record.mode}`;
+    const z = getScoreZone(record.accuracy);
+    $('scoreBarZone').textContent = z.label;
+    $('scoreBarPct').textContent = `${record.accuracy}% (Target: 96%)`;
+    $('scoreBarFill').style.width = `${record.accuracy}%`;
+    $('scoreBarFill').style.background = z.color;
+
+    $('resScore').textContent = `${record.score} / ${record.maxScore}`;
+    $('resScoreLabel').textContent = record.marking === 'ssc' ? 'Net Score (+2 / −0.5)' : 'Net Score (+1 / −0.33)';
+    $('resAccuracy').textContent = `${record.accuracy}%`;
+    $('resAvgSpeed').textContent = `${record.avgSpeed}s`;
+    $('resBreakdown').textContent = `${record.correct} / ${record.wrong} / ${record.skipped}`;
+
+    $('topicBreakdownGrid').innerHTML = ['prism', 'pyr', 'tetra', 'melt'].map(t => {
+      const st = record.tStats[t] || { c: 0, t: 0 };
+      const pct = st.t > 0 ? `${Math.round((st.c / st.t) * 100)}%` : '—';
+      const tm = getTopicMeta(t);
+      return `<div class="tb-card"><div><span class="badge ${tm.cls}">${tm.name}</span></div><div class="tb-stat">${pct}</div><div class="tb-sub">${st.c} / ${st.t}</div></div>`;
+    }).join('');
+
+    $('btnRetryWrong').classList.toggle('hidden', responses.filter(r => r.status !== 'correct').length === 0);
+    renderReviewList();
+  }
+
+  function renderReviewList() {
+    const { responses } = state.lastResult;
+    let list = responses;
+    if (state.reviewFilter === 'wrong_skip') list = responses.filter(r => r.status !== 'correct');
+    else if (state.reviewFilter === 'correct') list = responses.filter(r => r.status === 'correct');
+
+    $('reviewFilterPills').querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p.getAttribute('data-filter') === state.reviewFilter));
+    if (!list.length) { $('reviewList').innerHTML = `<div style="text-align:center;padding:18px;color:var(--slate-500);font-size:13px;">No questions match this filter.</div>`; return; }
+
+    const hi = state.lang === 'hi';
+    $('reviewList').innerHTML = list.map((r, i) => {
+      const tm = getTopicMeta(r.q.topic);
+      const stL = r.status === 'correct' ? (hi ? 'सही' : 'Correct') : (r.status === 'wrong' ? (hi ? 'गलत' : 'Wrong') : (hi ? 'छोड़ा गया' : 'Skipped'));
+      return `
+        <div class="review-item st-${r.status}">
+          <div class="review-head">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><strong>#${i + 1}</strong><span class="badge ${tm.cls}">${tm.name}</span><span class="badge b-mode">${r.q.qType}</span></div>
+            <div style="display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;"><span style="color:var(--slate-500);">${r.timeSpent}s</span><span class="st-tag ${r.status}">${stL}</span></div>
+          </div>
+          <div class="review-body-flex"><div class="review-svg-mini">${SVGS[r.q.svg] || ''}</div><div class="review-q-text">${hi ? r.q.qHi : r.q.qEn}</div></div>
+          <div class="review-ans-row"><span>${hi ? 'आपका उत्तर' : 'Your Answer'}: <strong>${r.userAnswer === null ? '—' : r.userAnswer}</strong></span><span>${hi ? 'सही उत्तर' : 'Correct'}: <strong style="color:var(--green-600);">${r.q.ans}</strong></span></div>
+          <div class="trick-box"><span class="trick-title">${hi ? 'शॉर्टकट / हल:' : 'Shortcut / Solution:'}</span>${hi ? r.q.solHi : r.q.solEn}</div>
+        </div>`;
+    }).join('');
+  }
+
+  /* ==========================================================================
+     3-TAB MASTER TRACKER & SVG CHARTS
+     ========================================================================== */
+  function computeDailyStreak(atts) {
+    if (!atts.length) return 0;
+    const days = new Set(atts.map(a => (a.timestamp || '').slice(0, 10)).filter(Boolean));
+    let streak = 0; const d = new Date();
+    for (let i = 0; i < 365; i++) {
+      const k = d.toISOString().slice(0, 10);
+      if (days.has(k)) { streak++; d.setDate(d.getDate() - 1); } else if (i === 0) d.setDate(d.getDate() - 1); else break;
+    }
+    return streak;
+  }
+
+  function renderLineSVG(values, maxCeil, color, unit) {
+    if (!values.length) return `<div style="padding:26px 8px;text-align:center;color:var(--slate-400);font-size:12px;">Complete a test to view trend</div>`;
+    const w = 320, h = 120, pad = 22, hi = Math.max(maxCeil, ...values, 1);
+    const pts = values.map((v, i) => ({ x: values.length === 1 ? w / 2 : pad + (i * (w - pad * 2)) / (values.length - 1), y: h - pad - (v / hi) * (h - pad * 2), v }));
+    return `<svg class="svg-chart" viewBox="0 0 ${w} ${h}"><line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#cbd5e1" stroke-width="1"/><polyline fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}"/>${pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="${color}" stroke="#fff" stroke-width="1.5"/><text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" font-size="9" fill="#475569" font-weight="700">${p.v}${unit}</text>`).join('')}</svg>`;
+  }
+
+  function renderTracker() {
+    const atts = getM3D3Attempts(), total = atts.length, streak = computeDailyStreak(atts);
+    const bestAcc = total ? Math.max(...atts.map(a => a.accuracy || 0)) : 0;
+    const speeds = atts.map(a => a.avgSpeed).filter(v => v > 0);
+    const avgSpd = speeds.length ? `${(speeds.reduce((s, v) => s + v, 0) / speeds.length).toFixed(1)}s` : '—';
+
+    $('trTotalAttempts').textContent = total; $('trDailyStreak').textContent = `${streak}d`;
+    $('trBestAcc').textContent = `${bestAcc}%`; $('trAvgSpeed').textContent = avgSpd;
+
+    const target = total < 21 ? 21 : (total < 50 ? 50 : 101);
+    $('trMilestoneCount').textContent = `${total} / ${target}`;
+    $('trMilestoneFill').style.width = `${Math.min(100, Math.round((total / target) * 100))}%`;
+
+    const last12 = atts.slice(-12);
+    $('chartAccSvg').innerHTML = renderLineSVG(last12.map(a => a.accuracy || 0), 100, '#4f46e5', '%');
+    $('chartSpdSvg').innerHTML = renderLineSVG(last12.map(a => a.avgSpeed || 0), 20, '#16a34a', 's');
+
+    const tbody = $('historyTableBody');
+    if (!atts.length) { tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--slate-400);padding:18px;">No M3D 3 attempts yet.</td></tr>`; }
+    else {
+      tbody.innerHTML = atts.slice().reverse().map(a => `
+        <tr>
+          <td>${a.timestamp ? new Date(a.timestamp).toLocaleDateString() : '—'}</td>
+          <td>${a.mode || 'all_mix'}</td>
+          <td><strong>${a.score}/${a.maxScore || a.total}</strong></td>
+          <td>${a.accuracy}%</td><td>${a.avgSpeed}s</td>
+          <td><input class="note-input" data-aid="${a.id}" value="${(a.note || '').replace(/"/g, '&quot;')}" placeholder="Add note..."></td>
+        </tr>`).join('');
+      tbody.querySelectorAll('.note-input').forEach(inp => inp.addEventListener('change', () => { updateAttemptNote(inp.getAttribute('data-aid'), inp.value.trim()); showToast('Note saved'); }));
+    }
+
+    // Tab 2: Weak Locker
+    const weakList = Object.values(loadWeakMap());
+    $('btnTrackerDrillWeak').classList.toggle('hidden', weakList.length === 0);
+    $('btnClearWeakStep1').classList.toggle('hidden', weakList.length === 0);
+    $('clearWeakConfirmWrap').classList.add('hidden');
+    const hi = state.lang === 'hi';
+    if (!weakList.length) { $('weakLockerGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--slate-500);font-size:13px;">Weak Locker is empty! Great job.</div>`; }
+    else {
+      $('weakLockerGrid').innerHTML = weakList.map(w => {
+        const tm = getTopicMeta(w.topic), s = w.streak || 0;
+        const dots = [0, 1, 2].map(i => `<span class="streak-dot ${i < s ? 'filled' : ''}"></span>`).join('');
+        return `
+          <div class="weak-chip-card">
+            <div class="weak-chip-head"><div class="weak-mini-icon">${SVGS[w.svg] || ''}</div><div class="weak-chip-expr">${hi ? w.qHi : w.qEn}</div><button class="weak-remove-btn" data-wid="${w.id}">✕</button></div>
+            <div style="font-size:12px;color:var(--green-600);font-weight:800;">Ans: ${w.ans}</div>
+            <div class="weak-chip-bottom"><span class="badge ${tm.cls}">${tm.name}</span><span class="streak-dots">${dots} <strong>${s}/3</strong></span></div>
+          </div>`;
+      }).join('');
+      $('weakLockerGrid').querySelectorAll('.weak-remove-btn').forEach(btn => btn.addEventListener('click', () => { const m = loadWeakMap(); delete m[btn.getAttribute('data-wid')]; saveWeakMap(m); updateWeakBadge(); renderTracker(); showToast('Removed'); }));
+    }
+
+    if (state.syncLog.length) $('syncLogText').innerHTML = state.syncLog.slice(0, 5).map(l => `<div>• ${l}</div>`).join('');
+    $('resetConfirmWrap').classList.add('hidden'); $('btnResetStep1').classList.remove('hidden');
+  }
+
+  /* ==========================================================================
+     CSV / JSON BACKUP & SAFE MERGE IMPORT
+     ========================================================================== */
+  function dl(c, f, m) { const u = URL.createObjectURL(new Blob([c], { type: m })); const a = document.createElement('a'); a.href = u; a.download = f; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u); }
+  function exportCSV() {
+    const a = getM3D3Attempts(); if (!a.length) { showToast('No attempts'); return; }
+    const h = ['Date', 'Mode', 'Score', 'MaxScore', 'Correct', 'Wrong', 'Skipped', 'Accuracy%', 'AvgSpeed', 'Note'];
+    dl([h.join(','), ...a.map(x => [x.timestamp, x.mode, x.score, x.maxScore, x.correct, x.wrong, x.skipped, x.accuracy, x.avgSpeed, `"${(x.note || '').replace(/"/g, '""')}"`].join(','))].join('\n'), 'mens3d_3_prism_pyramid.csv', 'text/csv');
+    showToast('CSV exported');
+  }
+  function exportJSON() {
+    dl(JSON.stringify({ exportedAt: new Date().toISOString(), testId: TEST_ID, weakList: loadWeakMap(), attempts: getM3D3Attempts() }, null, 2), 'mens3d_3_prism_pyramid_backup.json', 'application/json');
+    showToast('JSON backup downloaded');
+  }
+  function importJSON(file) {
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const p = JSON.parse(r.result); let added = 0;
+        if (Array.isArray(p.attempts)) {
+          const m = readMasterTrackerRaw(), ex = new Set(m.attempts.map(x => x && x.id));
+          for (const it of p.attempts) if (it && it.id && !ex.has(it.id)) { m.attempts.push(it); added++; }
+          writeMasterTrackerRaw(m);
+        }
+        if (p.weakList && typeof p.weakList === 'object') saveWeakMap(Object.assign({}, p.weakList, loadWeakMap()));
+        updateWeakBadge(); renderTracker(); showToast(`Safely merged ${added} new attempts`);
+      } catch (e) { showToast('Invalid JSON file'); }
+    };
+    r.readAsText(file);
+  }
+
+  /* ==========================================================================
+     EVENT LISTENERS
+     ========================================================================== */
+  $('navPractice').addEventListener('click', () => { if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; } switchView('start'); });
+  $('navCards').addEventListener('click', () => { if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; } switchView('cards'); });
+  $('navTracker').addEventListener('click', () => { if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; } switchView('tracker'); });
+  $('langToggle').addEventListener('click', () => { state.lang = state.lang === 'en' ? 'hi' : 'en'; localStorage.setItem(LANG_KEY, state.lang); applyLanguage(); });
+  $('soundToggle').addEventListener('click', () => { state.soundOn = !state.soundOn; localStorage.setItem(SOUND_KEY, state.soundOn ? 'on' : 'off'); applyLanguage(); });
+
+  $('modeGrid').querySelectorAll('.mode-card').forEach(btn => btn.addEventListener('click', () => {
+    $('modeGrid').querySelectorAll('.mode-card').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected'); state.config.mode = btn.getAttribute('data-mode');
+    $('qCountWrap').classList.toggle('hidden', state.config.mode === 'pdf_examples');
+  }));
+  $('topicChipsGrid').querySelectorAll('.topic-chip').forEach(btn => btn.addEventListener('click', () => {
+    const t = btn.getAttribute('data-topic');
+    if (state.config.topics.has(t)) { if (state.config.topics.size <= 1) { showToast('Keep at least 1 topic active'); return; } state.config.topics.delete(t); btn.classList.remove('active'); }
+    else { state.config.topics.add(t); btn.classList.add('active'); }
+    $('activeTopicCount').textContent = `${state.config.topics.size} / 4 Active`;
+  }));
+  $('inputModeRow').querySelectorAll('.chip-btn').forEach(btn => btn.addEventListener('click', () => { $('inputModeRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); state.config.inputMode = btn.getAttribute('data-input'); }));
+  $('speedRow').querySelectorAll('.chip-btn').forEach(btn => btn.addEventListener('click', () => { $('speedRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); state.config.speedSec = Number(btn.getAttribute('data-speed')); }));
+  $('markingRow').querySelectorAll('.chip-btn').forEach(btn => btn.addEventListener('click', () => { $('markingRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); state.config.marking = btn.getAttribute('data-mark'); }));
+  $('qCountRow').querySelectorAll('.chip-btn').forEach(btn => btn.addEventListener('click', () => { $('qCountRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); state.config.qCount = Number(btn.getAttribute('data-count')); }));
+
+  $('btnStartTest').addEventListener('click', () => startExam());
+  function startWeakDrill() { const l = Object.values(loadWeakMap()).map(w => Object.assign({}, w, { fromWeak: true })); if (!l.length) { showToast('Weak Locker is empty'); return; } startExam({ customList: l, isWeakDrill: true }); }
+  $('btnStartWeak').addEventListener('click', startWeakDrill);
+  $('btnTrackerDrillWeak').addEventListener('click', startWeakDrill);
+
+  // Flip Deck listeners
+  $('fcFilterRow').querySelectorAll('.filter-pill').forEach(p => p.addEventListener('click', () => {
+    const c = p.getAttribute('data-fcat'); state.deck.filter = c;
+    state.deck.list = c === 'all' ? FORMULA_CARDS.slice() : FORMULA_CARDS.filter(x => x.cat === c);
+    state.deck.idx = 0; state.deck.flipped = false; renderDeckCard();
+  }));
+  $('deckCard').addEventListener('click', () => { state.deck.flipped = !state.deck.flipped; renderDeckCard(); });
+  $('btnDeckFlip').addEventListener('click', () => { state.deck.flipped = !state.deck.flipped; renderDeckCard(); });
+  $('btnDeckPrev').addEventListener('click', () => { state.deck.idx = (state.deck.idx - 1 + state.deck.list.length) % state.deck.list.length; state.deck.flipped = false; renderDeckCard(); });
+  $('btnDeckNext').addEventListener('click', () => { state.deck.idx = (state.deck.idx + 1) % state.deck.list.length; state.deck.flipped = false; renderDeckCard(); });
+  $('btnDeckShuffle').addEventListener('click', () => { state.deck.list = shuffle(state.deck.list); state.deck.idx = 0; state.deck.flipped = false; renderDeckCard(); showToast('Deck shuffled'); });
+  $('btnDeckMarkWeak').addEventListener('click', () => {
+    const c = state.deck.list[state.deck.idx]; if (!c) return;
+    const matchQ = FORMULA_BANK.find(q => q.svg === c.svg);
+    if (matchQ) recordWeakOutcome(normStatic(matchQ), false);
+    else recordWeakOutcome({ id: `fcw_${c.id}`, topic: c.cat, qType: 'Formula Card', svg: c.svg, qEn: c.titleEn, qHi: c.titleHi, ans: c.formula, options: [c.formula, '√3 a²', 'a³/(12√2)', 'LSA + Base'], solEn: c.hookEn, solHi: c.hookHi }, false);
+    showToast(state.lang === 'hi' ? '🔒 Weak Locker में सेव किया गया!' : '🔒 Added to Weak Locker!');
+  });
+
+  // Numpad & Exam controls
+  $('numpadGrid').querySelectorAll('.num-key').forEach(btn => btn.addEventListener('click', () => {
+    if (!state.exam.active || state.exam.isLocked) return;
+    const k = btn.getAttribute('data-key');
+    if (k === 'clear') state.exam.typedVal = '';
+    else if (k === 'back') state.exam.typedVal = state.exam.typedVal.slice(0, -1);
+    else if (k === 'enter') { handleTypeSubmit(); return; }
+    else if (k === '.' && state.exam.typedVal.includes('.')) return;
+    else if (state.exam.typedVal.length < 10) state.exam.typedVal += k;
+    updateTypeDisplay();
+  }));
+  $('btnSkipQ').addEventListener('click', () => handleTimeout(true));
+  $('btnQuitExam').addEventListener('click', () => $('quitModal').classList.remove('hidden'));
+  $('btnModalCancel').addEventListener('click', () => $('quitModal').classList.add('hidden'));
+  $('btnModalConfirm').addEventListener('click', () => { $('quitModal').classList.add('hidden'); finishExam(true); });
+
+  document.addEventListener('keydown', (e) => {
+    if (!state.exam.active || state.exam.isLocked) return;
+    const q = state.exam.questions[state.exam.currentIndex]; if (!q) return;
+    if (isTypeModeForQ(q)) {
+      if (/^[0-9]$/.test(e.key) && state.exam.typedVal.length < 10) { state.exam.typedVal += e.key; updateTypeDisplay(); }
+      else if (e.key === '.' && !state.exam.typedVal.includes('.')) { state.exam.typedVal += '.'; updateTypeDisplay(); }
+      else if (e.key === 'Backspace') { state.exam.typedVal = state.exam.typedVal.slice(0, -1); updateTypeDisplay(); }
+      else if (e.key === 'Enter') handleTypeSubmit();
+    } else {
+      const m = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+      const k = e.key.toLowerCase();
+      if (k in m) { const btns = $('mcqContainer').querySelectorAll('.option-btn'); if (btns[m[k]]) btns[m[k]].click(); }
+    }
+  });
+
+  // Result buttons
+  $('btnRetryWrong').addEventListener('click', () => startExam({ customList: state.lastResult.responses.filter(r => r.status !== 'correct').map(r => r.q), isRetryWrong: true }));
+  $('btnNewSame').addEventListener('click', () => startExam());
+  $('btnHome').addEventListener('click', () => switchView('start'));
+  $('reviewFilterPills').querySelectorAll('.filter-pill').forEach(p => p.addEventListener('click', () => { state.reviewFilter = p.getAttribute('data-filter'); renderReviewList(); }));
+
+  // Tracker tabs & inline confirmations
+  document.querySelectorAll('.tracker-tab').forEach(tab => tab.addEventListener('click', () => {
+    state.trackerTab = tab.getAttribute('data-tab');
+    document.querySelectorAll('.tracker-tab').forEach(t => t.classList.toggle('active', t === tab));
+    $('trackerTabAnalytics').classList.toggle('hidden', state.trackerTab !== 'analytics');
+    $('trackerTabWeak').classList.toggle('hidden', state.trackerTab !== 'weak');
+    $('trackerTabSync').classList.toggle('hidden', state.trackerTab !== 'sync');
+  }));
+  $('btnClearWeakStep1').addEventListener('click', () => { $('btnClearWeakStep1').classList.add('hidden'); $('clearWeakConfirmWrap').classList.remove('hidden'); });
+  $('btnClearWeakCancel').addEventListener('click', () => { $('clearWeakConfirmWrap').classList.add('hidden'); $('btnClearWeakStep1').classList.remove('hidden'); });
+  $('btnClearWeakConfirm').addEventListener('click', () => { saveWeakMap({}); updateWeakBadge(); renderTracker(); showToast('Weak Locker cleared'); });
+
+  $('btnResetStep1').addEventListener('click', () => { $('btnResetStep1').classList.add('hidden'); $('resetConfirmWrap').classList.remove('hidden'); });
+  $('btnResetCancel').addEventListener('click', () => { $('resetConfirmWrap').classList.add('hidden'); $('btnResetStep1').classList.remove('hidden'); });
+  $('btnResetConfirm').addEventListener('click', () => {
+    const m = readMasterTrackerRaw(); m.attempts = m.attempts.filter(a => !a || a.testId !== TEST_ID);
+    writeMasterTrackerRaw(m); saveWeakMap({}); updateWeakBadge(); renderTracker(); showToast('M3D 3 local data reset');
+  });
+
+  $('btnManualResync').addEventListener('click', () => { const a = getM3D3Attempts(); if (!a.length) { showToast('No attempts'); return; } emitPostMessage(a[a.length - 1]); renderTracker(); showToast('Resync signal sent'); });
+  $('btnExportCsv').addEventListener('click', exportCSV);
+  $('btnExportJson').addEventListener('click', exportJSON);
+  $('btnImportJson').addEventListener('click', () => $('jsonFileInput').click());
+  $('jsonFileInput').addEventListener('change', (e) => { importJSON(e.target.files[0]); e.target.value = ''; });
+
+  applyLanguage();
+  renderStartSummary();
+  renderDeckCard();
+})();
+</script>
+</body>
+</html>
