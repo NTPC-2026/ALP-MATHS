@@ -1,0 +1,3263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB Section Controller 2026 — Reasoning Set 3 (Logical &amp; Arrangement)</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+  .math-box {
+    display: inline-block;
+    border: 1.6px solid #16a34a;
+    background: #f0fdf4;
+    color: #15803d;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 6px;
+  }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 5px 12px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #eef2ff;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.warn { background: #fef3c7; color: #b45309; }
+  .q-timer-pill.danger { background: #fee2e2; color: #dc2626; }
+
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* Overall Remaining Test Time Progress Strip */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger { background: var(--red); }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left, .bottom-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .time-seg.low { background: #fee2e2; color: #dc2626; }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt { background: #dcfce7; border-color: #86efac; }
+  .sol-opt.wrong-opt { background: #fee2e2; border-color: #fca5a5; }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  /* 10-Second Graphic Solution Box */
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    max-width: 780px;
+  }
+  .sol-box-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .sol-steps {
+    flex: 1;
+    min-width: 230px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #1e293b;
+  }
+  .sol-steps ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sol-steps li {
+    position: relative;
+    padding-left: 16px;
+    font-weight: 500;
+  }
+  .sol-steps li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: 900;
+  }
+  .sol-trick {
+    margin-top: 10px;
+    padding: 8px 11px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    font-size: 12.8px;
+    color: #854d0e;
+    font-weight: 600;
+  }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch { position: relative; display: inline-block; width: 42px; height: 24px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background: #fff;
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .f-pill {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 30px;
+  }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.trk-tbl th {
+    background: #1e293b;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  table.trk-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff;
+    font-weight: 800;
+    color: #1e1b4b;
+    border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 12px;
+    min-width: 150px;
+    background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 16px;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #475569;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 14.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB Section Controller 2026 — Reasoning Set 3 (Logical &amp; Arrangement)</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle submit chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs"></div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">Blood Relation • Q73</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill" title="Time spent on this question (45s pace guide)">⏱ Spent <span id="qTimerText">00:00</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <div class="bottom-right">
+          <button class="hdr-btn" id="prevQBtn" onclick="prevQuestion()">&lt; Previous</button>
+          <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">21</span>:
+              <span class="time-seg" id="totSec">00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">28</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">RRB Section Controller 2026 — Reasoning Set 3</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">RRB Section Controller 2026 — Reasoning Set 3 Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 28</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">Blood Relation</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 28</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">Set 3 : Logical &amp; Arrangement</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Set History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. TEST CONFIGURATION & INLINE SVG DIAGRAM GENERATORS
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB Section Controller 2026 — Reasoning Set 3 (Logical & Arrangement)",
+  posMark: 1,
+  negMark: 1/3,
+  secPerQuestion: 45,
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+/* --- SVG Helper 1: Blood Relation Family Tree --- */
+function svgTreeNode(x, y, label, type, hl = false) {
+  const fill = hl ? "#dcfce7" : (type === "f" ? "#fdf2f8" : type === "m" ? "#eef2ff" : "#f8fafc");
+  const stroke = hl ? "#16a34a" : (type === "f" ? "#db2777" : type === "m" ? "#3b28cc" : "#64748b");
+  const fs = label.length > 3 ? 9.5 : 12;
+  if (type === "f") {
+    return `<circle cx="${x}" cy="${y}" r="18" fill="${fill}" stroke="${stroke}" stroke-width="${hl?2.6:2}"/>
+            <text x="${x}" y="${y+4}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#0f172a">${label}</text>`;
+  } else if (type === "m") {
+    return `<rect x="${x-18}" y="${y-16}" width="36" height="32" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="${hl?2.6:2}"/>
+            <text x="${x}" y="${y+4}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#0f172a">${label}</text>`;
+  } else {
+    return `<rect x="${x-18}" y="${y-16}" width="36" height="32" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="${x}" y="${y+4}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#0f172a">${label}</text>`;
+  }
+}
+
+function makeTreeQ73() {
+  return `<svg width="240" height="170" viewBox="0 0 240 170" xmlns="http://www.w3.org/2000/svg">
+    <text x="120" y="12" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">○ Female  □ Male  = Married</text>
+    <line x1="75" y1="48" x2="75" y2="62" stroke="#475569" stroke-width="1.8"/>
+    <line x1="42" y1="62" x2="110" y2="62" stroke="#475569" stroke-width="1.8"/>
+    <line x1="42" y1="62" x2="42" y2="76" stroke="#475569" stroke-width="1.8"/>
+    <line x1="110" y1="62" x2="110" y2="76" stroke="#475569" stroke-width="1.8"/>
+    <line x1="128" y1="91" x2="174" y2="91" stroke="#475569" stroke-width="1.8"/>
+    <line x1="128" y1="97" x2="174" y2="97" stroke="#475569" stroke-width="1.8"/>
+    <line x1="151" y1="97" x2="151" y2="128" stroke="#475569" stroke-width="1.8"/>
+    ${svgTreeNode(75, 34, "I", "f", true)}
+    ${svgTreeNode(42, 94, "J", "f", false)}
+    ${svgTreeNode(110, 94, "M", "f", false)}
+    ${svgTreeNode(192, 94, "N", "m", false)}
+    ${svgTreeNode(151, 144, "T", "m", true)}
+  </svg>`;
+}
+
+function makeTreeQ74() {
+  return `<svg width="240" height="170" viewBox="0 0 240 170" xmlns="http://www.w3.org/2000/svg">
+    <text x="120" y="12" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">○ Female  □ Male  = Married</text>
+    <line x1="155" y1="48" x2="155" y2="62" stroke="#475569" stroke-width="1.8"/>
+    <line x1="116" y1="62" x2="194" y2="62" stroke="#475569" stroke-width="1.8"/>
+    <line x1="116" y1="62" x2="116" y2="76" stroke="#475569" stroke-width="1.8"/>
+    <line x1="194" y1="62" x2="194" y2="76" stroke="#475569" stroke-width="1.8"/>
+    <line x1="60" y1="91" x2="98" y2="91" stroke="#475569" stroke-width="1.8"/>
+    <line x1="60" y1="97" x2="98" y2="97" stroke="#475569" stroke-width="1.8"/>
+    <line x1="79" y1="97" x2="79" y2="128" stroke="#475569" stroke-width="1.8"/>
+    ${svgTreeNode(155, 34, "H", "u", false)}
+    ${svgTreeNode(42, 94, "D", "f", true)}
+    ${svgTreeNode(116, 94, "F", "m", false)}
+    ${svgTreeNode(194, 94, "G", "m", true)}
+    ${svgTreeNode(79, 144, "E", "m", false)}
+  </svg>`;
+}
+
+function makeTreeQ75() {
+  return `<svg width="250" height="150" viewBox="0 0 250 150" xmlns="http://www.w3.org/2000/svg">
+    <text x="125" y="12" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">○ Female  □ Male  = Married</text>
+    <line x1="62" y1="46" x2="108" y2="46" stroke="#475569" stroke-width="1.8"/>
+    <line x1="62" y1="52" x2="108" y2="52" stroke="#475569" stroke-width="1.8"/>
+    <line x1="146" y1="49" x2="184" y2="49" stroke="#475569" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <line x1="85" y1="52" x2="85" y2="86" stroke="#475569" stroke-width="1.8"/>
+    <line x1="48" y1="86" x2="122" y2="86" stroke="#475569" stroke-width="1.8"/>
+    <line x1="48" y1="86" x2="48" y2="102" stroke="#475569" stroke-width="1.8"/>
+    <line x1="122" y1="86" x2="122" y2="102" stroke="#475569" stroke-width="1.8"/>
+    ${svgTreeNode(44, 49, "Piy", "m", false)}
+    ${svgTreeNode(126, 49, "Ash", "f", false)}
+    ${svgTreeNode(202, 49, "Cori", "f", true)}
+    ${svgTreeNode(48, 118, "Lin", "m", false)}
+    ${svgTreeNode(122, 118, "Alex", "u", true)}
+  </svg>`;
+}
+
+function makeTreeQ76() {
+  return `<svg width="240" height="145" viewBox="0 0 240 145" xmlns="http://www.w3.org/2000/svg">
+    <text x="120" y="12" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">○ Female  □ Male  = Married</text>
+    <line x1="138" y1="35" x2="174" y2="35" stroke="#475569" stroke-width="1.8"/>
+    <line x1="138" y1="41" x2="174" y2="41" stroke="#475569" stroke-width="1.8"/>
+    <line x1="156" y1="41" x2="156" y2="70" stroke="#475569" stroke-width="1.8"/>
+    <line x1="114" y1="70" x2="196" y2="70" stroke="#475569" stroke-width="1.8"/>
+    <line x1="114" y1="70" x2="114" y2="86" stroke="#475569" stroke-width="1.8"/>
+    <line x1="196" y1="70" x2="196" y2="86" stroke="#475569" stroke-width="1.8"/>
+    <line x1="60" y1="101" x2="96" y2="101" stroke="#475569" stroke-width="1.8"/>
+    <line x1="60" y1="107" x2="96" y2="107" stroke="#475569" stroke-width="1.8"/>
+    ${svgTreeNode(120, 38, "F", "f", false)}
+    ${svgTreeNode(192, 38, "H", "m", false)}
+    ${svgTreeNode(42, 104, "D", "m", true)}
+    ${svgTreeNode(114, 104, "E", "f", false)}
+    ${svgTreeNode(196, 104, "G", "f", true)}
+  </svg>`;
+}
+
+/* --- SVG Helper 2: Order & Ranking --- */
+function makeRankQ77() {
+  return `<svg width="210" height="145" viewBox="0 0 210 145" xmlns="http://www.w3.org/2000/svg">
+    <line x1="56" y1="20" x2="56" y2="128" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="56" cy="20" r="5" fill="#64748b"/>
+    <circle cx="56" cy="128" r="5" fill="#64748b"/>
+    <circle cx="56" cy="64" r="9" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+    <text x="16" y="24" font-size="10" font-weight="700" fill="#64748b">Top</text>
+    <text x="10" y="132" font-size="10" font-weight="700" fill="#64748b">Bot</text>
+    <text x="74" y="46" font-size="11" font-weight="800" fill="#3b28cc">↓ 14th from Top</text>
+    <text x="74" y="68" font-size="12" font-weight="900" fill="#15803d">Dipesh</text>
+    <text x="74" y="96" font-size="11" font-weight="800" fill="#dc2626">↑ 32nd from Bottom</text>
+    <rect x="74" y="110" width="124" height="22" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="136" y="125" text-anchor="middle" font-size="11" font-weight="800" fill="#3b28cc">14 + 32 − 1 = 45</text>
+  </svg>`;
+}
+
+function makeRankQ78() {
+  return `<svg width="250" height="115" viewBox="0 0 250 115" xmlns="http://www.w3.org/2000/svg">
+    <text x="125" y="15" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Total = 33 (Facing North)</text>
+    <line x1="16" y1="54" x2="234" y2="54" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="72" cy="54" r="9" fill="#3b28cc"/>
+    <text x="72" y="40" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">Sudip (22)</text>
+    <circle cx="102" cy="54" r="3.5" fill="#16a34a"/>
+    <circle cx="118" cy="54" r="3.5" fill="#16a34a"/>
+    <circle cx="134" cy="54" r="3.5" fill="#16a34a"/>
+    <circle cx="150" cy="54" r="3.5" fill="#16a34a"/>
+    <circle cx="180" cy="54" r="9" fill="#dc2626"/>
+    <text x="180" y="40" text-anchor="middle" font-size="10.5" font-weight="800" fill="#dc2626">Firoz (27)</text>
+    <rect x="92" y="72" width="68" height="22" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="126" y="87" text-anchor="middle" font-size="11" font-weight="900" fill="#15803d">4 Between</text>
+    <text x="16" y="72" font-size="9.5" font-weight="700" fill="#64748b">L(1)</text>
+    <text x="218" y="72" font-size="9.5" font-weight="700" fill="#64748b">R(33)</text>
+  </svg>`;
+}
+
+/* --- SVG Helper 3: Parallel 2-Row Seating --- */
+function makeParallelSVG(row1, row2, hlCol) {
+  const xs = [46, 98, 150, 202];
+  let nodes = "";
+  for (let i = 0; i < 4; i++) {
+    const hl = i === hlCol;
+    const fill = hl ? "#dcfce7" : "#eef2ff";
+    const stroke = hl ? "#16a34a" : "#3b28cc";
+    if (hl) {
+      nodes += `<rect x="${xs[i]-20}" y="22" width="40" height="106" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-dasharray="4,3"/>`;
+    }
+    nodes += `<circle cx="${xs[i]}" cy="42" r="15" fill="${fill}" stroke="${stroke}" stroke-width="${hl?2.4:1.8}"/>
+              <text x="${xs[i]}" y="46" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0f172a">${row1[i]}</text>
+              <text x="${xs[i]}" y="69" text-anchor="middle" font-size="11" font-weight="900" fill="${hl?'#16a34a':'#64748b'}">↓</text>
+              <text x="${xs[i]}" y="86" text-anchor="middle" font-size="11" font-weight="900" fill="${hl?'#16a34a':'#64748b'}">↑</text>
+              <circle cx="${xs[i]}" cy="108" r="15" fill="${fill}" stroke="${stroke}" stroke-width="${hl?2.4:1.8}"/>
+              <text x="${xs[i]}" y="112" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0f172a">${row2[i]}</text>`;
+  }
+  return `<svg width="248" height="142" viewBox="0 0 248 142" xmlns="http://www.w3.org/2000/svg">
+    <text x="12" y="14" font-size="9.5" font-weight="800" fill="#64748b">W ← Row 1 (South ↓)</text>
+    <text x="236" y="14" text-anchor="end" font-size="9.5" font-weight="800" fill="#64748b">E →</text>
+    ${nodes}
+    <text x="124" y="136" text-anchor="middle" font-size="9.5" font-weight="800" fill="#64748b">Row 2 (North ↑)</text>
+  </svg>`;
+}
+
+/* --- SVG Helper 4: Square Table Seating (8 positions) --- */
+// pos order: [TL, TM, TR, MR, BR, BM, BL, ML]
+function makeSquareSVG(pos, facingOut = false, hlIdx = [], caption = "") {
+  const coords = [
+    [34, 34], [105, 24], [176, 34],
+    [186, 95],
+    [176, 156], [105, 166], [34, 156],
+    [24, 95]
+  ];
+  let items = "";
+  coords.forEach(([x, y], i) => {
+    const hl = hlIdx.includes(i);
+    items += `<circle cx="${x}" cy="${y}" r="14" fill="${hl?'#dcfce7':'#eef2ff'}" stroke="${hl?'#16a34a':'#3b28cc'}" stroke-width="${hl?2.5:1.8}"/>
+              <text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">${pos[i]}</text>`;
+  });
+  return `<svg width="212" height="196" viewBox="0 0 212 196" xmlns="http://www.w3.org/2000/svg">
+    <rect x="55" y="48" width="100" height="94" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="2.2"/>
+    <text x="105" y="92" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">${facingOut ? "FACING" : "FACING"}</text>
+    <text x="105" y="105" text-anchor="middle" font-size="10" font-weight="800" fill="${facingOut ? '#dc2626' : '#3b28cc'}">${facingOut ? "OUTSIDE ↗" : "CENTRE ↘"}</text>
+    ${items}
+    <text x="105" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">${caption}</text>
+  </svg>`;
+}
+
+/* --- SVG Helper 5: Floor / Box / Schedule Stack --- */
+function makeStackSVG(rows, hlIdxs = [], title = "") {
+  const rowH = 22;
+  const H = rows.length * rowH + 28;
+  let content = `<text x="105" y="14" text-anchor="middle" font-size="10.5" font-weight="800" fill="#64748b">${title}</text>`;
+  rows.forEach((r, i) => {
+    const y = 20 + i * rowH;
+    const hl = hlIdxs.includes(i);
+    content += `<rect x="14" y="${y}" width="64" height="${rowH-3}" rx="4" fill="${hl?'#dcfce7':'#f1f5f9'}" stroke="${hl?'#16a34a':'#cbd5e1'}"/>
+                <text x="46" y="${y+13}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${r[0]}</text>
+                <rect x="82" y="${y}" width="114" height="${rowH-3}" rx="4" fill="${hl?'#dcfce7':'#ffffff'}" stroke="${hl?'#16a34a':'#cbd5e1'}" stroke-width="${hl?1.8:1}"/>
+                <text x="139" y="${y+13}" text-anchor="middle" font-size="11.5" font-weight="900" fill="${hl?'#15803d':'#0f172a'}">${r[1]}</text>`;
+  });
+  return `<svg width="210" height="${H}" viewBox="0 0 210 ${H}" xmlns="http://www.w3.org/2000/svg">${content}</svg>`;
+}
+
+/* --- SVG Helper 6: Calendar Odd-Day Jump Timeline --- */
+function makeCalSVG(b1, a1, b2, a2, b3) {
+  return `<svg width="256" height="118" viewBox="0 0 256 118" xmlns="http://www.w3.org/2000/svg">
+    <rect x="8" y="14" width="240" height="24" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="128" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#1e1b4b">${b1}</text>
+    <text x="128" y="51" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3b28cc">↓ ${a1}</text>
+    <rect x="8" y="56" width="240" height="22" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="128" y="71" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">${b2}</text>
+    <text x="128" y="90" text-anchor="middle" font-size="10.5" font-weight="800" fill="#16a34a">↓ ${a2}</text>
+    <rect x="28" y="94" width="200" height="22" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="128" y="109" text-anchor="middle" font-size="11.5" font-weight="900" fill="#15803d">${b3}</text>
+  </svg>`;
+}
+
+/* --- SVG Helper 7: Analog Clock (3:00 = 90°) --- */
+function makeClockQ100() {
+  return `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="80" cy="80" r="66" fill="#ffffff" stroke="#3b28cc" stroke-width="3"/>
+    <text x="80" y="30" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">12</text>
+    <text x="134" y="84" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">3</text>
+    <text x="80" y="138" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">6</text>
+    <text x="26" y="84" text-anchor="middle" font-size="12" font-weight="900" fill="#0f172a">9</text>
+    <!-- 90 degree right angle box -->
+    <polyline points="80,62 98,62 98,80" fill="none" stroke="#dc2626" stroke-width="2"/>
+    <text x="108" y="64" font-size="11.5" font-weight="900" fill="#dc2626">90°</text>
+    <!-- Minute hand to 12 -->
+    <line x1="80" y1="80" x2="80" y2="36" stroke="#3b28cc" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Hour hand to 3 -->
+    <line x1="80" y1="80" x2="120" y2="80" stroke="#16a34a" stroke-width="4.2" stroke-linecap="round"/>
+    <circle cx="80" cy="80" r="4.5" fill="#0f172a"/>
+  </svg>`;
+}
+
+/* ============================================================================
+   2. VERIFIED QUESTION BANK — SET 3 (28 QUESTIONS: Q73 – Q100)
+   ============================================================================ */
+const ALL_QUESTIONS = [
+  /* -------------------- BLOOD RELATION (4 Qs: Q73–Q76) -------------------- */
+  {
+    id: 73, chapter: "Blood Relation", source: "13 Oct 2026 Shift 2 • Q64",
+    q_en: `I is the mother of J. J is the sister of M. N is the father of T. T is the son of M. How is I related to T?`,
+    q_hi: `I, J की माता है। J, M की बहन है। N, T का पिता है। T, M का पुत्र है। I, T से किस प्रकार संबंधित है?`,
+    opts_en: ["Mother", "Mother's mother", "Mother's sister", "Sister"],
+    opts_hi: ["माता", "माता की माता", "माता की बहन", "बहन"],
+    ans: 1,
+    sol_en: `<ul>
+      <li><strong>I(♀)</strong> is mother of <strong>J(♀)</strong> &amp; <strong>M</strong>.</li>
+      <li><strong>N(♂) == M(♀)</strong> are parents of <strong>T(♂)</strong>.</li>
+      <li>I is M's mother &amp; M is T's mother ⇒ <span class="math-box">Mother's mother</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li><strong>I(♀)</strong>, <strong>J(♀)</strong> व <strong>M</strong> की माता है।</li>
+      <li><strong>N(♂) == M(♀)</strong>, <strong>T(♂)</strong> के माता-पिता हैं।</li>
+      <li>I, M की माता है और M, T की माता है ⇒ <span class="math-box">माता की माता</span>।</li>
+    </ul>`,
+    trick: `N is T's father, which fixes M as T's mother (female).`,
+    svg: makeTreeQ73()
+  },
+  {
+    id: 74, chapter: "Blood Relation", source: "13 Oct 2026 Shift 1 • Q64",
+    q_en: `In a certain code language,<br>A # B means 'A is the mother of B',<br>A @ B means 'A is the son of B' and<br>A &lt; B means 'A is the brother of B'.<br>Based on the above, how D is related to G if D # E @ F &lt; G @ H?`,
+    q_hi: `एक निश्चित कूट भाषा में,<br>A # B का अर्थ है 'A, B की माता है',<br>A @ B का अर्थ है 'A, B का पुत्र है' और<br>A &lt; B का अर्थ है 'A, B का भाई है'।<br>उपरोक्त के आधार पर, यदि D # E @ F &lt; G @ H है, तो D, G से किस प्रकार संबंधित है?`,
+    opts_en: ["Brother", "Brother's wife", "Sister", "Wife"],
+    opts_hi: ["भाई", "भाई की पत्नी", "बहन", "पत्नी"],
+    ans: 1,
+    sol_en: `<ul>
+      <li><strong>D # E</strong> ⇒ D(♀) is mother of E; <strong>E @ F</strong> ⇒ F(♂) is E's father ⇒ <strong>D == F</strong>.</li>
+      <li><strong>F &lt; G</strong> ⇒ F(♂) is brother of G.</li>
+      <li>D is wife of G's brother ⇒ <span class="math-box">Brother's wife</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li><strong>D # E</strong> ⇒ D(♀), E की माता है; <strong>E @ F</strong> ⇒ F(♂) पिता है ⇒ <strong>D == F</strong>।</li>
+      <li><strong>F &lt; G</strong> ⇒ F(♂), G का भाई है।</li>
+      <li>D, G के भाई की पत्नी है ⇒ <span class="math-box">भाई की पत्नी</span>।</li>
+    </ul>`,
+    trick: `D is a mother (female) → immediately eliminate "Brother".`,
+    svg: makeTreeQ74()
+  },
+  {
+    id: 75, chapter: "Blood Relation", source: "12 Oct 2026 Shift 1 • Q62",
+    q_en: `Cori is the sister of Ashley. Ashley is the wife of Piyush. Piyush is the father of Lindsay. Lindsay is the brother of Alex. How is Cori related to Alex?`,
+    q_hi: `कोरी, एश्ले की बहन है। एश्ले, पीयूष की पत्नी है। पीयूष, लिंडसे का पिता है। लिंडसे, एलेक्स का भाई है। कोरी, एलेक्स से किस प्रकार संबंधित है?`,
+    opts_en: ["Mother's mother", "Mother's sister", "Father's sister", "Father's mother"],
+    opts_hi: ["माता की माता", "माता की बहन", "पिता की बहन", "पिता की माता"],
+    ans: 1,
+    sol_en: `<ul>
+      <li><strong>Piyush(♂) == Ashley(♀)</strong> are parents of <strong>Lindsay(♂)</strong> &amp; <strong>Alex(?)</strong>.</li>
+      <li><strong>Cori(♀)</strong> is sister of Ashley(♀) (Alex's mother).</li>
+      <li>Cori to Alex ⇒ <span class="math-box">Mother's sister</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li><strong>पीयूष(♂) == एश्ले(♀)</strong>, <strong>लिंडसे(♂)</strong> और <strong>एलेक्स(?)</strong> के माता-पिता हैं।</li>
+      <li><strong>कोरी(♀)</strong>, एश्ले (एलेक्स की माता) की बहन है।</li>
+      <li>कोरी, एलेक्स की ⇒ <span class="math-box">माता की बहन</span>।</li>
+    </ul>`,
+    trick: `Alex's gender is unknown and not needed to find Cori's relation.`,
+    svg: makeTreeQ75()
+  },
+  {
+    id: 76, chapter: "Blood Relation", source: "12 Oct 2026 Shift 2 • Q62",
+    q_en: `In a certain code language,<br>A - B means 'A is the husband of B',<br>A @ B means 'A is the mother of B' and<br>A % B means 'A is the daughter of B'.<br>If D - E % F @ G % H, then how is D related to G?`,
+    q_hi: `एक निश्चित कूट भाषा में,<br>A - B का अर्थ है 'A, B का पति है',<br>A @ B का अर्थ है 'A, B की माता है' और<br>A % B का अर्थ है 'A, B की पुत्री है'।<br>यदि D - E % F @ G % H है, तो D, G से किस प्रकार संबंधित है?`,
+    opts_en: ["Father's sister", "Sister's husband", "Father", "Brother"],
+    opts_hi: ["पिता की बहन", "बहन का पति", "पिता", "भाई"],
+    ans: 1,
+    sol_en: `<ul>
+      <li><strong>D - E</strong> ⇒ D(♂) == E(♀).</li>
+      <li><strong>E % F</strong> &amp; <strong>F @ G</strong> ⇒ E(♀) &amp; G(♀) are sisters (daughters of F).</li>
+      <li>D is husband of G's sister ⇒ <span class="math-box">Sister's husband</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li><strong>D - E</strong> ⇒ D(♂) == E(♀)।</li>
+      <li><strong>E % F</strong> व <strong>F @ G</strong> ⇒ E(♀) और G(♀) बहनें हैं (F की पुत्रियाँ)।</li>
+      <li>D, G की बहन का पति है ⇒ <span class="math-box">बहन का पति</span>।</li>
+    </ul>`,
+    trick: `The last link "G % H" isn't even needed — stop decoding at G!`,
+    svg: makeTreeQ76()
+  },
+
+  /* -------------------- ORDER & RANKING (2 Qs: Q77–Q78) -------------------- */
+  {
+    id: 77, chapter: "Order & Ranking", source: "12 Oct 2026 Shift 1 • Q93",
+    q_en: `Dipesh ranked 14th from the top and 32nd from the bottom in his class. How many students are there in his class?`,
+    q_hi: `दीपेश अपनी कक्षा में ऊपर से 14वें और नीचे से 32वें स्थान पर है। उसकी कक्षा में कुल कितने छात्र हैं?`,
+    opts_en: ["46", "45", "44", "47"],
+    opts_hi: ["46", "45", "44", "47"],
+    ans: 1,
+    sol_en: `<ul>
+      <li>Formula: <strong>Total = Top + Bottom − 1</strong>.</li>
+      <li>Total = 14 + 32 − 1 = <span class="math-box">45</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>सूत्र: <strong>कुल = ऊपर से स्थान + नीचे से स्थान − 1</strong>।</li>
+      <li>कुल = 14 + 32 − 1 = <span class="math-box">45</span>।</li>
+    </ul>`,
+    trick: `Subtract 1 because Dipesh is counted twice (from top and bottom).`,
+    svg: makeRankQ77()
+  },
+  {
+    id: 78, chapter: "Order & Ranking", source: "12 Oct 2026 Shift 2 • Q87",
+    q_en: `All 33 people are standing in a row facing North. Firoz is 7th from the right end while Sudip is 22nd from the left end. How many people are there between Firoz and Sudip?`,
+    q_hi: `सभी 33 व्यक्ति उत्तर की ओर मुख करके एक पंक्ति में खड़े हैं। फिरोज दाएँ छोर से 7वें स्थान पर है जबकि सुदीप बाएँ छोर से 22वें स्थान पर है। फिरोज और सुदीप के बीच कितने व्यक्ति हैं?`,
+    opts_en: ["5", "4", "2", "3"],
+    opts_hi: ["5", "4", "2", "3"],
+    ans: 1,
+    sol_en: `<ul>
+      <li>Firoz from Left = 33 − 7 + 1 = <strong>27th</strong>.</li>
+      <li>Sudip from Left = <strong>22nd</strong>.</li>
+      <li>Between = 27 − 22 − 1 = <span class="math-box">4</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>बाएँ से फिरोज = 33 − 7 + 1 = <strong>27वाँ</strong>।</li>
+      <li>बाएँ से सुदीप = <strong>22वाँ</strong>।</li>
+      <li>बीच के व्यक्ति = 27 − 22 − 1 = <span class="math-box">4</span>।</li>
+    </ul>`,
+    trick: `"Between" excludes both ends — 27 − 22 = 5 is the classic trap!`,
+    svg: makeRankQ78()
+  },
+
+  /* -------------------- SEATING ARRANGEMENT (8 Qs: Q79–Q86) -------------------- */
+  {
+    id: 79, chapter: "Seating Arrangement", source: "12 Oct 2026 Shift 1 • Q97",
+    q_en: `Eight people are sitting in two parallel rows containing 4 people each in such a way that there is equal distance between adjacent persons.<br>In row 1, A, D, G and F are seated and all of them are facing south.<br>In row 2, P, R, N and Z are seated and all of them are facing north.<br>Thus, each person faces another person from the other row.<br>Z sits third to the left of R. The one facing F is an immediate neighbour of R. A sits at some place to the right of F and is not facing P. D sits third to the right of G. Who amongst the following faces N?`,
+    q_hi: `आठ व्यक्ति दो समानांतर पंक्तियों में (प्रत्येक में 4 व्यक्ति) समान दूरी पर बैठे हैं।<br>पंक्ति 1 में A, D, G और F दक्षिण की ओर मुख करके बैठे हैं।<br>पंक्ति 2 में P, R, N और Z उत्तर की ओर मुख करके बैठे हैं।<br>Z, R के बाएँ तीसरे स्थान पर है। F के सामने बैठा व्यक्ति R का निकटतम पड़ोसी है। A, F के दाएँ कहीं बैठा है और P के सामने नहीं है। D, G के दाएँ तीसरे स्थान पर है। N के सामने कौन बैठा है?`,
+    opts_en: ["A", "G", "Z", "P"],
+    opts_hi: ["A", "G", "Z", "P"],
+    ans: 0,
+    sol_en: `<ul>
+      <li>Row 1 (South ↓, W→E): <strong>D | A | F | G</strong></li>
+      <li>Row 2 (North ↑, W→E): <strong>Z | N | P | R</strong></li>
+      <li>N (seat 2) directly faces <span class="math-box">A</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>पंक्ति 1 (दक्षिण ↓, W→E): <strong>D | A | F | G</strong></li>
+      <li>पंक्ति 2 (उत्तर ↑, W→E): <strong>Z | N | P | R</strong></li>
+      <li>N (सीट 2) के ठीक सामने <span class="math-box">A</span> बैठा है।</li>
+    </ul>`,
+    trick: `South-facing "right" goes West (left of the page).`,
+    svg: makeParallelSVG(["D","A","F","G"], ["Z","N","P","R"], 1)
+  },
+  {
+    id: 80, chapter: "Seating Arrangement", source: "12 Oct 2026 Shift 2 • Q86",
+    q_en: `Eight friends, M, N, O, P, Q, R, S and T, are sitting around a square table facing the centre of the table. Four of them are sitting at the corners of the table and four are sitting at the centre of the sides. M sits at a corner. Only three people sit between P and M. R is an immediate neighbour of M. S sits immediately to the right of R. Q sits at a corner. N sits immediately to the left of Q. T is an immediate neighbour of P. Who sits to the immediate left of M?`,
+    q_hi: `आठ मित्र M, N, O, P, Q, R, S और T एक वर्गाकार मेज के चारों ओर केंद्र की ओर मुख करके बैठे हैं (4 कोनों पर, 4 भुजाओं के मध्य में)। M एक कोने पर है। P और M के बीच केवल तीन व्यक्ति हैं। R, M का निकटतम पड़ोसी है। S, R के ठीक दाएँ है। Q एक कोने पर है। N, Q के ठीक बाएँ है। T, P का निकटतम पड़ोसी है। M के ठीक बाएँ कौन बैठा है?`,
+    opts_en: ["Q", "O", "T", "N"],
+    opts_hi: ["Q", "O", "T", "N"],
+    ans: 1,
+    sol_en: `<ul>
+      <li>Facing Centre ⇒ <strong>Left = Clockwise (CW)</strong>.</li>
+      <li>CW order from M: <strong>M → O → Q → N → P → T → S → R</strong>.</li>
+      <li>Immediate left of M = <span class="math-box">O</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>केंद्र की ओर मुख ⇒ <strong>बायाँ = दक्षिणावर्त (CW)</strong>।</li>
+      <li>M से CW क्रम: <strong>M → O → Q → N → P → T → S → R</strong>।</li>
+      <li>M के ठीक बाएँ = <span class="math-box">O</span>।</li>
+    </ul>`,
+    trick: `3 people between M & P in an 8-seat table always means M & P are diagonally opposite.`,
+    svg: makeSquareSVG(["Q","N","P","T","S","R","M","O"], false, [6,7], "Immediate Left (CW) of M = O")
+  },
+  {
+    id: 81, chapter: "Seating Arrangement", source: "13 Oct 2026 Shift 1 • Q89",
+    q_en: `A, B, C, D, Q, R, S and T are sitting around a square table facing the centre of the table. Some of them are sitting at the corners while some are sitting at the exact centre of the sides.<br>Only three people sit between B and A. B sits to the immediate right of C. T sits second to the right of C. Only three people sit between R and C when counted from the right of C. C sits at one of the corners. D sits to the immediate left of R. Q is not an immediate neighbor of C.<br>How many people sit between S and T when counted from the left of S?`,
+    q_hi: `A, B, C, D, Q, R, S और T एक वर्गाकार मेज के चारों ओर केंद्र की ओर मुख करके बैठे हैं। B और A के बीच केवल तीन व्यक्ति हैं। B, C के ठीक दाएँ है। T, C के दाएँ दूसरे स्थान पर है। C के दाएँ से गिनने पर R और C के बीच तीन व्यक्ति हैं। C एक कोने पर है। D, R के ठीक बाएँ है। Q, C का पड़ोसी नहीं है। S के बाएँ से गिनने पर S और T के बीच कितने व्यक्ति हैं?`,
+    opts_en: ["Four", "Three", "Two", "One"],
+    opts_hi: ["चार", "तीन", "दो", "एक"],
+    ans: 0,
+    sol_en: `<ul>
+      <li>Facing Centre ⇒ <strong>Left = CW</strong>, <strong>Right = ACW</strong>.</li>
+      <li>CW order: <strong>C → S → Q → A → R → D → T → B</strong>.</li>
+      <li>Left (CW) of S to T: Q, A, R, D ⇒ <span class="math-box">Four</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>केंद्र की ओर मुख ⇒ <strong>बायाँ = CW</strong>, <strong>दायाँ = ACW</strong>।</li>
+      <li>CW क्रम: <strong>C → S → Q → A → R → D → T → B</strong>।</li>
+      <li>S के बाएँ (CW) से T तक: Q, A, R, D ⇒ <span class="math-box">चार</span>।</li>
+    </ul>`,
+    trick: `Count only people strictly between S and T — exclude both S and T.`,
+    svg: makeSquareSVG(["C","S","Q","A","R","D","T","B"], false, [1,2,3,4,5,6], "CW from S to T: Q,A,R,D = 4")
+  },
+  {
+    id: 82, chapter: "Seating Arrangement", source: "12 Oct 2026 Shift 1 • Q90",
+    q_en: `Eight people are sitting in two parallel rows containing 4 people each in such a way that there is equal distance between adjacent persons.<br>In row 1 - E, F, G and H are seated and all of them are facing south.<br>In row 2 - P, Q, R and S are seated and all of them are facing north.<br>Thus each person faces another person from the other row.<br>E sits third to the right of H. The one facing P is an immediate neighbour of H. The one facing F is an immediate neighbour of P. The one facing E is an immediate neighbour of S. R sits at someplace to the left of Q. Who faces Q?`,
+    q_hi: `आठ व्यक्ति दो समानांतर पंक्तियों (प्रत्येक में 4) में बैठे हैं। पंक्ति 1 में E, F, G, H दक्षिण की ओर और पंक्ति 2 में P, Q, R, S उत्तर की ओर मुख करके बैठे हैं। E, H के दाएँ तीसरे स्थान पर है। P के सामने वाला H का पड़ोसी है। F के सामने वाला P का पड़ोसी है। E के सामने वाला S का पड़ोसी है। R, Q के बाएँ कहीं बैठा है। Q के सामने कौन है?`,
+    opts_en: ["G", "E", "F", "H"],
+    opts_hi: ["G", "E", "F", "H"],
+    ans: 3,
+    sol_en: `<ul>
+      <li>Row 1 (South ↓, W→E): <strong>E | F | G | H</strong></li>
+      <li>Row 2 (North ↑, W→E): <strong>R | S | P | Q</strong></li>
+      <li>Q (seat 4) directly faces <span class="math-box">H</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>पंक्ति 1 (दक्षिण ↓, W→E): <strong>E | F | G | H</strong></li>
+      <li>पंक्ति 2 (उत्तर ↑, W→E): <strong>R | S | P | Q</strong></li>
+      <li>Q (सीट 4) के ठीक सामने <span class="math-box">H</span> बैठा है।</li>
+    </ul>`,
+    trick: `"E is 3rd right of H" in a 4-seat South row fixes E at West end & H at East end.`,
+    svg: makeParallelSVG(["E","F","G","H"], ["R","S","P","Q"], 3)
+  },
+  {
+    id: 83, chapter: "Seating Arrangement", source: "13 Oct 2026 Shift 1 • Q81",
+    q_en: `Eight friends, J, K, L, M, N, O, P and Q, are sitting around a square table facing outside (i.e. opposite to the centre). Four of them are sitting at the corners of the table and four are sitting at the centre of the sides. J sits at a corner. Only three people sit between N and J. O is an immediate neighbour of J. P sits immediately to the right of O. L sits at a corner. K sits immediately to the left of L. M is an immediate neighbour of N. Who sits to the immediate left of J?`,
+    q_hi: `आठ मित्र J, K, L, M, N, O, P और Q एक वर्गाकार मेज के चारों ओर बाहर की ओर (केंद्र के विपरीत) मुख करके बैठे हैं। J एक कोने पर है। N और J के बीच केवल तीन व्यक्ति हैं। O, J का पड़ोसी है। P, O के ठीक दाएँ है। L एक कोने पर है। K, L के ठीक बाएँ है। M, N का पड़ोसी है। J के ठीक बाएँ कौन बैठा है?`,
+    opts_en: ["L", "Q", "O", "M"],
+    opts_hi: ["L", "Q", "O", "M"],
+    ans: 1,
+    sol_en: `<ul>
+      <li>Facing <strong>OUTSIDE</strong> ⇒ <strong>Right = CW</strong>, <strong>Left = ACW</strong>.</li>
+      <li>CW order: <strong>J → O → P → M → N → K → L → Q</strong>.</li>
+      <li>Immediate left (ACW) of J = <span class="math-box">Q</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li><strong>बाहर की ओर मुख</strong> ⇒ <strong>दायाँ = CW</strong>, <strong>बायाँ = ACW</strong>।</li>
+      <li>CW क्रम: <strong>J → O → P → M → N → K → L → Q</strong>।</li>
+      <li>J के ठीक बाएँ (ACW) = <span class="math-box">Q</span>।</li>
+    </ul>`,
+    trick: `Facing outside flips Left & Right compared to facing centre!`,
+    svg: makeSquareSVG(["J","O","P","M","N","K","L","Q"], true, [0,7], "Immediate Left (ACW) of J = Q")
+  },
+  {
+    id: 84, chapter: "Seating Arrangement", source: "13 Oct 2026 Shift 2 • Q94",
+    q_en: `Eight people are sitting in two parallel rows containing 4 people each in such a way that there is equal distance between adjacent persons.<br>In row 1 - A, B, C and D are seated and all of them are facing south.<br>In row 2 - W, X, Y and Z are seated and all of them are facing north.<br>Thus, each person faces another person from the other row.<br>X sits third to the left of Z. The one facing C is an immediate neighbour of Z. A sits at some place to the right of C and is not facing W. B sits third to the right of D.<br>Who faces C?`,
+    q_hi: `आठ व्यक्ति दो समानांतर पंक्तियों (प्रत्येक में 4) में बैठे हैं। पंक्ति 1 में A, B, C, D दक्षिण की ओर और पंक्ति 2 में W, X, Y, Z उत्तर की ओर मुख करके बैठे हैं। X, Z के बाएँ तीसरे स्थान पर है। C के सामने वाला Z का निकटतम पड़ोसी है। A, C के दाएँ कहीं बैठा है और W के सामने नहीं है। B, D के दाएँ तीसरे स्थान पर है। C के सामने कौन है?`,
+    opts_en: ["X", "Z", "Y", "W"],
+    opts_hi: ["X", "Z", "Y", "W"],
+    ans: 3,
+    sol_en: `<ul>
+      <li>Row 1 (South ↓, W→E): <strong>B | A | C | D</strong></li>
+      <li>Row 2 (North ↑, W→E): <strong>X | Y | W | Z</strong></li>
+      <li>C (seat 3) directly faces <span class="math-box">W</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>पंक्ति 1 (दक्षिण ↓, W→E): <strong>B | A | C | D</strong></li>
+      <li>पंक्ति 2 (उत्तर ↑, W→E): <strong>X | Y | W | Z</strong></li>
+      <li>C (सीट 3) के ठीक सामने <span class="math-box">W</span> बैठा है।</li>
+    </ul>`,
+    trick: `A is not facing W ⇒ W must take seat 3 (facing C), Y takes seat 2.`,
+    svg: makeParallelSVG(["B","A","C","D"], ["X","Y","W","Z"], 2)
+  },
+  {
+    id: 85, chapter: "Seating Arrangement", source: "12 Oct 2026 Shift 2 • Q82",
+    q_en: `E, F, G, H, Q, R, S and T are sitting around a square table facing the centre of the table. Some of them are sitting at the corners while some are sitting at the exact centre of the sides.<br>Only three people sit between H and Q. H sits at the centre of one of the sides. E sits second to the left of Q. S sits second to the right of F. R sits at one of the corners and is not an immediate neighbor of Q. Only three people sit between S and T. R is not an immediate neighbor of G.<br>Who sits fourth to the left of G?`,
+    q_hi: `E, F, G, H, Q, R, S और T एक वर्गाकार मेज के चारों ओर केंद्र की ओर मुख करके बैठे हैं। H और Q के बीच तीन व्यक्ति हैं। H एक भुजा के मध्य में है। E, Q के बाएँ दूसरे स्थान पर है। S, F के दाएँ दूसरे स्थान पर है। R एक कोने पर है और Q व G का पड़ोसी नहीं है। S और T के बीच तीन व्यक्ति हैं। G के बाएँ चौथे स्थान पर कौन है?`,
+    opts_en: ["T", "R", "Q", "E"],
+    opts_hi: ["T", "R", "Q", "E"],
+    ans: 3,
+    sol_en: `<ul>
+      <li>Mid-sides: <strong>H</strong> opposite <strong>Q</strong>; <strong>E</strong> is 2nd CW of Q ⇒ <strong>G</strong> is opposite E.</li>
+      <li>4th to the left in an 8-person circle = <strong>directly opposite</strong>.</li>
+      <li>Directly opposite G = <span class="math-box">E</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>भुजाओं के मध्य: <strong>H</strong> के सामने <strong>Q</strong>; <strong>E</strong>, Q के बाएँ 2nd ⇒ <strong>G</strong>, E के सामने है।</li>
+      <li>8 लोगों के घेरे में बाएँ 4th = <strong>ठीक सामने</strong>।</li>
+      <li>G के ठीक सामने = <span class="math-box">E</span>।</li>
+    </ul>`,
+    trick: `You don't even need the corners — finding the 4 side-centres immediately gives G opposite E!`,
+    svg: makeSquareSVG(["S","G","F","Q","T","E","R","H"], false, [1,5], "4th Left of G = Opposite = E")
+  },
+  {
+    id: 86, chapter: "Seating Arrangement", source: "13 Oct 2026 Shift 2 • Q97",
+    q_en: `Eight people are sitting in two parallel rows containing 4 people each in such a way that there is equal distance between adjacent persons.<br>In row 1 - D, E, T and U are seated and all of them are facing south.<br>In row 2 - F, G, V and W are seated and all of them are facing north.<br>Thus each person faces another person from the other row.<br>F faces the one sitting to the immediate right of U. Only one person sits between F and W. Only two people sit between V and W. W faces the one sitting second to the left of D. T sits at some place to the right of E. Which of the following represents both people facing each other?`,
+    q_hi: `आठ व्यक्ति दो समानांतर पंक्तियों (प्रत्येक में 4) में बैठे हैं। पंक्ति 1 में D, E, T, U दक्षिण की ओर और पंक्ति 2 में F, G, V, W उत्तर की ओर मुख करके बैठे हैं। F उसके सामने है जो U के ठीक दाएँ है। F और W के बीच एक व्यक्ति है। V और W के बीच दो व्यक्ति हैं। W उसके सामने है जो D के बाएँ दूसरे स्थान पर है। T, E के दाएँ कहीं बैठा है। निम्नलिखित में से कौन-सा युग्म एक-दूसरे के सामने बैठा है?`,
+    opts_en: ["D and V", "U and G", "E and V", "T and W"],
+    opts_hi: ["D और V", "U और G", "E और V", "T और W"],
+    ans: 1,
+    sol_en: `<ul>
+      <li>Row 1 (South ↓, W→E): <strong>T | D | U | E</strong></li>
+      <li>Row 2 (North ↑, W→E): <strong>V | F | G | W</strong></li>
+      <li>Facing pairs: T-V, D-F, <strong>U-G</strong>, E-W ⇒ <span class="math-box">U and G</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>पंक्ति 1 (दक्षिण ↓, W→E): <strong>T | D | U | E</strong></li>
+      <li>पंक्ति 2 (उत्तर ↑, W→E): <strong>V | F | G | W</strong></li>
+      <li>आमने-सामने के युग्म: T-V, D-F, <strong>U-G</strong>, E-W ⇒ <span class="math-box">U और G</span>।</li>
+    </ul>`,
+    trick: `"2 people between V and W" in a 4-seat row immediately pins V & W to the two ends.`,
+    svg: makeParallelSVG(["T","D","U","E"], ["V","F","G","W"], 2)
+  },
+
+  /* -------------------- PUZZLE (10 Qs: Q87–Q96) -------------------- */
+  {
+    id: 87, chapter: "Puzzle", source: "12 Oct 2026 Shift 1 • Q95",
+    q_en: `Six friends E, F, G, H, W and X live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it, number 2 and so on till the topmost floor is numbered 6. Only H lives below E. Only F lives above G. X lives immediately below G. How many people live above W?`,
+    q_hi: `छह मित्र E, F, G, H, W और X एक इमारत की छह अलग-अलग मंजिलों (1 से 6) पर रहते हैं। केवल H, E के नीचे रहता है। केवल F, G के ऊपर रहता है। X, G के ठीक नीचे रहता है। W के ऊपर कितने व्यक्ति रहते हैं?`,
+    opts_en: ["Two", "Four", "One", "Three"],
+    opts_hi: ["दो", "चार", "एक", "तीन"],
+    ans: 3,
+    sol_en: `<ul>
+      <li>Only H below E ⇒ <strong>H=1, E=2</strong>; Only F above G ⇒ <strong>F=6, G=5</strong>.</li>
+      <li>X below G ⇒ <strong>X=4</strong>; Leftover <strong>W=3</strong>.</li>
+      <li>Above W (Floor 3): X, G, F ⇒ <span class="math-box">Three</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>केवल H, E के नीचे ⇒ <strong>H=1, E=2</strong>; केवल F, G के ऊपर ⇒ <strong>F=6, G=5</strong>।</li>
+      <li>X, G के नीचे ⇒ <strong>X=4</strong>; शेष <strong>W=3</strong>।</li>
+      <li>W (मंजिल 3) के ऊपर: X, G, F ⇒ <span class="math-box">तीन</span>।</li>
+    </ul>`,
+    trick: `Always place "Only X above/below Y" clues first — they lock top & bottom pairs instantly.`,
+    svg: makeStackSVG([["Floor 6","F"],["Floor 5","G"],["Floor 4","X"],["Floor 3","W ★"],["Floor 2","E"],["Floor 1","H"]], [0,1,2,3], "3 People Above W")
+  },
+  {
+    id: 88, chapter: "Puzzle", source: "12 Oct 2026 Shift 1 • Q86",
+    q_en: `Seven boxes, G, H, I, J, Q, R and S, are kept one over the other, but not necessarily in the same order. Only Q is kept above G. Only S is kept between G and R. Only H is kept below J. How many boxes are kept between I and H?`,
+    q_hi: `सात डिब्बे G, H, I, J, Q, R और S एक के ऊपर एक रखे गए हैं। केवल Q, G के ऊपर रखा गया है। G और R के बीच केवल S रखा गया है। केवल H, J के नीचे रखा गया है। I और H के बीच कितने डिब्बे रखे गए हैं?`,
+    opts_en: ["Three", "Four", "Two", "One"],
+    opts_hi: ["तीन", "चार", "दो", "एक"],
+    ans: 3,
+    sol_en: `<ul>
+      <li>Top→Bot: <strong>1:Q, 2:G, 3:S, 4:R, 5:I, 6:J, 7:H</strong>.</li>
+      <li>Between I (5th) and H (7th): only <strong>J</strong> ⇒ <span class="math-box">One</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>ऊपर→नीचे: <strong>1:Q, 2:G, 3:S, 4:R, 5:I, 6:J, 7:H</strong>।</li>
+      <li>I (5वाँ) और H (7वाँ) के बीच: केवल <strong>J</strong> ⇒ <span class="math-box">एक</span>।</li>
+    </ul>`,
+    trick: `"Only H is below J" fixes H at #7 (bottom) and J at #6.`,
+    svg: makeStackSVG([["1 (Top)","Q"],["2","G"],["3","S"],["4","R"],["5","I"],["6","J ★"],["7 (Bot)","H"]], [4,5,6], "Between I & H = 1 (J)")
+  },
+  {
+    id: 89, chapter: "Puzzle", source: "13 Oct 2026 Shift 2 • Q99",
+    q_en: `A, B, C, D, E and F live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it is numbered 2 and so on till the topmost floor is numbered 6. Only two people live between F and A. Only two people live between E and D. Only one person lives between B and D. B lives on floor number 1. F lives on one of the floors above D. How many people live between C and E?`,
+    q_hi: `A, B, C, D, E और F एक इमारत की छह मंजिलों (1 से 6) पर रहते हैं। F और A के बीच दो व्यक्ति हैं। E और D के बीच दो व्यक्ति हैं। B और D के बीच एक व्यक्ति है। B मंजिल 1 पर रहता है। F, D के ऊपर किसी मंजिल पर रहता है। C और E के बीच कितने व्यक्ति रहते हैं?`,
+    opts_en: ["Four", "One", "Three", "Two"],
+    opts_hi: ["चार", "एक", "तीन", "दो"],
+    ans: 1,
+    sol_en: `<ul>
+      <li><strong>B=1</strong> ⇒ <strong>D=3</strong> (1 between) ⇒ <strong>E=6</strong> (2 between).</li>
+      <li>F above D &amp; 2 between F,A ⇒ <strong>F=5, A=2</strong>; Leftover <strong>C=4</strong>.</li>
+      <li>Between C (4) and E (6): only <strong>F</strong> ⇒ <span class="math-box">One</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li><strong>B=1</strong> ⇒ <strong>D=3</strong> (1 बीच में) ⇒ <strong>E=6</strong> (2 बीच में)।</li>
+      <li>F, D के ऊपर और F-A में 2 ⇒ <strong>F=5, A=2</strong>; शेष <strong>C=4</strong>।</li>
+      <li>C (4) और E (6) के बीच: केवल <strong>F</strong> ⇒ <span class="math-box">एक</span>।</li>
+    </ul>`,
+    trick: `"2 people between" means floor difference of 3 (e.g., 3 + 3 = 6).`,
+    svg: makeStackSVG([["Floor 6","E"],["Floor 5","F ★"],["Floor 4","C"],["Floor 3","D"],["Floor 2","A"],["Floor 1","B"]], [0,1,2], "Between C & E = 1 (F)")
+  },
+  {
+    id: 90, chapter: "Puzzle", source: "12 Oct 2026 Shift 2 • Q83",
+    q_en: `Seven boxes, P, O, S, T, M, A and N, are kept one over the other but not necessarily in the same order. Only four boxes are kept between M and N. Only O is kept above M. Only two boxes are kept between A and T. P is kept immediately above S. T is not kept immediately above P. Which box is kept fourth from the top?`,
+    q_hi: `सात डिब्बे P, O, S, T, M, A और N एक के ऊपर एक रखे हैं। M और N के बीच चार डिब्बे हैं। केवल O, M के ऊपर है। A और T के बीच दो डिब्बे हैं। P, S के ठीक ऊपर है। T, P के ठीक ऊपर नहीं है। ऊपर से चौथे स्थान पर कौन-सा डिब्बा है?`,
+    opts_en: ["A", "S", "P", "O"],
+    opts_hi: ["A", "S", "P", "O"],
+    ans: 2,
+    sol_en: `<ul>
+      <li>Only O above M ⇒ <strong>O=1, M=2</strong>; 4 between M &amp; N ⇒ <strong>N=7</strong>.</li>
+      <li>P immediately above S ⇒ <strong>P=4, S=5</strong>; T not above P ⇒ <strong>A=3, T=6</strong>.</li>
+      <li>4th from top = <span class="math-box">P</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>केवल O, M के ऊपर ⇒ <strong>O=1, M=2</strong>; M-N में 4 ⇒ <strong>N=7</strong>।</li>
+      <li>P, S के ठीक ऊपर ⇒ <strong>P=4, S=5</strong>; T, P के ऊपर नहीं ⇒ <strong>A=3, T=6</strong>।</li>
+      <li>ऊपर से चौथा = <span class="math-box">P</span>।</li>
+    </ul>`,
+    trick: `2 boxes between A & T in slots {3,4,5,6} forces A & T to take ends 3 & 6.`,
+    svg: makeStackSVG([["1 (Top)","O"],["2","M"],["3","A"],["4 (4th)","P ★"],["5","S"],["6","T"],["7 (Bot)","N"]], [3], "4th from Top = P")
+  },
+  {
+    id: 91, chapter: "Puzzle", source: "13 Oct 2026 Shift 2 • Q88",
+    q_en: `Six friends, O, P, Q, G, H and I, live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it is numbered 2 and so on, till the topmost floor, which is numbered 6.<br>Only O lives above P. Only one person lives between O and G. Only Q lives below I.<br>How many people live above H?`,
+    q_hi: `छह मित्र O, P, Q, G, H और I एक इमारत की छह मंजिलों (1 से 6) पर रहते हैं। केवल O, P के ऊपर रहता है। O और G के बीच केवल एक व्यक्ति रहता है। केवल Q, I के नीचे रहता है। H के ऊपर कितने व्यक्ति रहते हैं?`,
+    opts_en: ["One", "Two", "Three", "None"],
+    opts_hi: ["एक", "दो", "तीन", "कोई नहीं"],
+    ans: 2,
+    sol_en: `<ul>
+      <li><strong>O=6, P=5</strong>; 1 between O &amp; G ⇒ <strong>G=4</strong>; <strong>I=2, Q=1</strong>.</li>
+      <li>Leftover <strong>H=3</strong>.</li>
+      <li>Above H (Floor 3): G, P, O ⇒ <span class="math-box">Three</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li><strong>O=6, P=5</strong>; O-G में 1 ⇒ <strong>G=4</strong>; <strong>I=2, Q=1</strong>।</li>
+      <li>शेष <strong>H=3</strong>।</li>
+      <li>H (मंजिल 3) के ऊपर: G, P, O ⇒ <span class="math-box">तीन</span>।</li>
+    </ul>`,
+    trick: `Every single clue pins an exact floor — zero guesswork needed!`,
+    svg: makeStackSVG([["Floor 6","O"],["Floor 5","P"],["Floor 4","G"],["Floor 3","H ★"],["Floor 2","I"],["Floor 1","Q"]], [0,1,2,3], "3 People Above H")
+  },
+  {
+    id: 92, chapter: "Puzzle", source: "12 Oct 2026 Shift 2 • Q95",
+    q_en: `A, B, C, D, E and F live on six different floors of the same building. The lowermost floor in the building is numbered 1, the floor above it, number 2 and so on till the topmost floor is numbered 6.<br>Only four people live below B. Only four people live above D. C lives immediately above F. E does not live on an odd numbered floor. How many people live between C and A?`,
+    q_hi: `A, B, C, D, E और F एक इमारत की छह मंजिलों (1 से 6) पर रहते हैं। B के नीचे केवल चार व्यक्ति हैं। D के ऊपर केवल चार व्यक्ति हैं। C, F के ठीक ऊपर रहता है। E विषम संख्या वाली मंजिल पर नहीं रहता। C और A के बीच कितने व्यक्ति रहते हैं?`,
+    opts_en: ["Three", "One", "Two", "Four"],
+    opts_hi: ["तीन", "एक", "दो", "चार"],
+    ans: 2,
+    sol_en: `<ul>
+      <li>4 below B ⇒ <strong>B=5</strong>; 4 above D ⇒ <strong>D=2</strong>.</li>
+      <li>C immediately above F ⇒ <strong>C=4, F=3</strong>; E even ⇒ <strong>E=6, A=1</strong>.</li>
+      <li>Between C (4) and A (1): F &amp; D ⇒ <span class="math-box">Two</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>B के नीचे 4 ⇒ <strong>B=5</strong>; D के ऊपर 4 ⇒ <strong>D=2</strong>।</li>
+      <li>C, F के ठीक ऊपर ⇒ <strong>C=4, F=3</strong>; E सम पर ⇒ <strong>E=6, A=1</strong>।</li>
+      <li>C (4) और A (1) के बीच: F और D ⇒ <span class="math-box">दो</span>।</li>
+    </ul>`,
+    trick: `"Four below B" means B is on Floor 5 (4 + 1), not Floor 4.`,
+    svg: makeStackSVG([["Floor 6","E"],["Floor 5","B"],["Floor 4","C"],["Floor 3","F ★"],["Floor 2","D ★"],["Floor 1","A"]], [2,3,4,5], "Between C & A = 2 (F, D)")
+  },
+  {
+    id: 93, chapter: "Puzzle", source: "13 Oct 2026 Shift 1 • Q100",
+    q_en: `Each of P, Q, R, S, T, U and V has an exam on a different day of a week, starting from Monday and ending on Sunday of the same week.<br>Only four people have exams after R. Only four people have exams before U. S has exam immediately after T but not on Tuesday. Q has exam after V but not on Thursday.<br>How many people have exams between Q and P?`,
+    q_hi: `P, Q, R, S, T, U और V की परीक्षा सोमवार से रविवार तक अलग-अलग दिनों में है। R के बाद केवल चार लोगों की परीक्षा है। U से पहले केवल चार लोगों की परीक्षा है। S की परीक्षा T के ठीक बाद है लेकिन मंगलवार को नहीं। Q की परीक्षा V के बाद है लेकिन गुरुवार को नहीं। Q और P के बीच कितने लोगों की परीक्षा है?`,
+    opts_en: ["Three", "Two", "One", "Four"],
+    opts_hi: ["तीन", "दो", "एक", "चार"],
+    ans: 2,
+    sol_en: `<ul>
+      <li>4 after R ⇒ <strong>Wed:R</strong>; 4 before U ⇒ <strong>Fri:U</strong>.</li>
+      <li>S after T (not Tue) ⇒ <strong>Sat:T, Sun:S</strong>.</li>
+      <li>Q after V (not Thu) ⇒ <strong>Mon:V, Tue:Q, Thu:P</strong>.</li>
+      <li>Between Q (Tue) &amp; P (Thu): only <strong>R (Wed)</strong> ⇒ <span class="math-box">One</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>R के बाद 4 ⇒ <strong>बुध:R</strong>; U से पहले 4 ⇒ <strong>शुक्र:U</strong>।</li>
+      <li>S, T के ठीक बाद (मंगल नहीं) ⇒ <strong>शनि:T, रवि:S</strong>।</li>
+      <li>Q, V के बाद (गुरु नहीं) ⇒ <strong>सोम:V, मंगल:Q, गुरु:P</strong>।</li>
+      <li>Q (मंगल) और P (गुरु) के बीच: केवल <strong>R</strong> ⇒ <span class="math-box">एक</span>।</li>
+    </ul>`,
+    trick: `"Immediately after" needs two adjacent free days → only Sat–Sun works.`,
+    svg: makeStackSVG([["Mon","V"],["Tue","Q"],["Wed","R ★"],["Thu","P"],["Fri","U"],["Sat","T"],["Sun","S"]], [1,2,3], "Between Q & P = 1 (R)")
+  },
+  {
+    id: 94, chapter: "Puzzle", source: "13 Oct 2026 Shift 1 • Q99",
+    q_en: `Seven boxes P, O, S, T, M, A and N are kept one over the other but not necessarily in the same order. Only three boxes are kept below M. Only two boxes are kept between M and P. Only O is kept above N. A is kept at some place below T and at some place above S.<br>Which box is kept at second position from the bottom?`,
+    q_hi: `सात डिब्बे P, O, S, T, M, A और N एक के ऊपर एक रखे हैं। M के नीचे केवल तीन डिब्बे हैं। M और P के बीच केवल दो डिब्बे हैं। केवल O, N के ऊपर है। A, T के नीचे कहीं और S के ऊपर कहीं रखा है। नीचे से दूसरे स्थान पर कौन-सा डिब्बा है?`,
+    opts_en: ["M", "P", "S", "A"],
+    opts_hi: ["M", "P", "S", "A"],
+    ans: 2,
+    sol_en: `<ul>
+      <li>3 below M ⇒ <strong>M=4</strong>; Only O above N ⇒ <strong>O=7, N=6</strong>.</li>
+      <li>2 between M &amp; P ⇒ <strong>P=1</strong> (slot 7 is O).</li>
+      <li>T &gt; A &gt; S in {5,3,2} ⇒ <strong>T=5, A=3, S=2</strong>.</li>
+      <li>2nd from bottom = <span class="math-box">S</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>M के नीचे 3 ⇒ <strong>M=4</strong>; केवल O, N के ऊपर ⇒ <strong>O=7, N=6</strong>।</li>
+      <li>M-P में 2 ⇒ <strong>P=1</strong>; T &gt; A &gt; S ⇒ <strong>T=5, A=3, S=2</strong>।</li>
+      <li>नीचे से दूसरा = <span class="math-box">S</span>।</li>
+    </ul>`,
+    trick: `Read carefully: "second from the bottom" = position 2 (S).`,
+    svg: makeStackSVG([["7 (Top)","O"],["6","N"],["5","T"],["4","M"],["3","A"],["2 (2nd)","S ★"],["1 (Bot)","P"]], [5], "2nd from Bottom = S")
+  },
+  {
+    id: 95, chapter: "Puzzle", source: "13 Oct 2026 Shift 1 • Q87",
+    q_en: `Seven boxes, G, H, I, J, N, O and P, are kept one over the other, but not necessarily in the same order. Only three boxes are kept between H and O. I is kept immediately below O. Only one box is kept between H and G. O is kept at some place above G. N is kept at one of the places above P. Only three boxes are kept above G. J is not kept immediately above or below H.<br>How many boxes are kept between P and G?`,
+    q_hi: `सात डिब्बे G, H, I, J, N, O और P एक के ऊपर एक रखे हैं। H और O के बीच तीन डिब्बे हैं। I, O के ठीक नीचे है। H और G के बीच एक डिब्बा है। O, G के ऊपर कहीं है। N, P के ऊपर कहीं है। G के ऊपर तीन डिब्बे हैं। J, H के ठीक ऊपर या नीचे नहीं है। P और G के बीच कितने डिब्बे हैं?`,
+    opts_en: ["Three", "One", "Two", "Four"],
+    opts_hi: ["तीन", "एक", "दो", "चार"],
+    ans: 2,
+    sol_en: `<ul>
+      <li>3 above G ⇒ <strong>G=4</strong>; O above G &amp; 3 between H,O ⇒ <strong>O=2, H=6</strong>, <strong>I=3</strong>.</li>
+      <li>J not next to H(6) ⇒ <strong>J=1</strong>; N above P ⇒ <strong>N=5, P=7</strong>.</li>
+      <li>Between G (4) and P (7): N &amp; H ⇒ <span class="math-box">Two</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>G के ऊपर 3 ⇒ <strong>G=4</strong>; O ऊपर व H-O में 3 ⇒ <strong>O=2, H=6, I=3</strong>।</li>
+      <li>J, H के पास नहीं ⇒ <strong>J=1</strong>; N ऊपर ⇒ <strong>N=5, P=7</strong>।</li>
+      <li>G (4) और P (7) के बीच: N और H ⇒ <span class="math-box">दो</span>।</li>
+    </ul>`,
+    trick: `"O above G" eliminates H=2 immediately, leaving only H=6, O=2.`,
+    svg: makeStackSVG([["1 (Top)","J"],["2","O"],["3","I"],["4","G"],["5","N ★"],["6","H ★"],["7 (Bot)","P"]], [3,4,5,6], "Between G & P = 2 (N, H)")
+  },
+  {
+    id: 96, chapter: "Puzzle", source: "13 Oct 2026 Shift 2 • Q90",
+    q_en: `Seven friends A, B, C, D, E, F and G are scheduled for vaccination on different days of a week from Monday to Sunday.<br>D is scheduled on Monday. E is scheduled two days after D. C is scheduled before F but after B. G is not scheduled on Sunday.<br>Only one person is scheduled between F and E.<br>On which day is C scheduled?`,
+    q_hi: `सात मित्र A, B, C, D, E, F और G सोमवार से रविवार तक अलग-अलग दिनों में टीकाकरण के लिए निर्धारित हैं। D सोमवार को है। E, D के दो दिन बाद है। C, F से पहले लेकिन B के बाद है। G रविवार को नहीं है। F और E के बीच केवल एक व्यक्ति है। C किस दिन निर्धारित है?`,
+    opts_en: ["Tuesday", "Wednesday", "Monday", "Thursday"],
+    opts_hi: ["मंगलवार", "बुधवार", "सोमवार", "गुरुवार"],
+    ans: 3,
+    sol_en: `<ul>
+      <li><strong>Mon:D</strong> ⇒ 2 days after ⇒ <strong>Wed:E</strong> ⇒ 1 between E &amp; F ⇒ <strong>Fri:F</strong>.</li>
+      <li>B &lt; C &lt; F in free days {Tue, Thu} ⇒ <strong>Tue:B, Thu:C</strong>.</li>
+      <li>G not Sun ⇒ <strong>Sat:G, Sun:A</strong> ⇒ C = <span class="math-box">Thursday</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li><strong>सोम:D</strong> ⇒ 2 दिन बाद ⇒ <strong>बुध:E</strong> ⇒ E-F में 1 ⇒ <strong>शुक्र:F</strong>।</li>
+      <li>B &lt; C &lt; F ⇒ <strong>मंगल:B, गुरु:C</strong>; <strong>शनि:G, रवि:A</strong>।</li>
+      <li>C का दिन = <span class="math-box">गुरुवार</span>।</li>
+    </ul>`,
+    trick: `Only Tue & Thu are free before Friday, so B &lt; C locks C to Thursday!`,
+    svg: makeStackSVG([["Mon","D"],["Tue","B"],["Wed","E"],["Thu","C ★"],["Fri","F"],["Sat","G"],["Sun","A"]], [3], "C is on Thursday")
+  },
+
+  /* -------------------- CALENDAR & CLOCK (4 Qs: Q97–Q100) -------------------- */
+  {
+    id: 97, chapter: "Calendar & Clock", source: "13 Oct 2026 Shift 2 • Q63",
+    q_en: `If 2 December 2010 was Thursday, then what was the day of the week on 20 December 2021?`,
+    q_hi: `यदि 2 दिसंबर 2010 को गुरुवार था, तो 20 दिसंबर 2021 को सप्ताह का कौन-सा दिन था?`,
+    opts_en: ["Thursday", "Sunday", "Monday", "Tuesday"],
+    opts_hi: ["गुरुवार", "रविवार", "सोमवार", "मंगलवार"],
+    ans: 2,
+    sol_en: `<ul>
+      <li>2 Dec 2010 → 2 Dec 2021: 11 yrs + 3 leap Febs (2012, 16, 20) = <strong>14 ≡ 0 odd days</strong> (Thu).</li>
+      <li>2 Dec → 20 Dec: +18 days = <strong>+4 odd days</strong>.</li>
+      <li>Thursday + 4 = <span class="math-box">Monday</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>2 Dec 2010 → 2 Dec 2021: 11 वर्ष + 3 लीप (12, 16, 20) = <strong>14 ≡ 0 विषम दिन</strong> (गुरुवार)।</li>
+      <li>2 Dec → 20 Dec: +18 दिन = <strong>+4 विषम दिन</strong>।</li>
+      <li>गुरुवार + 4 = <span class="math-box">सोमवार</span>।</li>
+    </ul>`,
+    trick: `Count only leap Febs actually crossed between the two dates!`,
+    svg: makeCalSVG("2 Dec 2010 (Thu)", "11 yrs + 3 leaps = 14 (0)", "2 Dec 2021 (Thu)", "+18 days (rem +4)", "20 Dec 2021 = MONDAY")
+  },
+  {
+    id: 98, chapter: "Calendar & Clock", source: "12 Oct 2026 Shift 2 • Q61",
+    q_en: `If 1 April 2009 was Wednesday, then what was the day of the week on 5 May 2019?`,
+    q_hi: `यदि 1 अप्रैल 2009 को बुधवार था, तो 5 मई 2019 को सप्ताह का कौन-सा दिन था?`,
+    opts_en: ["Sunday", "Monday", "Wednesday", "Saturday"],
+    opts_hi: ["रविवार", "सोमवार", "बुधवार", "शनिवार"],
+    ans: 0,
+    sol_en: `<ul>
+      <li>1 Apr 2009 → 1 Apr 2019: 10 yrs + 2 leap Febs (2012, 16) = <strong>12 ≡ +5</strong> ⇒ Monday.</li>
+      <li>1 Apr → 5 May: 29 (Apr) + 5 (May) = <strong>34 ≡ +6</strong> (same as −1).</li>
+      <li>Monday + 6 = <span class="math-box">Sunday</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>1 Apr 2009 → 1 Apr 2019: 10 वर्ष + 2 लीप (12, 16) = <strong>12 ≡ +5</strong> ⇒ सोमवार।</li>
+      <li>1 Apr → 5 May: 29 + 5 = <strong>34 ≡ +6</strong> (या −1)।</li>
+      <li>सोमवार + 6 = <span class="math-box">रविवार</span>।</li>
+    </ul>`,
+    trick: `Shortcut: +6 days forward is the same as −1 day back (Mon − 1 = Sun)!`,
+    svg: makeCalSVG("1 Apr 2009 (Wed)", "10 yrs + 2 leaps = 12 (+5)", "1 Apr 2019 (Mon)", "+34 days (rem +6 / −1)", "5 May 2019 = SUNDAY")
+  },
+  {
+    id: 99, chapter: "Calendar & Clock", source: "13 Oct 2026 Shift 1 • Q61",
+    q_en: `If 19 June 2001 was Tuesday, then what was the day of the week on 15 May 2012?`,
+    q_hi: `यदि 19 जून 2001 को मंगलवार था, तो 15 मई 2012 को सप्ताह का कौन-सा दिन था?`,
+    opts_en: ["Monday", "Wednesday", "Tuesday", "Saturday"],
+    opts_hi: ["सोमवार", "बुधवार", "मंगलवार", "शनिवार"],
+    ans: 2,
+    sol_en: `<ul>
+      <li>19 Jun 2001 → 19 Jun 2012: 11 yrs + 3 leap Febs (04, 08, 12) = <strong>14 ≡ 0</strong> ⇒ Tuesday.</li>
+      <li>Back to 15 May 2012: 19 (Jun) + 16 (May) = <strong>35 days ≡ 0</strong>.</li>
+      <li>Tuesday − 0 = <span class="math-box">Tuesday</span>.</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>19 Jun 2001 → 19 Jun 2012: 11 वर्ष + 3 लीप (04, 08, 12) = <strong>14 ≡ 0</strong> ⇒ मंगलवार।</li>
+      <li>15 May तक पीछे: 19 + 16 = <strong>35 दिन ≡ 0</strong>।</li>
+      <li>मंगलवार − 0 = <span class="math-box">मंगलवार</span>।</li>
+    </ul>`,
+    trick: `29 Feb 2012 lies before 19 June 2012, so count 2012 as a leap year!`,
+    svg: makeCalSVG("19 Jun 2001 (Tue)", "11 yrs + 3 leaps = 14 (0)", "19 Jun 2012 (Tue)", "−35 days (rem 0)", "15 May 2012 = TUESDAY")
+  },
+  {
+    id: 100, chapter: "Calendar & Clock", source: "12 Oct 2026 Shift 1 • Q65",
+    q_en: `Which of the following times makes an angle of 90° between the hour hand and the minute hand?`,
+    q_hi: `निम्नलिखित में से कौन-सा समय घंटे की सुई और मिनट की सुई के बीच 90° का कोण बनाता है?`,
+    opts_en: ["4:50 a.m.", "12:30 a.m.", "3:00 a.m.", "9:10 a.m."],
+    opts_hi: ["4:50 a.m.", "12:30 a.m.", "3:00 a.m.", "9:10 a.m."],
+    ans: 2,
+    sol_en: `<ul>
+      <li>Formula: <strong>Angle = |30H − 5.5M|</strong>.</li>
+      <li>At <strong>3:00</strong>: |30×3 − 5.5×0| = <span class="math-box">90°</span>.</li>
+      <li>Visual: Minute hand on 12, Hour hand on 3 = exact quarter turn (90°).</li>
+    </ul>`,
+    sol_hi: `<ul>
+      <li>सूत्र: <strong>कोण = |30H − 5.5M|</strong>।</li>
+      <li><strong>3:00</strong> पर: |30×3 − 0| = <span class="math-box">90°</span>।</li>
+      <li>मिनट की सुई 12 पर और घंटे की सुई 3 पर = ठीक 90°।</li>
+    </ul>`,
+    trick: `Spot 3:00 or 9:00 immediately — exact 90° without any formula!`,
+    svg: makeClockQ100()
+  }
+];
+
+/* ============================================================================
+   3. APP STATE & DRIFT-FREE SINGLE MASTER TICKER (45s/Q TOTAL, NO AUTO-LOCK)
+   ============================================================================ */
+let activeChapter = "ALL";
+let questions = [];
+let qState = [];
+let totalDuration = 0;
+let totalRemaining = 0;
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+// Audio Context for Gentle Chime
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2600);
+}
+
+/* ============================================================================
+   4. LOCALSTORAGE TRACKER DATA MODEL (SHARED KEY ACROSS ALL SETS)
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1/3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function getChapterLabel(code) {
+  if (code === "ALL") return "SC26 Set 3: All Chapters (28 Qs)";
+  return `SC26 Set 3: ${code}`;
+}
+
+/* ============================================================================
+   5. INITIALIZATION & CHAPTER SWITCHING
+   ============================================================================ */
+function renderChapterTabs() {
+  const tabs = [
+    { code: "ALL", label: `All Chapters (${ALL_QUESTIONS.length})` },
+    { code: "Blood Relation", label: `Blood Relation (4)` },
+    { code: "Order & Ranking", label: `Order & Ranking (2)` },
+    { code: "Seating Arrangement", label: `Seating Arrangement (8)` },
+    { code: "Puzzle", label: `Puzzle (10)` },
+    { code: "Calendar & Clock", label: `Calendar & Clock (4)` }
+  ];
+  document.getElementById("chapterTabs").innerHTML = tabs.map(t =>
+    `<button class="chap-pill ${activeChapter === t.code ? 'active' : ''}" onclick="requestChapterSwitch('${t.code}')">${t.label}</button>`
+  ).join("");
+}
+
+function requestChapterSwitch(code) {
+  if (code === activeChapter) return;
+  const hasProgress = qState.some(s => s.selected !== null || s.qSpent > 3);
+  if (hasProgress && !isSubmitted) {
+    openModal(
+      "Switch Chapter?",
+      `<p style="line-height:1.6;color:#334155;">Switching to <strong>${getChapterLabel(code)}</strong> will restart the timer for that chapter without submitting your current answers. Continue?</p>`,
+      `<button class="hdr-btn" onclick="closeModal()">Stay Here</button>
+       <button class="btn-primary" onclick="closeModal(); initTest('${code}')">Switch Chapter</button>`
+    );
+  } else {
+    initTest(code);
+  }
+}
+
+function initTest(chapCode = activeChapter) {
+  stopTicker();
+  activeChapter = chapCode;
+  questions = chapCode === "ALL"
+    ? ALL_QUESTIONS.slice()
+    : ALL_QUESTIONS.filter(q => q.chapter === chapCode);
+
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qSpent: 0
+  }));
+
+  totalDuration = questions.length * TEST_META.secPerQuestion;
+  totalRemaining = totalDuration;
+  currentIdx = 0;
+  qState[0].visited = true;
+  isPaused = false;
+  isSubmitted = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(getChapterLabel(activeChapter)) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent = "RRB Section Controller 2026 — Reasoning Set 3 (Logical & Arrangement)";
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderChapterTabs();
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+/* ============================================================================
+   6. DRIFT-FREE SINGLE MASTER TICKER (TOTAL COUNTDOWN + Q SPENT PACE)
+   ============================================================================ */
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted) return;
+
+    if (qState[currentIdx]) {
+      qState[currentIdx].qSpent += 1;
+      updateQuestionTimerUI();
+    }
+
+    if (totalRemaining > 0) {
+      totalRemaining -= 1;
+      updateTotalTimerDisplay();
+    }
+
+    if (totalRemaining <= 0) {
+      playChime();
+      showToast("⏰ Total test time expired — Auto-submitting!", "warn");
+      submitTest(true);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) {
+    clearInterval(masterTicker);
+    masterTicker = null;
+  }
+}
+
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateQuestionTimerUI() {
+  const st = qState[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  document.getElementById("qTimerText").textContent = formatMMSS(st.qSpent);
+  pill.classList.remove("warn", "danger");
+  if (st.qSpent > 60) pill.classList.add("danger");
+  else if (st.qSpent > 45) pill.classList.add("warn");
+}
+
+function updateTotalTimerDisplay() {
+  const h = String(Math.floor(totalRemaining / 3600)).padStart(2, "0");
+  const m = String(Math.floor((totalRemaining % 3600) / 60)).padStart(2, "0");
+  const s = String(totalRemaining % 60).padStart(2, "0");
+  const pct = totalDuration > 0 ? (totalRemaining / totalDuration) * 100 : 0;
+
+  const low = pct <= 10;
+  ["totHrs", "totMin", "totSec"].forEach((id, idx) => {
+    const el = document.getElementById(id);
+    el.textContent = [h, m, s][idx];
+    el.classList.toggle("low", low);
+  });
+
+  const bar = document.getElementById("qProgressFill");
+  bar.style.width = pct + "%";
+  bar.classList.remove("warn", "danger");
+  if (pct <= 10) bar.classList.add("danger");
+  else if (pct <= 20) bar.classList.add("warn");
+}
+
+/* ============================================================================
+   7. RENDERING ACTIVE QUESTION & PALETTE (FREE NAVIGATION, ZERO LOCK)
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `${q.chapter} • Q${q.id} (${q.source})`;
+  document.getElementById("bookmarkBtn").classList.toggle("bookmarked", st.bookmarked);
+
+  document.getElementById("qTextArea").innerHTML = currentLang === "hi" ? q.q_hi : q.q_en;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''}" onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("prevQBtn").disabled = currentIdx === 0;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  qState[currentIdx].selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+function clearResponse() {
+  qState[currentIdx].selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+function prevQuestion() {
+  if (currentIdx > 0) goToQuestion(currentIdx - 1);
+}
+function markAndNext() {
+  qState[currentIdx].marked = true;
+  renderPaletteAndCounts();
+  if (currentIdx < questions.length - 1) goToQuestion(currentIdx + 1);
+  else goToQuestion(0);
+}
+function saveAndNext() {
+  if (qState[currentIdx].selected !== null) qState[currentIdx].marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) openSubmitModal();
+  else goToQuestion(currentIdx + 1);
+}
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">${idx + 1}</button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your test timer is safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Total Time Left: <strong>${formatMMSS(totalRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   8. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++;
+    else unattempted++;
+    if (st.marked) marked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${getChapterLabel(activeChapter)}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Time Left</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${formatMMSS(totalRemaining)}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0, totalTime = 0;
+  const wrongQIds = [];
+  const chapMap = {};
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    totalTime += st.qSpent;
+    if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+    chapMap[q.chapter].total++;
+
+    if (st.selected === null) {
+      skipped++;
+      chapMap[q.chapter].skipped++;
+    } else if (st.selected === q.ans) {
+      right++;
+      chapMap[q.chapter].right++;
+    } else {
+      wrong++;
+      chapMap[q.chapter].wrong++;
+      wrongQIds.push("Q" + q.id);
+    }
+  });
+
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = getChapterLabel(activeChapter);
+  const prevAttemptsForChap = db.records.filter(r => r.chapter === chapLabel).length;
+  const attemptNum = prevAttemptsForChap + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${uniqueDates.size} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right, wrong, attempted, unattempted: skipped,
+    score: rawScore, totalMarks, accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false, date: today, timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.join(", ")}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal(chapMap);
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal(chapMapArg = null) {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const chapMap = chapMapArg || {};
+  if (!chapMapArg) {
+    questions.forEach((q, idx) => {
+      const st = qState[idx];
+      if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+      chapMap[q.chapter].total++;
+      if (st.selected === null) chapMap[q.chapter].skipped++;
+      else if (st.selected === q.ans) chapMap[q.chapter].right++;
+      else chapMap[q.chapter].wrong++;
+    });
+  }
+
+  const chapRows = Object.entries(chapMap).map(([ch, d]) => {
+    const att = d.right + d.wrong;
+    const sc = (d.right - d.wrong * TEST_META.negMark).toFixed(2);
+    const acc = att > 0 ? ((d.right / att) * 100).toFixed(1) + "%" : "-";
+    return `<tr><td><strong>${ch}</strong></td><td>${d.right}</td><td>${d.wrong}</td><td>${d.skipped}</td><td><strong>${sc}/${d.total}</strong></td><td>${acc}</td></tr>`;
+  }).join("");
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Chapter-Wise Breakdown</h4>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table class="trk-tbl">
+        <thead><tr><th>Chapter</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${chapRows}</tbody>
+      </table>
+    </div>
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>`,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   9. SOLUTION REVIEW ENGINE (10-SECOND GRAPHIC SOLUTIONS + SVG)
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solBreadcrumbTitle").textContent = `RRB SC 2026 — ${getChapterLabel(activeChapter)}`;
+  document.getElementById("solHeaderTitle").textContent = `${getChapterLabel(activeChapter)} — Solutions`;
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("solPartHeading").textContent = activeChapter === "ALL" ? "Set 3 : Logical & Arrangement" : `Chapter : ${activeChapter}`;
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `${q.chapter} • Q${q.id} (${q.source})`;
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  document.getElementById("solQText").innerHTML = currentLang === "hi" ? q.q_hi : q.q_en;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = opts.map((opt, idx) => {
+    let cls = "", rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) { cls = "correct-opt"; rightIcon = `<span class="sol-mark-icon ok">✓</span>`; }
+      else if (idx === activeSelection && idx !== q.ans) { cls = "wrong-opt"; rightIcon = `<span class="sol-mark-icon bad">✕</span>`; }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${opt}</span>
+        </div>
+        ${rightIcon}
+      </div>`;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the visual diagram.</div>`;
+  } else {
+    const solHtml = currentLang === "hi" ? q.sol_hi : q.sol_en;
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>⚡ 10-Second Visual Solution (Q${q.id} — ${q.chapter})</span>
+        <span style="color:#15803d;">Correct Answer: (${letters[q.ans]})</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-steps">
+          ${solHtml}
+          <div class="sol-trick">💡 ${q.trick}</div>
+        </div>
+        ${q.svg ? `<div class="sol-svg-box">${q.svg}</div>` : ""}
+      </div>
+    `;
+  }
+}
+
+function retakeTest() { initTest(activeChapter); }
+
+/* ============================================================================
+   10. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) { rec.analysed = !rec.analysed; saveTrackerDB(db); renderTrackerTab1(); }
+}
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) { rec.notes = val; saveTrackerDB(db); }
+}
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) { db.settings[field] = num; saveTrackerDB(db); renderTrackerTab2(); }
+}
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const diffDays = Math.round((new Date(dates[i] + "T00:00:00") - new Date(dates[i + 1] + "T00:00:00")) / 86400000);
+    if (diffDays === 1) streak++; else break;
+  }
+  return streak;
+}
+
+function renderTrackerTab1() {
+  const db = loadTrackerDB(), recs = db.records;
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Submit any mock test (Attempt 1, Attempt 2, Day 3...) and your score will automatically appear here.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td><td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td><td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;"><button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button></td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>`).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr><th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th><th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th><th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th><th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th></tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td><td>${avgAcc}%</td><td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t), y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) s.data.forEach((v, i) => { paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`; });
+  });
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => { if (i % step === 0 || i === n - 1) xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`; });
+  const legend = seriesList.map(s => `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`).join("");
+  return `<div>${legend}</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">${grid}${paths}${xLbls}</svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH, hW = (r.wrong / total) * plotH, hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;"><span><span class="dot g"></span> Right</span><span><span class="dot r"></span> Wrong</span><span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span></div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;"><line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>${bars}</svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt), R = 54, C = 2 * Math.PI * R;
+  const pR = (right / total) * C, pW = (wrong / total) * C, pU = (unatt / total) * C;
+  return `<div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div></div>`;
+}
+
+function renderTrackerTab2() {
+  const db = loadTrackerDB(), recs = db.records, target = db.settings.targetPct || 60;
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0), totW = recs.reduce((a, r) => a + r.wrong, 0), totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const labels = recs.map((_, i) => `#${i + 1}`), scores = recs.map(r => r.scorePct), accArr = recs.map(r => r.accuracy);
+  const ma3 = scores.map((_, i) => Number((scores.slice(Math.max(0, i - 2), i + 1).reduce((a, b) => a + b, 0) / Math.min(3, i + 1)).toFixed(1)));
+
+  const byChap = {};
+  recs.forEach(r => { if (!byChap[r.chapter]) byChap[r.chapter] = []; byChap[r.chapter].push(r.scorePct); });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;"><span>${ch} (${arr.length} att.)</span><span>${avg}%</span></div><div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;"><div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div></div></div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %: <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)"></label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB)</strong></span>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${calcDailyStreak(recs)} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${recs.filter(r=>r.analysed).length}/${recs.length}</div><div class="kpi-sub">${Math.round((recs.filter(r=>r.analysed).length/recs.length)*100)}% reviewed</div></div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-box"><h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>${buildLineChartSVG(labels, [{ name:"Actual %", data:scores, color:"#3b28cc" },{ name:"3-Att Avg", data:ma3, color:"#16a34a", noDots:true },{ name:"Target", data:scores.map(()=>target), color:"#dc2626", dash:"5,4", noDots:true, width:1.7 }])}</div>
+      <div class="chart-box"><h4>2. Accuracy % Trend</h4>${buildLineChartSVG(labels, [{ name:"Accuracy %", data:accArr, color:"#0284c7" },{ name:"80% Goal", data:accArr.map(()=>80), color:"#f59e0b", dash:"5,4", noDots:true, width:1.6 }])}</div>
+      <div class="chart-box"><h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>${buildStackedBarSVG(recs)}</div>
+      <div class="chart-box"><h4>4. Overall Question Mix (All Attempts)</h4>${buildDonutSVG(totR, totW, totU)}</div>
+      <div class="chart-box" style="grid-column: 1 / -1;"><h4>5. Chapter-Wise Average Score %</h4>${chapBarHtml}</div>
+    </div>`;
+}
+
+function renderTrackerTab3() {
+  const db = loadTrackerDB(), recs = db.records, target = db.settings.targetPct || 60;
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    return { n, avgScore, high: Math.max(...arr.map(r => r.scorePct)), low: Math.min(...arr.map(r => r.scorePct)), avgAcc: arr.reduce((a, r) => a + r.accuracy, 0) / n, avgR: arr.reduce((a, r) => a + r.right, 0) / n, avgW: arr.reduce((a, r) => a + r.wrong, 0) / n, gap: avgScore - target };
+  };
+  const stAll = calcStats(recs), st5 = calcStats(recs.slice(-5)), st3 = calcStats(recs.slice(-3));
+  const insights = [
+    { cls: stAll.gap >= 0 ? "good" : "warn", text: stAll.gap >= 0 ? `<strong>Target Status:</strong> Overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% target.` : `<strong>Target Status:</strong> Overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target.` },
+    { cls: stAll.avgAcc < 80 ? "bad" : "good", text: stAll.avgAcc < 80 ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong>. Reduce negative marking.` : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — keep pushing speed under 45s/Q!` }
+  ];
+  const last5Rows = recs.slice(-5).map(r => `<tr><td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td><td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td><td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td></tr>`).join("");
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card"><div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap"><table class="trk-tbl">
+        <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+          <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+          <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+          <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap>=0?"+":""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap>=0?"+":""}${st5.gap.toFixed(1)}%</td><td>${st3.gap>=0?"+":""}${st3.gap.toFixed(1)}%</td></tr>
+          <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+          <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="trk-card"><div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS</div><div class="insight-list">${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}</div></div>
+    <div class="trk-card"><div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div><div class="table-wrap"><table class="trk-tbl"><thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead><tbody>${last5Rows}</tbody></table></div></div>`;
+}
+
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="RBE"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB Section Controller Full Mock 1"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="75"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="10"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. Seating, Calendar"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+  const db = loadTrackerDB(), attempted = right + wrong, unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  db.records.push({ id:"ext_"+Date.now(), attemptNo:db.records.length+1, chapterAttempt:db.records.filter(r=>r.chapter===chapter).length+1, dayLabel:platform, platform, chapter, right, wrong, attempted, unattempted, score, totalMarks, accuracy, scorePct, analysed:false, date, timeSec:0, notes });
+  saveTrackerDB(db); closeModal(); switchTrackerTab(activeTrackerTab); showToast("✔ External mock added to tracker!", "success");
+}
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => lines.push([i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`, r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct, r.analysed?"YES":"NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`].join(",")));
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+function backupTrackerJSON() {
+  downloadBlob(JSON.stringify(loadTrackerDB(), null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid");
+      const db = loadTrackerDB(), ids = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => { if (!ids.has(r.id)) { db.records.push(r); added++; } });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db); switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) { showToast("Invalid tracker JSON file.", "warn"); }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type }), url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   11. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${q.chapter} • Q${q.id})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>`).join("");
+  openModal("📄 Full Question Paper", list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam & 45-Second/Question Timer Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Total Test Timer (45s × Questions):</strong> All Chapters (28 Qs) = <strong>21:00</strong>, Puzzle (10 Qs) = <strong>07:30</strong>, Seating (8 Qs) = <strong>06:00</strong>, Blood Relation / Calendar &amp; Clock (4 Qs) = <strong>03:00</strong>, Order &amp; Ranking (2 Qs) = <strong>01:30</strong>.</li>
+      <li><strong>Free Navigation (No Auto-Lock):</strong> Questions never lock or auto-advance. Move freely between any questions and edit answers until you submit or total time ends.</li>
+      <li><strong>10-Second Visual Solutions:</strong> After submitting, review custom SVG family trees, parallel &amp; square seating charts, floor/box stacks, calendar jump timelines, and the 3:00 clock diagram.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+function closeModal() { document.getElementById("modalBackdrop").classList.add("hidden"); }
+
+// Start App
+initTest("ALL");
+</script>
+</body>
+</html>
