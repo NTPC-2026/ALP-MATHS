@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>M3D 4: Mensuration-3D Master Vault (All-in-One) — Visual CBT</title>
+<style>
+  /* ==========================================================================
+     DESIGN TOKENS & RESET (100% Offline Native CSS — Zero External CDNs)
+     ========================================================================== */
+  :root {
+    --navy-950: #0f172a;
+    --navy-900: #1e3a8a;
+    --indigo-700: #3730a3;
+    --indigo-600: #4f46e5;
+    --indigo-500: #6366f1;
+    --indigo-100: #e0e7ff;
+    --indigo-50: #eef2ff;
+    --blue-600: #2563eb;
+    --blue-100: #dbeafe;
+    --blue-50: #eff6ff;
+    --green-600: #16a34a;
+    --green-500: #22c55e;
+    --green-100: #dcfce7;
+    --green-50: #f0fdf4;
+    --amber-600: #d97706;
+    --amber-500: #f59e0b;
+    --amber-100: #fef3c7;
+    --amber-50: #fffbeb;
+    --gold-500: #eab308;
+    --gold-100: #fef9c3;
+    --red-600: #dc2626;
+    --red-500: #ef4444;
+    --red-100: #fee2e2;
+    --red-50: #fef2f2;
+    --purple-700: #7e22ce;
+    --purple-100: #f3e8ff;
+    --teal-700: #0f766e;
+    --teal-100: #ccfbf1;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --white: #ffffff;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.09);
+    --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.14);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--slate-100);
+    color: var(--slate-900);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-color: transparent; }
+  .hidden { display: none !important; }
+
+  /* Stacked Native HTML Math Fractions */
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; line-height: 1.1; font-size: 0.88em;
+  }
+  .frac .num { border-bottom: 1.8px solid currentColor; padding: 0 4px 2px; }
+  .frac .den { padding: 2px 4px 0; }
+  sup { font-size: 0.68em; vertical-align: super; line-height: 0; }
+  sub { font-size: 0.68em; vertical-align: sub; line-height: 0; }
+
+  /* Confetti Canvas */
+  #confettiCanvas {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 95;
+  }
+
+  /* ==========================================================================
+     STICKY HEADER & NAVIGATION
+     ========================================================================== */
+  .app-header {
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
+    color: var(--white);
+    padding: 10px 14px;
+    position: sticky; top: 0; z-index: 40;
+    box-shadow: var(--shadow-md);
+  }
+  .header-inner {
+    max-width: 980px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(99, 102, 241, 0.3);
+    border: 1px solid rgba(165, 180, 252, 0.4);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: #bfdbfe; margin-top: 2px; }
+
+  .header-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .nav-pills {
+    display: flex; background: rgba(255, 255, 255, 0.12);
+    padding: 3px; border-radius: 10px; gap: 3px;
+  }
+  .nav-pill {
+    color: #cbd5e1; font-size: 12px; font-weight: 700;
+    padding: 6px 10px; border-radius: 7px; transition: all 0.15s ease;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .nav-pill.active { background: var(--white); color: var(--navy-950); box-shadow: var(--shadow-sm); }
+  .nav-badge {
+    background: var(--amber-500); color: var(--navy-950);
+    font-size: 10px; font-weight: 800; min-width: 18px; height: 18px;
+    padding: 0 5px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .icon-toggle {
+    background: rgba(255, 255, 255, 0.14); color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 12px; font-weight: 700; padding: 6px 9px; border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .icon-toggle:hover { background: rgba(255, 255, 255, 0.22); }
+  .icon-toggle.muted { opacity: 0.6; }
+
+  /* ==========================================================================
+     LAYOUT, CARDS & BADGES
+     ========================================================================== */
+  .container { max-width: 980px; margin: 0 auto; padding: 12px 12px 48px; }
+  .card {
+    background: var(--white); border-radius: var(--radius-lg);
+    border: 1px solid var(--slate-200); box-shadow: var(--shadow-sm);
+    padding: 16px; margin-bottom: 12px;
+  }
+  .section-label {
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--slate-500); margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+
+  .summary-strip {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 1px solid #93c5fd; border-radius: var(--radius-md);
+    padding: 11px 14px; margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .strip-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .strip-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--white); border: 1px solid var(--slate-200);
+    padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--slate-800);
+  }
+  .strip-pill.navy { background: var(--navy-950); color: #fde047; border-color: var(--navy-950); }
+  .strip-pill.amber { background: var(--amber-50); border-color: #fcd34d; color: var(--amber-600); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+  }
+  .b-c1 { background: var(--amber-100); color: #b45309; }
+  .b-c2 { background: var(--blue-100); color: var(--blue-600); }
+  .b-c3 { background: var(--teal-100); color: var(--teal-700); }
+  .b-mode { background: var(--indigo-100); color: var(--indigo-700); }
+  .b-weak { background: var(--amber-100); color: var(--amber-600); border: 1px solid #fcd34d; }
+
+  /* ==========================================================================
+     START SCREEN CONFIG CONTROLS
+     ========================================================================== */
+  .cat-chips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  @media (max-width: 640px) { .cat-chips-grid { grid-template-columns: 1fr; } }
+  .cat-chip {
+    text-align: left; padding: 11px 12px; border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200); background: var(--slate-50);
+    transition: all 0.15s ease; display: flex; flex-direction: column; gap: 3px;
+  }
+  .cat-chip:hover { border-color: var(--blue-600); background: var(--white); }
+  .cat-chip.active {
+    border-color: var(--blue-600); background: var(--blue-50);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+  }
+  .cat-chip-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 13.5px; font-weight: 800; color: var(--slate-900);
+  }
+  .cat-check {
+    width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--slate-300);
+    display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--white); flex-shrink: 0;
+  }
+  .cat-chip.active .cat-check { background: var(--blue-600); border-color: var(--blue-600); }
+  .cat-chip-sub { font-size: 11.2px; color: var(--slate-600); line-height: 1.35; }
+
+  .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  @media (max-width: 600px) { .mode-grid { grid-template-columns: 1fr; } }
+  .mode-card {
+    text-align: left; padding: 11px 13px; border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200); background: var(--slate-50); transition: all 0.15s ease;
+  }
+  .mode-card:hover { border-color: var(--indigo-500); background: var(--white); }
+  .mode-card.selected {
+    border-color: var(--indigo-600); background: var(--indigo-50);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  }
+  .mode-card-title { font-size: 13.5px; font-weight: 800; color: var(--slate-900); margin-bottom: 3px; }
+  .mode-card-desc { font-size: 11.8px; color: var(--slate-600); line-height: 1.35; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-btn {
+    flex: 1 1 auto; min-width: 78px; padding: 9px 10px; border-radius: var(--radius-sm);
+    border: 2px solid var(--slate-200); background: var(--white); color: var(--slate-700);
+    font-size: 12.5px; font-weight: 700; text-align: center; transition: all 0.15s ease;
+  }
+  .chip-btn:hover { border-color: var(--blue-600); }
+  .chip-btn.selected { border-color: var(--blue-600); background: var(--blue-600); color: var(--white); }
+  .config-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .config-grid-2 { grid-template-columns: 1fr; } }
+
+  /* Buttons */
+  .btn-primary {
+    width: 100%; padding: 13px 18px; border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--blue-600) 0%, var(--navy-900) 100%);
+    color: var(--white); font-size: 15.5px; font-weight: 800;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    transition: transform 0.12s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-primary:active { transform: scale(0.985); }
+  .btn-secondary {
+    padding: 9px 14px; border-radius: var(--radius-sm);
+    background: var(--slate-100); border: 1px solid var(--slate-300);
+    color: var(--slate-800); font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-secondary:hover { background: var(--slate-200); }
+  .btn-amber {
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    background: var(--amber-600); color: var(--white);
+    font-size: 12.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-amber:hover { background: #b45309; }
+  .btn-danger-outline {
+    padding: 7px 12px; border-radius: var(--radius-sm);
+    border: 1px solid #fca5a5; background: var(--red-50); color: var(--red-600);
+    font-size: 12px; font-weight: 700;
+  }
+  .btn-danger-outline:hover { background: var(--red-100); }
+  .btn-danger-solid {
+    padding: 7px 12px; border-radius: var(--radius-sm);
+    background: var(--red-600); color: var(--white); font-size: 12.5px; font-weight: 700;
+  }
+
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .filter-pill {
+    padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    background: var(--slate-100); color: var(--slate-600); border: 1px solid var(--slate-200);
+  }
+  .filter-pill.active { background: var(--navy-950); color: var(--white); border-color: var(--navy-950); }
+
+  /* ==========================================================================
+     VIEW 2: 2-MINUTE VISUAL FLIP-CARDS VAULT
+     ========================================================================== */
+  .deck-stage { max-width: 580px; margin: 0 auto; }
+  .deck-card {
+    background: var(--white); border: 2px solid var(--blue-100);
+    border-radius: var(--radius-lg); padding: 18px;
+    box-shadow: var(--shadow-md); cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+    min-height: 325px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .deck-card.flipped { border-color: var(--green-500); background: var(--green-50); }
+  .deck-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .deck-counter { font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--slate-500); }
+  .deck-svg-box {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 10px;
+    display: flex; align-items: center; justify-content: center; height: 150px; margin-bottom: 12px;
+  }
+  .deck-svg-box svg { max-height: 132px; width: auto; max-width: 100%; }
+  .deck-prompt { font-size: 16px; font-weight: 800; color: var(--navy-950); text-align: center; margin-bottom: 6px; line-height: 1.35; }
+  .deck-tap-hint { font-size: 12px; color: var(--blue-600); font-weight: 700; text-align: center; padding: 8px 0; }
+  .deck-back {
+    background: var(--white); border: 1.5px dashed var(--green-600);
+    border-radius: var(--radius-md); padding: 12px; text-align: center;
+  }
+  .deck-formula { font-size: 17px; font-weight: 800; color: var(--navy-950); line-height: 1.5; margin-bottom: 6px; }
+  .deck-hook { font-size: 12.5px; color: var(--slate-700); line-height: 1.45; }
+  .deck-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .deck-controls > button { flex: 1 1 auto; }
+
+  /* ==========================================================================
+     VIEW 3: LIVE CBT EXAM SCREEN
+     ========================================================================== */
+  .exam-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .exam-left-meta { display: flex; align-items: center; gap: 8px; }
+  .q-counter {
+    font-size: 13.5px; font-weight: 800; color: var(--navy-950);
+    background: var(--slate-100); padding: 6px 11px; border-radius: 8px;
+  }
+  .live-score-pill {
+    font-family: var(--font-mono); font-size: 12.5px; font-weight: 800;
+    color: var(--blue-600); background: var(--blue-50);
+    border: 1px solid var(--blue-100); padding: 6px 10px; border-radius: 8px;
+  }
+  .timer-pill {
+    font-family: var(--font-mono); font-size: 15.5px; font-weight: 800;
+    padding: 5px 14px; border-radius: 8px;
+    background: var(--green-100); color: var(--green-600);
+    min-width: 68px; text-align: center; transition: background 0.2s, color 0.2s;
+  }
+  .timer-pill.amber { background: var(--amber-100); color: var(--amber-600); }
+  .timer-pill.red { background: var(--red-100); color: var(--red-600); }
+
+  .progress-track { width: 100%; height: 8px; background: var(--slate-200); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; width: 100%; background: var(--green-500); border-radius: 99px; transition: width 0.25s linear, background-color 0.2s ease; }
+  .progress-fill.amber { background: var(--amber-500); }
+  .progress-fill.red { background: var(--red-500); }
+
+  .question-stage {
+    text-align: center; padding: 15px 14px;
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); margin-bottom: 14px;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .question-stage.flash-correct { background: var(--green-50); border-color: var(--green-500); }
+  .question-stage.flash-wrong { background: var(--red-50); border-color: var(--red-500); }
+  .question-stage.flash-timeout { background: var(--amber-50); border-color: var(--amber-500); }
+
+  .stage-badges { display: flex; justify-content: center; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; }
+  .exam-svg-wrap { display: flex; justify-content: center; align-items: center; margin: 4px auto 10px; max-height: 140px; }
+  .exam-svg-wrap svg { max-height: 132px; width: auto; max-width: 100%; }
+  .question-text {
+    font-size: clamp(15.5px, 4vw, 19.5px); font-weight: 800; color: var(--navy-950);
+    line-height: 1.4; max-width: 720px; margin: 0 auto;
+  }
+
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 520px) { .options-grid { grid-template-columns: 1fr; } }
+  .option-btn {
+    padding: 13px 14px 13px 40px; border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200); background: var(--white);
+    font-size: clamp(14.5px, 3.8vw, 17px); font-weight: 800; color: var(--navy-950);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; transition: all 0.12s ease; min-height: 56px;
+  }
+  .option-btn:hover { border-color: var(--blue-600); background: var(--blue-50); }
+  .option-btn:active { transform: scale(0.98); }
+  .option-key {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    font-size: 11.5px; font-weight: 800; color: var(--slate-600);
+    background: var(--slate-100); width: 24px; height: 24px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option-btn.opt-correct { background: var(--green-100); border-color: var(--green-600); color: var(--green-600); }
+  .option-btn.opt-wrong { background: var(--red-100); border-color: var(--red-600); color: var(--red-600); }
+
+  /* Custom Numpad (Hybrid Pro) */
+  .type-display {
+    width: 100%; max-width: 340px; margin: 0 auto 10px;
+    padding: 10px 14px; border-radius: var(--radius-md);
+    border: 2px solid var(--blue-600); background: var(--white);
+    font-family: var(--font-mono); font-size: 25px; font-weight: 800;
+    text-align: center; color: var(--navy-950); min-height: 50px; letter-spacing: 0.04em;
+  }
+  .type-display.placeholder {
+    color: var(--slate-400); font-size: 14px; font-family: var(--font-sans);
+    font-weight: 600; display: flex; align-items: center; justify-content: center;
+  }
+  .numpad-grid { max-width: 340px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .num-key {
+    padding: 12px 8px; border-radius: var(--radius-sm);
+    background: var(--slate-100); border: 1px solid var(--slate-300);
+    font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--navy-950);
+  }
+  .num-key:active { background: var(--slate-200); transform: scale(0.96); }
+  .num-key.key-sym { background: var(--blue-50); color: var(--blue-600); border-color: var(--blue-100); }
+  .num-key.key-clear { background: var(--red-50); color: var(--red-600); border-color: #fca5a5; font-family: var(--font-sans); font-size: 13.5px; }
+  .num-key.key-back { background: var(--amber-50); color: var(--amber-600); border-color: #fcd34d; font-family: var(--font-sans); font-size: 16px; }
+  .numpad-actions { max-width: 340px; margin: 9px auto 0; display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+
+  .exam-footer-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+  .kbd-hint { text-align: center; font-size: 11px; color: var(--slate-400); margin-top: 8px; }
+
+  /* ==========================================================================
+     VIEW 4: RESULT SCREEN & 5-COLOR SCORE BAR
+     ========================================================================== */
+  .celebrate-banner {
+    background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+    color: var(--white); border-radius: var(--radius-md);
+    padding: 13px 16px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .celebrate-banner.gold {
+    background: linear-gradient(135deg, #ca8a04 0%, #eab308 50%, #a16207 100%);
+    box-shadow: 0 4px 16px rgba(234, 179, 8, 0.35);
+  }
+
+  .score-bar-box {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 14px;
+  }
+  .score-bar-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: var(--slate-700); margin-bottom: 8px; }
+  .score-bar-track { position: relative; height: 14px; background: var(--slate-200); border-radius: 99px; overflow: visible; }
+  .score-bar-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+  .target-marker { position: absolute; top: -5px; left: 96%; transform: translateX(-50%); width: 3px; height: 24px; background: var(--navy-950); border-radius: 2px; }
+  .target-marker::after { content: '96%'; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 9.5px; font-weight: 800; color: var(--navy-950); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 11px 10px; text-align: center; }
+  .kpi-val { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--navy-950); }
+  .kpi-val.green { color: var(--green-600); }
+  .kpi-val.blue { color: var(--blue-600); }
+  .kpi-label { font-size: 11px; font-weight: 600; color: var(--slate-500); margin-top: 3px; }
+
+  .cat-breakdown-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+  .cb-row { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 9px 12px; }
+  .cb-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; font-size: 12.5px; }
+  .cb-track { height: 7px; background: var(--slate-200); border-radius: 99px; overflow: hidden; }
+  .cb-fill { height: 100%; background: var(--blue-600); border-radius: 99px; }
+  .cb-fill.strong { background: var(--green-500); }
+  .cb-fill.weak { background: var(--red-500); }
+  .cb-tag { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px; }
+  .cb-tag.strong { background: var(--green-100); color: var(--green-600); }
+  .cb-tag.weak { background: var(--red-100); color: var(--red-600); }
+
+  .result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .result-actions > button { flex: 1 1 140px; }
+
+  .review-item { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 12px 13px; margin-bottom: 10px; background: var(--white); }
+  .review-item.st-wrong { border-left: 4px solid var(--red-500); }
+  .review-item.st-skipped { border-left: 4px solid var(--amber-500); }
+  .review-item.st-correct { border-left: 4px solid var(--green-500); }
+  .review-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .review-body-flex { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .review-svg-mini {
+    width: 108px; height: 76px; background: var(--slate-50);
+    border: 1px solid var(--slate-200); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 4px;
+  }
+  .review-svg-mini svg { max-height: 68px; max-width: 100%; width: auto; }
+  .review-q-text { font-size: 14px; font-weight: 800; color: var(--navy-950); flex: 1 1 220px; }
+  .st-tag { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+  .st-tag.correct { background: var(--green-100); color: var(--green-600); }
+  .st-tag.wrong { background: var(--red-100); color: var(--red-600); }
+  .st-tag.skipped { background: var(--amber-100); color: var(--amber-600); }
+  .review-ans-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--slate-700); margin-bottom: 8px; }
+  .trick-box { background: var(--slate-50); border: 1px dashed var(--blue-600); border-radius: var(--radius-sm); padding: 8px 11px; font-size: 12.5px; color: var(--slate-800); line-height: 1.5; }
+  .trick-title { font-weight: 800; color: var(--navy-900); margin-right: 4px; }
+
+  /* ==========================================================================
+     VIEW 5: 3-TAB MASTER TRACKER
+     ========================================================================== */
+  .tracker-tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--slate-200); margin-bottom: 14px; overflow-x: auto; }
+  .tracker-tab { padding: 9px 14px; font-size: 13px; font-weight: 700; color: var(--slate-500); border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; }
+  .tracker-tab.active { color: var(--blue-600); border-bottom-color: var(--blue-600); }
+
+  .milestone-box { background: var(--blue-50); border: 1px solid var(--blue-100); border-radius: var(--radius-md); padding: 11px 14px; margin-bottom: 14px; }
+  .milestone-head { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--navy-900); margin-bottom: 6px; }
+  .milestone-bar { height: 8px; background: var(--white); border-radius: 99px; overflow: hidden; }
+  .milestone-fill { height: 100%; background: var(--blue-600); border-radius: 99px; transition: width 0.4s ease; }
+
+  .charts-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 700px) { .charts-grid-2 { grid-template-columns: 1fr; } }
+  .chart-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 12px; }
+  .chart-title { font-size: 12px; font-weight: 700; color: var(--slate-700); margin-bottom: 8px; }
+  .svg-chart { width: 100%; height: auto; display: block; }
+
+  .weak-list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .weak-chip-card { background: var(--amber-50); border: 1px solid #fcd34d; border-radius: var(--radius-sm); padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+  .weak-chip-head { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
+  .weak-mini-icon { width: 48px; height: 36px; background: var(--white); border: 1px solid #fde68a; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 2px; }
+  .weak-mini-icon svg { max-height: 32px; max-width: 100%; width: auto; }
+  .weak-chip-expr { font-size: 12.5px; font-weight: 800; color: var(--navy-950); line-height: 1.3; flex: 1; }
+  .weak-remove-btn { font-size: 14px; color: var(--slate-500); padding: 0 4px; border-radius: 4px; }
+  .weak-remove-btn:hover { background: var(--red-100); color: var(--red-600); }
+  .weak-chip-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--slate-600); }
+  .streak-dots { display: inline-flex; align-items: center; gap: 4px; }
+  .streak-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--slate-300); border: 1px solid var(--slate-400); }
+  .streak-dot.filled { background: var(--green-500); border-color: var(--green-600); }
+
+  .table-wrap { overflow-x: auto; margin-bottom: 12px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .data-table th { text-align: left; padding: 8px; background: var(--slate-100); color: var(--slate-600); font-weight: 700; border-bottom: 1px solid var(--slate-200); white-space: nowrap; }
+  .data-table td { padding: 8px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+  .note-input { width: 100%; min-width: 130px; padding: 5px 8px; border: 1px solid var(--slate-300); border-radius: 6px; font-size: 12px; background: var(--slate-50); }
+  .note-input:focus { outline: none; border-color: var(--blue-600); background: var(--white); }
+
+  .sync-log-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 14px; font-size: 12.5px; }
+  .backup-bar { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--slate-200); align-items: center; }
+
+  /* Inline Modal & Toast */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+  .modal-box { background: var(--white); border-radius: var(--radius-lg); max-width: 380px; width: 100%; padding: 20px; box-shadow: var(--shadow-lg); }
+  .modal-title { font-size: 16px; font-weight: 800; color: var(--navy-950); margin-bottom: 8px; }
+  .modal-desc { font-size: 13.5px; color: var(--slate-600); margin-bottom: 18px; line-height: 1.45; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+  .toast-wrap { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 120; pointer-events: none; }
+  .toast { background: var(--navy-950); color: var(--white); padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(12px); transition: all 0.25s ease; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas" class="hidden"></canvas>
+
+<!-- ==========================================================================
+     STICKY HEADER
+     ========================================================================== -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#bfdbfe" stroke-width="2" stroke-linejoin="round">
+          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/>
+          <polyline points="3 7 12 12 21 7"/>
+          <line x1="12" y1="12" x2="12" y2="22"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title" data-i18n="appTitle">M3D 4: Mensuration-3D Master Vault</div>
+        <div class="brand-sub" data-i18n="appSub">All-in-One Visual CBT (Pages 108–120) • Candidate: Sk Attarul</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="nav-pills" role="tablist">
+        <button class="nav-pill active" id="navPractice" data-i18n="navPractice">Grand Mix CBT</button>
+        <button class="nav-pill" id="navCards" data-i18n="navCards">Visual Flip-Cards</button>
+        <button class="nav-pill" id="navTracker">
+          <span data-i18n="navTracker">Tracker</span>
+          <span class="nav-badge" id="headerWeakBadge">0</span>
+        </button>
+      </div>
+      <button class="icon-toggle" id="soundToggle" title="Toggle Sound FX">🔊</button>
+      <button class="icon-toggle" id="langToggle" title="Switch Language">EN / हिं</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ==========================================================================
+       VIEW 1: GRAND MIX CBT START SCREEN
+       ========================================================================== -->
+  <section id="viewStart">
+    <div class="summary-strip">
+      <div class="strip-pills">
+        <span class="strip-pill navy" id="stripRepeats">Repeats: 0 / 21</span>
+        <span class="strip-pill" id="stripBestSpeed">Best Avg: —</span>
+        <span class="strip-pill amber" id="stripWeak">Weak Locker: 0</span>
+      </div>
+      <button class="btn-amber hidden" id="btnStartWeak" data-i18n="drillWeakBtn">Drill Weak Only</button>
+    </div>
+
+    <div class="card">
+      <div class="section-label">
+        <span data-i18n="secCats">1. Category Filter (Toggle Chapters)</span>
+        <span style="font-size:11px;color:var(--blue-600);" id="activeCatCount">3 / 3 Active</span>
+      </div>
+      <div class="cat-chips-grid" id="catChipsGrid">
+        <button class="cat-chip active" data-cat="cube_cyl">
+          <div class="cat-chip-head"><span data-i18n="c1Title">1. Cube, Cuboid &amp; Cyl</span><span class="cat-check">✓</span></div>
+          <div class="cat-chip-sub" data-i18n="c1Desc">Euler, Cube, Cuboid, Solid &amp; Hollow Cylinder</div>
+        </button>
+        <button class="cat-chip active" data-cat="cone_sph">
+          <div class="cat-chip-head"><span data-i18n="c2Title">2. Cone, Frustum &amp; Sph</span><span class="cat-check">✓</span></div>
+          <div class="cat-chip-sub" data-i18n="c2Desc">Cone, Frustum, Sphere, Shell, Hemisphere &amp; Hollow</div>
+        </button>
+        <button class="cat-chip active" data-cat="prism_pyr">
+          <div class="cat-chip-head"><span data-i18n="c3Title">3. Prism, Pyramid &amp; Melt</span><span class="cat-check">✓</span></div>
+          <div class="cat-chip-sub" data-i18n="c3Desc">Prism, Pyramid, Regular Tetrahedron &amp; Melting</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" data-i18n="secMode">2. Practice Mode</div>
+      <div class="mode-grid" id="modeGrid">
+        <button class="mode-card selected" data-mode="grand_mix">
+          <div class="mode-card-title" data-i18n="mGrandTitle">Grand Mix (All Types)</div>
+          <div class="mode-card-desc" data-i18n="mGrandDesc">Mixes Formula Recall, Dynamic Apply &amp; PDF Worked Examples + 30% Weak Locker.</div>
+        </button>
+        <button class="mode-card" data-mode="formula_recall">
+          <div class="mode-card-title" data-i18n="mFormTitle">Formula Recall (34 Traps)</div>
+          <div class="mode-card-desc" data-i18n="mFormDesc">34 3D SVG diagram cards with 4 dangerous look-alike formula distractors.</div>
+        </button>
+        <button class="mode-card" data-mode="dynamic_apply">
+          <div class="mode-card-title" data-i18n="mDynTitle">Dynamic Apply (Live Numbers)</div>
+          <div class="mode-card-desc" data-i18n="mDynDesc">18 live numerical templates with fresh random numbers every attempt.</div>
+        </button>
+        <button class="mode-card" data-mode="pdf_examples">
+          <div class="mode-card-title" data-i18n="mPdfTitle">PDF Worked Examples (All 14)</div>
+          <div class="mode-card-desc" data-i18n="mPdfDesc">Every single solved example from GP Publication Mensuration-3D pages 108–120.</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="config-grid-2">
+        <div>
+          <div class="section-label" data-i18n="secAnsMode">3. Answer Mode</div>
+          <div class="chip-row" id="ansModeRow">
+            <button class="chip-btn selected" data-amode="mcq" data-i18n="amMcq">MCQ Mode</button>
+            <button class="chip-btn" data-amode="hybrid" data-i18n="amHybrid">Hybrid Pro (Numpad)</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-label" data-i18n="secSpeed">4. Speed Level (Auto-Advance)</div>
+          <div class="chip-row" id="speedRow">
+            <button class="chip-btn" data-speed="20" data-i18n="spdLearn">Learn (20s)</button>
+            <button class="chip-btn selected" data-speed="12" data-i18n="spdExam">Exam (12s)</button>
+            <button class="chip-btn" data-speed="7" data-i18n="spdTopper">Topper (7s)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-grid-2" style="margin-top: 14px;">
+        <div id="qCountWrap">
+          <div class="section-label" data-i18n="secLen">5. Round Length</div>
+          <div class="chip-row" id="qCountRow">
+            <button class="chip-btn" data-count="15" data-i18n="len15">Sprint (15)</button>
+            <button class="chip-btn selected" data-count="25" data-i18n="len25">Daily Vault (25)</button>
+            <button class="chip-btn" data-count="40" data-i18n="len40">Mastery (40)</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-label" data-i18n="secMark">6. Marking Scheme</div>
+          <div class="chip-row" id="markingRow">
+            <button class="chip-btn selected" data-mark="rrb">RRB (+1 / −0.33)</button>
+            <button class="chip-btn" data-mark="ssc">SSC (+2 / −0.5)</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px;">
+        <button class="btn-primary" id="btnStartTest">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span data-i18n="startBtn">Start 3D Master Vault CBT</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 2: 2-MINUTE VISUAL FLIP-CARDS VAULT (34 CARDS)
+       ========================================================================== -->
+  <section id="viewCards" class="hidden">
+    <div class="card">
+      <div class="section-label" data-i18n="fcHeader">2-Minute Visual Flip-Cards Vault (All 34 3D Formulas)</div>
+      <div class="filter-pills" id="fcFilterRow">
+        <button class="filter-pill active" data-fcat="all" data-i18n="fcAll">All</button>
+        <button class="filter-pill" data-fcat="cube_cyl" data-i18n="fcC1">Cube/Cuboid/Cyl</button>
+        <button class="filter-pill" data-fcat="cone_sph" data-i18n="fcC2">Cone/Frustum/Sph</button>
+        <button class="filter-pill" data-fcat="prism_pyr" data-i18n="fcC3">Prism/Pyramid/Melt</button>
+      </div>
+
+      <div class="deck-stage">
+        <div class="deck-card" id="deckCard">
+          <div class="deck-top">
+            <span class="badge b-c1" id="deckCatBadge">Cube, Cuboid &amp; Cyl</span>
+            <span class="deck-counter" id="deckCounter">Card 1 / 34</span>
+          </div>
+          <div class="deck-svg-box" id="deckSvgBox"></div>
+          <div class="deck-prompt" id="deckPrompt"></div>
+          <div class="deck-tap-hint" id="deckTapHint" data-i18n="tapReveal">👆 Click card or Flip button to reveal formula</div>
+          <div class="deck-back hidden" id="deckBack">
+            <div class="deck-formula" id="deckFormula"></div>
+            <div class="deck-hook" id="deckHook"></div>
+          </div>
+        </div>
+
+        <div class="deck-controls">
+          <button class="btn-secondary" id="btnDeckPrev" data-i18n="prevBtn">← Prev</button>
+          <button class="btn-secondary" id="btnDeckFlip" data-i18n="flipBtn">🔄 Flip Formula</button>
+          <button class="btn-amber" id="btnDeckWeak" data-i18n="sendWeakBtn">🔒 Send to Weak</button>
+          <button class="btn-secondary" id="btnDeckShuffle" data-i18n="shuffleBtn">🔀 Shuffle</button>
+          <button class="btn-secondary" id="btnDeckNext" data-i18n="nextBtn">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 3: LIVE CBT EXAM SCREEN
+       ========================================================================== -->
+  <section id="viewExam" class="hidden">
+    <div class="card">
+      <div class="exam-topbar">
+        <div class="exam-left-meta">
+          <div class="q-counter" id="examQCounter">Q 1 / 25</div>
+          <div class="live-score-pill" id="examLiveScore">Score: 0</div>
+        </div>
+        <div class="timer-pill" id="examTimerPill">12s</div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="examProgressFill"></div>
+      </div>
+
+      <div class="question-stage" id="questionStage">
+        <div class="stage-badges">
+          <span class="badge b-c1" id="badgeCat">Cube, Cuboid &amp; Cyl</span>
+          <span class="badge b-mode" id="badgeQType">Formula Recall</span>
+          <span class="badge b-weak hidden" id="badgeWeakItem" data-i18n="weakBadge">Weak Locker</span>
+        </div>
+        <div class="exam-svg-wrap" id="examSvgWrap"></div>
+        <div class="question-text" id="questionText"></div>
+      </div>
+
+      <!-- MCQ Options -->
+      <div id="mcqContainer" class="options-grid"></div>
+
+      <!-- Custom Numpad (Hybrid Pro for Numeric Dynamic Apply) -->
+      <div id="typeContainer" class="hidden">
+        <div class="type-display placeholder" id="typeDisplay" data-i18n="typePlaceholder">Type numeric answer...</div>
+        <div class="numpad-grid" id="numpadGrid">
+          <button class="num-key" data-key="1">1</button>
+          <button class="num-key" data-key="2">2</button>
+          <button class="num-key" data-key="3">3</button>
+          <button class="num-key" data-key="4">4</button>
+          <button class="num-key" data-key="5">5</button>
+          <button class="num-key" data-key="6">6</button>
+          <button class="num-key" data-key="7">7</button>
+          <button class="num-key" data-key="8">8</button>
+          <button class="num-key" data-key="9">9</button>
+          <button class="num-key key-sym" data-key=".">.</button>
+          <button class="num-key" data-key="0">0</button>
+          <button class="num-key key-back" data-key="back">⌫</button>
+        </div>
+        <div class="numpad-actions">
+          <button class="num-key key-clear" id="btnTypeClear" data-i18n="keyClear">C</button>
+          <button class="btn-primary" id="btnTypeSubmit" data-i18n="submitAnsBtn">Check ↵</button>
+        </div>
+      </div>
+
+      <div class="exam-footer-actions">
+        <button class="btn-secondary" id="btnSkipQ" data-i18n="skipBtn">Skip / Next</button>
+        <button class="btn-danger-outline" id="btnQuitExam" data-i18n="submitEndBtn">Submit / End</button>
+      </div>
+      <div class="kbd-hint" data-i18n="kbdHint">Shortcuts: Keys A/B/C/D or 1/2/3/4 (MCQ) • Digits/./Enter (Numpad)</div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 4: RESULT & CATEGORY BREAKDOWN SCREEN
+       ========================================================================== -->
+  <section id="viewResult" class="hidden">
+    <div id="celebrateBanner" class="celebrate-banner hidden">
+      <div>
+        <div style="font-size:15px;font-weight:800;" id="celTitle">3D Master Vault Cleared!</div>
+        <div style="font-size:12px;opacity:0.95;" id="celSub">80%+ Accuracy achieved!</div>
+      </div>
+      <div style="font-size:28px;" id="celIcon">🏆</div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">
+        <span id="resHeaderTag">Result Summary</span>
+        <span style="color:var(--green-600);font-size:11px;" data-i18n="syncPill">● Saved &amp; Synced to play.html</span>
+      </div>
+
+      <!-- 5-Color Score Progress Bar with 96% Target Line -->
+      <div class="score-bar-box">
+        <div class="score-bar-head">
+          <span id="scoreBarZone">Accuracy Progress</span>
+          <span id="scoreBarPct">0% (Target: 96%)</span>
+        </div>
+        <div class="score-bar-track">
+          <div class="score-bar-fill" id="scoreBarFill" style="width:0%;background:#dc2626;"></div>
+          <div class="target-marker" title="96% Mastery Target"></div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val blue" id="resScore">0</div>
+          <div class="kpi-label" id="resScoreLabel">Net Score (+1/−0.33)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val green" id="resAccuracy">0%</div>
+          <div class="kpi-label" data-i18n="kpiAccuracy">Accuracy</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="resAvgSpeed">0.0s</div>
+          <div class="kpi-label" data-i18n="kpiSpeed">Avg Speed / Q</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="resBreakdown">0/0/0</div>
+          <div class="kpi-label" data-i18n="kpiBreakdown">C / W / S</div>
+        </div>
+      </div>
+
+      <div class="section-label" data-i18n="secCatPerf">Chapter-Wise Performance (Revision Guide)</div>
+      <div class="cat-breakdown-list" id="catBreakdownList"></div>
+
+      <div class="result-actions">
+        <button class="btn-amber" id="btnRetryWrong" data-i18n="retryWrongBtn">Retry Wrong Only</button>
+        <button class="btn-primary" id="btnNewGrandMix" data-i18n="newMixBtn">New Grand Mix</button>
+        <button class="btn-secondary" id="btnOpenCards" data-i18n="openCardsBtn">Open Flip-Cards</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" data-i18n="secReview">Shortcut Review Cards</div>
+      <div class="filter-pills" id="reviewFilterPills">
+        <button class="filter-pill active" data-filter="all" data-i18n="filterAll">All</button>
+        <button class="filter-pill" data-filter="wrong_skip" data-i18n="filterWrong">Wrong &amp; Skipped</button>
+        <button class="filter-pill" data-filter="slow" data-i18n="filterSlow">Slow</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 5: 3-TAB OFFLINE MASTER TRACKER
+       ========================================================================== -->
+  <section id="viewTracker" class="hidden">
+    <div class="card">
+      <div class="tracker-tabs" role="tablist">
+        <button class="tracker-tab active" data-tab="progress" data-i18n="tabProgress">Progress &amp; History</button>
+        <button class="tracker-tab" data-tab="weak" data-i18n="tabWeak">Weak Locker</button>
+        <button class="tracker-tab" data-tab="sync" data-i18n="tabSync">Sync &amp; Data</button>
+      </div>
+
+      <!-- TAB 1: PROGRESS & HISTORY -->
+      <div id="trackerTabProgress">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val blue" id="trTotalRepeats">0</div>
+            <div class="kpi-label" data-i18n="trRepeats">Total Repeats</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val green" id="trDailyStreak">0d</div>
+            <div class="kpi-label" data-i18n="trStreak">Daily Streak</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="trBestAcc">0%</div>
+            <div class="kpi-label" data-i18n="trBestAcc">Best Accuracy</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="trBestSpeed">—</div>
+            <div class="kpi-label" data-i18n="trBestSpd">Best Avg Speed</div>
+          </div>
+        </div>
+
+        <div class="milestone-box">
+          <div class="milestone-head">
+            <span data-i18n="trMilestoneTitle">21 / 50 / 101 Repeat Mastery Progress</span>
+            <span id="trMilestoneCount">0 / 21</span>
+          </div>
+          <div class="milestone-bar">
+            <div class="milestone-fill" id="trMilestoneFill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div class="charts-grid-2">
+          <div class="chart-card">
+            <div class="chart-title" data-i18n="chartAcc">Accuracy % Trend (Last 12)</div>
+            <div id="chartAccSvg"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title" data-i18n="chartSpd">Avg Speed (sec/Q) Trend</div>
+            <div id="chartSpdSvg"></div>
+          </div>
+        </div>
+
+        <div class="section-label" data-i18n="secHistory">Attempt History &amp; Inline Study Notes</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="thDate">Date</th>
+                <th data-i18n="thMode">Mode</th>
+                <th data-i18n="thScore">Score</th>
+                <th data-i18n="thAcc">Acc %</th>
+                <th data-i18n="thSpd">Avg Spd</th>
+                <th data-i18n="thNotes">Study Note</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: WEAK LOCKER -->
+      <div id="trackerTabWeak" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <div style="font-size:14px;font-weight:700;" data-i18n="weakHead">Locked Weak Formulas (3/3 Consecutive Correct to Graduate)</div>
+            <div style="font-size:12px;color:var(--slate-500);" data-i18n="weakSub">Up to 30% of every new Grand Mix automatically pulls from this locker.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button class="btn-amber" id="btnTrackerDrillWeak" data-i18n="drillWeakNow">Drill Weak Locker Now</button>
+            <button class="btn-danger-outline" id="btnClearWeakStep1" data-i18n="clearAll">Clear All</button>
+            <span id="clearWeakConfirmWrap" class="hidden" style="display:inline-flex;gap:6px;align-items:center;">
+              <button class="btn-danger-solid" id="btnClearWeakConfirm" data-i18n="confirmClear">Confirm Clear</button>
+              <button class="btn-secondary" id="btnClearWeakCancel" style="padding:6px 10px;font-size:12px;" data-i18n="cancelBtn">Cancel</button>
+            </span>
+          </div>
+        </div>
+        <div id="weakLockerGrid" class="weak-list-grid"></div>
+      </div>
+
+      <!-- TAB 3: SYNC & DATA -->
+      <div id="trackerTabSync" class="hidden">
+        <div class="sync-log-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <div style="font-weight:700;color:var(--navy-950);" data-i18n="syncHead">Google Sheets (play.html / Mock_Tracker) postMessage Sync</div>
+            <button class="btn-secondary" id="btnManualResync" style="padding:5px 10px;font-size:12px;" data-i18n="resyncBtn">Manual Resync Last</button>
+          </div>
+          <div id="syncLogText" style="color:var(--slate-600);">Ready to emit CBT_TEST_RESULT to parent play.html on test submission.</div>
+        </div>
+
+        <div class="backup-bar">
+          <button class="btn-secondary" id="btnExportCsv" data-i18n="exportCsv">Export CSV</button>
+          <button class="btn-secondary" id="btnExportJson" data-i18n="exportJson">Export JSON Backup</button>
+          <button class="btn-secondary" id="btnImportJson" data-i18n="importJson">Safe Merge Import JSON</button>
+          <input type="file" id="jsonFileInput" accept=".json" class="hidden">
+
+          <button class="btn-danger-outline" id="btnResetStep1" data-i18n="resetBtn">Reset M3D 4 Data</button>
+          <span id="resetConfirmWrap" class="hidden" style="display:inline-flex;gap:6px;align-items:center;">
+            <button class="btn-danger-solid" id="btnResetConfirm" data-i18n="confirmReset">Confirm Reset</button>
+            <button class="btn-secondary" id="btnResetCancel" style="padding:6px 10px;font-size:12px;" data-i18n="cancelBtn">Cancel</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- INLINE QUIT MODAL -->
+<div id="quitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-title" data-i18n="modalQuitTitle">Submit / End Test Early?</div>
+    <div class="modal-desc" data-i18n="modalQuitDesc">Remaining unanswered questions will be marked as skipped. Completed answers will be scored and saved.</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="btnModalCancel" data-i18n="modalCancel">Continue Test</button>
+      <button class="btn-danger-solid" id="btnModalConfirm" data-i18n="modalConfirm">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap"><div id="toastEl" class="toast"></div></div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ==========================================================================
+     CONSTANTS & STORAGE KEYS
+     ========================================================================== */
+  const TEST_ID = 'mens3d-4-master-vault';
+  const TEST_FILE = 'mens3d-4-master-vault.html';
+  const TEST_NAME = 'M3D 4: Mensuration-3D Master Vault';
+  const SUBJECT = 'Formulas';
+  const CANDIDATE = 'Sk Attarul';
+  const WEAK_KEY = 'sk_attarul_mens3d_vault_weak_v1';
+  const MASTER_TRACKER_KEY = 'sk_attarul_cbt_master_tracker_v1';
+  const LANG_KEY = 'sk_attarul_mens3d_vault_lang_v1';
+  const SOUND_KEY = 'sk_attarul_mens3d_vault_sound_v1';
+
+  function F(num, den) {
+    return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+  }
+
+  /* ==========================================================================
+     BILINGUAL DICTIONARY (EN / HI)
+     ========================================================================== */
+  const I18N = {
+    en: {
+      appTitle: 'M3D 4: Mensuration-3D Master Vault',
+      appSub: 'All-in-One Visual CBT (Pages 108–120) • Candidate: Sk Attarul',
+      navPractice: 'Grand Mix CBT',
+      navCards: 'Visual Flip-Cards',
+      navTracker: 'Tracker',
+      drillWeakBtn: 'Drill Weak Only',
+      secCats: '1. Category Filter (Toggle Chapters)',
+      c1Title: '1. Cube, Cuboid & Cyl',
+      c1Desc: 'Euler, Cube, Cuboid, Solid & Hollow Cylinder',
+      c2Title: '2. Cone, Frustum & Sph',
+      c2Desc: 'Cone, Frustum, Sphere, Shell, Hemisphere & Hollow',
+      c3Title: '3. Prism, Pyramid & Melt',
+      c3Desc: 'Prism, Pyramid, Regular Tetrahedron & Melting',
+      secMode: '2. Practice Mode',
+      mGrandTitle: 'Grand Mix (All Types)',
+      mGrandDesc: 'Mixes Formula Recall, Dynamic Apply & PDF Worked Examples + 30% Weak Locker.',
+      mFormTitle: 'Formula Recall (34 Traps)',
+      mFormDesc: '34 3D SVG diagram cards with 4 dangerous look-alike formula distractors.',
+      mDynTitle: 'Dynamic Apply (Live Numbers)',
+      mDynDesc: '18 live numerical templates with fresh random numbers every attempt.',
+      mPdfTitle: 'PDF Worked Examples (All 14)',
+      mPdfDesc: 'Every single solved example from GP Publication Mensuration-3D pages 108–120.',
+      secAnsMode: '3. Answer Mode',
+      amMcq: 'MCQ Mode',
+      amHybrid: 'Hybrid Pro (Numpad)',
+      secSpeed: '4. Speed Level (Auto-Advance)',
+      spdLearn: 'Learn (20s)',
+      spdExam: 'Exam (12s)',
+      spdTopper: 'Topper (7s)',
+      secLen: '5. Round Length',
+      len15: 'Sprint (15)',
+      len25: 'Daily Vault (25)',
+      len40: 'Mastery (40)',
+      secMark: '6. Marking Scheme',
+      startBtn: 'Start 3D Master Vault CBT',
+      fcHeader: '2-Minute Visual Flip-Cards Vault (All 34 3D Formulas)',
+      fcAll: 'All',
+      fcC1: 'Cube/Cuboid/Cyl',
+      fcC2: 'Cone/Frustum/Sph',
+      fcC3: 'Prism/Pyramid/Melt',
+      tapReveal: '👆 Click card or Flip button to reveal formula',
+      prevBtn: '← Prev',
+      flipBtn: '🔄 Flip Formula',
+      sendWeakBtn: '🔒 Send to Weak',
+      shuffleBtn: '🔀 Shuffle',
+      nextBtn: 'Next →',
+      weakBadge: 'Weak Locker',
+      typePlaceholder: 'Type numeric answer...',
+      keyClear: 'C',
+      submitAnsBtn: 'Check ↵',
+      skipBtn: 'Skip / Next',
+      submitEndBtn: 'Submit / End',
+      kbdHint: 'Shortcuts: Keys A/B/C/D or 1/2/3/4 (MCQ) • Digits/./Enter (Numpad)',
+      syncPill: '● Saved & Synced to play.html',
+      kpiAccuracy: 'Accuracy',
+      kpiSpeed: 'Avg Speed / Q',
+      kpiBreakdown: 'C / W / S',
+      secCatPerf: 'Chapter-Wise Performance (Revision Guide)',
+      retryWrongBtn: 'Retry Wrong Only',
+      newMixBtn: 'New Grand Mix',
+      openCardsBtn: 'Open Flip-Cards',
+      secReview: 'Shortcut Review Cards',
+      filterAll: 'All',
+      filterWrong: 'Wrong & Skipped',
+      filterSlow: 'Slow',
+      tabProgress: 'Progress & History',
+      tabWeak: 'Weak Locker',
+      tabSync: 'Sync & Data',
+      trRepeats: 'Total Repeats',
+      trStreak: 'Daily Streak',
+      trBestAcc: 'Best Accuracy',
+      trBestSpd: 'Best Avg Speed',
+      trMilestoneTitle: '21 / 50 / 101 Repeat Mastery Progress',
+      chartAcc: 'Accuracy % Trend (Last 12)',
+      chartSpd: 'Avg Speed (sec/Q) Trend',
+      secHistory: 'Attempt History & Inline Study Notes',
+      thDate: 'Date',
+      thMode: 'Mode',
+      thScore: 'Score',
+      thAcc: 'Acc %',
+      thSpd: 'Avg Spd',
+      thNotes: 'Study Note',
+      weakHead: 'Locked Weak Formulas (3/3 Consecutive Correct to Graduate)',
+      weakSub: 'Up to 30% of every new Grand Mix automatically pulls from this locker.',
+      drillWeakNow: 'Drill Weak Locker Now',
+      clearAll: 'Clear All',
+      confirmClear: 'Confirm Clear',
+      cancelBtn: 'Cancel',
+      syncHead: 'Google Sheets (play.html / Mock_Tracker) postMessage Sync',
+      resyncBtn: 'Manual Resync Last',
+      exportCsv: 'Export CSV',
+      exportJson: 'Export JSON Backup',
+      importJson: 'Safe Merge Import JSON',
+      resetBtn: 'Reset M3D 4 Data',
+      confirmReset: 'Confirm Reset',
+      modalQuitTitle: 'Submit / End Test Early?',
+      modalQuitDesc: 'Remaining unanswered questions will be marked as skipped. Completed answers will be scored and saved.',
+      modalCancel: 'Continue Test',
+      modalConfirm: 'Submit Now'
+    },
+    hi: {
+      appTitle: 'M3D 4: मेंसुरेशन-3D मास्टर वॉल्ट',
+      appSub: 'ऑल-इन-वन विज़ुअल CBT (पेज 108–120) • अभ्यर्थी: Sk Attarul',
+      navPractice: 'ग्रैंड मिक्स CBT',
+      navCards: 'विज़ुअल फ्लिप-कार्ड्स',
+      navTracker: 'ट्रैकर',
+      drillWeakBtn: 'सिर्फ Weak ड्रिल करें',
+      secCats: '1. कैटेगरी फ़िल्टर (चैप्टर चुनें)',
+      c1Title: '1. घन, घनाभ व बेलन',
+      c1Desc: 'यूलर, घन, घनाभ, ठोस व खोखला बेलन',
+      c2Title: '2. शंकु, छिन्नक व गोला',
+      c2Desc: 'शंकु, छिन्नक, गोला, खोल, अर्धगोला व खोखला',
+      c3Title: '3. प्रिज्म, पिरामिड व पिघलाना',
+      c3Desc: 'प्रिज्म, पिरामिड, समचतुष्फलक व पिघलाना',
+      secMode: '2. प्रैक्टिस मोड चुनें',
+      mGrandTitle: 'ग्रैंड मिक्स (सभी प्रकार)',
+      mGrandDesc: 'फॉर्मूला रिकॉल, डायनामिक अभ्यास और PDF उदाहरण + 30% Weak लॉकर।',
+      mFormTitle: 'फॉर्मूला रिकॉल (34 ट्रैप)',
+      mFormDesc: '34 3D SVG डायग्राम कार्ड्स और 4 मिलते-जुलते फॉर्मूला विकल्प।',
+      mDynTitle: 'डायनामिक न्यूमेरिकल अभ्यास',
+      mDynDesc: '18 लाइव न्यूमेरिकल टेम्पलेट्स — हर अटेम्प्ट में नए नंबर।',
+      mPdfTitle: 'PDF के सभी 14 उदाहरण',
+      mPdfDesc: 'GP Publication मेंसुरेशन-3D (पेज 108–120) के सभी हल किए गए उदाहरण।',
+      secAnsMode: '3. उत्तर देने का तरीका',
+      amMcq: 'MCQ मोड',
+      amHybrid: 'हाइब्रिड प्रो (Numpad)',
+      secSpeed: '4. स्पीड लेवल (ऑटो-एडवांस)',
+      spdLearn: 'लर्न (20s)',
+      spdExam: 'एग्जाम (12s)',
+      spdTopper: 'टॉपर (7s)',
+      secLen: '5. राउंड लंबाई',
+      len15: 'स्प्रिंट (15)',
+      len25: 'डेली वॉल्ट (25)',
+      len40: 'मास्टरी (40)',
+      secMark: '6. मार्किंग स्कीम',
+      startBtn: '3D मास्टर वॉल्ट CBT शुरू करें',
+      fcHeader: '2-मिनट विज़ुअल फ्लिप-कार्ड्स वॉल्ट (सभी 34 3D सूत्र)',
+      fcAll: 'सभी',
+      fcC1: 'घन/घनाभ/बेलन',
+      fcC2: 'शंकु/छिन्नक/गोला',
+      fcC3: 'प्रिज्म/पिरामिड/पिघलाना',
+      tapReveal: '👆 सूत्र देखने के लिए कार्ड या Flip बटन दबाएं',
+      prevBtn: '← पिछला',
+      flipBtn: '🔄 सूत्र देखें',
+      sendWeakBtn: '🔒 Weak में डालें',
+      shuffleBtn: '🔀 शफल',
+      nextBtn: 'अगला →',
+      weakBadge: 'कमज़ोर सूची',
+      typePlaceholder: 'संख्यात्मक उत्तर टाइप करें...',
+      keyClear: 'C',
+      submitAnsBtn: 'जाँचें ↵',
+      skipBtn: 'छोड़ें / अगला',
+      submitEndBtn: 'समाप्त / सबमिट करें',
+      kbdHint: 'शॉर्टकट: MCQ के लिए A/B/C/D या 1/2/3/4 • Numpad में अंक/./Enter',
+      syncPill: '● सेव व play.html पर सिंक',
+      kpiAccuracy: 'एक्यूरेसी',
+      kpiSpeed: 'औसत गति / प्रश्न',
+      kpiBreakdown: 'सही / गलत / छोड़े',
+      secCatPerf: 'चैप्टर-वाइज़ प्रदर्शन (रिवीज़न गाइड)',
+      retryWrongBtn: 'केवल गलत प्रश्न दोहराएं',
+      newMixBtn: 'नया ग्रैंड मिक्स',
+      openCardsBtn: 'फ्लिप-कार्ड्स खोलें',
+      secReview: 'शॉर्टकट रिव्यू कार्ड्स',
+      filterAll: 'सभी',
+      filterWrong: 'गलत और छोड़े गए',
+      filterSlow: 'धीमे उत्तर',
+      tabProgress: 'प्रोग्रेस और इतिहास',
+      tabWeak: 'Weak लॉकर',
+      tabSync: 'सिंक और डेटा',
+      trRepeats: 'कुल रिपीट',
+      trStreak: 'डेली स्ट्रीक',
+      trBestAcc: 'सर्वश्रेष्ठ एक्यूरेसी',
+      trBestSpd: 'सबसे तेज़ गति',
+      trMilestoneTitle: '21 / 50 / 101 रिपीट मास्टरी प्रोग्रेस',
+      chartAcc: 'एक्यूरेसी % ट्रेंड (पिछले 12)',
+      chartSpd: 'औसत गति (सेकंड/प्रश्न) ट्रेंड',
+      secHistory: 'अटेम्प्ट इतिहास और इनलाइन स्टडी नोट्स',
+      thDate: 'दिनांक',
+      thMode: 'मोड',
+      thScore: 'स्कोर',
+      thAcc: 'एक्यूरेसी',
+      thSpd: 'औसत गति',
+      thNotes: 'स्टडी नोट',
+      weakHead: 'लॉक किए गए कमज़ोर सूत्र (3/3 सही पर अनलॉक)',
+      weakSub: 'हर नए ग्रैंड मिक्स में 30% तक सवाल अपने आप इसी लॉकर से आते हैं।',
+      drillWeakNow: 'अभी Weak लॉकर ड्रिल करें',
+      clearAll: 'सब साफ़ करें',
+      confirmClear: 'हाँ, साफ़ करें',
+      cancelBtn: 'रद्द करें',
+      syncHead: 'Google Sheets (play.html / Mock_Tracker) postMessage सिंक',
+      resyncBtn: 'अंतिम टेस्ट री-सिंक करें',
+      exportCsv: 'CSV एक्सपोर्ट',
+      exportJson: 'JSON बैकअप एक्सपोर्ट',
+      importJson: 'JSON सुरक्षित इम्पोर्ट',
+      resetBtn: 'M3D 4 डेटा रीसेट करें',
+      confirmReset: 'हाँ, रीसेट करें',
+      modalQuitTitle: 'क्या टेस्ट अभी समाप्त करें?',
+      modalQuitDesc: 'बाकी बचे प्रश्न छोड़े गए (Skipped) माने जाएंगे। हल किए गए प्रश्नों का स्कोर सेव होगा।',
+      modalCancel: 'टेस्ट जारी रखें',
+      modalConfirm: 'अभी सबमिट करें'
+    }
+  };
+
+  /* ==========================================================================
+     15 CRISP 3D ISOMETRIC INLINE SVG DIAGRAMS (viewBox="0 0 220 130")
+     ========================================================================== */
+  function renderShapeSVG(key) {
+    const map = {
+      euler_solid: `<svg viewBox="0 0 220 130"><polygon points="75,20 140,20 165,40 100,40" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><polygon points="100,40 165,40 165,104 100,104" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/><polygon points="75,20 100,40 100,104 75,84" fill="#fde047" stroke="#b45309" stroke-width="2"/><circle cx="165" cy="104" r="3.8" fill="#dc2626"/><text x="172" y="42" font-size="10.5" font-weight="800" fill="#0f172a">Face</text><text x="172" y="75" font-size="10.5" font-weight="800" fill="#0f172a">Edge</text><text x="172" y="108" font-size="10.5" font-weight="800" fill="#dc2626">Vertex</text><text x="110" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#4f46e5">V + F − E = 2</text></svg>`,
+      cube: `<svg viewBox="0 0 220 130"><polygon points="76,18 144,18 170,40 102,40" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/><polygon points="102,40 170,40 170,106 102,106" fill="#fef3c7" stroke="#c2410c" stroke-width="2"/><polygon points="76,18 102,40 102,106 76,84" fill="#fdba74" stroke="#c2410c" stroke-width="2"/><line x1="76" y1="18" x2="170" y2="106" stroke="#4f46e5" stroke-width="2.2" stroke-dasharray="4 2"/><text x="135" y="68" font-size="11.5" font-weight="800" fill="#4f46e5">a√3</text><text x="136" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">a</text><text x="180" y="78" font-size="12" font-weight="800" fill="#9a3412">a</text></svg>`,
+      cuboid: `<svg viewBox="0 0 220 130"><polygon points="44,26 160,26 184,46 68,46" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><polygon points="68,46 184,46 184,106 68,106" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><polygon points="44,26 68,46 68,106 44,86" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/><line x1="44" y1="26" x2="184" y2="106" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4 2"/><text x="122" y="72" font-size="11.5" font-weight="800" fill="#dc2626">d</text><text x="126" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">L</text><text x="46" y="102" font-size="12" font-weight="800" fill="#1e3a8a">B</text><text x="192" y="80" font-size="12" font-weight="800" fill="#1e3a8a">H</text></svg>`,
+      cylinder: `<svg viewBox="0 0 220 130"><path d="M 74,26 L 74,104 A 36,12 0 0,0 146,104 L 146,26 Z" fill="#dcfce7" stroke="#15803d" stroke-width="2.1"/><ellipse cx="110" cy="26" rx="36" ry="12" fill="#86efac" stroke="#15803d" stroke-width="2.1"/><line x1="110" y1="26" x2="110" y2="104" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="3 2"/><line x1="110" y1="104" x2="146" y2="104" stroke="#dc2626" stroke-width="2"/><text x="116" y="68" font-size="12" font-weight="800" fill="#4f46e5">h</text><text x="128" y="98" font-size="12" font-weight="800" fill="#dc2626">r</text></svg>`,
+      hollow_cyl: `<svg viewBox="0 0 220 130"><path d="M 68,26 L 68,104 A 42,13 0 0,0 152,104 L 152,26 Z" fill="#e9d5ff" stroke="#7e22ce" stroke-width="2"/><rect x="88" y="26" width="44" height="78" fill="#fef08a" stroke="#ca8a04" stroke-width="1.3" stroke-dasharray="3 2"/><ellipse cx="110" cy="26" rx="42" ry="13" fill="#d8b4fe" stroke="#7e22ce" stroke-width="2"/><ellipse cx="110" cy="26" rx="22" ry="7" fill="#ffffff" stroke="#7e22ce" stroke-width="1.7"/><line x1="110" y1="26" x2="132" y2="26" stroke="#dc2626" stroke-width="1.8"/><line x1="110" y1="104" x2="152" y2="104" stroke="#4f46e5" stroke-width="1.8"/><text x="121" y="21" font-size="10.5" font-weight="800" fill="#dc2626">r</text><text x="132" y="98" font-size="11.5" font-weight="800" fill="#4f46e5">R</text><text x="160" y="68" font-size="12" font-weight="800" fill="#7e22ce">h</text></svg>`,
+      cone: `<svg viewBox="0 0 220 130"><path d="M 110,14 L 58,102 A 52,14 0 0,0 162,102 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2.1"/><ellipse cx="110" cy="102" rx="52" ry="14" fill="#fde68a" stroke="#d97706" stroke-width="1.9"/><line x1="110" y1="14" x2="110" y2="102" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="3 2"/><line x1="110" y1="102" x2="162" y2="102" stroke="#dc2626" stroke-width="2"/><text x="102" y="66" font-size="12" font-weight="800" fill="#4f46e5">h</text><text x="136" y="97" font-size="12" font-weight="800" fill="#dc2626">r</text><text x="146" y="58" font-size="12" font-weight="800" fill="#b45309">l</text></svg>`,
+      frustum: `<svg viewBox="0 0 220 130"><path d="M 78,24 L 50,102 A 60,14 0 0,0 170,102 L 142,24 Z" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.1"/><ellipse cx="110" cy="24" rx="32" ry="9" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.9"/><ellipse cx="110" cy="102" rx="60" ry="14" fill="#d8b4fe" fill-opacity="0.45" stroke="#7e22ce" stroke-width="1.9"/><line x1="110" y1="24" x2="110" y2="102" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="3 2"/><line x1="110" y1="24" x2="142" y2="24" stroke="#dc2626" stroke-width="1.8"/><line x1="110" y1="102" x2="170" y2="102" stroke="#dc2626" stroke-width="1.8"/><text x="126" y="19" font-size="11" font-weight="800" fill="#dc2626">r</text><text x="140" y="96" font-size="11.5" font-weight="800" fill="#dc2626">R</text><text x="102" y="66" font-size="11.5" font-weight="800" fill="#4f46e5">h</text><text x="163" y="64" font-size="12" font-weight="800" fill="#7e22ce">l</text></svg>`,
+      sphere: `<svg viewBox="0 0 220 130"><circle cx="110" cy="65" r="52" fill="#38bdf8" stroke="#0c4a6e" stroke-width="2"/><ellipse cx="110" cy="65" rx="52" ry="14" fill="#ffffff" fill-opacity="0.28" stroke="#0c4a6e" stroke-width="1.5"/><line x1="110" y1="65" x2="145" y2="29" stroke="#dc2626" stroke-width="2.2"/><circle cx="110" cy="65" r="3" fill="#0f172a"/><text x="132" y="52" font-size="12" font-weight="800" fill="#ffffff">r</text></svg>`,
+      sph_shell: `<svg viewBox="0 0 220 130"><circle cx="110" cy="65" r="52" fill="#fb923c" stroke="#c2410c" stroke-width="2"/><circle cx="110" cy="65" r="29" fill="#ffffff" stroke="#c2410c" stroke-width="1.8"/><line x1="110" y1="65" x2="110" y2="36" stroke="#2563eb" stroke-width="1.8"/><line x1="110" y1="65" x2="154" y2="90" stroke="#0f172a" stroke-width="1.8"/><text x="115" y="52" font-size="11.5" font-weight="800" fill="#2563eb">r</text><text x="136" y="76" font-size="12" font-weight="800" fill="#0f172a">R</text></svg>`,
+      hemisphere: `<svg viewBox="0 0 220 130"><path d="M 52,50 A 58,58 0 0,0 168,50 Z" fill="#2dd4bf" stroke="#0f766e" stroke-width="2.1"/><ellipse cx="110" cy="50" rx="58" ry="16" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/><line x1="110" y1="50" x2="168" y2="50" stroke="#dc2626" stroke-width="2"/><text x="139" y="44" font-size="12" font-weight="800" fill="#dc2626">r</text></svg>`,
+      hollow_hemi: `<svg viewBox="0 0 220 130"><path d="M 48,48 A 62,60 0 0,0 172,48 Z" fill="#fde047" stroke="#a16207" stroke-width="2.1"/><ellipse cx="110" cy="48" rx="62" ry="17" fill="#fef08a" stroke="#a16207" stroke-width="1.9"/><ellipse cx="110" cy="48" rx="40" ry="11" fill="#86efac" stroke="#15803d" stroke-width="1.8"/><line x1="110" y1="48" x2="142" y2="40" stroke="#166534" stroke-width="1.8"/><line x1="110" y1="48" x2="172" y2="48" stroke="#dc2626" stroke-width="1.8"/><text x="128" y="38" font-size="11" font-weight="800" fill="#166534">r</text><text x="155" y="60" font-size="11.5" font-weight="800" fill="#dc2626">R</text></svg>`,
+      prism: `<svg viewBox="0 0 220 130"><polygon points="80,30 110,14 140,30 110,46" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><polygon points="80,30 110,46 110,114 80,98" fill="#fde68a" stroke="#b45309" stroke-width="2"/><polygon points="110,46 140,30 140,98 110,114" fill="#fcd34d" stroke="#b45309" stroke-width="2"/><line x1="154" y1="30" x2="154" y2="98" stroke="#4f46e5" stroke-width="2"/><text x="163" y="68" font-size="12.5" font-weight="800" fill="#4f46e5">h</text></svg>`,
+      pyramid: `<svg viewBox="0 0 220 130"><polygon points="48,98 116,116 180,88 112,72" fill="#bbf7d0" stroke="#15803d" stroke-width="1.9"/><polygon points="110,14 48,98 116,116" fill="#dcfce7" fill-opacity="0.82" stroke="#15803d" stroke-width="1.9"/><polygon points="110,14 116,116 180,88" fill="#86efac" fill-opacity="0.78" stroke="#15803d" stroke-width="1.9"/><line x1="110" y1="14" x2="114" y2="94" stroke="#e11d48" stroke-width="2"/><line x1="110" y1="14" x2="148" y2="102" stroke="#2563eb" stroke-width="1.9"/><text x="102" y="66" font-size="11.5" font-weight="800" fill="#e11d48">h</text><text x="140" y="58" font-size="11.5" font-weight="800" fill="#2563eb">l</text></svg>`,
+      tetrahedron: `<svg viewBox="0 0 220 130"><polygon points="110,12 46,104 174,98" fill="#fef08a" stroke="#b45309" stroke-width="2.1"/><polygon points="46,104 122,84 174,98" fill="#bae6fd" stroke="#0284c7" stroke-width="1.7"/><line x1="110" y1="12" x2="122" y2="84" stroke="#b45309" stroke-width="1.7"/><line x1="110" y1="12" x2="110" y2="92" stroke="#dc2626" stroke-width="1.9" stroke-dasharray="3 2"/><text x="66" y="56" font-size="11.5" font-weight="800" fill="#92400e">a</text><text x="150" y="52" font-size="11.5" font-weight="800" fill="#92400e">a</text><text x="110" y="121" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4f46e5">R = a/√3</text></svg>`,
+      melting: `<svg viewBox="0 0 220 130"><circle cx="54" cy="62" r="34" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/><text x="54" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">V_orig</text><path d="M 98,62 L 126,62" stroke="#0f172a" stroke-width="2.4"/><polygon points="124,57 133,62 124,67" fill="#0f172a"/><circle cx="154" cy="48" r="12" fill="#bbf7d0" stroke="#15803d" stroke-width="1.7"/><circle cx="182" cy="48" r="12" fill="#bbf7d0" stroke="#15803d" stroke-width="1.7"/><circle cx="154" cy="76" r="12" fill="#bbf7d0" stroke="#15803d" stroke-width="1.7"/><circle cx="182" cy="76" r="12" fill="#bbf7d0" stroke="#15803d" stroke-width="1.7"/><text x="110" y="118" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4f46e5">V_orig = n × V_new</text></svg>`
+    };
+    return map[key] || map.cube;
+  }
+
+  /* ==========================================================================
+     34 FORMULA RECALL & FLIP-CARD BANK (ZERO OMISSIONS, PAGES 108–120)
+     ========================================================================== */
+  const FORMULA_BANK = [
+    // CHAPTER 1: CUBE, CUBOID & CYLINDERS (11)
+    { id: 'f_eul', cat: 'cube_cyl', svg: 'euler_solid', qEn: 'Euler\'s Theorem for any 3D flat-surfaced polyhedron (V, F, E):', qHi: 'किसी भी 3D बहुफलक के लिए यूलर का प्रमेय (V, F, E):', ans: 'V + F − E = 2', wrongs: ['V + E − F = 2', 'F + E − V = 2', 'V + F + E = 2'], solEn: 'For Cube/Cuboid: V=8, F=6, E=12 → 8 + 6 − 12 = 2.', solHi: 'घन/घनाभ: V=8, F=6, E=12 → 8+6−12 = 2।' },
+    { id: 'f_cb_v', cat: 'cube_cyl', svg: 'cube', qEn: 'Volume (V) and 3D Diagonal (d) of a Cube of edge "a":', qHi: 'भुजा "a" वाले घन का आयतन (V) और विकर्ण (d):', ans: 'V = a³, d = a√3', wrongs: ['V = a³, d = a√2', 'V = 6a², d = a√3', 'V = a³, d = 3a'], solEn: 'Cube: V = a³, d = a√3. (Square diagonal is a√2).', solHi: 'घन: आयतन = a³, विकर्ण = a√3।' },
+    { id: 'f_cb_sa', cat: 'cube_cyl', svg: 'cube', qEn: 'Lateral Surface Area (LSA) & Total Surface Area (TSA) of a Cube:', qHi: 'घन का पार्श्व पृष्ठ (LSA) और कुल पृष्ठ (TSA):', ans: 'LSA = 4a², TSA = 6a²', wrongs: ['LSA = 6a², TSA = 4a²', 'LSA = 2a², TSA = 6a²', 'LSA = 4a³, TSA = 6a³'], solEn: '4 side walls = 4a², all 6 faces = 6a².', solHi: '4 दीवारें = 4a², सभी 6 फलक = 6a²।' },
+    { id: 'f_cd_4w', cat: 'cube_cyl', svg: 'cuboid', qEn: 'Cuboid: Area of Four Walls (LSA) & Total Surface Area (TSA):', qHi: 'घनाभ: 4 दीवारों का क्षेत्रफल (LSA) व कुल पृष्ठ (TSA):', ans: 'LSA = 2h(l+b), TSA = 2(lb+bh+hl)', wrongs: ['LSA = 2(lb+bh+hl), TSA = lbh', 'LSA = h(l+b), TSA = 2(lb+bh+hl)', 'LSA = 2l(b+h), TSA = 2(lb+bh+hl)'], solEn: '4 walls = 2h(l+b); TSA = 2(lb+bh+hl); Volume = lbh.', solHi: '4 दीवारें = 2h(l+b); TSA = 2(lb+bh+hl)।' },
+    { id: 'f_cd_rod', cat: 'cube_cyl', svg: 'cuboid', qEn: 'Longest rod in a room (l × b × h) & Golden Identity:', qHi: 'कमरे में सबसे लंबी छड़ (d) और घनाभ का गोल्डन सूत्र:', ans: 'd = √(l²+b²+h²); (l+b+h)² = d² + TSA', wrongs: ['d = √(l²+b²); (l+b+h)² = d² + LSA', 'd = √(l²+b²+h²); (l+b+h)² = d² + 2TSA', 'd = √(l²+b²+h²); (l+b+h)² = d² − TSA'], solEn: '(l+b+h)² = (l²+b²+h²) + 2(lb+bh+hl) = d² + TSA.', solHi: '(l+b+h)² = d² + TSA।' },
+    { id: 'f_cd_xyz', cat: 'cube_cyl', svg: 'cuboid', qEn: 'If areas of 3 adjacent faces of a cuboid are x, y, z, then Volume (V) =', qHi: 'यदि घनाभ के 3 संलग्न फलकों के क्षेत्रफल x, y, z हों, तो आयतन (V) =', ans: '√(xyz)', wrongs: ['xyz', '∛(xyz)', '√(x+y+z)'], solEn: 'xyz = (lb)(bh)(hl) = (lbh)² → V = √(xyz).', solHi: 'आयतन V = √(xyz)।' },
+    { id: 'f_cy_v', cat: 'cube_cyl', svg: 'cylinder', qEn: 'Solid Cylinder: Volume (V), CSA & TSA (radius r, height h):', qHi: 'ठोस बेलन: आयतन (V), CSA और TSA (त्रिज्या r, ऊँचाई h):', ans: 'V = πr²h | CSA = 2πrh | TSA = 2πr(h+r)', wrongs: [`V = ${F('1', '3')}πr²h | CSA = 2πrh | TSA = 2πr(h+r)`, 'V = πr²h | CSA = πrh | TSA = πr(h+r)', 'V = 2πr²h | CSA = 2πrh | TSA = 2πr(h+r)'], solEn: 'Cylinder: V = πr²h, CSA = 2πrh, TSA = 2πr(h+r).', solHi: 'बेलन: V = πr²h, CSA = 2πrh, TSA = 2πr(h+r)।' },
+    { id: 'f_cy_rat', cat: 'cube_cyl', svg: 'cylinder', qEn: 'Two cylinders have EQUAL volumes. Ratio of their radii (r₁ / r₂) =', qHi: 'समान आयतन वाले दो बेलनों की त्रिज्याओं का अनुपात (r₁ / r₂) =', ans: `√(${F('h<sub>2</sub>', 'h<sub>1</sub>')})`, wrongs: [`√(${F('h<sub>1</sub>', 'h<sub>2</sub>')})`, `${F('h<sub>2</sub>', 'h<sub>1</sub>')}`, `${F('h<sub>1</sub>', 'h<sub>2</sub>')}`], solEn: 'r ∝ 1/√h → r₁/r₂ = √(h₂/h₁).', solHi: 'r₁/r₂ = √(h₂/h₁)।' },
+    { id: 'f_hc_v', cat: 'cube_cyl', svg: 'hollow_cyl', qEn: 'Hollow Cylinder (Pipe): Volume of material (outer R, inner r, height h):', qHi: 'खोखला बेलन (पाइप): सामग्री का आयतन (बाहरी R, आंतरिक r, ऊँचाई h):', ans: 'π(R² − r²)h', wrongs: ['π(R − r)²h', '2π(R² − r²)h', 'π(R² + r²)h'], solEn: 'V = π(R² − r²)h = π(R+r)(R−r)h.', solHi: 'आयतन = π(R² − r²)h।' },
+    { id: 'f_hc_csa', cat: 'cube_cyl', svg: 'hollow_cyl', qEn: 'Hollow Cylinder: Curved Surface Area (CSA):', qHi: 'खोखले बेलन का वक्र पृष्ठीय क्षेत्रफल (CSA):', ans: '2πh(R + r)', wrongs: ['2πh(R − r)', 'πh(R + r)', '2π(R² − r²)'], solEn: 'Outer 2πRh + Inner 2πrh = 2πh(R + r).', solHi: 'CSA = 2πh(R + r)।' },
+    { id: 'f_hc_tsa', cat: 'cube_cyl', svg: 'hollow_cyl', qEn: 'Hollow Cylinder: Total Surface Area (TSA):', qHi: 'खोखले बेलन का कुल पृष्ठीय क्षेत्रफल (TSA):', ans: '2π(R + r)(h + R − r)', wrongs: ['2π(R + r)(h + R + r)', '2π(R − r)(h + R + r)', 'π(R + r)(h + R − r)'], solEn: '2πh(R+r) + 2π(R²−r²) = 2π(R+r)(h + R − r).', solHi: 'TSA = 2π(R + r)(h + R − r)।' },
+
+    // CHAPTER 2: CONE, FRUSTUM & SPHERES (12)
+    { id: 'f_cn_l', cat: 'cone_sph', svg: 'cone', qEn: 'Cone: Slant height (l) & Volume (V):', qHi: 'शंकु: तिर्यक ऊँचाई (l) और आयतन (V):', ans: `l = √(h²+r²), V = ${F('1', '3')}πr²h`, wrongs: ['l = √(h²−r²), V = πr²h', `l = √(h²+r²), V = ${F('2', '3')}πr²h`, `l = h+r, V = ${F('1', '3')}πr²h`], solEn: 'l = √(h²+r²), V = (1/3)πr²h.', solHi: 'l = √(h²+r²), V = (1/3)πr²h।' },
+    { id: 'f_cn_sa', cat: 'cone_sph', svg: 'cone', qEn: 'Cone: Curved Surface Area (CSA) & Total Surface Area (TSA):', qHi: 'शंकु: वक्र पृष्ठ (CSA) और कुल पृष्ठ (TSA):', ans: 'CSA = πrl, TSA = πr(l + r)', wrongs: ['CSA = 2πrl, TSA = 2πr(l+r)', 'CSA = πrh, TSA = πr(h+r)', 'CSA = πrl, TSA = πr²l'], solEn: 'CSA = πrl, TSA = πrl + πr² = πr(l + r).', solHi: 'CSA = πrl, TSA = πr(l + r)।' },
+    { id: 'f_fr_l', cat: 'cone_sph', svg: 'frustum', qEn: 'Frustum of a Cone: Slant height (l) for radii R, r and height h:', qHi: 'छिन्नक (Frustum) की तिर्यक ऊँचाई (l):', ans: '√[h² + (R − r)²]', wrongs: ['√[h² + (R + r)²]', '√[h² − (R − r)²]', '√[h² + R² − r²]'], solEn: 'l = √[h² + (R − r)²].', solHi: 'l = √[h² + (R − r)²]।' },
+    { id: 'f_fr_v', cat: 'cone_sph', svg: 'frustum', qEn: 'Frustum of a Cone: Volume (V):', qHi: 'छिन्नक का आयतन (V):', ans: `${F('1', '3')}πh(R² + r² + Rr)`, wrongs: [`${F('1', '3')}πh(R² + r² − Rr)`, `πh(R² + r² + Rr)`, `${F('1', '3')}πh(R² − r²)`], solEn: 'V = (1/3)πh(R² + r² + Rr). Always +Rr!', solHi: 'V = (1/3)πh(R² + r² + Rr)।' },
+    { id: 'f_fr_sa', cat: 'cone_sph', svg: 'frustum', qEn: 'Frustum of a Cone: CSA & TSA:', qHi: 'छिन्नक का CSA और TSA:', ans: 'CSA = πl(R+r) | TSA = πl(R+r)+πR²+πr²', wrongs: ['CSA = πl(R−r) | TSA = πl(R−r)+πR²+πr²', 'CSA = 2πl(R+r) | TSA = 2πl(R+r)+πR²+πr²', 'CSA = πl(R+r) | TSA = πl(R+r)+π(R²−r²)'], solEn: 'CSA = πl(R+r); add both circular ends for TSA.', solHi: 'CSA = πl(R+r); TSA में πR² + πr² जोड़ें।' },
+    { id: 'f_sp_v', cat: 'cone_sph', svg: 'sphere', qEn: 'Solid Sphere: Volume (V) & Surface Area (CSA = TSA):', qHi: 'ठोस गोला: आयतन (V) और पृष्ठीय क्षेत्रफल (CSA = TSA):', ans: `V = ${F('4', '3')}πr³, SA = 4πr²`, wrongs: [`V = ${F('2', '3')}πr³, SA = 4πr²`, `V = ${F('4', '3')}πr³, SA = 3πr²`, 'V = 4πr³, SA = 4πr²'], solEn: 'Sphere: V = (4/3)πr³, CSA = TSA = 4πr².', solHi: 'गोला: V = (4/3)πr³, SA = 4πr²।' },
+    { id: 'f_sh_v', cat: 'cone_sph', svg: 'sph_shell', qEn: 'Spherical Shell (Hollow Sphere): Material Volume (V):', qHi: 'गोलाकार खोल (खोखला गोला): सामग्री का आयतन (V):', ans: `${F('4', '3')}π(R³ − r³)`, wrongs: [`${F('4', '3')}π(R − r)³`, `${F('2', '3')}π(R³ − r³)`, `${F('4', '3')}π(R² − r²)`], solEn: 'Outer minus inner sphere: (4/3)π(R³ − r³).', solHi: 'आयतन = (4/3)π(R³ − r³)।' },
+    { id: 'f_sh_tsa', cat: 'cone_sph', svg: 'sph_shell', qEn: 'Spherical Shell: Total Surface Area (TSA):', qHi: 'गोलाकार खोल का कुल पृष्ठीय क्षेत्रफल (TSA):', ans: '4π(R² + r²)', wrongs: ['4π(R² − r²)', 'π(3R² + r²)', '2π(R² + r²)'], solEn: 'Outer 4πR² + Inner 4πr² = 4π(R² + r²).', solHi: 'TSA = 4π(R² + r²)।' },
+    { id: 'f_hm_v', cat: 'cone_sph', svg: 'hemisphere', qEn: 'Solid Hemisphere: Volume (V):', qHi: 'ठोस अर्धगोले का आयतन (V):', ans: `${F('2', '3')}πr³`, wrongs: [`${F('4', '3')}πr³`, `${F('1', '3')}πr³`, '2πr³'], solEn: 'Half of full sphere = (2/3)πr³.', solHi: 'अर्धगोले का आयतन = (2/3)πr³।' },
+    { id: 'f_hm_sa', cat: 'cone_sph', svg: 'hemisphere', qEn: 'Solid Hemisphere: CSA vs TSA (most common trap!):', qHi: 'ठोस अर्धगोला: CSA बनाम TSA:', ans: 'CSA = 2πr², TSA = 3πr²', wrongs: ['CSA = 3πr², TSA = 2πr²', 'CSA = 2πr², TSA = 4πr²', 'CSA = πr², TSA = 3πr²'], solEn: 'CSA = 2πr²; add flat top circle (+πr²) → TSA = 3πr².', solHi: 'CSA = 2πr² और TSA = 3πr²।' },
+    { id: 'f_hh_vc', cat: 'cone_sph', svg: 'hollow_hemi', qEn: 'Hollow Hemisphere: Volume (V) & CSA:', qHi: 'खोखला अर्धगोला: आयतन (V) और CSA:', ans: `V = ${F('2', '3')}π(R³−r³), CSA = 2π(R²+r²)`, wrongs: [`V = ${F('4', '3')}π(R³−r³), CSA = 2π(R²+r²)`, `V = ${F('2', '3')}π(R³−r³), CSA = 2π(R²−r²)`, `V = ${F('2', '3')}π(R³−r³), CSA = π(3R²+r²)`], solEn: 'V = (2/3)π(R³−r³), CSA = 2π(R²+r²).', solHi: 'V = (2/3)π(R³−r³), CSA = 2π(R²+r²)।' },
+    { id: 'f_hh_tsa', cat: 'cone_sph', svg: 'hollow_hemi', qEn: 'Hollow Hemisphere: Total Surface Area (TSA):', qHi: 'खोखले अर्धगोले का कुल पृष्ठीय क्षेत्रफल (TSA):', ans: 'π(3R² + r²)', wrongs: ['4π(R² + r²)', '2π(R² + r²)', 'π(3R² − r²)'], solEn: '2πR² + 2πr² + π(R²−r²) = π(3R² + r²).', solHi: 'TSA = π(3R² + r²)।' },
+
+    // CHAPTER 3: PRISM, PYRAMID, TETRAHEDRON & MELTING (11)
+    { id: 'f_pr_v', cat: 'prism_pyr', svg: 'prism', qEn: 'Right Prism: Volume (V) & Lateral Surface Area (LSA):', qHi: 'सम प्रिज्म: आयतन (V) और पार्श्व पृष्ठ (LSA):', ans: 'V = Base Area × h | LSA = Base Peri × h', wrongs: [`V = ${F('1', '3')}Base×h | LSA = ${F('1', '2')}Peri×h`, 'V = Base Peri × h | LSA = Base Area × h', 'V = Base Area × h | LSA = 2 × Peri × h'], solEn: 'Prism: V = Base Area × h, LSA = Base Perimeter × h.', solHi: 'प्रिज्म: V = आधार क्षेत्रफल × h, LSA = आधार परिमाप × h।' },
+    { id: 'f_pr_tsa', cat: 'prism_pyr', svg: 'prism', qEn: 'Right Prism: Total Surface Area (TSA):', qHi: 'सम प्रिज्म का कुल पृष्ठीय क्षेत्रफल (TSA):', ans: 'LSA + 2 × Area of base', wrongs: ['LSA + Area of base', '2 × LSA + Area of base', 'LSA + Perimeter of base'], solEn: 'Prism has 2 identical bases → TSA = LSA + 2 × Base Area.', solHi: 'प्रिज्म: TSA = LSA + 2 × आधार का क्षेत्रफल।' },
+    { id: 'f_pr_hex', cat: 'prism_pyr', svg: 'prism', qEn: 'Regular Hexagonal Base Area (side a):', qHi: 'समषट्भुज (भुजा a) का आधार क्षेत्रफल:', ans: `6 × ${F('√3', '4')}a² = ${F('3√3', '2')}a²`, wrongs: [`${F('√3', '4')}a²`, '6a²', `${F('3√3', '4')}a²`], solEn: '6 equilateral triangles of side a → (3√3/2)a².', solHi: '6 समबाहु त्रिभुज = (3√3/2)a²।' },
+    { id: 'f_py_v', cat: 'prism_pyr', svg: 'pyramid', qEn: 'Right Pyramid: Volume (V):', qHi: 'सम पिरामिड का आयतन (V):', ans: `${F('1', '3')} × Area of base × Height`, wrongs: ['Area of base × Height', `${F('1', '2')} × Area of base × Height`, `${F('1', '3')} × Perimeter × Height`], solEn: 'Pyramid always has the 1/3 factor: (1/3) × Base Area × h.', solHi: 'पिरामिड आयतन = (1/3) × आधार क्षेत्रफल × ऊँचाई।' },
+    { id: 'f_py_lsa', cat: 'prism_pyr', svg: 'pyramid', qEn: 'Right Pyramid: LSA & TSA (slant height l):', qHi: 'सम पिरामिड का LSA और TSA (तिर्यक ऊँचाई l):', ans: `LSA = ${F('1', '2')}×Peri×l | TSA = LSA + Base`, wrongs: ['LSA = Peri×l | TSA = LSA + 2×Base', `LSA = ${F('1', '2')}×Peri×h | TSA = LSA + Base`, `LSA = ${F('1', '3')}×Peri×l | TSA = LSA + Base`], solEn: 'Pyramid has 1 base and uses slant height l in LSA.', solHi: 'LSA = (1/2)×परिमाप×l; TSA = LSA + आधार।' },
+    { id: 'f_py_l', cat: 'prism_pyr', svg: 'pyramid', qEn: 'Square-Based Pyramid (base side a, vertical height h): Slant height (l) =', qHi: 'वर्गाकार पिरामिड (भुजा a, ऊँचाई h) की तिर्यक ऊँचाई (l) =', ans: `√[h² + (${F('a', '2')})²]`, wrongs: ['√(h² + a²)', `√[h² − (${F('a', '2')})²]`, `h + ${F('a', '2')}`], solEn: 'l = √[h² + (a/2)²].', solHi: 'l = √[h² + (a/2)²]।' },
+    { id: 'f_te_hl', cat: 'prism_pyr', svg: 'tetrahedron', qEn: 'Regular Tetrahedron (edge a): Height (h) & Slant Height (l):', qHi: 'समचतुष्फलक (भुजा a): ऊँचाई (h) और तिर्यक ऊँचाई (l):', ans: `h = a√(${F('2', '3')}), l = ${F('√3', '2')}a`, wrongs: [`h = ${F('√3', '2')}a, l = a√(${F('2', '3')})`, `h = a√(${F('3', '2')}), l = ${F('a', '√3')}`, `h = ${F('a', '√2')}, l = ${F('√3', '2')}a`], solEn: 'Base circumradius R = a/√3; h = a√(2/3); l = (√3/2)a.', solHi: 'h = a√(2/3) और l = (√3/2)a।' },
+    { id: 'f_te_v', cat: 'prism_pyr', svg: 'tetrahedron', qEn: 'Regular Tetrahedron (edge a): Volume (V):', qHi: 'समचतुष्फलक (भुजा a) का आयतन (V):', ans: `${F('a³', '12√2')}`, wrongs: [`${F('a³', '6√2')}`, `${F('a³', '12√3')}`, `${F('√2', '4')}a³`], solEn: 'Volume = a³ / (12√2).', solHi: 'समचतुष्फलक का आयतन = a³ / (12√2)।' },
+    { id: 'f_te_sa', cat: 'prism_pyr', svg: 'tetrahedron', qEn: 'Regular Tetrahedron (edge a): LSA (3 faces) & TSA (4 faces):', qHi: 'समचतुष्फलक (भुजा a): LSA (3 फलक) और TSA (4 फलक):', ans: `LSA = ${F('3√3', '4')}a², TSA = √3 a²`, wrongs: [`LSA = √3 a², TSA = ${F('3√3', '4')}a²`, `LSA = ${F('√3', '4')}a², TSA = 4√3 a²`, `LSA = 3a², TSA = 4a²`], solEn: '4 identical equilateral faces → TSA = √3 a²; 3 faces → LSA = (3√3/4)a².', solHi: 'LSA = (3√3/4)a², TSA = √3 a²।' },
+    { id: 'f_me_n', cat: 'prism_pyr', svg: 'melting', qEn: '3D Shape Conversion (Melting/Recasting without wastage): Number of new parts (n) =', qHi: '3D आकृति पिघलाने/ढालने पर नए टुकड़ों की संख्या (n) =', ans: `${F('V_original', 'V_new')}`, wrongs: [`${F('TSA_original', 'TSA_new')}`, `${F('V_new', 'V_original')}`, 'V_original − V_new'], solEn: 'Total volume stays conserved: V_orig = n × V_new.', solHi: 'कुल आयतन नियत रहता है: n = V_orig / V_new।' },
+    { id: 'f_me_sp', cat: 'prism_pyr', svg: 'melting', qEn: 'Melting a sphere (R) into small spheres (r), or cylinder into same-r,h cones:', qHi: 'गोले (R) से छोटी गोलियाँ (r), या बेलन से समान r, h के शंकु:', ans: `Spheres: (${F('R', 'r')})³ | Cones: 3`, wrongs: [`Spheres: (${F('R', 'r')})² | Cones: 3`, `Spheres: (${F('R', 'r')})³ | Cones: 2`, `Spheres: 3(${F('R', 'r')})³ | Cones: 4`], solEn: 'Cancel π immediately: Spheres n = (R/r)³; Cylinder → same-r,h Cones n = 3.', solHi: 'गोलियाँ n = (R/r)³; बेलन से शंकु = 3।' }
+  ];
+
+  /* ==========================================================================
+     ALL 14 VERBATIM PDF WORKED EXAMPLES (PAGES 108–120)
+     ========================================================================== */
+  const PDF_EXAMPLES = [
+    { id: 'p1', cat: 'cube_cyl', svg: 'cube', qEn: 'The surface area of a cube is 1728 cm². Find its volume.', qHi: 'एक घन का पृष्ठीय क्षेत्रफल 1728 cm² है। इसका आयतन ज्ञात करें।', ans: '3456√2 cm³', wrongs: ['4356√2 cm³', '5436√2 cm³', '6453√2 cm³'], solEn: '6a²=1728 → a²=288 → a=12√2 → V=(12√2)³=3456√2 cm³.', solHi: '6a²=1728 → a=12√2 → आयतन = 3456√2 cm³।' },
+    { id: 'p2', cat: 'cube_cyl', svg: 'cuboid', qEn: 'Cuboid edges are in ratio 3 : 4 : 5 and volume is 1620 m³. Find its TSA.', qHi: 'घनाभ की भुजाओं का अनुपात 3 : 4 : 5 और आयतन 1620 m³ है। TSA ज्ञात करें।', ans: '846 m²', wrongs: ['646 m²', '423 m²', '712 m²'], solEn: '60x³=1620 → x=3 (edges 9,12,15) → TSA=2(108+180+135)=846 m².', solHi: 'x=3 (9,12,15) → TSA = 846 m²।' },
+    { id: 'p3', cat: 'cube_cyl', svg: 'cuboid', qEn: 'Areas of 3 adjacent faces of a solid cuboid are 190, 285, and 150 cm². Find volume (cm³).', qHi: 'घनाभ के 3 संलग्न फलकों के क्षेत्रफल 190, 285 और 150 cm² हैं। आयतन (cm³)?', ans: '2850', wrongs: ['3076', '2896', '2716'], solEn: 'V = √(190 × 285 × 150) = 2850 cm³.', solHi: 'V = √(190 × 285 × 150) = 2850 cm³।' },
+    { id: 'p4', cat: 'cube_cyl', svg: 'cuboid', qEn: 'In a room 16 m × 8 m × 11 m, what is the maximum length of a pole that can fit?', qHi: '16 m × 8 m × 11 m के कमरे में सबसे लंबी छड़ की लंबाई क्या होगी?', ans: '21 m', wrongs: ['20 m', '18 m', '19 m'], solEn: 'd = √(16² + 8² + 11²) = √(256 + 64 + 121) = √441 = 21 m.', solHi: 'd = √441 = 21 m।' },
+    { id: 'p5', cat: 'cube_cyl', svg: 'cylinder', qEn: 'Cylinder TSA = 1617 cm², base diameter = 21 cm. Find volume (cm³, π = 22/7).', qHi: 'बेलन का TSA = 1617 cm² और व्यास = 21 cm है। आयतन (cm³)?', ans: '4851', wrongs: ['5228', '5324', '3971'], solEn: '66(h + 10.5) = 1617 → h = 14 → V = (22/7)(10.5)²(14) = 4851 cm³.', solHi: 'h = 14 → V = 4851 cm³।' },
+    { id: 'p6', cat: 'cube_cyl', svg: 'cylinder', qEn: 'Two cylinders have equal volumes and heights 72 cm and 162 cm. Ratio of radii?', qHi: 'समान आयतन वाले दो बेलनों की ऊँचाइयाँ 72 cm और 162 cm हैं। त्रिज्याओं का अनुपात?', ans: '3 : 2', wrongs: ['9 : 4', '2 : 3', '4 : 9'], solEn: 'r₁/r₂ = √(162/72) = √(9/4) = 3 : 2.', solHi: 'r₁/r₂ = √(162/72) = 3 : 2।' },
+    { id: 'p7', cat: 'cube_cyl', svg: 'hollow_cyl', qEn: '1 m pipe has inner dia = outer radius (R = 2r) and holds 88/7 m³ water. Material used (π = 3.14)?', qHi: '1 m पाइप का भीतरी व्यास = बाहरी त्रिज्या और पानी 88/7 m³ है। लगी सामग्री (π = 3.14)?', ans: '37.7', wrongs: ['35.5', '33.3', '36.6'], solEn: '(22/7)r²(1)=88/7 → r=2, R=4 → Material = 3.14(16−4)(1) = 37.7.', solHi: 'r=2, R=4 → सामग्री = 3.14 × 12 = 37.7।' },
+    { id: 'p8', cat: 'cone_sph', svg: 'cone', qEn: 'Cone base diameter = 56 cm, CSA = 3080 cm². Find its volume (cm³, π = 22/7).', qHi: 'शंकु का व्यास 56 cm और CSA = 3080 cm² है। आयतन (cm³)?', ans: '17248', wrongs: ['15391', '14670', '12250'], solEn: 'r=28 → l=35 → triplet (21,28,35) h=21 → V=(1/3)(22/7)(28²)(21)=17248 cm³.', solHi: 'l=35, h=21 → V = 17248 cm³।' },
+    { id: 'p9', cat: 'cone_sph', svg: 'sphere', qEn: 'Volume of a sphere is 130977 cm³. What is its surface area (cm²)?', qHi: 'एक गोले का आयतन 130977 cm³ है। पृष्ठीय क्षेत्रफल (cm²)?', ans: '12474', wrongs: ['16847', '17424', '14274'], solEn: 'r = 63/2 → SA = 4(22/7)(63/2)² = 12474 cm².', solHi: 'r = 63/2 → SA = 12474 cm²।' },
+    { id: 'p10', cat: 'cone_sph', svg: 'sph_shell', qEn: 'Hollow spherical vessel R=10.5 cm, r=7.7 cm, density=10.3 g/cm³. Mass (kg)?', qHi: 'खोखले गोले की त्रिज्याएँ 10.5 व 7.7 cm, घनत्व 10.3 g/cm³। द्रव्यमान (kg)?', ans: '30 kg', wrongs: ['32 kg', '25 kg', '28 kg'], solEn: 'V=(4/3)(22/7)(10.5³−7.7³) ≈ 2938 cm³ → Mass ≈ 30 kg.', solHi: 'द्रव्यमान ≈ 30 kg।' },
+    { id: 'p11', cat: 'cone_sph', svg: 'hemisphere', qEn: 'Diameter of a hemispherical bowl is 21 cm. Find its volume (cm³, π = 22/7).', qHi: 'अर्धगोलाकार कटोरे का व्यास 21 cm है। आयतन (cm³)?', ans: '2425.5', wrongs: ['2624.5', '2725.5', '2524.5'], solEn: 'r=21/2 → V=(2/3)(22/7)(21/2)³ = 2425.5 cm³.', solHi: 'V = 2425.5 cm³।' },
+    { id: 'p12', cat: 'cone_sph', svg: 'hollow_hemi', qEn: 'Hollow hemisphere (dia 40 cm) full of water; shots (dia 0.8 cm) cause 3/5 overflow. How many shots?', qHi: '40 cm व्यास का अर्धगोला पानी से भरा है; 0.8 cm व्यास की गोलियों से 3/5 पानी बहता है। गोलियाँ?', ans: '37500', wrongs: ['30500', '35700', '35500'], solEn: '(3/5)(2/3)π(20)³ = n(4/3)π(0.4)³ → n = 37500.', solHi: 'n = 37500।' },
+    { id: 'p13', cat: 'prism_pyr', svg: 'prism', qEn: 'Regular hexagonal right prism has side 8 cm and height 15 cm. Find volume (cm³).', qHi: '8 cm भुजा वाले समषट्भुज आधार और 15 cm ऊँचाई वाले प्रिज्म का आयतन (cm³)?', ans: '2494 cm³', wrongs: ['1536 cm³', '2048 cm³', '2304 cm³'], solEn: '6×(√3/4)×8²×15 = 1440√3 ≈ 2494 cm³.', solHi: '1440√3 ≈ 2494 cm³।' },
+    { id: 'p14', cat: 'prism_pyr', svg: 'pyramid', qEn: 'Square-based pyramid has base area 324 cm² and volume 1296 cm³. Find its LSA (cm²).', qHi: 'वर्गाकार पिरामिड का आधार क्षेत्रफल 324 cm² और आयतन 1296 cm³ है। LSA (cm²)?', ans: '540', wrongs: ['432', '720', '450'], solEn: 'a=18 (a/2=9), h=12 → l=15 → LSA=(1/2)×72×15 = 540 cm².', solHi: 'a=18, h=12, l=15 → LSA = 540 cm²।' }
+  ];
+
+  /* ==========================================================================
+     18 LIVE VERIFIED DYNAMIC APPLY GENERATORS (6 PER CHAPTER)
+     ========================================================================== */
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function numOpts(ans, unit = '') {
+    const set = new Set([`${ans}${unit}`]);
+    const step = ans >= 300 ? 14 : (ans >= 60 ? 6 : 2);
+    for (const d of shuffle([-step * 2, -step, step, step * 2, 1, -1, 4, -4])) {
+      if (set.size >= 4) break;
+      const v = Number((ans + d).toFixed(2));
+      if (v > 0 && v !== ans) set.add(`${v}${unit}`);
+    }
+    return shuffle(Array.from(set));
+  }
+
+  function genDynamic(cat) {
+    if (cat === 'cube_cyl') {
+      const t = pick(['cube_tv', 'cub_xyz', 'cub_rod', 'cub_gold', 'cyl_rat', 'hcyl_v']);
+      if (t === 'cube_tv') {
+        const a = pick([4, 5, 6, 7, 8, 9, 10, 12]), tsa = 6 * a * a, v = a * a * a;
+        return { id: `d1_ctv_${a}`, cat: 'cube_cyl', qType: 'Dynamic Apply', svg: 'cube', numericAns: v, qEn: `Cube TSA = ${tsa} cm². Find its volume (cm³).`, qHi: `घन का TSA = ${tsa} cm² है। आयतन (cm³)?`, ans: `${v} cm³`, options: numOpts(v, ' cm³'), solEn: `6a²=${tsa} → a=${a} → V=${a}³=${v} cm³.`, solHi: `a=${a} → V=${v} cm³।` };
+      }
+      if (t === 'cub_xyz') {
+        const [l, b, h] = pick([[4, 5, 6], [5, 6, 8], [6, 8, 10], [4, 6, 9], [5, 8, 10]]);
+        const x = l * b, y = b * h, z = h * l, v = l * b * h;
+        return { id: `d1_xyz_${v}`, cat: 'cube_cyl', qType: 'Dynamic Apply', svg: 'cuboid', numericAns: v, qEn: `Cuboid adjacent face areas are ${x}, ${y}, ${z} cm². Find volume (cm³).`, qHi: `घनाभ के 3 संलग्न फलकों के क्षेत्रफल ${x}, ${y}, ${z} cm²। आयतन (cm³)?`, ans: `${v} cm³`, options: numOpts(v, ' cm³'), solEn: `V = √(${x}×${y}×${z}) = ${v} cm³.`, solHi: `V = √(${x}×${y}×${z}) = ${v} cm³।` };
+      }
+      if (t === 'cub_rod') {
+        const [l, b, h, d] = pick([[2, 3, 6, 7], [4, 4, 7, 9], [3, 4, 12, 13], [6, 6, 7, 11], [8, 9, 12, 17], [16, 8, 11, 21]]);
+        return { id: `d1_rod_${d}_${l}`, cat: 'cube_cyl', qType: 'Dynamic Apply', svg: 'cuboid', numericAns: d, qEn: `Room is ${l} m × ${b} m × ${h} m. Longest rod length (m)?`, qHi: `${l} × ${b} × ${h} m कमरे में सबसे लंबी छड़ (m)?`, ans: `${d} m`, options: numOpts(d, ' m'), solEn: `d = √(${l}²+${b}²+${h}²) = √${d*d} = ${d} m.`, solHi: `d = √${d*d} = ${d} m।` };
+      }
+      if (t === 'cub_gold') {
+        const s = pick([18, 20, 22, 24, 25]), d = pick([10, 12, 13, 14, 15]), tsa = s * s - d * d;
+        return { id: `d1_gld_${s}_${d}`, cat: 'cube_cyl', qType: 'Dynamic Apply', svg: 'cuboid', numericAns: tsa, qEn: `Cuboid: l + b + h = ${s} cm, diagonal d = ${d} cm. Find TSA (cm²).`, qHi: `घनाभ: l + b + h = ${s} cm, विकर्ण d = ${d} cm। TSA (cm²)?`, ans: `${tsa} cm²`, options: numOpts(tsa, ' cm²'), solEn: `TSA = ${s}² − ${d}² = ${tsa} cm².`, solHi: `TSA = ${s}² − ${d}² = ${tsa} cm²।` };
+      }
+      if (t === 'cyl_rat') {
+        const [h1, h2, r1, r2] = pick([[16, 25, 5, 4], [9, 16, 4, 3], [25, 36, 6, 5], [18, 32, 4, 3]]);
+        return { id: `d1_cr_${h1}_${h2}`, cat: 'cube_cyl', qType: 'Dynamic Apply', svg: 'cylinder', numericAns: null, qEn: `Equal-volume cylinders have heights ${h1} & ${h2} cm. Ratio r₁ : r₂?`, qHi: `समान आयतन वाले बेलनों की ऊँचाइयाँ ${h1} व ${h2} cm। अनुपात r₁ : r₂?`, ans: `${r1} : ${r2}`, options: shuffle([`${r1} : ${r2}`, `${r2} : ${r1}`, `${r1*r1} : ${r2*r2}`, `${r2*r2} : ${r1*r1}`]), solEn: `r₁/r₂ = √(${h2}/${h1}) = ${r1} : ${r2}.`, solHi: `r₁/r₂ = √(${h2}/${h1}) = ${r1} : ${r2}।` };
+      }
+      const r = pick([7, 10, 14]), R = r + 7, h = pick([5, 10, 12, 15]), v = 22 * (R + r) * h;
+      return { id: `d1_hc_${R}_${h}`, cat: 'cube_cyl', qType: 'Dynamic Apply', svg: 'hollow_cyl', numericAns: v, qEn: `Hollow cylinder R=${R}, r=${r}, h=${h} cm. Material volume (cm³, π=22/7)?`, qHi: `खोखला बेलन R=${R}, r=${r}, h=${h} cm। आयतन (cm³)?`, ans: `${v} cm³`, options: numOpts(v, ' cm³'), solEn: `(22/7)(${R+r})(7)(${h}) = ${v} cm³.`, solHi: `22 × ${R+r} × ${h} = ${v} cm³।` };
+    }
+
+    if (cat === 'cone_sph') {
+      const t = pick(['cone_csa', 'sph_sa', 'hemi_tsa', 'hhemi_tsa', 'frus_csa', 'shell_tsa']);
+      if (t === 'cone_csa') {
+        const [r, h, l] = pick([[7, 24, 25], [14, 48, 50], [21, 28, 35], [28, 21, 35]]);
+        const csa = (22 / 7) * r * l;
+        return { id: `d2_cn_${r}_${l}`, cat: 'cone_sph', qType: 'Dynamic Apply', svg: 'cone', numericAns: csa, qEn: `Cone r = ${r} cm, h = ${h} cm. Find CSA (cm², π = 22/7).`, qHi: `शंकु r = ${r} cm, h = ${h} cm। CSA (cm²)?`, ans: `${csa} cm²`, options: numOpts(csa, ' cm²'), solEn: `Triplet (${r},${h},${l}) → l=${l} → CSA = (22/7)×${r}×${l} = ${csa} cm².`, solHi: `l=${l} → CSA = ${csa} cm²।` };
+      }
+      if (t === 'sph_sa') {
+        const r = pick([7, 14, 21, 28]), sa = 4 * (22 / 7) * r * r;
+        return { id: `d2_sp_${r}`, cat: 'cone_sph', qType: 'Dynamic Apply', svg: 'sphere', numericAns: sa, qEn: `Sphere radius r = ${r} cm. Find surface area (cm², π = 22/7).`, qHi: `गोले की त्रिज्या ${r} cm है। पृष्ठीय क्षेत्रफल (cm²)?`, ans: `${sa} cm²`, options: numOpts(sa, ' cm²'), solEn: `4 × (22/7) × ${r}² = ${sa} cm².`, solHi: `4πr² = ${sa} cm²।` };
+      }
+      if (t === 'hemi_tsa') {
+        const r = pick([7, 14, 21]), tsa = 3 * (22 / 7) * r * r;
+        return { id: `d2_hm_${r}`, cat: 'cone_sph', qType: 'Dynamic Apply', svg: 'hemisphere', numericAns: tsa, qEn: `Solid hemisphere radius = ${r} cm. Find TSA (cm², π = 22/7).`, qHi: `ठोस अर्धगोले की त्रिज्या ${r} cm है। TSA (cm²)?`, ans: `${tsa} cm²`, options: numOpts(tsa, ' cm²'), solEn: `TSA = 3πr² = 3 × (22/7) × ${r}² = ${tsa} cm².`, solHi: `3πr² = ${tsa} cm²।` };
+      }
+      if (t === 'hhemi_tsa') {
+        const [R, r] = pick([[14, 7], [21, 7], [21, 14]]), tsa = (22 / 7) * (3 * R * R + r * r);
+        return { id: `d2_hh_${R}_${r}`, cat: 'cone_sph', qType: 'Dynamic Apply', svg: 'hollow_hemi', numericAns: tsa, qEn: `Hollow hemisphere R = ${R} cm, r = ${r} cm. Find TSA (cm², π = 22/7).`, qHi: `खोखला अर्धगोला R = ${R}, r = ${r} cm। TSA (cm²)?`, ans: `${tsa} cm²`, options: numOpts(tsa, ' cm²'), solEn: `π(3R² + r²) = (22/7)(${3*R*R + r*r}) = ${tsa} cm².`, solHi: `π(3R²+r²) = ${tsa} cm²।` };
+      }
+      if (t === 'frus_csa') {
+        const [R, r, l] = pick([[10, 4, 10], [14, 7, 25], [11, 3, 17], [13, 8, 13]]);
+        const csa = (22 / 7) * l * (R + r);
+        return { id: `d2_fr_${R}_${r}`, cat: 'cone_sph', qType: 'Dynamic Apply', svg: 'frustum', numericAns: csa, qEn: `Frustum R=${R}, r=${r}, slant height l=${l} cm. Find CSA (cm², π=22/7).`, qHi: `छिन्नक R=${R}, r=${r}, l=${l} cm। CSA (cm²)?`, ans: `${csa} cm²`, options: numOpts(csa, ' cm²'), solEn: `(22/7) × ${l} × (${R}+${r}) = ${csa} cm².`, solHi: `CSA = ${csa} cm²।` };
+      }
+      const [R, r] = pick([[14, 7], [21, 7], [21, 14]]), tsa = 4 * (22 / 7) * (R * R + r * r);
+      return { id: `d2_sh_${R}_${r}`, cat: 'cone_sph', qType: 'Dynamic Apply', svg: 'sph_shell', numericAns: tsa, qEn: `Spherical shell R = ${R} cm, r = ${r} cm. Find TSA (cm², π = 22/7).`, qHi: `गोलाकार खोल R = ${R}, r = ${r} cm। TSA (cm²)?`, ans: `${tsa} cm²`, options: numOpts(tsa, ' cm²'), solEn: `4π(R²+r²) = 4(22/7)(${R*R+r*r}) = ${tsa} cm².`, solHi: `4π(R²+r²) = ${tsa} cm²।` };
+    }
+
+    // PRISM, PYRAMID, TETRAHEDRON & MELTING (6)
+    const t = pick(['pr_hex_lsa', 'pr_sq_v', 'py_lsa', 'te_tsa', 'melt_sp', 'melt_cb']);
+    if (t === 'pr_hex_lsa') {
+      const a = pick([4, 5, 6, 8, 10, 12]), h = pick([8, 10, 12, 15, 20]), lsa = 6 * a * h;
+      return { id: `d3_ph_${a}_${h}`, cat: 'prism_pyr', qType: 'Dynamic Apply', svg: 'prism', numericAns: lsa, qEn: `Regular hexagonal prism: side = ${a} cm, h = ${h} cm. Find LSA (cm²).`, qHi: `समषट्भुज प्रिज्म: भुजा ${a} cm, h = ${h} cm। LSA (cm²)?`, ans: `${lsa} cm²`, options: numOpts(lsa, ' cm²'), solEn: `6 × ${a} × ${h} = ${lsa} cm².`, solHi: `LSA = 6 × ${a} × ${h} = ${lsa} cm²।` };
+    }
+    if (t === 'pr_sq_v') {
+      const a = pick([5, 6, 8, 9, 10, 12]), h = pick([10, 12, 15, 20]), v = a * a * h;
+      return { id: `d3_ps_${a}_${h}`, cat: 'prism_pyr', qType: 'Dynamic Apply', svg: 'prism', numericAns: v, qEn: `Square prism: base side = ${a} cm, h = ${h} cm. Find volume (cm³).`, qHi: `वर्गाकार प्रिज्म: भुजा ${a} cm, h = ${h} cm। आयतन (cm³)?`, ans: `${v} cm³`, options: numOpts(v, ' cm³'), solEn: `${a}² × ${h} = ${v} cm³.`, solHi: `V = ${a}² × ${h} = ${v} cm³।` };
+    }
+    if (t === 'py_lsa') {
+      const [hb, h, l] = pick([[3, 4, 5], [6, 8, 10], [9, 12, 15], [5, 12, 13]]);
+      const a = hb * 2, lsa = 2 * a * l;
+      return { id: `d3_py_${a}_${h}`, cat: 'prism_pyr', qType: 'Dynamic Apply', svg: 'pyramid', numericAns: lsa, qEn: `Square pyramid: base side = ${a} cm, h = ${h} cm. Find LSA (cm²).`, qHi: `वर्गाकार पिरामिड: भुजा ${a} cm, h = ${h} cm। LSA (cm²)?`, ans: `${lsa} cm²`, options: numOpts(lsa, ' cm²'), solEn: `Triplet (${hb},${h},${l}) → l=${l} → LSA = (1/2)(${4*a})(${l}) = ${lsa} cm².`, solHi: `l=${l} → LSA = ${lsa} cm²।` };
+    }
+    if (t === 'te_tsa') {
+      const a = pick([4, 6, 8, 10, 12, 14]), c = a * a;
+      return { id: `d3_te_${a}`, cat: 'prism_pyr', qType: 'Dynamic Apply', svg: 'tetrahedron', numericAns: null, qEn: `Regular tetrahedron edge = ${a} cm. Find its TSA.`, qHi: `समचतुष्फलक की भुजा ${a} cm है। TSA ज्ञात करें।`, ans: `${c}√3 cm²`, options: numOpts(c, '√3 cm²'), solEn: `TSA = √3 a² = ${c}√3 cm².`, solHi: `TSA = ${c}√3 cm²।` };
+    }
+    if (t === 'melt_sp') {
+      const r = pick([2, 3, 4]), k = pick([2, 3, 4, 5]), R = r * k, n = k * k * k;
+      return { id: `d3_ms_${R}_${r}`, cat: 'prism_pyr', qType: 'Dynamic Apply', svg: 'melting', numericAns: n, qEn: `Sphere (R = ${R} cm) melted into small spheres (r = ${r} cm). How many?`, qHi: `गोले (R=${R}) से छोटी गोलियाँ (r=${r}) बनाई गईं। संख्या?`, ans: String(n), options: numOpts(n), solEn: `n = (${R}/${r})³ = ${k}³ = ${n}.`, solHi: `n = ${k}³ = ${n}।` };
+    }
+    const a = pick([2, 3, 4]), c1 = pick([2, 3, 4]), c2 = pick([2, 3]), c3 = pick([3, 4]);
+    const l = a * c1, b = a * c2, h = a * c3, n = c1 * c2 * c3;
+    return { id: `d3_mc_${l}_${b}_${h}`, cat: 'prism_pyr', qType: 'Dynamic Apply', svg: 'melting', numericAns: n, qEn: `Cuboid (${l}×${b}×${h} cm) melted into cubes of edge ${a} cm. How many cubes?`, qHi: `घनाभ (${l}×${b}×${h} cm) को पिघलाकर ${a} cm के कितने घन बनेंगे?`, ans: String(n), options: numOpts(n), solEn: `n = ${c1} × ${c2} × ${c3} = ${n}.`, solHi: `n = ${c1} × ${c2} × ${c3} = ${n}।` };
+  }
+
+  /* ==========================================================================
+     WEB AUDIO API SOUND FX & CANVAS CONFETTI
+     ========================================================================== */
+  let audioCtx = null;
+  function playTone(type) {
+    if (!state.soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      if (type === 'correct') {
+        osc.type = 'sine'; osc.frequency.setValueAtTime(660, now); osc.frequency.exponentialRampToValueAtTime(990, now + 0.11);
+        gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.start(now); osc.stop(now + 0.14);
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now); osc.frequency.linearRampToValueAtTime(145, now + 0.16);
+        gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+        osc.start(now); osc.stop(now + 0.17);
+      } else {
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(340, now);
+        gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.start(now); osc.stop(now + 0.12);
+      }
+    } catch (e) {}
+  }
+
+  function fireConfetti() {
+    const canvas = $('confettiCanvas');
+    canvas.classList.remove('hidden');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    const colors = ['#2563eb', '#16a34a', '#eab308', '#dc2626', '#7e22ce'];
+    const pieces = Array.from({ length: 85 }, () => ({
+      x: Math.random() * canvas.width, y: -20 - Math.random() * 140,
+      r: 4 + Math.random() * 5, vx: (Math.random() - 0.5) * 4.2, vy: 3 + Math.random() * 4,
+      color: colors[Math.floor(Math.random() * colors.length)], rot: Math.random() * 360
+    }));
+    let frames = 0;
+    function step() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of pieces) {
+        p.x += p.vx; p.y += p.vy; p.rot += 6;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+        ctx.restore();
+      }
+      if (++frames < 115) requestAnimationFrame(step);
+      else canvas.classList.add('hidden');
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ==========================================================================
+     STATE & STORAGE LAYER
+     ========================================================================== */
+  const state = {
+    lang: localStorage.getItem(LANG_KEY) || 'en',
+    soundOn: localStorage.getItem(SOUND_KEY) !== 'off',
+    view: 'start',
+    deck: { filter: 'all', list: FORMULA_BANK.slice(), idx: 0, flipped: false },
+    config: {
+      cats: new Set(['cube_cyl', 'cone_sph', 'prism_pyr']),
+      mode: 'grand_mix',
+      ansMode: 'mcq', // mcq | hybrid
+      speedSec: 12,
+      qCount: 25,
+      marking: 'rrb'
+    },
+    exam: {
+      active: false, isRetryWrong: false, isWeakDrill: false,
+      questions: [], currentIndex: 0, responses: [], liveScore: 0,
+      timeLeft: 12, qStartPerf: 0, tickerId: null, isLocked: false, typedVal: ''
+    },
+    lastResult: null,
+    reviewFilter: 'all',
+    trackerTab: 'progress',
+    syncLog: []
+  };
+
+  const $ = (id) => document.getElementById(id);
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('toastEl'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  function loadWeakMap() {
+    try { const p = JSON.parse(localStorage.getItem(WEAK_KEY) || '{}'); return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {}; } catch (e) { return {}; }
+  }
+  function saveWeakMap(m) { try { localStorage.setItem(WEAK_KEY, JSON.stringify(m)); } catch (e) {} }
+  function updateWeakBadge() { $('headerWeakBadge').textContent = Object.keys(loadWeakMap()).length; }
+
+  function recordWeakOutcome(q, isCorrect) {
+    const map = loadWeakMap();
+    let grad = false;
+    if (isCorrect) {
+      if (map[q.id]) {
+        map[q.id].streak = (map[q.id].streak || 0) + 1;
+        if (map[q.id].streak >= 3) { delete map[q.id]; grad = true; }
+        saveWeakMap(map);
+      }
+    } else {
+      map[q.id] = {
+        id: q.id, cat: q.cat, qType: q.qType || 'Formula Recall', svg: q.svg,
+        qEn: q.qEn, qHi: q.qHi, ans: q.ans, numericAns: q.numericAns || null,
+        options: q.options || shuffle([q.ans, ...(q.wrongs || [])]),
+        solEn: q.solEn, solHi: q.solHi, streak: 0, lastMissed: Date.now()
+      };
+      saveWeakMap(map);
+    }
+    updateWeakBadge();
+    return grad;
+  }
+
+  function readMasterTrackerRaw() {
+    try {
+      const raw = localStorage.getItem(MASTER_TRACKER_KEY);
+      if (!raw) return { attempts: [] };
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return { _isArrayRoot: true, attempts: parsed };
+      if (parsed && typeof parsed === 'object') { if (!Array.isArray(parsed.attempts)) parsed.attempts = []; return parsed; }
+      return { attempts: [] };
+    } catch (e) { return { attempts: [] }; }
+  }
+  function writeMasterTrackerRaw(w) {
+    try {
+      if (w._isArrayRoot) localStorage.setItem(MASTER_TRACKER_KEY, JSON.stringify(w.attempts));
+      else { const c = Object.assign({}, w); delete c._isArrayRoot; localStorage.setItem(MASTER_TRACKER_KEY, JSON.stringify(c)); }
+    } catch (e) {}
+  }
+  function getVaultAttempts() { return readMasterTrackerRaw().attempts.filter(a => a && a.testId === TEST_ID); }
+  function appendAttemptToMaster(rec) { const d = readMasterTrackerRaw(); d.attempts.push(rec); writeMasterTrackerRaw(d); }
+  function updateAttemptNote(id, note) {
+    const d = readMasterTrackerRaw();
+    const f = d.attempts.find(a => a && a.id === id);
+    if (f) { f.note = note; writeMasterTrackerRaw(d); }
+  }
+
+  /* ==========================================================================
+     CATEGORY LABELS & ROUTING
+     ========================================================================== */
+  function getCatMeta(c) {
+    const hi = state.lang === 'hi';
+    const m = {
+      cube_cyl: { name: hi ? 'घन, घनाभ व बेलन' : 'Cube, Cuboid & Cyl', file: 'M3D 1', cls: 'b-c1' },
+      cone_sph: { name: hi ? 'शंकु, छिन्नक व गोला' : 'Cone, Frustum & Sph', file: 'M3D 2', cls: 'b-c2' },
+      prism_pyr: { name: hi ? 'प्रिज्म, पिरामिड व पिघलाना' : 'Prism, Pyramid & Melt', file: 'M3D 3', cls: 'b-c3' }
+    };
+    return m[c] || m.cube_cyl;
+  }
+
+  function applyLanguage() {
+    const dict = I18N[state.lang] || I18N.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    $('langToggle').textContent = state.lang === 'en' ? 'EN / हिं' : 'हिं / EN';
+    $('soundToggle').textContent = state.soundOn ? '🔊' : '🔇';
+    $('soundToggle').classList.toggle('muted', !state.soundOn);
+    renderStartSummary();
+    if (state.view === 'cards') renderDeckCard();
+    if (state.view === 'exam' && state.exam.active) {
+      const q = state.exam.questions[state.exam.currentIndex];
+      if (q) $('questionText').innerHTML = state.lang === 'hi' ? q.qHi : q.qEn;
+    }
+    if (state.view === 'result' && state.lastResult) renderResultScreen();
+    if (state.view === 'tracker') renderTracker();
+  }
+
+  function switchView(name) {
+    state.view = name;
+    $('viewStart').classList.toggle('hidden', name !== 'start');
+    $('viewCards').classList.toggle('hidden', name !== 'cards');
+    $('viewExam').classList.toggle('hidden', name !== 'exam');
+    $('viewResult').classList.toggle('hidden', name !== 'result');
+    $('viewTracker').classList.toggle('hidden', name !== 'tracker');
+
+    $('navPractice').classList.toggle('active', name === 'start' || name === 'exam' || name === 'result');
+    $('navCards').classList.toggle('active', name === 'cards');
+    $('navTracker').classList.toggle('active', name === 'tracker');
+
+    if (name === 'start') renderStartSummary();
+    if (name === 'cards') renderDeckCard();
+    if (name === 'tracker') renderTracker();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderStartSummary() {
+    const atts = getVaultAttempts();
+    const total = atts.length;
+    const target = total < 21 ? 21 : (total < 50 ? 50 : 101);
+    const speeds = atts.map(a => a.avgTime).filter(v => v > 0);
+    const bestSpd = speeds.length ? `${Math.min(...speeds)}s` : '—';
+    const weakCount = Object.keys(loadWeakMap()).length;
+    $('stripRepeats').textContent = `Repeats: ${total} / ${target}`;
+    $('stripBestSpeed').textContent = `Best Avg: ${bestSpd}`;
+    $('stripWeak').textContent = `Weak Locker: ${weakCount}`;
+    $('btnStartWeak').classList.toggle('hidden', weakCount === 0);
+    updateWeakBadge();
+  }
+
+  /* ==========================================================================
+     VIEW 2: FLIP-CARDS ENGINE
+     ========================================================================== */
+  function renderDeckCard() {
+    const d = state.deck;
+    if (!d.list.length) return;
+    if (d.idx >= d.list.length) d.idx = 0;
+    const c = d.list[d.idx];
+    const cm = getCatMeta(c.cat);
+    const hi = state.lang === 'hi';
+
+    $('fcFilterRow').querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p.getAttribute('data-fcat') === d.filter));
+    const b = $('deckCatBadge'); b.className = `badge ${cm.cls}`; b.textContent = cm.name;
+    $('deckCounter').textContent = `Card ${d.idx + 1} / ${d.list.length}`;
+    $('deckSvgBox').innerHTML = renderShapeSVG(c.svg);
+    $('deckPrompt').innerHTML = hi ? c.qHi : c.qEn;
+    $('deckFormula').innerHTML = c.ans;
+    $('deckHook').textContent = hi ? c.solHi : c.solEn;
+
+    $('deckCard').classList.toggle('flipped', d.flipped);
+    $('deckTapHint').classList.toggle('hidden', d.flipped);
+    $('deckBack').classList.toggle('hidden', !d.flipped);
+  }
+
+  /* ==========================================================================
+     QUESTION SET BUILDER & LIVE EXAM ENGINE
+     ========================================================================== */
+  function normStatic(item, qType) {
+    return Object.assign({}, item, {
+      qType: item.qType || qType,
+      options: item.options ? shuffle(item.options) : shuffle([item.ans, ...item.wrongs]),
+      fromWeak: false
+    });
+  }
+
+  function buildQuestionSet(customList) {
+    if (customList && customList.length) {
+      return shuffle(customList.map(q => Object.assign({}, q, { options: shuffle(q.options) })));
+    }
+    const cats = Array.from(state.config.cats);
+    const mode = state.config.mode;
+    if (mode === 'pdf_examples') {
+      return shuffle(PDF_EXAMPLES.filter(q => cats.includes(q.cat)).map(q => normStatic(q, 'PDF Example')));
+    }
+
+    const count = state.config.qCount;
+    const questions = [];
+    const usedIds = new Set();
+
+    const weakPool = Object.values(loadWeakMap()).filter(w => cats.includes(w.cat));
+    const maxWeak = Math.min(weakPool.length, Math.floor(count * 0.30));
+    for (const w of shuffle(weakPool).slice(0, maxWeak)) {
+      questions.push(Object.assign({}, w, { fromWeak: true, options: shuffle(w.options) }));
+      usedIds.add(w.id);
+    }
+
+    const fPool = shuffle(FORMULA_BANK.filter(q => cats.includes(q.cat)));
+    const pPool = shuffle(PDF_EXAMPLES.filter(q => cats.includes(q.cat)));
+    let fi = 0, pi = 0, guard = 0;
+
+    while (questions.length < count && guard < 500) {
+      guard++;
+      let q = null;
+      if (mode === 'formula_recall') q = fi < fPool.length ? normStatic(fPool[fi++], 'Formula Recall') : genDynamic(pick(cats));
+      else if (mode === 'dynamic_apply') q = genDynamic(pick(cats));
+      else {
+        const r = Math.random();
+        if (r < 0.42 && fi < fPool.length) q = normStatic(fPool[fi++], 'Formula Recall');
+        else if (r < 0.68 && pi < pPool.length) q = normStatic(pPool[pi++], 'PDF Example');
+        else q = genDynamic(pick(cats));
+      }
+      if (q && !usedIds.has(q.id)) { usedIds.add(q.id); questions.push(q); }
+    }
+    return shuffle(questions);
+  }
+
+  function stopTicker() { if (state.exam.tickerId !== null) { clearInterval(state.exam.tickerId); state.exam.tickerId = null; } }
+
+  function startExam(opts = {}) {
+    stopTicker();
+    const { customList = null, isRetryWrong = false, isWeakDrill = false } = opts;
+    const questions = buildQuestionSet(customList);
+    if (!questions.length) { showToast('No questions available.'); return; }
+    state.exam = {
+      active: true, isRetryWrong, isWeakDrill, questions,
+      currentIndex: 0, responses: [], liveScore: 0,
+      timeLeft: state.config.speedSec, qStartPerf: 0,
+      tickerId: null, isLocked: false, typedVal: ''
+    };
+    switchView('exam');
+    renderCurrentQuestion();
+  }
+
+  function useNumpadForQ(q) {
+    return state.config.ansMode === 'hybrid' && typeof q.numericAns === 'number';
+  }
+
+  function renderCurrentQuestion() {
+    stopTicker();
+    const ex = state.exam;
+    if (ex.currentIndex >= ex.questions.length) { finishExam(false); return; }
+
+    const q = ex.questions[ex.currentIndex];
+    ex.isLocked = false; ex.typedVal = ''; ex.timeLeft = state.config.speedSec; ex.qStartPerf = performance.now();
+
+    $('examQCounter').textContent = `Q ${ex.currentIndex + 1} / ${ex.questions.length}`;
+    $('examLiveScore').textContent = `Score: ${Number(ex.liveScore.toFixed(2))}`;
+
+    const cm = getCatMeta(q.cat);
+    const bc = $('badgeCat'); bc.className = `badge ${cm.cls}`; bc.textContent = cm.name;
+    $('badgeQType').textContent = q.qType;
+    $('badgeWeakItem').classList.toggle('hidden', !q.fromWeak);
+    $('examSvgWrap').innerHTML = renderShapeSVG(q.svg);
+    $('questionText').innerHTML = state.lang === 'hi' ? q.qHi : q.qEn;
+
+    $('questionStage').classList.remove('flash-correct', 'flash-wrong', 'flash-timeout');
+    updateTimerUI();
+
+    if (useNumpadForQ(q)) {
+      $('mcqContainer').classList.add('hidden');
+      $('typeContainer').classList.remove('hidden');
+      updateTypeDisplay();
+    } else {
+      $('mcqContainer').classList.remove('hidden');
+      $('typeContainer').classList.add('hidden');
+      const keys = ['A', 'B', 'C', 'D'];
+      $('mcqContainer').innerHTML = q.options.map((opt, idx) => `
+        <button class="option-btn" data-idx="${idx}"><span class="option-key">${keys[idx]}</span><span>${opt}</span></button>
+      `).join('');
+      $('mcqContainer').querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleMcq(q.options[Number(btn.getAttribute('data-idx'))], btn));
+      });
+    }
+
+    ex.tickerId = setInterval(() => {
+      if (!state.exam.active || state.exam.isLocked) return;
+      state.exam.timeLeft -= 1;
+      updateTimerUI();
+      if (state.exam.timeLeft <= 0) handleTimeout(false);
+    }, 1000);
+  }
+
+  function updateTimerUI() {
+    const pct = (Math.max(0, state.exam.timeLeft) / state.config.speedSec) * 100;
+    const pill = $('examTimerPill'), fill = $('examProgressFill');
+    pill.textContent = `${Math.max(0, state.exam.timeLeft)}s`;
+    fill.style.width = `${pct}%`;
+    pill.className = 'timer-pill'; fill.className = 'progress-fill';
+    if (pct <= 25) { pill.classList.add('red'); fill.classList.add('red'); }
+    else if (pct <= 55) { pill.classList.add('amber'); fill.classList.add('amber'); }
+  }
+
+  function updateTypeDisplay() {
+    const disp = $('typeDisplay'), dict = I18N[state.lang] || I18N.en;
+    if (!state.exam.typedVal) { disp.textContent = dict.typePlaceholder; disp.classList.add('placeholder'); }
+    else { disp.textContent = state.exam.typedVal; disp.classList.remove('placeholder'); }
+  }
+
+  function recordAndAdvance(ok, userDisp, btn) {
+    const ex = state.exam, q = ex.questions[ex.currentIndex];
+    const timeSpent = Math.min(state.config.speedSec, Math.max(0.1, Number(((performance.now() - ex.qStartPerf) / 1000).toFixed(1))));
+    const pos = state.config.marking === 'ssc' ? 2 : 1, neg = state.config.marking === 'ssc' ? 0.5 : 0.33;
+    ex.liveScore += ok ? pos : -neg;
+    ex.responses.push({ q, userAnswer: userDisp, status: ok ? 'correct' : 'wrong', timeSpent });
+    playTone(ok ? 'correct' : 'wrong');
+
+    if (recordWeakOutcome(q, ok)) showToast(state.lang === 'hi' ? '🎉 3/3 सही! Weak Locker से अनलॉक!' : '🎉 3/3 Streak! Graduated from Weak Locker!');
+    $('questionStage').classList.add(ok ? 'flash-correct' : 'flash-wrong');
+    if (btn) btn.classList.add(ok ? 'opt-correct' : 'opt-wrong');
+
+    setTimeout(() => { if (!state.exam.active) return; state.exam.currentIndex++; renderCurrentQuestion(); }, 270);
+  }
+
+  function handleMcq(opt, btn) {
+    if (!state.exam.active || state.exam.isLocked) return;
+    state.exam.isLocked = true; stopTicker();
+    recordAndAdvance(opt === state.exam.questions[state.exam.currentIndex].ans, opt, btn);
+  }
+
+  function handleTypeSubmit() {
+    const ex = state.exam;
+    if (!ex.active || ex.isLocked || !ex.typedVal || ex.typedVal === '.') return;
+    ex.isLocked = true; stopTicker();
+    const ok = Math.abs(Number(ex.typedVal) - ex.questions[ex.currentIndex].numericAns) < 0.05;
+    recordAndAdvance(ok, ex.typedVal, null);
+  }
+
+  function handleTimeout(manualSkip) {
+    const ex = state.exam;
+    if (!ex.active || ex.isLocked) return;
+    ex.isLocked = true; stopTicker();
+    const q = ex.questions[ex.currentIndex];
+    const timeSpent = manualSkip ? Math.min(state.config.speedSec, Math.max(0.1, Number(((performance.now() - ex.qStartPerf) / 1000).toFixed(1)))) : state.config.speedSec;
+    ex.responses.push({ q, userAnswer: null, status: 'skipped', timeSpent });
+    playTone('timeout'); recordWeakOutcome(q, false);
+    $('questionStage').classList.add('flash-timeout');
+    setTimeout(() => { if (!state.exam.active) return; state.exam.currentIndex++; renderCurrentQuestion(); }, manualSkip ? 200 : 300);
+  }
+
+  function emitPostMessage(rec) {
+    const payload = {
+      type: 'CBT_TEST_RESULT', testId: TEST_ID, testFile: TEST_FILE, testName: TEST_NAME,
+      subject: SUBJECT, candidate: CANDIDATE, score: rec.score, maxScore: rec.maxScore,
+      correct: rec.correct, wrong: rec.wrong, skipped: rec.skipped, total: rec.total,
+      accuracy: rec.accuracy, avgTime: rec.avgTime, timestamp: rec.timestamp
+    };
+    try {
+      window.parent.postMessage(payload, '*');
+      state.syncLog.unshift(`${new Date().toLocaleTimeString()} — Emitted CBT_TEST_RESULT (Score: ${rec.score}/${rec.maxScore}, Acc: ${rec.accuracy}%)`);
+    } catch (e) {}
+  }
+
+  function finishExam(earlyQuit) {
+    stopTicker();
+    const ex = state.exam; ex.active = false;
+    if (earlyQuit) {
+      for (let i = ex.responses.length; i < ex.questions.length; i++) ex.responses.push({ q: ex.questions[i], userAnswer: null, status: 'skipped', timeSpent: 0 });
+    }
+    const total = ex.questions.length, pos = state.config.marking === 'ssc' ? 2 : 1, neg = state.config.marking === 'ssc' ? 0.5 : 0.33, maxScore = total * pos;
+    let correct = 0, wrong = 0, skipped = 0, totalTime = 0, timedCount = 0;
+    const cStats = { cube_cyl: { c: 0, t: 0, time: 0 }, cone_sph: { c: 0, t: 0, time: 0 }, prism_pyr: { c: 0, t: 0, time: 0 } };
+
+    for (const r of ex.responses) {
+      if (r.status === 'correct') correct++; else if (r.status === 'wrong') wrong++; else skipped++;
+      if (r.timeSpent > 0) { totalTime += r.timeSpent; timedCount++; }
+      if (cStats[r.q.cat]) { cStats[r.q.cat].t++; if (r.status === 'correct') cStats[r.q.cat].c++; cStats[r.q.cat].time += r.timeSpent; }
+    }
+
+    const score = Number((correct * pos - wrong * neg).toFixed(2));
+    const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+    const avgTime = timedCount > 0 ? Number((totalTime / timedCount).toFixed(1)) : 0;
+    const timestamp = new Date().toISOString();
+
+    const record = {
+      id: `m3d4_${Date.now()}`, testId: TEST_ID, testName: TEST_NAME, subject: SUBJECT, candidate: CANDIDATE,
+      mode: ex.isRetryWrong ? 'Retry Wrong' : (ex.isWeakDrill ? 'Weak Drill' : `${state.config.mode} (${state.config.speedSec}s)`),
+      marking: state.config.marking, score, maxScore, total, correct, wrong, skipped, accuracy, avgTime, cStats, timestamp, note: ''
+    };
+
+    if (!ex.isRetryWrong) { appendAttemptToMaster(record); emitPostMessage(record); }
+    state.lastResult = { record, responses: ex.responses };
+    state.reviewFilter = 'all';
+    renderResultScreen();
+    switchView('result');
+    if (accuracy >= 80) fireConfetti();
+  }
+
+  /* ==========================================================================
+     RESULT SCREEN & 5-COLOR SCORE BAR
+     ========================================================================== */
+  function getScoreZone(pct) {
+    if (pct >= 96) return { color: '#eab308', label: '🥇 Gold — 96% Target Achieved!' };
+    if (pct >= 86) return { color: '#16a34a', label: 'Green Zone (86–95%)' };
+    if (pct >= 66) return { color: '#2563eb', label: 'Blue Zone (66–85%)' };
+    if (pct >= 46) return { color: '#d97706', label: 'Yellow Zone (46–65%)' };
+    return { color: '#dc2626', label: 'Red Zone (0–45%)' };
+  }
+
+  function renderResultScreen() {
+    const { record, responses } = state.lastResult;
+    const repeats = getVaultAttempts().length;
+    const hi = state.lang === 'hi';
+
+    const banner = $('celebrateBanner');
+    banner.classList.toggle('hidden', record.accuracy < 80);
+    banner.classList.toggle('gold', record.accuracy >= 96);
+    if (record.accuracy >= 96) {
+      $('celTitle').textContent = hi ? '🥇 96% लक्ष्य हासिल! गोल्ड मास्टरी!' : '🥇 96% Target Achieved! Gold Mastery!';
+      $('celSub').textContent = hi ? 'पूरा मेंसुरेशन-3D (पेज 108–120) आपकी उंगलियों पर है!' : '100% of Mensuration-3D (Pages 108–120) is locked in!';
+      $('celIcon').textContent = '🥇';
+    } else {
+      $('celTitle').textContent = hi ? 'शानदार 3D ग्रैंड मिक्स प्रदर्शन!' : 'Superb 3D Master Vault Recall!';
+      $('celSub').textContent = hi ? '80%+ एक्यूरेसी! 96% लक्ष्य के बेहद करीब हैं।' : '80%+ Accuracy achieved! Closing in on 96% target.';
+      $('celIcon').textContent = '🏆';
+    }
+
+    $('resHeaderTag').textContent = `Repeat #${repeats} • ${record.mode}`;
+    const z = getScoreZone(record.accuracy);
+    $('scoreBarZone').textContent = z.label;
+    $('scoreBarPct').textContent = `${record.accuracy}% (Target: 96%)`;
+    $('scoreBarFill').style.width = `${record.accuracy}%`;
+    $('scoreBarFill').style.background = z.color;
+
+    $('resScore').textContent = `${record.score} / ${record.maxScore}`;
+    $('resScoreLabel').textContent = record.marking === 'ssc' ? 'Net Score (+2 / −0.5)' : 'Net Score (+1 / −0.33)';
+    $('resAccuracy').textContent = `${record.accuracy}%`;
+    $('resAvgSpeed').textContent = `${record.avgTime}s`;
+    $('resBreakdown').textContent = `${record.correct} / ${record.wrong} / ${record.skipped}`;
+
+    const present = ['cube_cyl', 'cone_sph', 'prism_pyr'].filter(c => record.cStats[c] && record.cStats[c].t > 0);
+    const rows = present.map(c => ({ c, pct: Math.round((record.cStats[c].c / record.cStats[c].t) * 100), cor: record.cStats[c].c, tot: record.cStats[c].t, avg: (record.cStats[c].time / record.cStats[c].t).toFixed(1) }));
+    const maxP = rows.length ? Math.max(...rows.map(r => r.pct)) : 100;
+    const minP = rows.length ? Math.min(...rows.map(r => r.pct)) : 0;
+
+    $('catBreakdownList').innerHTML = rows.map(r => {
+      const cm = getCatMeta(r.c);
+      const isStr = rows.length > 1 && r.pct === maxP && r.pct >= 75;
+      const isWk = rows.length > 1 && r.pct === minP && r.pct < maxP;
+      const tag = isStr ? `<span class="cb-tag strong">${hi ? 'सबसे मज़बूत' : 'Strongest'}</span>` : (isWk ? `<span class="cb-tag weak">${hi ? `रिवीज़न करें (${cm.file})` : `Needs Revision (${cm.file})`}</span>` : '');
+      return `
+        <div class="cb-row">
+          <div class="cb-top">
+            <div style="display:flex;align-items:center;gap:6px;"><span class="badge ${cm.cls}">${cm.name}</span>${tag}</div>
+            <strong style="font-family:var(--font-mono);">${r.pct}% (${r.cor}/${r.tot}) • ${r.avg}s/Q</strong>
+          </div>
+          <div class="cb-track"><div class="cb-fill ${isStr ? 'strong' : (isWk ? 'weak' : '')}" style="width:${r.pct}%"></div></div>
+        </div>`;
+    }).join('');
+
+    $('btnRetryWrong').classList.toggle('hidden', responses.filter(r => r.status !== 'correct').length === 0);
+    renderReviewList();
+  }
+
+  function renderReviewList() {
+    const { responses } = state.lastResult;
+    const slowCut = state.config.speedSec * 0.65;
+    let list = responses;
+    if (state.reviewFilter === 'wrong_skip') list = responses.filter(r => r.status !== 'correct');
+    else if (state.reviewFilter === 'slow') list = responses.filter(r => r.timeSpent >= slowCut);
+
+    $('reviewFilterPills').querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p.getAttribute('data-filter') === state.reviewFilter));
+    if (!list.length) { $('reviewList').innerHTML = `<div style="text-align:center;padding:18px;color:var(--slate-500);font-size:13px;">No questions match this filter.</div>`; return; }
+
+    const hi = state.lang === 'hi';
+    $('reviewList').innerHTML = list.map((r, i) => {
+      const cm = getCatMeta(r.q.cat);
+      const stL = r.status === 'correct' ? (hi ? 'सही' : 'Correct') : (r.status === 'wrong' ? (hi ? 'गलत' : 'Wrong') : (hi ? 'छोड़ा गया' : 'Skipped'));
+      return `
+        <div class="review-item st-${r.status}">
+          <div class="review-head">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><strong>#${i + 1}</strong><span class="badge ${cm.cls}">${cm.name}</span><span class="badge b-mode">${r.q.qType}</span></div>
+            <div style="display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;"><span style="color:var(--slate-500);">${r.timeSpent}s</span><span class="st-tag ${r.status}">${stL}</span></div>
+          </div>
+          <div class="review-body-flex"><div class="review-svg-mini">${renderShapeSVG(r.q.svg)}</div><div class="review-q-text">${hi ? r.q.qHi : r.q.qEn}</div></div>
+          <div class="review-ans-row"><span>${hi ? 'आपका उत्तर' : 'Your Answer'}: <strong>${r.userAnswer === null ? '—' : r.userAnswer}</strong></span><span>${hi ? 'सही उत्तर' : 'Correct'}: <strong style="color:var(--green-600);">${r.q.ans}</strong></span></div>
+          <div class="trick-box"><span class="trick-title">${hi ? 'शॉर्टकट / हल:' : 'Shortcut / Solution:'}</span>${hi ? r.q.solHi : r.q.solEn}</div>
+        </div>`;
+    }).join('');
+  }
+
+  /* ==========================================================================
+     3-TAB MASTER TRACKER & SVG CHARTS
+     ========================================================================== */
+  function computeDailyStreak(atts) {
+    if (!atts.length) return 0;
+    const days = new Set(atts.map(a => (a.timestamp || '').slice(0, 10)).filter(Boolean));
+    let streak = 0; const d = new Date();
+    for (let i = 0; i < 365; i++) {
+      const k = d.toISOString().slice(0, 10);
+      if (days.has(k)) { streak++; d.setDate(d.getDate() - 1); } else if (i === 0) d.setDate(d.getDate() - 1); else break;
+    }
+    return streak;
+  }
+
+  function renderLineSVG(values, maxCeil, color, unit) {
+    if (!values.length) return `<div style="padding:26px 8px;text-align:center;color:var(--slate-400);font-size:12px;">Complete a test to view trend</div>`;
+    const w = 320, h = 120, pad = 22, hi = Math.max(maxCeil, ...values, 1);
+    const pts = values.map((v, i) => ({ x: values.length === 1 ? w / 2 : pad + (i * (w - pad * 2)) / (values.length - 1), y: h - pad - (v / hi) * (h - pad * 2), v }));
+    return `<svg class="svg-chart" viewBox="0 0 ${w} ${h}"><line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#cbd5e1" stroke-width="1"/><polyline fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}"/>${pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="${color}" stroke="#fff" stroke-width="1.5"/><text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" font-size="9" fill="#475569" font-weight="700">${p.v}${unit}</text>`).join('')}</svg>`;
+  }
+
+  function renderTracker() {
+    const atts = getVaultAttempts(), total = atts.length, streak = computeDailyStreak(atts);
+    const bestAcc = total ? Math.max(...atts.map(a => a.accuracy || 0)) : 0;
+    const speeds = atts.map(a => a.avgTime).filter(v => v > 0);
+    const bestSpd = speeds.length ? `${Math.min(...speeds)}s` : '—';
+
+    $('trTotalRepeats').textContent = total; $('trDailyStreak').textContent = `${streak}d`;
+    $('trBestAcc').textContent = `${bestAcc}%`; $('trBestSpeed').textContent = bestSpd;
+
+    const target = total < 21 ? 21 : (total < 50 ? 50 : 101);
+    $('trMilestoneCount').textContent = `${total} / ${target}`;
+    $('trMilestoneFill').style.width = `${Math.min(100, Math.round((total / target) * 100))}%`;
+
+    const last12 = atts.slice(-12);
+    $('chartAccSvg').innerHTML = renderLineSVG(last12.map(a => a.accuracy || 0), 100, '#2563eb', '%');
+    $('chartSpdSvg').innerHTML = renderLineSVG(last12.map(a => a.avgTime || 0), 20, '#16a34a', 's');
+
+    const tbody = $('historyTableBody');
+    if (!atts.length) { tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--slate-400);padding:18px;">No 3D Master Vault attempts yet.</td></tr>`; }
+    else {
+      tbody.innerHTML = atts.slice().reverse().map(a => `
+        <tr>
+          <td>${a.timestamp ? new Date(a.timestamp).toLocaleDateString() : '—'}</td>
+          <td>${a.mode || 'grand_mix'}</td>
+          <td><strong>${a.score}/${a.maxScore || a.total}</strong></td>
+          <td>${a.accuracy}%</td><td>${a.avgTime}s</td>
+          <td><input class="note-input" data-aid="${a.id}" value="${(a.note || '').replace(/"/g, '&quot;')}" placeholder="Add note..."></td>
+        </tr>`).join('');
+      tbody.querySelectorAll('.note-input').forEach(inp => inp.addEventListener('change', () => { updateAttemptNote(inp.getAttribute('data-aid'), inp.value.trim()); showToast('Note saved'); }));
+    }
+
+    // Tab 2: Weak Locker
+    const weakList = Object.values(loadWeakMap());
+    $('btnTrackerDrillWeak').classList.toggle('hidden', weakList.length === 0);
+    $('btnClearWeakStep1').classList.toggle('hidden', weakList.length === 0);
+    $('clearWeakConfirmWrap').classList.add('hidden');
+    const hi = state.lang === 'hi';
+    if (!weakList.length) { $('weakLockerGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--slate-500);font-size:13px;">Weak Locker is empty! Great job.</div>`; }
+    else {
+      $('weakLockerGrid').innerHTML = weakList.map(w => {
+        const cm = getCatMeta(w.cat), s = w.streak || 0;
+        const dots = [0, 1, 2].map(i => `<span class="streak-dot ${i < s ? 'filled' : ''}"></span>`).join('');
+        return `
+          <div class="weak-chip-card">
+            <div class="weak-chip-head"><div class="weak-mini-icon">${renderShapeSVG(w.svg)}</div><div class="weak-chip-expr">${hi ? w.qHi : w.qEn}</div><button class="weak-remove-btn" data-wid="${w.id}">✕</button></div>
+            <div style="font-size:12px;color:var(--green-600);font-weight:800;">Ans: ${w.ans}</div>
+            <div class="weak-chip-bottom"><span class="badge ${cm.cls}">${cm.name}</span><span class="streak-dots">${dots} <strong>${s}/3</strong></span></div>
+          </div>`;
+      }).join('');
+      $('weakLockerGrid').querySelectorAll('.weak-remove-btn').forEach(btn => btn.addEventListener('click', () => { const m = loadWeakMap(); delete m[btn.getAttribute('data-wid')]; saveWeakMap(m); updateWeakBadge(); renderTracker(); showToast('Removed'); }));
+    }
+
+    if (state.syncLog.length) $('syncLogText').innerHTML = state.syncLog.slice(0, 5).map(l => `<div>• ${l}</div>`).join('');
+    $('resetConfirmWrap').classList.add('hidden'); $('btnResetStep1').classList.remove('hidden');
+  }
+
+  /* ==========================================================================
+     CSV / JSON BACKUP & SAFE MERGE IMPORT
+     ========================================================================== */
+  function dl(c, f, m) { const u = URL.createObjectURL(new Blob([c], { type: m })); const a = document.createElement('a'); a.href = u; a.download = f; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u); }
+  function exportCSV() {
+    const a = getVaultAttempts(); if (!a.length) { showToast('No attempts'); return; }
+    const h = ['Date', 'Mode', 'Score', 'MaxScore', 'Correct', 'Wrong', 'Skipped', 'Accuracy%', 'AvgTime', 'Note'];
+    dl([h.join(','), ...a.map(x => [x.timestamp, x.mode, x.score, x.maxScore, x.correct, x.wrong, x.skipped, x.accuracy, x.avgTime, `"${(x.note || '').replace(/"/g, '""')}"`].join(','))].join('\n'), 'mens3d_4_master_vault.csv', 'text/csv');
+    showToast('CSV exported');
+  }
+  function exportJSON() {
+    dl(JSON.stringify({ exportedAt: new Date().toISOString(), testId: TEST_ID, weakList: loadWeakMap(), attempts: getVaultAttempts() }, null, 2), 'mens3d_4_master_vault_backup.json', 'application/json');
+    showToast('JSON backup downloaded');
+  }
+  function importJSON(file) {
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const p = JSON.parse(r.result); let added = 0;
+        if (Array.isArray(p.attempts)) {
+          const m = readMasterTrackerRaw(), ex = new Set(m.attempts.map(x => x && x.id));
+          for (const it of p.attempts) if (it && it.id && !ex.has(it.id)) { m.attempts.push(it); added++; }
+          writeMasterTrackerRaw(m);
+        }
+        if (p.weakList && typeof p.weakList === 'object') saveWeakMap(Object.assign({}, p.weakList, loadWeakMap()));
+        updateWeakBadge(); renderTracker(); showToast(`Merged ${added} new attempts`);
+      } catch (e) { showToast('Invalid JSON file'); }
+    };
+    r.readAsText(file);
+  }
+
+  /* ==========================================================================
+     EVENT LISTENERS
+     ========================================================================== */
+  $('navPractice').addEventListener('click', () => { if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; } switchView('start'); });
+  $('navCards').addEventListener('click', () => { if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; } switchView('cards'); });
+  $('navTracker').addEventListener('click', () => { if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; } switchView('tracker'); });
+  $('langToggle').addEventListener('click', () => { state.lang = state.lang === 'en' ? 'hi' : 'en'; localStorage.setItem(LANG_KEY, state.lang); applyLanguage(); });
+  $('soundToggle').addEventListener('click', () => { state.soundOn = !state.soundOn; localStorage.setItem(SOUND_KEY, state.soundOn ? 'on' : 'off'); applyLanguage(); });
+
+  $('catChipsGrid').querySelectorAll('.cat-chip').forEach(btn => btn.addEventListener('click', () => {
+    const c = btn.getAttribute('data-cat');
+    if (state.config.cats.has(c)) { if (state.config.cats.size <= 1) { showToast('Keep at least 1 category active'); return; } state.config.cats.delete(c); btn.classList.remove('active'); }
+    else { state.config.cats.add(c); btn.classList.add('active'); }
+    $('activeCatCount').textContent = `${state.config.cats.size} / 3 Active`;
+  }));
+  $('modeGrid').querySelectorAll('.mode-card').forEach(btn => btn.addEventListener('click', () => {
+    $('modeGrid').querySelectorAll('.mode-card').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected'); state.config.mode = btn.getAttribute('data-mode');
+    $('qCountWrap').classList.toggle('hidden', state.config.mode === 'pdf_examples');
+  }));
+  $('ansModeRow').querySelectorAll('.chip-btn').forEach(btn => btn.addEventListener('click', () => { $('ansModeRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); state.config.ansMode = btn.getAttribute('data-amode'); }));
+  $('speedRow').querySelectorAll('.chip-btn').forEach(btn => btn.addEventListener('click', () => { $('speedRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); state.config.speedSec = Number(btn.getAttribute('data-speed')); }));
+  $('qCountRow').querySelectorAll('.chip-btn').forEach(btn => btn.addEventListener('click', () => { $('qCountRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); state.config.qCount = Number(btn.getAttribute('data-count')); }));
+  $('markingRow').querySelectorAll('.chip-btn').forEach(btn => btn.addEventListener('click', () => { $('markingRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); state.config.marking = btn.getAttribute('data-mark'); }));
+
+  $('btnStartTest').addEventListener('click', () => startExam());
+  function startWeakDrill() { const l = Object.values(loadWeakMap()).map(w => Object.assign({}, w, { fromWeak: true })); if (!l.length) { showToast('Weak Locker is empty'); return; } startExam({ customList: l, isWeakDrill: true }); }
+  $('btnStartWeak').addEventListener('click', startWeakDrill);
+  $('btnTrackerDrillWeak').addEventListener('click', startWeakDrill);
+
+  // Flip-Cards listeners
+  $('fcFilterRow').querySelectorAll('.filter-pill').forEach(p => p.addEventListener('click', () => {
+    const c = p.getAttribute('data-fcat'); state.deck.filter = c;
+    state.deck.list = c === 'all' ? FORMULA_BANK.slice() : FORMULA_BANK.filter(x => x.cat === c);
+    state.deck.idx = 0; state.deck.flipped = false; renderDeckCard();
+  }));
+  $('deckCard').addEventListener('click', () => { state.deck.flipped = !state.deck.flipped; renderDeckCard(); });
+  $('btnDeckFlip').addEventListener('click', () => { state.deck.flipped = !state.deck.flipped; renderDeckCard(); });
+  $('btnDeckPrev').addEventListener('click', () => { state.deck.idx = (state.deck.idx - 1 + state.deck.list.length) % state.deck.list.length; state.deck.flipped = false; renderDeckCard(); });
+  $('btnDeckNext').addEventListener('click', () => { state.deck.idx = (state.deck.idx + 1) % state.deck.list.length; state.deck.flipped = false; renderDeckCard(); });
+  $('btnDeckShuffle').addEventListener('click', () => { state.deck.list = shuffle(state.deck.list); state.deck.idx = 0; state.deck.flipped = false; renderDeckCard(); showToast('Deck shuffled'); });
+  $('btnDeckWeak').addEventListener('click', () => {
+    const c = state.deck.list[state.deck.idx]; if (!c) return;
+    recordWeakOutcome(normStatic(c, 'Formula Recall'), false);
+    showToast(state.lang === 'hi' ? '🔒 Weak Locker में सेव किया गया!' : '🔒 Sent to Weak Locker!');
+  });
+
+  // Numpad & Exam controls
+  $('numpadGrid').querySelectorAll('.num-key').forEach(btn => btn.addEventListener('click', () => {
+    if (!state.exam.active || state.exam.isLocked) return;
+    const k = btn.getAttribute('data-key');
+    if (k === 'back') state.exam.typedVal = state.exam.typedVal.slice(0, -1);
+    else if (k === '.' && state.exam.typedVal.includes('.')) return;
+    else if (state.exam.typedVal.length < 8) state.exam.typedVal += k;
+    updateTypeDisplay();
+  }));
+  $('btnTypeClear').addEventListener('click', () => { if (!state.exam.active || state.exam.isLocked) return; state.exam.typedVal = ''; updateTypeDisplay(); });
+  $('btnTypeSubmit').addEventListener('click', handleTypeSubmit);
+  $('btnSkipQ').addEventListener('click', () => handleTimeout(true));
+  $('btnQuitExam').addEventListener('click', () => $('quitModal').classList.remove('hidden'));
+  $('btnModalCancel').addEventListener('click', () => $('quitModal').classList.add('hidden'));
+  $('btnModalConfirm').addEventListener('click', () => { $('quitModal').classList.add('hidden'); finishExam(true); });
+
+  document.addEventListener('keydown', (e) => {
+    if (!state.exam.active || state.exam.isLocked) return;
+    const q = state.exam.questions[state.exam.currentIndex]; if (!q) return;
+    if (useNumpadForQ(q)) {
+      if (/^[0-9]$/.test(e.key) && state.exam.typedVal.length < 8) { state.exam.typedVal += e.key; updateTypeDisplay(); }
+      else if (e.key === '.' && !state.exam.typedVal.includes('.')) { state.exam.typedVal += '.'; updateTypeDisplay(); }
+      else if (e.key === 'Backspace') { state.exam.typedVal = state.exam.typedVal.slice(0, -1); updateTypeDisplay(); }
+      else if (e.key === 'Enter') handleTypeSubmit();
+    } else {
+      const m = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+      const k = e.key.toLowerCase();
+      if (k in m) { const btns = $('mcqContainer').querySelectorAll('.option-btn'); if (btns[m[k]]) btns[m[k]].click(); }
+    }
+  });
+
+  // Result buttons
+  $('btnRetryWrong').addEventListener('click', () => startExam({ customList: state.lastResult.responses.filter(r => r.status !== 'correct').map(r => r.q), isRetryWrong: true }));
+  $('btnNewGrandMix').addEventListener('click', () => startExam());
+  $('btnOpenCards').addEventListener('click', () => switchView('cards'));
+  $('reviewFilterPills').querySelectorAll('.filter-pill').forEach(p => p.addEventListener('click', () => { state.reviewFilter = p.getAttribute('data-filter'); renderReviewList(); }));
+
+  // Tracker tabs & inline confirmations
+  document.querySelectorAll('.tracker-tab').forEach(tab => tab.addEventListener('click', () => {
+    state.trackerTab = tab.getAttribute('data-tab');
+    document.querySelectorAll('.tracker-tab').forEach(t => t.classList.toggle('active', t === tab));
+    $('trackerTabProgress').classList.toggle('hidden', state.trackerTab !== 'progress');
+    $('trackerTabWeak').classList.toggle('hidden', state.trackerTab !== 'weak');
+    $('trackerTabSync').classList.toggle('hidden', state.trackerTab !== 'sync');
+  }));
+  $('btnClearWeakStep1').addEventListener('click', () => { $('btnClearWeakStep1').classList.add('hidden'); $('clearWeakConfirmWrap').classList.remove('hidden'); });
+  $('btnClearWeakCancel').addEventListener('click', () => { $('clearWeakConfirmWrap').classList.add('hidden'); $('btnClearWeakStep1').classList.remove('hidden'); });
+  $('btnClearWeakConfirm').addEventListener('click', () => { saveWeakMap({}); updateWeakBadge(); renderTracker(); showToast('Weak Locker cleared'); });
+
+  $('btnResetStep1').addEventListener('click', () => { $('btnResetStep1').classList.add('hidden'); $('resetConfirmWrap').classList.remove('hidden'); });
+  $('btnResetCancel').addEventListener('click', () => { $('resetConfirmWrap').classList.add('hidden'); $('btnResetStep1').classList.remove('hidden'); });
+  $('btnResetConfirm').addEventListener('click', () => {
+    const m = readMasterTrackerRaw(); m.attempts = m.attempts.filter(a => !a || a.testId !== TEST_ID);
+    writeMasterTrackerRaw(m); saveWeakMap({}); updateWeakBadge(); renderTracker(); showToast('M3D 4 data reset');
+  });
+
+  $('btnManualResync').addEventListener('click', () => { const a = getVaultAttempts(); if (!a.length) { showToast('No attempts'); return; } emitPostMessage(a[a.length - 1]); renderTracker(); showToast('Resync sent'); });
+  $('btnExportCsv').addEventListener('click', exportCSV);
+  $('btnExportJson').addEventListener('click', exportJSON);
+  $('btnImportJson').addEventListener('click', () => $('jsonFileInput').click());
+  $('jsonFileInput').addEventListener('change', (e) => { importJSON(e.target.files[0]); e.target.value = ''; });
+
+  // Initialize
+  applyLanguage();
+  renderStartSummary();
+  renderDeckCard();
+})();
+</script>
+</body>
+</html>
