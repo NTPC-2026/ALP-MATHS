@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>M3D 2: Cone, Frustum &amp; Spheres — Visual CBT</title>
+<style>
+  /* ==========================================================================
+     DESIGN TOKENS & RESET (100% Offline Native CSS — Zero External CDNs)
+     ========================================================================== */
+  :root {
+    --navy-950: #0b1120;
+    --navy-900: #111827;
+    --indigo-900: #1e1b4b;
+    --indigo-700: #3730a3;
+    --indigo-600: #4f46e5;
+    --indigo-500: #6366f1;
+    --indigo-100: #e0e7ff;
+    --indigo-50: #eef2ff;
+    --blue-600: #2563eb;
+    --blue-100: #dbeafe;
+    --green-600: #16a34a;
+    --green-500: #22c55e;
+    --green-100: #dcfce7;
+    --green-50: #f0fdf4;
+    --amber-600: #d97706;
+    --amber-500: #f59e0b;
+    --amber-100: #fef3c7;
+    --amber-50: #fffbeb;
+    --gold-500: #eab308;
+    --gold-100: #fef9c3;
+    --red-600: #dc2626;
+    --red-500: #ef4444;
+    --red-100: #fee2e2;
+    --red-50: #fef2f2;
+    --teal-700: #0f766e;
+    --teal-100: #ccfbf1;
+    --purple-700: #7e22ce;
+    --purple-100: #f3e8ff;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --white: #ffffff;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.09);
+    --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.14);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--slate-100);
+    color: var(--slate-900);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-color: transparent; }
+  .hidden { display: none !important; }
+
+  /* Stacked Native HTML Math Fractions */
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; line-height: 1.1; font-size: 0.88em;
+  }
+  .frac .num { border-bottom: 1.8px solid currentColor; padding: 0 4px 2px; }
+  .frac .den { padding: 2px 4px 0; }
+  sup { font-size: 0.68em; vertical-align: super; line-height: 0; }
+  sub { font-size: 0.68em; vertical-align: sub; line-height: 0; }
+
+  /* Confetti Canvas */
+  #confettiCanvas {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 95;
+  }
+
+  /* ==========================================================================
+     STICKY HEADER & NAVIGATION
+     ========================================================================== */
+  .app-header {
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--indigo-900) 100%);
+    color: var(--white);
+    padding: 10px 14px;
+    position: sticky; top: 0; z-index: 40;
+    box-shadow: var(--shadow-md);
+  }
+  .header-inner {
+    max-width: 980px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(99, 102, 241, 0.28);
+    border: 1px solid rgba(165, 180, 252, 0.35);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: #c7d2fe; margin-top: 2px; }
+
+  .header-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .nav-pills {
+    display: flex; background: rgba(255, 255, 255, 0.12);
+    padding: 3px; border-radius: 10px; gap: 3px;
+  }
+  .nav-pill {
+    color: #cbd5e1; font-size: 12px; font-weight: 700;
+    padding: 6px 10px; border-radius: 7px; transition: all 0.15s ease;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .nav-pill.active { background: var(--white); color: var(--navy-950); box-shadow: var(--shadow-sm); }
+  .nav-badge {
+    background: var(--amber-500); color: var(--navy-950);
+    font-size: 10px; font-weight: 800; min-width: 18px; height: 18px;
+    padding: 0 5px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .icon-toggle {
+    background: rgba(255, 255, 255, 0.14); color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 12px; font-weight: 700; padding: 6px 9px; border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .icon-toggle:hover { background: rgba(255, 255, 255, 0.22); }
+  .icon-toggle.muted { opacity: 0.6; }
+
+  /* ==========================================================================
+     LAYOUT, CARDS & BADGES
+     ========================================================================== */
+  .container { max-width: 980px; margin: 0 auto; padding: 12px 12px 48px; }
+  .card {
+    background: var(--white); border-radius: var(--radius-lg);
+    border: 1px solid var(--slate-200); box-shadow: var(--shadow-sm);
+    padding: 16px; margin-bottom: 12px;
+  }
+  .section-label {
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--slate-500); margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+
+  .summary-strip {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    border: 1px solid #a5b4fc; border-radius: var(--radius-md);
+    padding: 11px 14px; margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .strip-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .strip-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--white); border: 1px solid var(--slate-200);
+    padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--slate-800);
+  }
+  .strip-pill.target { background: var(--navy-950); color: #fde047; border-color: var(--navy-950); }
+  .strip-pill.amber { background: var(--amber-50); border-color: #fcd34d; color: var(--amber-600); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+  }
+  .b-cone { background: var(--amber-100); color: #b45309; }
+  .b-frus { background: var(--purple-100); color: var(--purple-700); }
+  .b-sph { background: var(--blue-100); color: var(--blue-600); }
+  .b-hemi { background: var(--teal-100); color: var(--teal-700); }
+  .b-mode { background: var(--slate-200); color: var(--slate-700); }
+  .b-weak { background: var(--amber-100); color: var(--amber-600); border: 1px solid #fcd34d; }
+
+  /* ==========================================================================
+     CONFIG SELECTORS & BUTTONS
+     ========================================================================== */
+  .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  @media (max-width: 600px) { .mode-grid { grid-template-columns: 1fr; } }
+  .mode-card {
+    text-align: left; padding: 11px 13px; border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200); background: var(--slate-50);
+    transition: all 0.15s ease;
+  }
+  .mode-card:hover { border-color: var(--indigo-500); background: var(--white); }
+  .mode-card.selected {
+    border-color: var(--indigo-600); background: var(--indigo-50);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  }
+  .mode-card-title { font-size: 13.5px; font-weight: 800; color: var(--slate-900); margin-bottom: 3px; }
+  .mode-card-desc { font-size: 11.8px; color: var(--slate-600); line-height: 1.35; }
+
+  .topic-chips-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 640px) { .topic-chips-grid { grid-template-columns: repeat(2, 1fr); } }
+  .topic-chip {
+    padding: 10px 11px; border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200); background: var(--slate-50);
+    text-align: left; transition: all 0.15s ease;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 12.5px; font-weight: 700; color: var(--slate-800);
+  }
+  .topic-chip.active { border-color: var(--indigo-600); background: var(--indigo-50); color: var(--indigo-700); }
+  .topic-check {
+    width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--slate-300);
+    display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--white); flex-shrink: 0;
+  }
+  .topic-chip.active .topic-check { background: var(--indigo-600); border-color: var(--indigo-600); }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-btn {
+    flex: 1 1 auto; min-width: 72px; padding: 9px 10px; border-radius: var(--radius-sm);
+    border: 2px solid var(--slate-200); background: var(--white); color: var(--slate-700);
+    font-size: 12.5px; font-weight: 700; text-align: center; transition: all 0.15s ease;
+  }
+  .chip-btn:hover { border-color: var(--indigo-500); }
+  .chip-btn.selected { border-color: var(--indigo-600); background: var(--indigo-600); color: var(--white); }
+  .config-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .config-grid-2 { grid-template-columns: 1fr; } }
+
+  .btn-primary {
+    width: 100%; padding: 13px 18px; border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--indigo-600) 0%, var(--indigo-700) 100%);
+    color: var(--white); font-size: 15px; font-weight: 800;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    transition: transform 0.12s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-primary:active { transform: scale(0.985); }
+  .btn-secondary {
+    padding: 9px 14px; border-radius: var(--radius-sm);
+    background: var(--slate-100); border: 1px solid var(--slate-300);
+    color: var(--slate-800); font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-secondary:hover { background: var(--slate-200); }
+  .btn-amber {
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    background: var(--amber-600); color: var(--white);
+    font-size: 12.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-amber:hover { background: #b45309; }
+  .btn-danger-outline {
+    padding: 7px 12px; border-radius: var(--radius-sm);
+    border: 1px solid #fca5a5; background: var(--red-50); color: var(--red-600);
+    font-size: 12px; font-weight: 700;
+  }
+  .btn-danger-outline:hover { background: var(--red-100); }
+  .btn-danger-solid {
+    padding: 7px 12px; border-radius: var(--radius-sm);
+    background: var(--red-600); color: var(--white); font-size: 12.5px; font-weight: 700;
+  }
+
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .filter-pill {
+    padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    background: var(--slate-100); color: var(--slate-600); border: 1px solid var(--slate-200);
+  }
+  .filter-pill.active { background: var(--navy-950); color: var(--white); border-color: var(--navy-950); }
+
+  /* ==========================================================================
+     VIEW 2: INTERACTIVE VISUAL FORMULA FLIP DECK (12 CARDS)
+     ========================================================================== */
+  .deck-stage { max-width: 560px; margin: 0 auto; }
+  .deck-card {
+    background: var(--white); border: 2px solid var(--indigo-100);
+    border-radius: var(--radius-lg); padding: 18px;
+    box-shadow: var(--shadow-md); cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+    min-height: 320px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .deck-card.flipped { border-color: var(--green-500); background: var(--green-50); }
+  .deck-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .deck-counter { font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--slate-500); }
+  .deck-svg-box {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 10px;
+    display: flex; align-items: center; justify-content: center; height: 155px; margin-bottom: 12px;
+  }
+  .deck-svg-box svg { max-height: 138px; width: auto; max-width: 100%; }
+  .deck-title { font-size: 16px; font-weight: 800; color: var(--navy-950); text-align: center; margin-bottom: 6px; }
+  .deck-tap-hint { font-size: 12px; color: var(--indigo-600); font-weight: 700; text-align: center; padding: 8px 0; }
+  .deck-back {
+    background: var(--white); border: 1.5px dashed var(--green-600);
+    border-radius: var(--radius-md); padding: 12px; text-align: center;
+  }
+  .deck-formula { font-size: 16.5px; font-weight: 800; color: var(--navy-950); line-height: 1.5; margin-bottom: 6px; }
+  .deck-hook { font-size: 12.5px; color: var(--slate-700); line-height: 1.45; }
+  .deck-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .deck-controls > button { flex: 1 1 auto; }
+
+  /* ==========================================================================
+     VIEW 3: LIVE CBT EXAM SCREEN
+     ========================================================================== */
+  .exam-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .exam-left-meta { display: flex; align-items: center; gap: 8px; }
+  .q-counter {
+    font-size: 13.5px; font-weight: 800; color: var(--navy-950);
+    background: var(--slate-100); padding: 6px 11px; border-radius: 8px;
+  }
+  .live-score-pill {
+    font-family: var(--font-mono); font-size: 12.5px; font-weight: 800;
+    color: var(--indigo-700); background: var(--indigo-50);
+    border: 1px solid var(--indigo-100); padding: 6px 10px; border-radius: 8px;
+  }
+  .timer-pill {
+    font-family: var(--font-mono); font-size: 16px; font-weight: 800;
+    padding: 5px 14px; border-radius: 8px;
+    background: var(--green-100); color: var(--green-600);
+    min-width: 68px; text-align: center; transition: background 0.2s, color 0.2s;
+  }
+  .timer-pill.amber { background: var(--amber-100); color: var(--amber-600); }
+  .timer-pill.red { background: var(--red-100); color: var(--red-600); }
+  .timer-pill.calm { background: var(--slate-100); color: var(--slate-600); }
+
+  .progress-track { width: 100%; height: 8px; background: var(--slate-200); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+  .progress-fill { height: 100%; width: 100%; background: var(--green-500); border-radius: 99px; transition: width 0.25s linear, background-color 0.2s ease; }
+  .progress-fill.amber { background: var(--amber-500); }
+  .progress-fill.red { background: var(--red-500); }
+
+  .question-stage {
+    text-align: center; padding: 15px 14px;
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); margin-bottom: 14px;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .question-stage.flash-correct { background: var(--green-50); border-color: var(--green-500); }
+  .question-stage.flash-wrong { background: var(--red-50); border-color: var(--red-500); }
+  .question-stage.flash-timeout { background: var(--amber-50); border-color: var(--amber-500); }
+
+  .stage-badges { display: flex; justify-content: center; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; }
+  .exam-svg-wrap { display: flex; justify-content: center; align-items: center; margin: 4px auto 10px; max-height: 145px; }
+  .exam-svg-wrap svg { max-height: 138px; width: auto; max-width: 100%; }
+  .question-text {
+    font-size: clamp(15.5px, 4vw, 19.5px); font-weight: 800; color: var(--navy-950);
+    line-height: 1.4; max-width: 720px; margin: 0 auto;
+  }
+
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 520px) { .options-grid { grid-template-columns: 1fr; } }
+  .option-btn {
+    padding: 13px 14px 13px 40px; border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200); background: var(--white);
+    font-size: clamp(14.5px, 3.8vw, 17px); font-weight: 800; color: var(--navy-950);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; transition: all 0.12s ease; min-height: 56px;
+  }
+  .option-btn:hover { border-color: var(--indigo-500); background: var(--indigo-50); }
+  .option-btn:active { transform: scale(0.98); }
+  .option-key {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    font-size: 11.5px; font-weight: 800; color: var(--slate-600);
+    background: var(--slate-100); width: 24px; height: 24px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option-btn.opt-correct { background: var(--green-100); border-color: var(--green-600); color: var(--green-600); }
+  .option-btn.opt-wrong { background: var(--red-100); border-color: var(--red-600); color: var(--red-600); }
+
+  /* Custom Numpad (0-9, ., Backspace, C, Check ↵) */
+  .type-display {
+    width: 100%; max-width: 340px; margin: 0 auto 10px;
+    padding: 10px 14px; border-radius: var(--radius-md);
+    border: 2px solid var(--indigo-500); background: var(--white);
+    font-family: var(--font-mono); font-size: 25px; font-weight: 800;
+    text-align: center; color: var(--navy-950); min-height: 50px; letter-spacing: 0.04em;
+  }
+  .type-display.placeholder {
+    color: var(--slate-400); font-size: 14px; font-family: var(--font-sans);
+    font-weight: 600; display: flex; align-items: center; justify-content: center;
+  }
+  .numpad-grid { max-width: 340px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .num-key {
+    padding: 12px 6px; border-radius: var(--radius-sm);
+    background: var(--slate-100); border: 1px solid var(--slate-300);
+    font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--navy-950);
+  }
+  .num-key:active { background: var(--slate-200); transform: scale(0.96); }
+  .num-key.key-sym { background: var(--indigo-50); color: var(--indigo-700); border-color: var(--indigo-100); }
+  .num-key.key-clear { background: var(--red-50); color: var(--red-600); border-color: #fca5a5; font-family: var(--font-sans); font-size: 14px; }
+  .num-key.key-back { background: var(--amber-50); color: var(--amber-600); border-color: #fcd34d; font-family: var(--font-sans); font-size: 16px; }
+  .num-key.key-enter {
+    background: linear-gradient(135deg, var(--indigo-600) 0%, var(--indigo-700) 100%);
+    color: var(--white); border: none; font-family: var(--font-sans); font-size: 15px; font-weight: 800;
+  }
+
+  .exam-footer-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+  .kbd-hint { text-align: center; font-size: 11px; color: var(--slate-400); margin-top: 8px; }
+
+  /* ==========================================================================
+     VIEW 4: RESULT SCREEN & 5-COLOR SCORE BAR (96% TARGET)
+     ========================================================================== */
+  .celebrate-banner {
+    background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+    color: var(--white); border-radius: var(--radius-md);
+    padding: 13px 16px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .celebrate-banner.gold {
+    background: linear-gradient(135deg, #ca8a04 0%, #eab308 50%, #a16207 100%);
+    box-shadow: 0 4px 16px rgba(234, 179, 8, 0.35);
+  }
+
+  .score-bar-box {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 14px;
+  }
+  .score-bar-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: var(--slate-700); margin-bottom: 8px; }
+  .score-bar-track { position: relative; height: 14px; background: var(--slate-200); border-radius: 99px; overflow: visible; }
+  .score-bar-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+  .target-marker { position: absolute; top: -5px; left: 96%; transform: translateX(-50%); width: 3px; height: 24px; background: var(--navy-950); border-radius: 2px; }
+  .target-marker::after { content: '96%'; position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 9.5px; font-weight: 800; color: var(--navy-950); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 11px 10px; text-align: center; }
+  .kpi-val { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--navy-950); }
+  .kpi-val.green { color: var(--green-600); }
+  .kpi-val.indigo { color: var(--indigo-600); }
+  .kpi-label { font-size: 11px; font-weight: 600; color: var(--slate-500); margin-top: 3px; }
+
+  .topic-breakdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .topic-breakdown-grid { grid-template-columns: repeat(2, 1fr); } }
+  .tb-card { border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 9px 10px; background: var(--white); text-align: center; }
+  .tb-stat { font-family: var(--font-mono); font-size: 16px; font-weight: 800; color: var(--navy-950); margin-top: 4px; }
+  .tb-sub { font-size: 10.5px; color: var(--slate-500); }
+
+  .result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .result-actions > button { flex: 1 1 140px; }
+
+  .review-item { border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 12px 13px; margin-bottom: 10px; background: var(--white); }
+  .review-item.st-wrong { border-left: 4px solid var(--red-500); }
+  .review-item.st-skipped { border-left: 4px solid var(--amber-500); }
+  .review-item.st-correct { border-left: 4px solid var(--green-500); }
+  .review-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .review-body-flex { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .review-svg-mini {
+    width: 108px; height: 80px; background: var(--slate-50);
+    border: 1px solid var(--slate-200); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 4px;
+  }
+  .review-svg-mini svg { max-height: 70px; max-width: 100%; width: auto; }
+  .review-q-text { font-size: 14px; font-weight: 800; color: var(--navy-950); flex: 1 1 220px; }
+  .st-tag { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+  .st-tag.correct { background: var(--green-100); color: var(--green-600); }
+  .st-tag.wrong { background: var(--red-100); color: var(--red-600); }
+  .st-tag.skipped { background: var(--amber-100); color: var(--amber-600); }
+  .review-ans-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--slate-700); margin-bottom: 8px; }
+  .trick-box { background: var(--slate-50); border: 1px dashed var(--indigo-500); border-radius: var(--radius-sm); padding: 8px 11px; font-size: 12.5px; color: var(--slate-800); line-height: 1.5; }
+  .trick-title { font-weight: 800; color: var(--indigo-700); margin-right: 4px; }
+
+  /* ==========================================================================
+     VIEW 5: 3-TAB MASTER TRACKER
+     ========================================================================== */
+  .tracker-tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--slate-200); margin-bottom: 14px; overflow-x: auto; }
+  .tracker-tab { padding: 9px 14px; font-size: 13px; font-weight: 700; color: var(--slate-500); border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; }
+  .tracker-tab.active { color: var(--indigo-600); border-bottom-color: var(--indigo-600); }
+
+  .milestone-box { background: var(--indigo-50); border: 1px solid var(--indigo-100); border-radius: var(--radius-md); padding: 11px 14px; margin-bottom: 14px; }
+  .milestone-head { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--indigo-700); margin-bottom: 6px; }
+  .milestone-bar { height: 8px; background: var(--white); border-radius: 99px; overflow: hidden; }
+  .milestone-fill { height: 100%; background: var(--indigo-600); border-radius: 99px; transition: width 0.4s ease; }
+
+  .charts-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 700px) { .charts-grid-2 { grid-template-columns: 1fr; } }
+  .chart-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 12px; }
+  .chart-title { font-size: 12px; font-weight: 700; color: var(--slate-700); margin-bottom: 8px; }
+  .svg-chart { width: 100%; height: auto; display: block; }
+
+  .weak-list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .weak-chip-card { background: var(--amber-50); border: 1px solid #fcd34d; border-radius: var(--radius-sm); padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+  .weak-chip-head { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
+  .weak-mini-icon { width: 48px; height: 38px; background: var(--white); border: 1px solid #fde68a; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 2px; }
+  .weak-mini-icon svg { max-height: 34px; max-width: 100%; width: auto; }
+  .weak-chip-expr { font-size: 12.5px; font-weight: 800; color: var(--navy-950); line-height: 1.3; flex: 1; }
+  .weak-remove-btn { font-size: 14px; color: var(--slate-500); padding: 0 4px; border-radius: 4px; }
+  .weak-remove-btn:hover { background: var(--red-100); color: var(--red-600); }
+  .weak-chip-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--slate-600); }
+  .streak-dots { display: inline-flex; align-items: center; gap: 4px; }
+  .streak-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--slate-300); border: 1px solid var(--slate-400); }
+  .streak-dot.filled { background: var(--green-500); border-color: var(--green-600); }
+
+  .table-wrap { overflow-x: auto; margin-bottom: 12px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .data-table th { text-align: left; padding: 8px; background: var(--slate-100); color: var(--slate-600); font-weight: 700; border-bottom: 1px solid var(--slate-200); white-space: nowrap; }
+  .data-table td { padding: 8px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+  .note-input { width: 100%; min-width: 130px; padding: 5px 8px; border: 1px solid var(--slate-300); border-radius: 6px; font-size: 12px; background: var(--slate-50); }
+  .note-input:focus { outline: none; border-color: var(--indigo-500); background: var(--white); }
+
+  .sync-log-box { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 14px; font-size: 12.5px; }
+  .backup-bar { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--slate-200); align-items: center; }
+
+  /* Inline Modal & Toast */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+  .modal-box { background: var(--white); border-radius: var(--radius-lg); max-width: 380px; width: 100%; padding: 20px; box-shadow: var(--shadow-lg); }
+  .modal-title { font-size: 16px; font-weight: 800; color: var(--navy-950); margin-bottom: 8px; }
+  .modal-desc { font-size: 13.5px; color: var(--slate-600); margin-bottom: 18px; line-height: 1.45; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+  .toast-wrap { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 120; pointer-events: none; }
+  .toast { background: var(--navy-950); color: var(--white); padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(12px); transition: all 0.25s ease; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas" class="hidden"></canvas>
+
+<!-- ==========================================================================
+     STICKY HEADER
+     ========================================================================== -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c7d2fe" stroke-width="2" stroke-linejoin="round">
+          <path d="M12 2 L4 18 A8 3 0 0 0 20 18 Z"/>
+          <ellipse cx="12" cy="18" rx="8" ry="3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title" data-i18n="appTitle">M3D 2: Cone, Frustum &amp; Spheres</div>
+        <div class="brand-sub" data-i18n="appSub">Candidate: Sk Attarul • Mensuration-3D Visual CBT (Pages 113–117)</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="nav-pills" role="tablist">
+        <button class="nav-pill active" id="navPractice" data-i18n="navPractice">Practice CBT</button>
+        <button class="nav-pill" id="navCards" data-i18n="navCards">Formula Cards</button>
+        <button class="nav-pill" id="navTracker">
+          <span data-i18n="navTracker">Tracker</span>
+          <span class="nav-badge" id="headerWeakBadge">0</span>
+        </button>
+      </div>
+      <button class="icon-toggle" id="soundToggle" title="Toggle Sound FX">🔊</button>
+      <button class="icon-toggle" id="langToggle" title="Switch Language">EN / हिं</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ==========================================================================
+       VIEW 1: PRACTICE CBT CONFIG SCREEN
+       ========================================================================== -->
+  <section id="viewStart">
+    <div class="summary-strip">
+      <div class="strip-pills">
+        <span class="strip-pill" id="stripRepeats">Repeats: 0 / 21</span>
+        <span class="strip-pill amber" id="stripWeak">Weak Locker: 0</span>
+        <span class="strip-pill target" data-i18n="targetPill">🎯 Target: 96%</span>
+      </div>
+      <button class="btn-amber hidden" id="btnStartWeak" data-i18n="practiceWeakBtn">Practice Weak Locker</button>
+    </div>
+
+    <div class="card">
+      <div class="section-label" data-i18n="secMode">1. Select Practice Mode</div>
+      <div class="mode-grid" id="modeGrid">
+        <button class="mode-card selected" data-mode="all_mix">
+          <div class="mode-card-title" data-i18n="modeAllTitle">All Mix (Recommended)</div>
+          <div class="mode-card-desc" data-i18n="modeAllDesc">Balanced mix of Formula Recall, Dynamic Apply &amp; PDF Examples + 30% Weak Locker.</div>
+        </button>
+        <button class="mode-card" data-mode="formula_recall">
+          <div class="mode-card-title" data-i18n="modeFormTitle">Formula Recall (Visual Traps)</div>
+          <div class="mode-card-desc" data-i18n="modeFormDesc">16 look-alike traps: Hollow Hemi π(3R²+r²) vs Shell 4π(R²+r²), Frustum Rr, Hemi 2πr² vs 3πr².</div>
+        </button>
+        <button class="mode-card" data-mode="dynamic_apply">
+          <div class="mode-card-title" data-i18n="modeDynTitle">Dynamic Apply (Live Numbers)</div>
+          <div class="mode-card-desc" data-i18n="modeDynDesc">12 verified live generators (triplets &amp; multiples of 7/3) — supports MCQ &amp; Numpad!</div>
+        </button>
+        <button class="mode-card" data-mode="pdf_examples">
+          <div class="mode-card-title" data-i18n="modePdfTitle">PDF Solved Examples (5 + 3 Twins)</div>
+          <div class="mode-card-desc" data-i18n="modePdfDesc">All 5 verbatim GP Publication examples (pp. 113–117) + 3 high-yield exam twins.</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">
+        <span data-i18n="secTopics">2. Solid Topic Filter</span>
+        <span style="font-size:11px;color:var(--indigo-600);" id="activeTopicCount">4 / 4 Active</span>
+      </div>
+      <div class="topic-chips-grid" id="topicChipsGrid">
+        <button class="topic-chip active" data-topic="cone">
+          <span data-i18n="topCone">Cone</span><span class="topic-check">✓</span>
+        </button>
+        <button class="topic-chip active" data-topic="frus">
+          <span data-i18n="topFrus">Frustum</span><span class="topic-check">✓</span>
+        </button>
+        <button class="topic-chip active" data-topic="sph">
+          <span data-i18n="topSph">Sphere &amp; Shell</span><span class="topic-check">✓</span>
+        </button>
+        <button class="topic-chip active" data-topic="hemi">
+          <span data-i18n="topHemi">Hemisphere &amp; Hollow</span><span class="topic-check">✓</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="config-grid-2">
+        <div>
+          <div class="section-label" data-i18n="secInput">3. Answer Input (Dynamic Apply)</div>
+          <div class="chip-row" id="inputModeRow">
+            <button class="chip-btn selected" data-input="mcq" data-i18n="inputMcq">MCQ Mode</button>
+            <button class="chip-btn" data-input="type" data-i18n="inputType">Type Answer (Numpad)</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-label" data-i18n="secSpeed">4. Speed Level</div>
+          <div class="chip-row" id="speedRow">
+            <button class="chip-btn" data-speed="20" data-i18n="spdLearn">Learn (20s)</button>
+            <button class="chip-btn selected" data-speed="12" data-i18n="spdExam">Exam (12s)</button>
+            <button class="chip-btn" data-speed="7" data-i18n="spdTopper">Topper (7s)</button>
+            <button class="chip-btn" data-speed="0" data-i18n="spdNone">No Timer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-grid-2" style="margin-top: 14px;">
+        <div>
+          <div class="section-label" data-i18n="secMarking">5. Marking Scheme</div>
+          <div class="chip-row" id="markingRow">
+            <button class="chip-btn selected" data-mark="rrb">RRB (+1 / −0.33)</button>
+            <button class="chip-btn" data-mark="ssc">SSC (+2 / −0.5)</button>
+          </div>
+        </div>
+        <div id="qCountWrap">
+          <div class="section-label" data-i18n="secQCount">6. Question Count</div>
+          <div class="chip-row" id="qCountRow">
+            <button class="chip-btn" data-count="10">10 Qs</button>
+            <button class="chip-btn" data-count="15">15 Qs</button>
+            <button class="chip-btn selected" data-count="20">20 Qs</button>
+            <button class="chip-btn" data-count="25">25 Qs</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px;">
+        <button class="btn-primary" id="btnStartTest">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span data-i18n="startBtn">Start Cone, Frustum &amp; Spheres CBT</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 2: INTERACTIVE VISUAL FORMULA FLIP DECK (12 CARDS)
+       ========================================================================== -->
+  <section id="viewCards" class="hidden">
+    <div class="card">
+      <div class="section-label" data-i18n="fcHeader">Visual Formula Flip-Cards Deck (Pages 113–117)</div>
+      <div class="filter-pills" id="fcFilterRow">
+        <button class="filter-pill active" data-fcat="all" data-i18n="fcAll">All (12)</button>
+        <button class="filter-pill" data-fcat="cone" data-i18n="topCone">Cone</button>
+        <button class="filter-pill" data-fcat="frus" data-i18n="topFrus">Frustum</button>
+        <button class="filter-pill" data-fcat="sph" data-i18n="topSph">Sphere &amp; Shell</button>
+        <button class="filter-pill" data-fcat="hemi" data-i18n="topHemi">Hemisphere &amp; Hollow</button>
+      </div>
+
+      <div class="deck-stage">
+        <div class="deck-card" id="deckCard">
+          <div class="deck-top">
+            <span class="badge b-cone" id="deckCatBadge">Cone</span>
+            <span class="deck-counter" id="deckCounter">1 / 12</span>
+          </div>
+          <div class="deck-svg-box" id="deckSvgBox"></div>
+          <div class="deck-title" id="deckTitle">Cone: Slant Height &amp; Volume</div>
+          <div class="deck-tap-hint" id="deckTapHint" data-i18n="tapReveal">👆 Tap card to flip &amp; reveal formula</div>
+          <div class="deck-back hidden" id="deckBack">
+            <div class="deck-formula" id="deckFormula"></div>
+            <div class="deck-hook" id="deckHook"></div>
+          </div>
+        </div>
+
+        <div class="deck-controls">
+          <button class="btn-secondary" id="btnDeckPrev" data-i18n="prevBtn">← Prev</button>
+          <button class="btn-secondary" id="btnDeckFlip" data-i18n="flipBtn">🔄 Flip</button>
+          <button class="btn-secondary" id="btnDeckShuffle" data-i18n="shuffleBtn">🔀 Shuffle</button>
+          <button class="btn-amber" id="btnDeckMarkWeak" data-i18n="markWeakBtn">🔒 Mark Weak</button>
+          <button class="btn-secondary" id="btnDeckNext" data-i18n="nextBtn">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 3: LIVE CBT EXAM SCREEN
+       ========================================================================== -->
+  <section id="viewExam" class="hidden">
+    <div class="card">
+      <div class="exam-topbar">
+        <div class="exam-left-meta">
+          <div class="q-counter" id="examQCounter">Q 1 / 20</div>
+          <div class="live-score-pill" id="examLiveScore">Score: 0</div>
+        </div>
+        <div class="timer-pill" id="examTimerPill">12s</div>
+      </div>
+
+      <div class="progress-track" id="examProgressTrack">
+        <div class="progress-fill" id="examProgressFill"></div>
+      </div>
+
+      <div class="question-stage" id="questionStage">
+        <div class="stage-badges">
+          <span class="badge b-cone" id="badgeTopic">Cone</span>
+          <span class="badge b-mode" id="badgeQType">Formula Recall</span>
+          <span class="badge b-weak hidden" id="badgeWeakItem" data-i18n="weakBadge">Weak Locker</span>
+        </div>
+        <div class="exam-svg-wrap" id="examSvgWrap"></div>
+        <div class="question-text" id="questionText"></div>
+      </div>
+
+      <!-- MCQ Options -->
+      <div id="mcqContainer" class="options-grid"></div>
+
+      <!-- Custom Numpad (0-9, ., Backspace, C, Check ↵) -->
+      <div id="typeContainer" class="hidden">
+        <div class="type-display placeholder" id="typeDisplay" data-i18n="typePlaceholder">Type numeric answer...</div>
+        <div class="numpad-grid" id="numpadGrid">
+          <button class="num-key" data-key="1">1</button>
+          <button class="num-key" data-key="2">2</button>
+          <button class="num-key" data-key="3">3</button>
+          <button class="num-key key-back" data-key="back">⌫</button>
+
+          <button class="num-key" data-key="4">4</button>
+          <button class="num-key" data-key="5">5</button>
+          <button class="num-key" data-key="6">6</button>
+          <button class="num-key key-clear" data-key="clear">C</button>
+
+          <button class="num-key" data-key="7">7</button>
+          <button class="num-key" data-key="8">8</button>
+          <button class="num-key" data-key="9">9</button>
+          <button class="num-key key-sym" data-key=".">.</button>
+
+          <button class="num-key" style="grid-column: span 2;" data-key="0">0</button>
+          <button class="num-key key-enter" style="grid-column: span 2;" data-key="enter">Check ↵</button>
+        </div>
+      </div>
+
+      <div class="exam-footer-actions">
+        <button class="btn-secondary" id="btnSkipQ" data-i18n="skipBtn">Skip / Next</button>
+        <button class="btn-danger-outline" id="btnQuitExam" data-i18n="submitEndBtn">End &amp; Submit</button>
+      </div>
+      <div class="kbd-hint" data-i18n="kbdHint">Shortcuts: Keys A/B/C/D or 1/2/3/4 (MCQ) • Digits/./Enter (Numpad)</div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 4: RESULT & SHORTCUT REVIEW SCREEN
+       ========================================================================== -->
+  <section id="viewResult" class="hidden">
+    <div id="celebrateBanner" class="celebrate-banner hidden">
+      <div>
+        <div style="font-size:15px;font-weight:800;" id="celTitle">Superb 3D Visual Recall!</div>
+        <div style="font-size:12px;opacity:0.95;" id="celSub">80%+ Accuracy achieved!</div>
+      </div>
+      <div style="font-size:28px;" id="celIcon">🏆</div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">
+        <span id="resHeaderTag">Result Summary</span>
+        <span style="color:var(--green-600);font-size:11px;" data-i18n="syncPill">● Saved &amp; Synced to play.html</span>
+      </div>
+
+      <!-- 5-Color Score Progress Bar with 96% Target Marker -->
+      <div class="score-bar-box">
+        <div class="score-bar-head">
+          <span id="scoreBarZone">Accuracy Progress</span>
+          <span id="scoreBarPct">0% (Target: 96%)</span>
+        </div>
+        <div class="score-bar-track">
+          <div class="score-bar-fill" id="scoreBarFill" style="width:0%;background:#dc2626;"></div>
+          <div class="target-marker" title="96% Mastery Target"></div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val indigo" id="resScore">0</div>
+          <div class="kpi-label" id="resScoreLabel">Net Score (+1/−0.33)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val green" id="resAccuracy">0%</div>
+          <div class="kpi-label" data-i18n="kpiAccuracy">Accuracy</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="resAvgSpeed">0.0s</div>
+          <div class="kpi-label" data-i18n="kpiSpeed">Avg Speed / Q</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="resBreakdown">0/0/0</div>
+          <div class="kpi-label" data-i18n="kpiBreakdown">C / W / S</div>
+        </div>
+      </div>
+
+      <div class="section-label" data-i18n="secTopicPerf">Topic-Wise Accuracy Breakdown</div>
+      <div class="topic-breakdown-grid" id="topicBreakdownGrid"></div>
+
+      <div class="result-actions">
+        <button class="btn-amber" id="btnRetryWrong" data-i18n="retryWrongBtn">Retry Wrong Only</button>
+        <button class="btn-primary" id="btnNewSame" data-i18n="newSameBtn">New Random Test</button>
+        <button class="btn-secondary" id="btnHome" data-i18n="homeBtn">Home</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" data-i18n="secReview">Bilingual Shortcut Review</div>
+      <div class="filter-pills" id="reviewFilterPills">
+        <button class="filter-pill active" data-filter="all" data-i18n="filterAll">All</button>
+        <button class="filter-pill" data-filter="wrong_skip" data-i18n="filterWrong">Wrong &amp; Skipped</button>
+        <button class="filter-pill" data-filter="correct" data-i18n="filterCorrect">Correct</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 5: 3-TAB OFFLINE MASTER TRACKER
+       ========================================================================== -->
+  <section id="viewTracker" class="hidden">
+    <div class="card">
+      <div class="tracker-tabs" role="tablist">
+        <button class="tracker-tab active" data-tab="analytics" data-i18n="tabAnalytics">Analytics &amp; History</button>
+        <button class="tracker-tab" data-tab="weak" data-i18n="tabWeak">Weak Locker</button>
+        <button class="tracker-tab" data-tab="sync" data-i18n="tabSync">Sync &amp; Data</button>
+      </div>
+
+      <!-- TAB 1: ANALYTICS & HISTORY -->
+      <div id="trackerTabAnalytics">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val indigo" id="trTotalAttempts">0</div>
+            <div class="kpi-label" data-i18n="trAttempts">Attempts</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val green" id="trDailyStreak">0d</div>
+            <div class="kpi-label" data-i18n="trStreak">Daily Streak</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="trBestAcc">0%</div>
+            <div class="kpi-label" data-i18n="trBestAcc">Best Accuracy</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="trAvgSpeed">—</div>
+            <div class="kpi-label" data-i18n="trAvgSpd">Avg Speed</div>
+          </div>
+        </div>
+
+        <div class="milestone-box">
+          <div class="milestone-head">
+            <span data-i18n="trMilestoneTitle">21 / 50 / 101 Repeat Mastery Milestone</span>
+            <span id="trMilestoneCount">0 / 21</span>
+          </div>
+          <div class="milestone-bar">
+            <div class="milestone-fill" id="trMilestoneFill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div class="charts-grid-2">
+          <div class="chart-card">
+            <div class="chart-title" data-i18n="chartAcc">Accuracy % Trend (Last 12)</div>
+            <div id="chartAccSvg"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title" data-i18n="chartSpd">Avg Speed (sec/Q) Trend</div>
+            <div id="chartSpdSvg"></div>
+          </div>
+        </div>
+
+        <div class="section-label" data-i18n="secHistory">Attempt History &amp; Inline Study Notes</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="thDate">Date</th>
+                <th data-i18n="thMode">Mode</th>
+                <th data-i18n="thScore">Score</th>
+                <th data-i18n="thAcc">Acc %</th>
+                <th data-i18n="thSpd">Avg Spd</th>
+                <th data-i18n="thNotes">Study Note</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: WEAK LOCKER -->
+      <div id="trackerTabWeak" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <div style="font-size:14px;font-weight:700;" data-i18n="weakHead">Locked Weak Formulas (3/3 Consecutive Correct to Graduate)</div>
+            <div style="font-size:12px;color:var(--slate-500);" data-i18n="weakSub">Up to 30% of every new All Mix test pulls automatically from this locker.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button class="btn-amber" id="btnTrackerDrillWeak" data-i18n="drillWeakNow">Drill Weak Now</button>
+            <button class="btn-danger-outline" id="btnClearWeakStep1" data-i18n="clearAll">Clear All</button>
+            <span id="clearWeakConfirmWrap" class="hidden" style="display:inline-flex;gap:6px;align-items:center;">
+              <button class="btn-danger-solid" id="btnClearWeakConfirm" data-i18n="confirmClear">Confirm Clear</button>
+              <button class="btn-secondary" id="btnClearWeakCancel" style="padding:6px 10px;font-size:12px;" data-i18n="cancelBtn">Cancel</button>
+            </span>
+          </div>
+        </div>
+        <div id="weakLockerGrid" class="weak-list-grid"></div>
+      </div>
+
+      <!-- TAB 3: SYNC & DATA -->
+      <div id="trackerTabSync" class="hidden">
+        <div class="sync-log-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <div style="font-weight:700;color:var(--navy-950);" data-i18n="syncHead">Google Sheets (play.html / Mock_Tracker) postMessage Sync Log</div>
+            <button class="btn-secondary" id="btnManualResync" style="padding:5px 10px;font-size:12px;" data-i18n="resyncBtn">Manual Resync Last</button>
+          </div>
+          <div id="syncLogText" style="color:var(--slate-600);">Ready to emit CBT_TEST_COMPLETE to parent play.html on test submission.</div>
+        </div>
+
+        <div class="backup-bar">
+          <button class="btn-secondary" id="btnExportCsv" data-i18n="exportCsv">Export CSV</button>
+          <button class="btn-secondary" id="btnExportJson" data-i18n="exportJson">Export JSON Backup</button>
+          <button class="btn-secondary" id="btnImportJson" data-i18n="importJson">Safe Merge JSON Import</button>
+          <input type="file" id="jsonFileInput" accept=".json" class="hidden">
+
+          <button class="btn-danger-outline" id="btnResetStep1" data-i18n="resetBtn">Reset M3D 2 Data</button>
+          <span id="resetConfirmWrap" class="hidden" style="display:inline-flex;gap:6px;align-items:center;">
+            <button class="btn-danger-solid" id="btnResetConfirm" data-i18n="confirmReset">Confirm Reset</button>
+            <button class="btn-secondary" id="btnResetCancel" style="padding:6px 10px;font-size:12px;" data-i18n="cancelBtn">Cancel</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- INLINE QUIT MODAL -->
+<div id="quitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-title" data-i18n="modalQuitTitle">End &amp; Submit Test Early?</div>
+    <div class="modal-desc" data-i18n="modalQuitDesc">Remaining unanswered questions will be marked as skipped. Completed answers will be scored and saved.</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="btnModalCancel" data-i18n="modalCancel">Continue Test</button>
+      <button class="btn-danger-solid" id="btnModalConfirm" data-i18n="modalConfirm">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap"><div id="toastEl" class="toast"></div></div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ==========================================================================
+     CONSTANTS & STORAGE KEYS
+     ========================================================================== */
+  const TEST_ID = 'mens3d-2-cone-sphere';
+  const TEST_FILE = 'mens3d-2-cone-sphere.html';
+  const TEST_NAME = 'M3D 2: Cone, Frustum & Spheres';
+  const SUBJECT = 'Formulas';
+  const CANDIDATE = 'Sk Attarul';
+  const WEAK_KEY = 'sk_attarul_mens3d_2_weak_v1';
+  const MASTER_TRACKER_KEY = 'sk_attarul_cbt_master_tracker_v1';
+  const LANG_KEY = 'sk_attarul_mens3d_2_lang_v1';
+  const SOUND_KEY = 'sk_attarul_mens3d_2_sound_v1';
+
+  function F(num, den) {
+    return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+  }
+
+  /* ==========================================================================
+     BILINGUAL DICTIONARY (EN / HI)
+     ========================================================================== */
+  const I18N = {
+    en: {
+      appTitle: 'M3D 2: Cone, Frustum & Spheres',
+      appSub: 'Candidate: Sk Attarul • Mensuration-3D Visual CBT (Pages 113–117)',
+      navPractice: 'Practice CBT',
+      navCards: 'Formula Cards',
+      navTracker: 'Tracker',
+      targetPill: '🎯 Target: 96%',
+      practiceWeakBtn: 'Practice Weak Locker',
+      secMode: '1. Select Practice Mode',
+      modeAllTitle: 'All Mix (Recommended)',
+      modeAllDesc: 'Balanced mix of Formula Recall, Dynamic Apply & PDF Examples + 30% Weak Locker.',
+      modeFormTitle: 'Formula Recall (Visual Traps)',
+      modeFormDesc: '16 look-alike traps: Hollow Hemi π(3R²+r²) vs Shell 4π(R²+r²), Frustum Rr, Hemi 2πr² vs 3πr².',
+      modeDynTitle: 'Dynamic Apply (Live Numbers)',
+      modeDynDesc: '12 verified live generators (triplets & multiples of 7/3) — supports MCQ & Numpad!',
+      modePdfTitle: 'PDF Solved Examples (5 + 3 Twins)',
+      modePdfDesc: 'All 5 verbatim GP Publication examples (pp. 113–117) + 3 high-yield exam twins.',
+      secTopics: '2. Solid Topic Filter',
+      topCone: 'Cone',
+      topFrus: 'Frustum',
+      topSph: 'Sphere & Shell',
+      topHemi: 'Hemisphere & Hollow',
+      secInput: '3. Answer Input (Dynamic Apply)',
+      inputMcq: 'MCQ Mode',
+      inputType: 'Type Answer (Numpad)',
+      secSpeed: '4. Speed Level',
+      spdLearn: 'Learn (20s)',
+      spdExam: 'Exam (12s)',
+      spdTopper: 'Topper (7s)',
+      spdNone: 'No Timer',
+      secMarking: '5. Marking Scheme',
+      secQCount: '6. Question Count',
+      startBtn: 'Start Cone, Frustum & Spheres CBT',
+      fcHeader: 'Visual Formula Flip-Cards Deck (Pages 113–117)',
+      fcAll: 'All (12)',
+      tapReveal: '👆 Tap card to flip & reveal formula',
+      prevBtn: '← Prev',
+      flipBtn: '🔄 Flip',
+      shuffleBtn: '🔀 Shuffle',
+      markWeakBtn: '🔒 Mark Weak',
+      nextBtn: 'Next →',
+      weakBadge: 'Weak Locker',
+      typePlaceholder: 'Type numeric answer...',
+      skipBtn: 'Skip / Next',
+      submitEndBtn: 'End & Submit',
+      kbdHint: 'Shortcuts: Keys A/B/C/D or 1/2/3/4 (MCQ) • Digits/./Enter (Numpad)',
+      syncPill: '● Saved & Synced to play.html',
+      kpiAccuracy: 'Accuracy',
+      kpiSpeed: 'Avg Speed / Q',
+      kpiBreakdown: 'C / W / S',
+      secTopicPerf: 'Topic-Wise Accuracy Breakdown',
+      retryWrongBtn: 'Retry Wrong Only',
+      newSameBtn: 'New Random Test',
+      homeBtn: 'Home',
+      secReview: 'Bilingual Shortcut Review',
+      filterAll: 'All',
+      filterWrong: 'Wrong & Skipped',
+      filterCorrect: 'Correct',
+      tabAnalytics: 'Analytics & History',
+      tabWeak: 'Weak Locker',
+      tabSync: 'Sync & Data',
+      trAttempts: 'Attempts',
+      trStreak: 'Daily Streak',
+      trBestAcc: 'Best Accuracy',
+      trAvgSpd: 'Avg Speed',
+      trMilestoneTitle: '21 / 50 / 101 Repeat Mastery Milestone',
+      chartAcc: 'Accuracy % Trend (Last 12)',
+      chartSpd: 'Avg Speed (sec/Q) Trend',
+      secHistory: 'Attempt History & Inline Study Notes',
+      thDate: 'Date',
+      thMode: 'Mode',
+      thScore: 'Score',
+      thAcc: 'Acc %',
+      thSpd: 'Avg Spd',
+      thNotes: 'Study Note',
+      weakHead: 'Locked Weak Formulas (3/3 Consecutive Correct to Graduate)',
+      weakSub: 'Up to 30% of every new All Mix test pulls automatically from this locker.',
+      drillWeakNow: 'Drill Weak Now',
+      clearAll: 'Clear All',
+      confirmClear: 'Confirm Clear',
+      cancelBtn: 'Cancel',
+      syncHead: 'Google Sheets (play.html / Mock_Tracker) postMessage Sync Log',
+      resyncBtn: 'Manual Resync Last',
+      exportCsv: 'Export CSV',
+      exportJson: 'Export JSON Backup',
+      importJson: 'Safe Merge JSON Import',
+      resetBtn: 'Reset M3D 2 Data',
+      confirmReset: 'Confirm Reset',
+      modalQuitTitle: 'End & Submit Test Early?',
+      modalQuitDesc: 'Remaining unanswered questions will be marked as skipped. Completed answers will be scored and saved.',
+      modalCancel: 'Continue Test',
+      modalConfirm: 'Submit Now'
+    },
+    hi: {
+      appTitle: 'M3D 2: शंकु, छिन्नक और गोला (3D CBT)',
+      appSub: 'अभ्यर्थी: Sk Attarul • मेंसुरेशन-3D विज़ुअल CBT (पेज 113–117)',
+      navPractice: 'प्रैक्टिस CBT',
+      navCards: 'फॉर्मूला कार्ड्स',
+      navTracker: 'ट्रैकर',
+      targetPill: '🎯 लक्ष्य: 96%',
+      practiceWeakBtn: 'Weak लॉकर अभ्यास करें',
+      secMode: '1. प्रैक्टिस मोड चुनें',
+      modeAllTitle: 'ऑल मिक्स (सर्वश्रेष्ठ)',
+      modeAllDesc: 'फॉर्मूला रिकॉल, डायनामिक अभ्यास और PDF उदाहरण + 30% Weak लॉकर।',
+      modeFormTitle: 'फॉर्मूला रिकॉल (विज़ुअल ट्रैप)',
+      modeFormDesc: '16 कन्फ्यूज़न ट्रैप: खोखला अर्धगोला π(3R²+r²) बनाम गोलाकार खोल 4π(R²+r²)।',
+      modeDynTitle: 'डायनामिक न्यूमेरिकल अभ्यास',
+      modeDynDesc: '12 लाइव जनरेटर (ट्रिप्लेट्स व 7/3 के गुणज) — MCQ और Numpad दोनों उपलब्ध!',
+      modePdfTitle: 'PDF के हल उदाहरण (5 + 3 ट्विन्स)',
+      modePdfDesc: 'GP Publication (पेज 113–117) के सभी 5 उदाहरण + 3 एग्जाम ट्विन्स।',
+      secTopics: '2. ठोस आकृति (Topic) फ़िल्टर',
+      topCone: 'शंकु (Cone)',
+      topFrus: 'छिन्नक (Frustum)',
+      topSph: 'गोला व खोल',
+      topHemi: 'अर्धगोला व खोखला',
+      secInput: '3. उत्तर इनपुट (डायनामिक अभ्यास)',
+      inputMcq: 'MCQ मोड',
+      inputType: 'टाइप उत्तर (Numpad)',
+      secSpeed: '4. स्पीड लेवल',
+      spdLearn: 'लर्न (20s)',
+      spdExam: 'एग्जाम (12s)',
+      spdTopper: 'टॉपर (7s)',
+      spdNone: 'बिना टाइमर',
+      secMarking: '5. मार्किंग स्कीम',
+      secQCount: '6. प्रश्नों की संख्या',
+      startBtn: 'शंकु, छिन्नक व गोला CBT शुरू करें',
+      fcHeader: 'विज़ुअल फॉर्मूला फ्लिप-कार्ड्स डेक (पेज 113–117)',
+      fcAll: 'सभी (12)',
+      tapReveal: '👆 सूत्र देखने के लिए कार्ड पर टैप करें',
+      prevBtn: '← पिछला',
+      flipBtn: '🔄 पलटें',
+      shuffleBtn: '🔀 शफल',
+      markWeakBtn: '🔒 Weak में डालें',
+      nextBtn: 'अगला →',
+      weakBadge: 'कमज़ोर सूची',
+      typePlaceholder: 'संख्यात्मक उत्तर टाइप करें...',
+      skipBtn: 'छोड़ें / अगला',
+      submitEndBtn: 'समाप्त व सबमिट करें',
+      kbdHint: 'शॉर्टकट: MCQ के लिए A/B/C/D या 1/2/3/4 • Numpad में अंक/./Enter',
+      syncPill: '● सेव व play.html पर सिंक',
+      kpiAccuracy: 'एक्यूरेसी',
+      kpiSpeed: 'औसत गति / प्रश्न',
+      kpiBreakdown: 'सही / गलत / छोड़े',
+      secTopicPerf: 'टॉपिक-वाइज़ एक्यूरेसी विश्लेषण',
+      retryWrongBtn: 'केवल गलत प्रश्न दोहराएं',
+      newSameBtn: 'नया रैंडम टेस्ट दें',
+      homeBtn: 'होम',
+      secReview: 'द्विभाषी शॉर्टकट रिव्यू',
+      filterAll: 'सभी',
+      filterWrong: 'गलत और छोड़े गए',
+      filterCorrect: 'सही',
+      tabAnalytics: 'एनालिटिक्स और इतिहास',
+      tabWeak: 'Weak लॉकर',
+      tabSync: 'सिंक और डेटा',
+      trAttempts: 'कुल अटेम्प्ट',
+      trStreak: 'डेली स्ट्रीक',
+      trBestAcc: 'सर्वश्रेष्ठ एक्यूरेसी',
+      trAvgSpd: 'औसत गति',
+      trMilestoneTitle: '21 / 50 / 101 रिपीट मास्टरी माइलस्टोन',
+      chartAcc: 'एक्यूरेसी % ट्रेंड (पिछले 12)',
+      chartSpd: 'औसत गति (सेकंड/प्रश्न) ट्रेंड',
+      secHistory: 'अटेम्प्ट इतिहास और इनलाइन स्टडी नोट्स',
+      thDate: 'दिनांक',
+      thMode: 'मोड',
+      thScore: 'स्कोर',
+      thAcc: 'एक्यूरेसी',
+      thSpd: 'औसत गति',
+      thNotes: 'स्टडी नोट',
+      weakHead: 'लॉक किए गए कमज़ोर सूत्र (3/3 सही पर अनलॉक)',
+      weakSub: 'हर नए ऑल मिक्स टेस्ट में 30% तक सवाल अपने आप इसी लॉकर से आते हैं।',
+      drillWeakNow: 'अभी Weak ड्रिल करें',
+      clearAll: 'सब साफ़ करें',
+      confirmClear: 'हाँ, साफ़ करें',
+      cancelBtn: 'रद्द करें',
+      syncHead: 'Google Sheets (play.html / Mock_Tracker) postMessage सिंक लॉग',
+      resyncBtn: 'अंतिम टेस्ट री-सिंक करें',
+      exportCsv: 'CSV एक्सपोर्ट',
+      exportJson: 'JSON बैकअप एक्सपोर्ट',
+      importJson: 'JSON सुरक्षित इम्पोर्ट',
+      resetBtn: 'M3D 2 डेटा रीसेट करें',
+      confirmReset: 'हाँ, रीसेट करें',
+      modalQuitTitle: 'क्या टेस्ट अभी समाप्त करें?',
+      modalQuitDesc: 'बाकी बचे प्रश्न छोड़े गए (Skipped) माने जाएंगे। हल किए गए प्रश्नों का स्कोर सेव होगा।',
+      modalCancel: 'टेस्ट जारी रखें',
+      modalConfirm: 'अभी सबमिट करें'
+    }
+  };
+
+  /* ==========================================================================
+     6 CRISP INLINE 3D SVG DIAGRAMS (viewBox="0 0 220 140")
+     ========================================================================== */
+  const SVGS = {
+    cone: `
+      <svg viewBox="0 0 220 140" aria-label="3D Cone">
+        <path d="M 110,16 L 56,110 A 54,16 0 0,0 164,110 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round"/>
+        <ellipse cx="110" cy="110" rx="54" ry="16" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+        <line x1="110" y1="16" x2="110" y2="110" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="110" y1="110" x2="164" y2="110" stroke="#dc2626" stroke-width="2"/>
+        <rect x="110" y="100" width="10" height="10" fill="none" stroke="#4f46e5" stroke-width="1.4"/>
+        <circle cx="110" cy="110" r="2.8" fill="#0f172a"/>
+        <text x="102" y="72" font-size="12.5" font-weight="800" fill="#4f46e5">h</text>
+        <text x="137" y="105" font-size="12.5" font-weight="800" fill="#dc2626">r</text>
+        <text x="148" y="64" font-size="13" font-weight="800" fill="#b45309">l</text>
+      </svg>`,
+    frustum: `
+      <svg viewBox="0 0 220 140" aria-label="3D Frustum of a Cone">
+        <path d="M 76,26 L 46,110 A 64,16 0 0,0 174,110 L 144,26 Z" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.2" stroke-linejoin="round"/>
+        <ellipse cx="110" cy="26" rx="34" ry="10" fill="#e9d5ff" stroke="#7e22ce" stroke-width="2"/>
+        <ellipse cx="110" cy="110" rx="64" ry="16" fill="#d8b4fe" fill-opacity="0.45" stroke="#7e22ce" stroke-width="2"/>
+        <line x1="110" y1="26" x2="110" y2="110" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="110" y1="26" x2="144" y2="26" stroke="#dc2626" stroke-width="2"/>
+        <line x1="110" y1="110" x2="174" y2="110" stroke="#dc2626" stroke-width="2"/>
+        <text x="127" y="21" font-size="11.5" font-weight="800" fill="#dc2626">r</text>
+        <text x="142" y="104" font-size="12" font-weight="800" fill="#dc2626">R</text>
+        <text x="102" y="72" font-size="12" font-weight="800" fill="#4f46e5">h</text>
+        <text x="166" y="68" font-size="12.5" font-weight="800" fill="#7e22ce">l</text>
+      </svg>`,
+    sphere: `
+      <svg viewBox="0 0 220 140" aria-label="3D Sphere">
+        <defs>
+          <radialGradient id="sphGrad" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#e0f2fe"/>
+            <stop offset="55%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#0369a1"/>
+          </radialGradient>
+        </defs>
+        <circle cx="110" cy="70" r="56" fill="url(#sphGrad)" stroke="#0c4a6e" stroke-width="2"/>
+        <ellipse cx="110" cy="70" rx="56" ry="16" fill="#ffffff" fill-opacity="0.28" stroke="#0c4a6e" stroke-width="1.6"/>
+        <line x1="54" y1="70" x2="166" y2="70" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <line x1="110" y1="70" x2="148" y2="30" stroke="#dc2626" stroke-width="2.2"/>
+        <circle cx="110" cy="70" r="3.2" fill="#0f172a"/>
+        <text x="134" y="54" font-size="12.5" font-weight="800" fill="#ffffff">r</text>
+        <text x="82" y="83" font-size="11.5" font-weight="800" fill="#0f172a">d = 2r</text>
+      </svg>`,
+    spherical_shell: `
+      <svg viewBox="0 0 220 140" aria-label="Spherical Shell">
+        <circle cx="110" cy="70" r="56" fill="#fb923c" stroke="#c2410c" stroke-width="2.2"/>
+        <circle cx="110" cy="70" r="32" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+        <line x1="110" y1="70" x2="110" y2="38" stroke="#2563eb" stroke-width="2"/>
+        <line x1="110" y1="70" x2="158" y2="98" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="110" cy="70" r="3" fill="#0f172a"/>
+        <text x="115" y="56" font-size="12" font-weight="800" fill="#2563eb">r</text>
+        <text x="138" y="82" font-size="12.5" font-weight="800" fill="#0f172a">R</text>
+      </svg>`,
+    hemisphere: `
+      <svg viewBox="0 0 220 140" aria-label="3D Hemisphere">
+        <path d="M 48,54 A 62,62 0 0,0 172,54 Z" fill="#2dd4bf" stroke="#0f766e" stroke-width="2.2"/>
+        <ellipse cx="110" cy="54" rx="62" ry="18" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.2"/>
+        <line x1="110" y1="54" x2="172" y2="54" stroke="#dc2626" stroke-width="2.2"/>
+        <circle cx="110" cy="54" r="3" fill="#0f172a"/>
+        <text x="141" y="48" font-size="12.5" font-weight="800" fill="#dc2626">r</text>
+        <text x="110" y="96" text-anchor="middle" font-size="11" font-weight="800" fill="#115e59">CSA=2πr² | TSA=3πr²</text>
+      </svg>`,
+    hollow_hemisphere: `
+      <svg viewBox="0 0 220 140" aria-label="3D Hollow Hemisphere">
+        <path d="M 44,52 A 66,64 0 0,0 176,52 Z" fill="#fde047" stroke="#a16207" stroke-width="2.2"/>
+        <ellipse cx="110" cy="52" rx="66" ry="19" fill="#fef08a" stroke="#a16207" stroke-width="2"/>
+        <ellipse cx="110" cy="52" rx="44" ry="12" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+        <line x1="110" y1="52" x2="144" y2="43" stroke="#166534" stroke-width="2"/>
+        <line x1="110" y1="52" x2="176" y2="52" stroke="#dc2626" stroke-width="2"/>
+        <circle cx="110" cy="52" r="3" fill="#0f172a"/>
+        <text x="128" y="42" font-size="11.5" font-weight="800" fill="#166534">r</text>
+        <text x="158" y="64" font-size="12" font-weight="800" fill="#dc2626">R</text>
+        <text x="110" y="98" text-anchor="middle" font-size="10.5" font-weight="800" fill="#854d0e">TSA = π(3R² + r²)</text>
+      </svg>`
+  };
+
+  /* ==========================================================================
+     12 INTERACTIVE VISUAL FORMULA FLIP-CARDS (PAGES 113–117)
+     ========================================================================== */
+  const FORMULA_CARDS = [
+    { id: 'c1', cat: 'cone', svg: 'cone', titleEn: 'Cone: Slant Height & Volume', titleHi: 'शंकु: तिर्यक ऊँचाई और आयतन', formula: `l = √(h<sup>2</sup> + r<sup>2</sup>) &nbsp;|&nbsp; V = ${F('1', '3')}πr<sup>2</sup>h`, hookEn: 'Cone volume is exactly 1/3rd of a cylinder with the same r and h!', hookHi: 'शंकु का आयतन समान बेलन का ठीक 1/3 होता है!' },
+    { id: 'c2', cat: 'cone', svg: 'cone', titleEn: 'Cone: CSA & TSA', titleHi: 'शंकु: वक्र पृष्ठ (CSA) व कुल पृष्ठ (TSA)', formula: `CSA = πrl &nbsp;|&nbsp; TSA = πr(l + r)`, hookEn: 'Always check Pythagorean triplets (r, h, l) like (7, 24, 25) or (21, 28, 35)!', hookHi: 'हमेशा पाइथागोरस ट्रिप्लेट (r, h, l) जैसे (7, 24, 25) चेक करें।' },
+    { id: 'c3', cat: 'frus', svg: 'frustum', titleEn: 'Frustum: Slant Height (l)', titleHi: 'छिन्नक (Frustum): तिर्यक ऊँचाई (l)', formula: `l = √[h<sup>2</sup> + (R − r)<sup>2</sup>]`, hookEn: 'Right triangle legs are h and (R − r) — NOT (R + r)!', hookHi: 'ध्यान दें: (R − r)² होता है, (R + r)² नहीं!' },
+    { id: 'c4', cat: 'frus', svg: 'frustum', titleEn: 'Frustum: Volume (V)', titleHi: 'छिन्नक: आयतन (V)', formula: `V = ${F('1', '3')}πh(R<sup>2</sup> + r<sup>2</sup> + Rr)`, hookEn: 'Trap alert: Inside the bracket it is +Rr (positive), never −Rr!', hookHi: 'कोष्ठक में +Rr होता है, −Rr नहीं!' },
+    { id: 'c5', cat: 'frus', svg: 'frustum', titleEn: 'Frustum: CSA & TSA', titleHi: 'छिन्नक: CSA और TSA', formula: `CSA = πl(R + r)<br>TSA = πl(R + r) + πR<sup>2</sup> + πr<sup>2</sup>`, hookEn: 'Add top circle (πr²) and bottom circle (πR²) to CSA for TSA.', hookHi: 'TSA के लिए CSA में ऊपर और नीचे के दोनों वृत्त जोड़ें।' },
+    { id: 'c6', cat: 'sph', svg: 'sphere', titleEn: 'Sphere: Volume & Surface Area', titleHi: 'गोला (Sphere): आयतन और पृष्ठीय क्षेत्रफल', formula: `V = ${F('4', '3')}πr<sup>3</sup> &nbsp;|&nbsp; SA = 4πr<sup>2</sup>`, hookEn: 'For a solid sphere, CSA = TSA = 4πr² (no flat faces).', hookHi: 'गोले के लिए CSA = TSA = 4πr² होता है।' },
+    { id: 'c7', cat: 'sph', svg: 'spherical_shell', titleEn: 'Spherical Shell: Material Volume', titleHi: 'गोलाकार खोल: सामग्री का आयतन', formula: `V = ${F('4', '3')}π(R<sup>3</sup> − r<sup>3</sup>)`, hookEn: 'Outer sphere volume minus inner hollow sphere volume.', hookHi: 'बाहरी गोले का आयतन − भीतरी खोखले गोले का आयतन।' },
+    { id: 'c8', cat: 'sph', svg: 'spherical_shell', titleEn: 'Spherical Shell: Total Surface Area', titleHi: 'गोलाकार खोल: कुल पृष्ठीय क्षेत्रफल (TSA)', formula: `TSA = 4π(R<sup>2</sup> + r<sup>2</sup>)`, hookEn: 'Outer surface 4πR² + Inner surface 4πr² = 4π(R² + r²).', hookHi: 'बाहरी पृष्ठ 4πR² + भीतरी पृष्ठ 4πr² = 4π(R² + r²)।' },
+    { id: 'c9', cat: 'hemi', svg: 'hemisphere', titleEn: 'Hemisphere: Volume', titleHi: 'अर्धगोला: आयतन', formula: `V = ${F('2', '3')}πr<sup>3</sup>`, hookEn: 'Exactly half of a full sphere\'s volume (4/3 → 2/3).', hookHi: 'पूरे गोले के आयतन का ठीक आधा (2/3)πr³।' },
+    { id: 'c10', cat: 'hemi', svg: 'hemisphere', titleEn: 'Hemisphere: CSA vs TSA', titleHi: 'अर्धगोला: CSA बनाम TSA', formula: `CSA = 2πr<sup>2</sup> &nbsp;|&nbsp; TSA = 3πr<sup>2</sup>`, hookEn: 'Most common exam trap: TSA includes the flat circular top (+πr²) → 3πr²!', hookHi: 'सबसे बड़ा ट्रैप: अर्धगोले का TSA = 2πr² + πr² = 3πr² होता है।' },
+    { id: 'c11', cat: 'hemi', svg: 'hollow_hemisphere', titleEn: 'Hollow Hemisphere: Volume & CSA', titleHi: 'खोखला अर्धगोला: आयतन व CSA', formula: `V = ${F('2', '3')}π(R<sup>3</sup> − r<sup>3</sup>) &nbsp;|&nbsp; CSA = 2π(R<sup>2</sup> + r<sup>2</sup>)`, hookEn: 'CSA covers both outer curved dome (2πR²) and inner curved dome (2πr²).', hookHi: 'CSA में बाहरी (2πR²) और भीतरी (2πr²) दोनों वक्र भाग जुड़ते हैं।' },
+    { id: 'c12', cat: 'hemi', svg: 'hollow_hemisphere', titleEn: 'Hollow Hemisphere: Total Surface Area', titleHi: 'खोखला अर्धगोला: कुल पृष्ठीय क्षेत्रफल (TSA)', formula: `TSA = 2πR<sup>2</sup> + 2πr<sup>2</sup> + π(R<sup>2</sup>−r<sup>2</sup>) = π(3R<sup>2</sup> + r<sup>2</sup>)`, hookEn: 'Top ring π(R²−r²) adds to 2π(R²+r²) → π(3R² + r²)!', hookHi: 'ऊपरी वलय π(R²−r²) जोड़ने पर TSA = π(3R² + r²) बनता है!' }
+  ];
+
+  /* ==========================================================================
+     16 FORMULA RECALL VISUAL TRAPS
+     ========================================================================== */
+  const FORMULA_BANK = [
+    { id: 'f_c_l', topic: 'cone', qType: 'Formula Recall', svg: 'cone', qEn: 'Slant height (l) of a right circular cone with height h and radius r:', qHi: 'ऊँचाई h और त्रिज्या r वाले शंकु की तिर्यक ऊँचाई (l):', ans: '√(h² + r²)', wrongs: ['√(h² − r²)', 'h + r', '√(2h² + r²)'], solEn: 'By Pythagoras: l = √(h² + r²).', solHi: 'पाइथागोरस से: l = √(h² + r²)।' },
+    { id: 'f_c_v', topic: 'cone', qType: 'Formula Recall', svg: 'cone', qEn: 'Volume (V) of a cone of base radius r and height h:', qHi: 'त्रिज्या r और ऊँचाई h वाले शंकु का आयतन (V):', ans: `${F('1', '3')}πr<sup>2</sup>h`, wrongs: ['πr²h', `${F('2', '3')}πr<sup>2</sup>h`, `${F('1', '3')}πr<sup>2</sup>l`], solEn: 'Cone volume = (1/3)πr²h (1/3rd of cylinder).', solHi: 'शंकु का आयतन = (1/3)πr²h।' },
+    { id: 'f_c_csa', topic: 'cone', qType: 'Formula Recall', svg: 'cone', qEn: 'Curved Surface Area (CSA) of a cone (radius r, slant height l):', qHi: 'शंकु (त्रिज्या r, तिर्यक ऊँचाई l) का वक्र पृष्ठीय क्षेत्रफल (CSA):', ans: 'πrl', wrongs: ['2πrl', 'πrh', 'πr(l + r)'], solEn: 'CSA of cone = πrl.', solHi: 'शंकु का वक्र पृष्ठ = πrl।' },
+    { id: 'f_c_tsa', topic: 'cone', qType: 'Formula Recall', svg: 'cone', qEn: 'Total Surface Area (TSA) of a solid cone (radius r, slant height l):', qHi: 'ठोस शंकु (त्रिज्या r, तिर्यक ऊँचाई l) का कुल पृष्ठीय क्षेत्रफल (TSA):', ans: 'πr(l + r)', wrongs: ['πrl', '2πr(l + r)', 'πr(h + r)'], solEn: 'TSA = CSA (πrl) + Base (πr²) = πr(l + r).', solHi: 'TSA = πrl + πr² = πr(l + r)।' },
+    { id: 'f_fr_l', topic: 'frus', qType: 'Formula Recall', svg: 'frustum', qEn: 'Slant height (l) of a frustum of a cone (radii R, r; height h):', qHi: 'शंकु के छिन्नक (त्रिज्याएँ R, r; ऊँचाई h) की तिर्यक ऊँचाई (l):', ans: '√[h² + (R − r)²]', wrongs: ['√[h² + (R + r)²]', '√[h² − (R − r)²]', '√[h² + R² − r²]'], solEn: 'l = √[h² + (R − r)²].', solHi: 'l = √[h² + (R − r)²]।' },
+    { id: 'f_fr_v', topic: 'frus', qType: 'Formula Recall', svg: 'frustum', qEn: 'Volume (V) of a frustum of a cone (radii R, r; height h):', qHi: 'छिन्नक (त्रिज्याएँ R, r; ऊँचाई h) का आयतन (V):', ans: `${F('1', '3')}πh(R<sup>2</sup> + r<sup>2</sup> + Rr)`, wrongs: [`${F('1', '3')}πh(R<sup>2</sup> + r<sup>2</sup> − Rr)`, `${F('1', '3')}πh(R<sup>2</sup> − r<sup>2</sup>)`, `πh(R<sup>2</sup> + r<sup>2</sup> + Rr)`], solEn: 'Frustum Volume = (1/3)πh(R² + r² + Rr).', solHi: 'छिन्नक का आयतन = (1/3)πh(R² + r² + Rr)।' },
+    { id: 'f_fr_csa', topic: 'frus', qType: 'Formula Recall', svg: 'frustum', qEn: 'Curved Surface Area (CSA) of a frustum (radii R, r; slant height l):', qHi: 'छिन्नक (त्रिज्याएँ R, r; तिर्यक ऊँचाई l) का वक्र पृष्ठीय क्षेत्रफल (CSA):', ans: 'πl(R + r)', wrongs: ['πl(R − r)', '2πl(R + r)', 'πh(R + r)'], solEn: 'CSA of frustum = πl(R + r).', solHi: 'छिन्नक का वक्र पृष्ठ = πl(R + r)।' },
+    { id: 'f_fr_tsa', topic: 'frus', qType: 'Formula Recall', svg: 'frustum', qEn: 'Total Surface Area (TSA) of a frustum (radii R, r; slant height l):', qHi: 'छिन्नक (त्रिज्याएँ R, r; तिर्यक ऊँचाई l) का कुल पृष्ठीय क्षेत्रफल (TSA):', ans: 'πl(R + r) + πR² + πr²', wrongs: ['πl(R + r) + π(R² − r²)', '2πl(R + r) + πR² + πr²', 'πl(R − r) + πR² + πr²'], solEn: 'TSA = CSA + Bottom circle + Top circle = πl(R + r) + πR² + πr².', solHi: 'TSA = πl(R + r) + πR² + πr²।' },
+    { id: 'f_sp_v', topic: 'sph', qType: 'Formula Recall', svg: 'sphere', qEn: 'Volume (V) of a solid sphere of radius r:', qHi: 'त्रिज्या r वाले ठोस गोले का आयतन (V):', ans: `${F('4', '3')}πr<sup>3</sup>`, wrongs: [`${F('2', '3')}πr<sup>3</sup>`, `${F('4', '3')}πr<sup>2</sup>`, '4πr³'], solEn: 'Sphere Volume = (4/3)πr³.', solHi: 'गोले का आयतन = (4/3)πr³।' },
+    { id: 'f_sp_sa', topic: 'sph', qType: 'Formula Recall', svg: 'sphere', qEn: 'For a solid sphere of radius r, Surface Area (CSA = TSA) =', qHi: 'त्रिज्या r वाले ठोस गोले का पृष्ठीय क्षेत्रफल (CSA = TSA) =', ans: '4πr²', wrongs: ['3πr²', '2πr²', `${F('4', '3')}πr<sup>2</sup>`], solEn: 'Sphere has CSA = TSA = 4πr².', solHi: 'गोले का CSA = TSA = 4πr² होता है।' },
+    { id: 'f_sh_v', topic: 'sph', qType: 'Formula Recall', svg: 'spherical_shell', qEn: 'Volume of material in a Hollow Sphere / Spherical Shell (radii R, r):', qHi: 'खोखले गोले / गोलाकार खोल (त्रिज्याएँ R, r) का आयतन:', ans: `${F('4', '3')}π(R<sup>3</sup> − r<sup>3</sup>)`, wrongs: [`${F('4', '3')}π(R − r)<sup>3</sup>`, `${F('2', '3')}π(R<sup>3</sup> − r<sup>3</sup>)`, `${F('4', '3')}π(R<sup>2</sup> − r<sup>2</sup>)`], solEn: 'Hollow sphere volume = (4/3)π(R³ − r³).', solHi: 'खोखले गोले का आयतन = (4/3)π(R³ − r³)।' },
+    { id: 'f_sh_tsa', topic: 'sph', qType: 'Formula Recall', svg: 'spherical_shell', qEn: 'Total Surface Area (TSA) of a Spherical Shell (outer R, inner r):', qHi: 'गोलाकार खोल (बाहरी R, आंतरिक r) का कुल पृष्ठीय क्षेत्रफल (TSA):', ans: '4π(R² + r²)', wrongs: ['4π(R² − r²)', 'π(3R² + r²)', '2π(R² + r²)'], solEn: 'Outer SA (4πR²) + Inner SA (4πr²) = 4π(R² + r²).', solHi: 'TSA = 4πR² + 4πr² = 4π(R² + r²)।' },
+    { id: 'f_hm_v', topic: 'hemi', qType: 'Formula Recall', svg: 'hemisphere', qEn: 'Volume (V) of a solid hemisphere of radius r:', qHi: 'त्रिज्या r वाले ठोस अर्धगोले का आयतन (V):', ans: `${F('2', '3')}πr<sup>3</sup>`, wrongs: [`${F('4', '3')}πr<sup>3</sup>`, `${F('1', '3')}πr<sup>3</sup>`, '2πr³'], solEn: 'Hemisphere volume = (2/3)πr³.', solHi: 'अर्धगोले का आयतन = (2/3)πr³।' },
+    { id: 'f_hm_tsa', topic: 'hemi', qType: 'Formula Recall', svg: 'hemisphere', qEn: 'Total Surface Area (TSA) of a solid hemisphere of radius r:', qHi: 'त्रिज्या r वाले ठोस अर्धगोले का कुल पृष्ठीय क्षेत्रफल (TSA):', ans: '3πr²', wrongs: ['2πr²', '4πr²', 'πr²'], solEn: 'CSA (2πr²) + flat circular base (πr²) = 3πr².', solHi: 'अर्धगोले का TSA = 2πr² + πr² = 3πr²।' },
+    { id: 'f_hh_csa', topic: 'hemi', qType: 'Formula Recall', svg: 'hollow_hemisphere', qEn: 'Curved Surface Area (CSA) of a Hollow Hemisphere (outer R, inner r):', qHi: 'खोखले अर्धगोले (बाहरी R, आंतरिक r) का वक्र पृष्ठीय क्षेत्रफल (CSA):', ans: '2π(R² + r²)', wrongs: ['2π(R² − r²)', 'π(3R² + r²)', '4π(R² + r²)'], solEn: 'Outer dome 2πR² + Inner dome 2πr² = 2π(R² + r²).', solHi: 'CSA = 2πR² + 2πr² = 2π(R² + r²)।' },
+    { id: 'f_hh_tsa', topic: 'hemi', qType: 'Formula Recall', svg: 'hollow_hemisphere', qEn: 'Total Surface Area (TSA) of a Hollow Hemisphere (outer R, inner r):', qHi: 'खोखले अर्धगोले (बाहरी R, आंतरिक r) का कुल पृष्ठीय क्षेत्रफल (TSA):', ans: 'π(3R² + r²)', wrongs: ['π(3R² − r²)', '2π(R² + r²)', '4π(R² + r²)'], solEn: '2πR² + 2πr² + π(R² − r²) = π(3R² + r²).', solHi: '2πR² + 2πr² + π(R² − r²) = π(3R² + r²)।' }
+  ];
+
+  /* ==========================================================================
+     ALL 5 VERBATIM PDF SOLVED EXAMPLES (PP. 113–117) + 3 EXAM TWINS
+     ========================================================================== */
+  const PDF_EXAMPLES = [
+    {
+      id: 'm32p_1', topic: 'cone', qType: 'PDF Example #1 (p.113)', svg: 'cone',
+      qEn: 'If the base diameter of a cone is 56 cm and its curved surface area is 3080 cm², what will be its volume (in cm³, π = 22/7)?',
+      qHi: 'यदि एक शंकु के आधार का व्यास 56 cm और वक्र पृष्ठीय क्षेत्रफल 3080 cm² है, तो इसका आयतन (cm³ में, π = 22/7) क्या होगा?',
+      ans: '17248 cm³', wrongs: ['15391 cm³', '14670 cm³', '12250 cm³'],
+      solEn: 'r = 28; (22/7)×28×l = 3080 → l = 35; triplet (21, 28, 35) → h = 21; V = (1/3)(22/7)(28²)(21) = 154 × 112 = 17248 cm³.',
+      solHi: 'r = 28 → l = 35 → ट्रिप्लेट (21, 28, 35) से h = 21। आयतन = (1/3)(22/7)×28×28×21 = 17248 cm³।'
+    },
+    {
+      id: 'm32p_2', topic: 'sph', qType: 'PDF Example #2 (p.114)', svg: 'sphere',
+      qEn: 'If the volume of a sphere is 130977 cm³, then what will be its surface area (in cm²)?',
+      qHi: 'यदि एक गोले का आयतन 130977 cm³ है, तो इसका पृष्ठीय क्षेत्रफल (cm² में) क्या होगा?',
+      ans: '12474 cm²', wrongs: ['16847 cm²', '17424 cm²', '14274 cm²'],
+      solEn: '(4/3)(22/7)r³ = 130977 → r³ = 250047/8 → r = 63/2; SA = 4(22/7)(63/2)² = 22 × 9 × 63 = 12474 cm². (Tip: check divisibility by 7 & 11!)',
+      solHi: 'r = 63/2 → पृष्ठीय क्षेत्रफल = 4×(22/7)×(63/2)² = 12474 cm² (7 और 11 की विभाज्यता चेक करें)।'
+    },
+    {
+      id: 'm32p_3', topic: 'sph', qType: 'PDF Example #3 (p.115)', svg: 'spherical_shell',
+      qEn: 'The outer and inner radii of a hollow spherical vessel are 10.5 cm and 7.7 cm. If metal density is 10.3 g/cm³, find its mass (in kg).',
+      qHi: 'एक खोखले गोलाकार बर्तन की बाहरी और आंतरिक त्रिज्याएँ 10.5 cm और 7.7 cm हैं। धातु का घनत्व 10.3 g/cm³ है, तो द्रव्यमान (kg में) ज्ञात करें।',
+      ans: '30 kg', wrongs: ['32 kg', '25 kg', '28 kg'],
+      solEn: 'V = (4/3)(22/7)×7³(1.5³ − 1.1³) = (4/3)×22×49×2.044 ≈ 2938 cm³; Mass = 2938 × 10.3 / 1000 ≈ 30 kg.',
+      solHi: 'V = (4/3)×22×49×2.044 ≈ 2938 cm³ → भार ≈ 30 kg।'
+    },
+    {
+      id: 'm32p_4', topic: 'hemi', qType: 'PDF Example #4 (p.116)', svg: 'hemisphere',
+      qEn: 'The diameter of a hemispherical bowl is 21 cm. Find the volume of the bowl (in cm³, π = 22/7).',
+      qHi: 'एक अर्धगोलाकार कटोरे का व्यास 21 cm है। कटोरे का आयतन (cm³ में, π = 22/7) ज्ञात करें।',
+      ans: '2425.5 cm³', wrongs: ['2624.5 cm³', '2725.5 cm³', '2524.5 cm³'],
+      solEn: 'r = 21/2; V = (2/3) × (22/7) × (21/2)³ = 2425.5 cm³.',
+      solHi: 'r = 21/2 → V = (2/3)×(22/7)×(21/2)³ = 2425.5 cm³।'
+    },
+    {
+      id: 'm32p_5', topic: 'hemi', qType: 'PDF Example #5 (p.117)', svg: 'hollow_hemisphere',
+      qEn: 'A hollow hemisphere of diameter 40 cm is filled with water. Spherical lead shots of diameter 0.8 cm are dropped and 3/5 of water flows out. How many shots?',
+      qHi: '40 cm व्यास का खोखला अर्धगोला पानी से भरा है। 0.8 cm व्यास की गोलियाँ डालने पर 3/5 पानी बाहर निकल जाता है। कुल कितनी गोलियाँ डाली गईं?',
+      ans: '37500', wrongs: ['30500', '35700', '35500'],
+      solEn: '(3/5)(2/3)π(20)³ = n(4/3)π(0.4)³ → n = (2/5 × 8000) / (4/3 × 0.064) = 37500.',
+      solHi: '(3/5)(2/3)π(20)³ = n(4/3)π(4/10)³ → n = 37500।'
+    },
+    {
+      id: 'm32t_1', topic: 'frus', qType: 'Exam Twin #1', svg: 'frustum',
+      qEn: 'A frustum of a cone has R = 14 cm, r = 7 cm, and height h = 24 cm. Find its slant height (l).',
+      qHi: 'एक छिन्नक की त्रिज्याएँ R = 14 cm, r = 7 cm और ऊँचाई h = 24 cm है। तिर्यक ऊँचाई (l) ज्ञात करें।',
+      ans: '25 cm', wrongs: ['26 cm', '21 cm', '29 cm'],
+      solEn: 'R − r = 7, h = 24 → Triplet (7, 24, 25) → l = 25 cm.',
+      solHi: 'R − r = 7, h = 24 → ट्रिप्लेट (7, 24, 25) → l = 25 cm।'
+    },
+    {
+      id: 'm32t_2', topic: 'hemi', qType: 'Exam Twin #2', svg: 'hollow_hemisphere',
+      qEn: 'A hollow hemisphere has outer radius R = 10 cm and inner radius r = 6 cm. Find its TSA in terms of π.',
+      qHi: 'एक खोखले अर्धगोले की बाहरी त्रिज्या R = 10 cm और आंतरिक r = 6 cm है। π के रूप में TSA ज्ञात करें।',
+      ans: '336π cm²', wrongs: ['272π cm²', '400π cm²', '300π cm²'],
+      solEn: 'TSA = π(3R² + r²) = π(3×100 + 36) = 336π cm².',
+      solHi: 'TSA = π(3×10² + 6²) = 336π cm²।'
+    },
+    {
+      id: 'm32t_3', topic: 'cone', qType: 'Exam Twin #3', svg: 'cone',
+      qEn: 'A solid cone has radius r = 7 cm and height h = 24 cm. Find its Total Surface Area (π = 22/7).',
+      qHi: 'एक ठोस शंकु की त्रिज्या r = 7 cm और ऊँचाई h = 24 cm है। इसका कुल पृष्ठीय क्षेत्रफल (π = 22/7) ज्ञात करें।',
+      ans: '704 cm²', wrongs: ['550 cm²', '616 cm²', '748 cm²'],
+      solEn: 'Triplet (7, 24, 25) → l = 25. TSA = (22/7) × 7 × (25 + 7) = 22 × 32 = 704 cm².',
+      solHi: 'l = 25 → TSA = (22/7)×7×(25+7) = 22×32 = 704 cm²।'
+    }
+  ];
+
+  /* ==========================================================================
+     12 LIVE VERIFIED DYNAMIC APPLY GENERATORS (TRIPLETS & MULTIPLES OF 7/3)
+     ========================================================================== */
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function closeOpts(ans, unit = '') {
+    const set = new Set([`${ans}${unit}`]);
+    const step = ans >= 400 ? 14 : (ans >= 60 ? 6 : 2);
+    for (const d of shuffle([-step * 2, -step, step, step * 2, 1, -1, 4, -4])) {
+      if (set.size >= 4) break;
+      const v = Number((ans + d).toFixed(2));
+      if (v > 0 && v !== ans) set.add(`${v}${unit}`);
+    }
+    return shuffle(Array.from(set));
+  }
+
+  function genDynamicQ(topic) {
+    if (topic === 'cone') {
+      const kind = pick(['slant', 'csa', 'vol']);
+      if (kind === 'slant') {
+        const [r, h, l] = pick([[3, 4, 5], [5, 12, 13], [6, 8, 10], [7, 24, 25], [8, 15, 17], [9, 12, 15], [12, 16, 20], [21, 28, 35]]);
+        return {
+          id: `d2_cl_${r}_${h}`, topic: 'cone', qType: 'Dynamic Apply', svg: 'cone', numAns: l,
+          qEn: `A cone has radius r = ${r} cm and height h = ${h} cm. Find its slant height l (cm).`,
+          qHi: `एक शंकु की त्रिज्या ${r} cm और ऊँचाई ${h} cm है। तिर्यक ऊँचाई l (cm) ज्ञात करें।`,
+          ans: `${l} cm`, options: closeOpts(l, ' cm'),
+          solEn: `Triplet (${r}, ${h}, ${l}) → l = √(${r}² + ${h}²) = ${l} cm.`, solHi: `ट्रिप्लेट (${r}, ${h}, ${l}) → l = ${l} cm।`
+        };
+      }
+      if (kind === 'csa') {
+        const [r, h, l] = pick([[7, 24, 25], [14, 48, 50], [21, 28, 35], [28, 21, 35]]);
+        const csa = (22 / 7) * r * l;
+        return {
+          id: `d2_ccsa_${r}_${l}`, topic: 'cone', qType: 'Dynamic Apply', svg: 'cone', numAns: csa,
+          qEn: `A cone has radius ${r} cm and slant height ${l} cm. Find its CSA (cm², π = 22/7).`,
+          qHi: `एक शंकु की त्रिज्या ${r} cm और तिर्यक ऊँचाई ${l} cm है। वक्र पृष्ठ (CSA, cm²) ज्ञात करें।`,
+          ans: `${csa} cm²`, options: closeOpts(csa, ' cm²'),
+          solEn: `CSA = (22/7) × ${r} × ${l} = ${csa} cm².`, solHi: `CSA = (22/7) × ${r} × ${l} = ${csa} cm²।`
+        };
+      }
+      const [r, h] = pick([[7, 15], [7, 24], [7, 12], [14, 9], [14, 15], [21, 10]]);
+      const vol = ((22 / 7) * r * r * h) / 3;
+      return {
+        id: `d2_cvol_${r}_${h}`, topic: 'cone', qType: 'Dynamic Apply', svg: 'cone', numAns: vol,
+        qEn: `Find the volume (cm³) of a cone with radius ${r} cm and height ${h} cm (π = 22/7).`,
+        qHi: `${r} cm त्रिज्या और ${h} cm ऊँचाई वाले शंकु का आयतन (cm³ में) ज्ञात करें।`,
+        ans: `${vol} cm³`, options: closeOpts(vol, ' cm³'),
+        solEn: `V = (1/3) × (22/7) × ${r}² × ${h} = ${vol} cm³.`, solHi: `V = (1/3) × (22/7) × ${r}² × ${h} = ${vol} cm³।`
+      };
+    }
+
+    if (topic === 'frus') {
+      const kind = pick(['slant', 'csa', 'vol']);
+      if (kind === 'slant') {
+        const [diff, h, l] = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [7, 24, 25], [8, 15, 17]]);
+        const r = pick([4, 5, 6, 7]), R = r + diff;
+        return {
+          id: `d2_fl_${R}_${r}_${h}`, topic: 'frus', qType: 'Dynamic Apply', svg: 'frustum', numAns: l,
+          qEn: `A frustum has radii R = ${R} cm, r = ${r} cm, and height h = ${h} cm. Find slant height l (cm).`,
+          qHi: `छिन्नक की त्रिज्याएँ R = ${R} cm, r = ${r} cm और ऊँचाई ${h} cm है। तिर्यक ऊँचाई l (cm) ज्ञात करें।`,
+          ans: `${l} cm`, options: closeOpts(l, ' cm'),
+          solEn: `R − r = ${diff}, h = ${h} → l = √(${diff}² + ${h}²) = ${l} cm.`, solHi: `R − r = ${diff}, h = ${h} → l = ${l} cm।`
+        };
+      }
+      if (kind === 'csa') {
+        const [R, r, l] = pick([[10, 4, 10], [14, 7, 25], [11, 3, 17], [13, 8, 13]]);
+        const csa = (22 / 7) * l * (R + r);
+        return {
+          id: `d2_fcsa_${R}_${r}_${l}`, topic: 'frus', qType: 'Dynamic Apply', svg: 'frustum', numAns: csa,
+          qEn: `A frustum has R = ${R} cm, r = ${r} cm, and slant height l = ${l} cm. Find its CSA (cm², π = 22/7).`,
+          qHi: `छिन्नक में R = ${R} cm, r = ${r} cm और l = ${l} cm है। इसका CSA (cm²) ज्ञात करें।`,
+          ans: `${csa} cm²`, options: closeOpts(csa, ' cm²'),
+          solEn: `CSA = (22/7) × ${l} × (${R} + ${r}) = ${csa} cm².`, solHi: `CSA = (22/7) × ${l} × ${R + r} = ${csa} cm²।`
+        };
+      }
+      const [R, r, h] = pick([[5, 3, 21], [6, 2, 21], [8, 4, 21], [7, 3, 21], [4, 2, 21]]);
+      const vol = 22 * (R * R + r * r + R * r); // (1/3)*(22/7)*21 = 22
+      return {
+        id: `d2_fvol_${R}_${r}`, topic: 'frus', qType: 'Dynamic Apply', svg: 'frustum', numAns: vol,
+        qEn: `Find the volume (cm³) of a frustum with R = ${R} cm, r = ${r} cm, and h = ${h} cm (π = 22/7).`,
+        qHi: `R = ${R} cm, r = ${r} cm और h = ${h} cm वाले छिन्नक का आयतन (cm³) ज्ञात करें।`,
+        ans: `${vol} cm³`, options: closeOpts(vol, ' cm³'),
+        solEn: `V = (1/3)(22/7)(21)(${R * R} + ${r * r} + ${R * r}) = 22 × ${R * R + r * r + R * r} = ${vol} cm³.`,
+        solHi: `V = 22 × (${R * R} + ${r * r} + ${R * r}) = ${vol} cm³।`
+      };
+    }
+
+    if (topic === 'sph') {
+      const kind = pick(['sa', 'vol', 'shell_tsa']);
+      if (kind === 'sa') {
+        const r = pick([7, 14, 21, 28]);
+        const sa = 4 * (22 / 7) * r * r;
+        return {
+          id: `d2_ssa_${r}`, topic: 'sph', qType: 'Dynamic Apply', svg: 'sphere', numAns: sa,
+          qEn: `Find the surface area (cm²) of a sphere of radius ${r} cm (π = 22/7).`,
+          qHi: `${r} cm त्रिज्या वाले गोले का पृष्ठीय क्षेत्रफल (cm²) ज्ञात करें।`,
+          ans: `${sa} cm²`, options: closeOpts(sa, ' cm²'),
+          solEn: `SA = 4 × (22/7) × ${r}² = ${sa} cm².`, solHi: `SA = 4 × (22/7) × ${r}² = ${sa} cm²।`
+        };
+      }
+      if (kind === 'vol') {
+        const [r, vol] = pick([[10.5, 4851], [21, 38808]]);
+        return {
+          id: `d2_svol_${r}`, topic: 'sph', qType: 'Dynamic Apply', svg: 'sphere', numAns: vol,
+          qEn: `Find the volume (cm³) of a sphere of radius ${r} cm (π = 22/7).`,
+          qHi: `${r} cm त्रिज्या वाले गोले का आयतन (cm³) ज्ञात करें।`,
+          ans: `${vol} cm³`, options: closeOpts(vol, ' cm³'),
+          solEn: `V = (4/3) × (22/7) × ${r}³ = ${vol} cm³.`, solHi: `V = (4/3) × (22/7) × ${r}³ = ${vol} cm³।`
+        };
+      }
+      const [R, r] = pick([[14, 7], [21, 7], [21, 14]]);
+      const tsa = 4 * (22 / 7) * (R * R + r * r);
+      return {
+        id: `d2_shtsa_${R}_${r}`, topic: 'sph', qType: 'Dynamic Apply', svg: 'spherical_shell', numAns: tsa,
+        qEn: `A spherical shell has outer radius ${R} cm and inner radius ${r} cm. Find its TSA (cm², π = 22/7).`,
+        qHi: `गोलाकार खोल की बाहरी त्रिज्या ${R} cm और आंतरिक ${r} cm है। कुल पृष्ठीय क्षेत्रफल (cm²) ज्ञात करें।`,
+        ans: `${tsa} cm²`, options: closeOpts(tsa, ' cm²'),
+        solEn: `TSA = 4(22/7)(${R}² + ${r}²) = 4 × 22 × ${(R * R + r * r) / 7} = ${tsa} cm².`,
+        solHi: `TSA = 4(22/7)(${R * R} + ${r * r}) = ${tsa} cm²।`
+      };
+    }
+
+    // Hemisphere & Hollow Hemisphere
+    const kind = pick(['hm_tsa', 'hm_csa', 'hh_tsa']);
+    if (kind === 'hm_tsa') {
+      const r = pick([7, 14, 21]);
+      const tsa = 3 * (22 / 7) * r * r;
+      return {
+        id: `d2_htsa_${r}`, topic: 'hemi', qType: 'Dynamic Apply', svg: 'hemisphere', numAns: tsa,
+        qEn: `Find the Total Surface Area (TSA, cm²) of a solid hemisphere of radius ${r} cm (π = 22/7).`,
+        qHi: `${r} cm त्रिज्या वाले ठोस अर्धगोले का कुल पृष्ठीय क्षेत्रफल (TSA, cm²) ज्ञात करें।`,
+        ans: `${tsa} cm²`, options: closeOpts(tsa, ' cm²'),
+        solEn: `TSA = 3πr² = 3 × (22/7) × ${r}² = ${tsa} cm².`, solHi: `TSA = 3 × (22/7) × ${r}² = ${tsa} cm²।`
+      };
+    }
+    if (kind === 'hm_csa') {
+      const r = pick([7, 14, 21]);
+      const csa = 2 * (22 / 7) * r * r;
+      return {
+        id: `d2_hcsa_${r}`, topic: 'hemi', qType: 'Dynamic Apply', svg: 'hemisphere', numAns: csa,
+        qEn: `Find the Curved Surface Area (CSA, cm²) of a hemisphere of radius ${r} cm (π = 22/7).`,
+        qHi: `${r} cm त्रिज्या वाले अर्धगोले का वक्र पृष्ठीय क्षेत्रफल (CSA, cm²) ज्ञात करें।`,
+        ans: `${csa} cm²`, options: closeOpts(csa, ' cm²'),
+        solEn: `CSA = 2πr² = 2 × (22/7) × ${r}² = ${csa} cm².`, solHi: `CSA = 2 × (22/7) × ${r}² = ${csa} cm²।`
+      };
+    }
+    const [R, r] = pick([[14, 7], [21, 7], [21, 14]]);
+    const tsa = (22 / 7) * (3 * R * R + r * r);
+    return {
+      id: `d2_hhtsa_${R}_${r}`, topic: 'hemi', qType: 'Dynamic Apply', svg: 'hollow_hemisphere', numAns: tsa,
+      qEn: `A hollow hemisphere has outer radius ${R} cm and inner radius ${r} cm. Find its TSA (cm², π = 22/7).`,
+      qHi: `खोखले अर्धगोले की बाहरी त्रिज्या ${R} cm और आंतरिक ${r} cm है। TSA (cm²) ज्ञात करें।`,
+      ans: `${tsa} cm²`, options: closeOpts(tsa, ' cm²'),
+      solEn: `TSA = π(3R² + r²) = (22/7)(${3 * R * R} + ${r * r}) = ${tsa} cm².`,
+      solHi: `TSA = (22/7)(3×${R}² + ${r}²) = ${tsa} cm²।`
+    };
+  }
+
+  /* ==========================================================================
+     WEB AUDIO API SOUND FX & CANVAS CONFETTI
+     ========================================================================== */
+  let audioCtx = null;
+  function playTone(type) {
+    if (!state.soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      if (type === 'correct') {
+        osc.type = 'sine'; osc.frequency.setValueAtTime(660, now); osc.frequency.exponentialRampToValueAtTime(990, now + 0.11);
+        gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.start(now); osc.stop(now + 0.14);
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now); osc.frequency.linearRampToValueAtTime(145, now + 0.16);
+        gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+        osc.start(now); osc.stop(now + 0.17);
+      } else {
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(340, now);
+        gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.start(now); osc.stop(now + 0.12);
+      }
+    } catch (e) {}
+  }
+
+  function fireConfetti() {
+    const canvas = $('confettiCanvas');
+    canvas.classList.remove('hidden');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    const colors = ['#4f46e5', '#16a34a', '#eab308', '#dc2626', '#2563eb'];
+    const pieces = Array.from({ length: 85 }, () => ({
+      x: Math.random() * canvas.width, y: -20 - Math.random() * 140,
+      r: 4 + Math.random() * 5, vx: (Math.random() - 0.5) * 4.2, vy: 3 + Math.random() * 4,
+      color: colors[Math.floor(Math.random() * colors.length)], rot: Math.random() * 360
+    }));
+    let frames = 0;
+    function step() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of pieces) {
+        p.x += p.vx; p.y += p.vy; p.rot += 6;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+        ctx.restore();
+      }
+      if (++frames < 115) requestAnimationFrame(step);
+      else canvas.classList.add('hidden');
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ==========================================================================
+     STATE & STORAGE LAYER
+     ========================================================================== */
+  const state = {
+    lang: localStorage.getItem(LANG_KEY) || 'en',
+    soundOn: localStorage.getItem(SOUND_KEY) !== 'off',
+    view: 'start',
+    deck: { filter: 'all', list: FORMULA_CARDS.slice(), idx: 0, flipped: false },
+    config: {
+      mode: 'all_mix',
+      topics: new Set(['cone', 'frus', 'sph', 'hemi']),
+      inputMode: 'mcq',
+      speedSec: 12,
+      marking: 'rrb',
+      qCount: 20
+    },
+    exam: {
+      active: false, isRetryWrong: false, isWeakDrill: false,
+      questions: [], currentIndex: 0, responses: [], liveScore: 0,
+      timeLeft: 12, qStartPerf: 0, tickerId: null, isLocked: false, typedVal: ''
+    },
+    lastResult: null,
+    reviewFilter: 'all',
+    trackerTab: 'analytics',
+    syncLog: []
+  };
+
+  const $ = (id) => document.getElementById(id);
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('toastEl'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  function loadWeakMap() {
+    try { const p = JSON.parse(localStorage.getItem(WEAK_KEY) || '{}'); return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {}; } catch (e) { return {}; }
+  }
+  function saveWeakMap(m) { try { localStorage.setItem(WEAK_KEY, JSON.stringify(m)); } catch (e) {} }
+  function updateWeakBadge() { $('headerWeakBadge').textContent = Object.keys(loadWeakMap()).length; }
+
+  function recordWeakOutcome(q, isCorrect) {
+    const map = loadWeakMap();
+    let grad = false;
+    if (isCorrect) {
+      if (map[q.id]) {
+        map[q.id].streak = (map[q.id].streak || 0) + 1;
+        if (map[q.id].streak >= 3) { delete map[q.id]; grad = true; }
+        saveWeakMap(map);
+      }
+    } else {
+      map[q.id] = {
+        id: q.id, topic: q.topic, qType: q.qType, svg: q.svg,
+        qEn: q.qEn, qHi: q.qHi, ans: q.ans, numAns: q.numAns || null,
+        options: q.options, solEn: q.solEn, solHi: q.solHi,
+        streak: 0, lastMissed: Date.now()
+      };
+      saveWeakMap(map);
+    }
+    updateWeakBadge();
+    return grad;
+  }
+
+  function readMasterTrackerRaw() {
+    try {
+      const raw = localStorage.getItem(MASTER_TRACKER_KEY);
+      if (!raw) return { attempts: [] };
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return { _isArrayRoot: true, attempts: parsed };
+      if (parsed && typeof parsed === 'object') { if (!Array.isArray(parsed.attempts)) parsed.attempts = []; return parsed; }
+      return { attempts: [] };
+    } catch (e) { return { attempts: [] }; }
+  }
+  function writeMasterTrackerRaw(w) {
+    try {
+      if (w._isArrayRoot) localStorage.setItem(MASTER_TRACKER_KEY, JSON.stringify(w.attempts));
+      else { const c = Object.assign({}, w); delete c._isArrayRoot; localStorage.setItem(MASTER_TRACKER_KEY, JSON.stringify(c)); }
+    } catch (e) {}
+  }
+  function getM3D2Attempts() { return readMasterTrackerRaw().attempts.filter(a => a && a.testId === TEST_ID); }
+  function appendAttemptToMaster(rec) { const d = readMasterTrackerRaw(); d.attempts.push(rec); writeMasterTrackerRaw(d); }
+  function updateAttemptNote(id, note) {
+    const d = readMasterTrackerRaw();
+    const f = d.attempts.find(a => a && a.id === id);
+    if (f) { f.note = note; writeMasterTrackerRaw(d); }
+  }
+
+  /* ==========================================================================
+     TOPIC META & ROUTING
+     ========================================================================== */
+  function getTopicMeta(code) {
+    const hi = state.lang === 'hi';
+    const m = {
+      cone: { name: hi ? 'शंकु' : 'Cone', cls: 'b-cone' },
+      frus: { name: hi ? 'छिन्नक' : 'Frustum', cls: 'b-frus' },
+      sph: { name: hi ? 'गोला व खोल' : 'Sphere & Shell', cls: 'b-sph' },
+      hemi: { name: hi ? 'अर्धगोला व खोखला' : 'Hemisphere & Hollow', cls: 'b-hemi' }
+    };
+    return m[code] || m.cone;
+  }
+
+  function applyLanguage() {
+    const dict = I18N[state.lang] || I18N.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    $('langToggle').textContent = state.lang === 'en' ? 'EN / हिं' : 'हिं / EN';
+    $('soundToggle').textContent = state.soundOn ? '🔊' : '🔇';
+    $('soundToggle').classList.toggle('muted', !state.soundOn);
+    renderStartSummary();
+    if (state.view === 'cards') renderDeckCard();
+    if (state.view === 'exam' && state.exam.active) {
+      const q = state.exam.questions[state.exam.currentIndex];
+      if (q) $('questionText').innerHTML = state.lang === 'hi' ? q.qHi : q.qEn;
+    }
+    if (state.view === 'result' && state.lastResult) renderResultScreen();
+    if (state.view === 'tracker') renderTracker();
+  }
+
+  function switchView(name) {
+    state.view = name;
+    $('viewStart').classList.toggle('hidden', name !== 'start');
+    $('viewCards').classList.toggle('hidden', name !== 'cards');
+    $('viewExam').classList.toggle('hidden', name !== 'exam');
+    $('viewResult').classList.toggle('hidden', name !== 'result');
+    $('viewTracker').classList.toggle('hidden', name !== 'tracker');
+
+    $('navPractice').classList.toggle('active', name === 'start' || name === 'exam' || name === 'result');
+    $('navCards').classList.toggle('active', name === 'cards');
+    $('navTracker').classList.toggle('active', name === 'tracker');
+
+    if (name === 'start') renderStartSummary();
+    if (name === 'cards') renderDeckCard();
+    if (name === 'tracker') renderTracker();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderStartSummary() {
+    const repeats = getM3D2Attempts().length;
+    const target = repeats < 21 ? 21 : (repeats < 50 ? 50 : 101);
+    const weakCount = Object.keys(loadWeakMap()).length;
+    const hi = state.lang === 'hi';
+    $('stripRepeats').textContent = hi ? `रिपीट: ${repeats} / ${target}` : `Repeats: ${repeats} / ${target}`;
+    $('stripWeak').textContent = hi ? `Weak लॉकर: ${weakCount}` : `Weak Locker: ${weakCount}`;
+    $('btnStartWeak').classList.toggle('hidden', weakCount === 0);
+    updateWeakBadge();
+  }
+
+  /* ==========================================================================
+     VIEW 2: FLIP-CARDS DECK ENGINE
+     ========================================================================== */
+  function renderDeckCard() {
+    const d = state.deck;
+    if (!d.list.length) return;
+    if (d.idx >= d.list.length) d.idx = 0;
+    const c = d.list[d.idx];
+    const tm = getTopicMeta(c.cat);
+    const hi = state.lang === 'hi';
+
+    $('fcFilterRow').querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p.getAttribute('data-fcat') === d.filter));
+    const b = $('deckCatBadge'); b.className = `badge ${tm.cls}`; b.textContent = tm.name;
+    $('deckCounter').textContent = `${d.idx + 1} / ${d.list.length}`;
+    $('deckSvgBox').innerHTML = SVGS[c.svg] || '';
+    $('deckTitle').textContent = hi ? c.titleHi : c.titleEn;
+    $('deckFormula').innerHTML = c.formula;
+    $('deckHook').textContent = hi ? c.hookHi : c.hookEn;
+
+    $('deckCard').classList.toggle('flipped', d.flipped);
+    $('deckTapHint').classList.toggle('hidden', d.flipped);
+    $('deckBack').classList.toggle('hidden', !d.flipped);
+  }
+
+  /* ==========================================================================
+     QUESTION SET BUILDER & LIVE EXAM ENGINE
+     ========================================================================== */
+  function normStatic(item) {
+    return Object.assign({}, item, {
+      options: item.options ? shuffle(item.options) : shuffle([item.ans, ...item.wrongs]),
+      fromWeak: false
+    });
+  }
+
+  function buildQuestionSet(customList) {
+    if (customList && customList.length) {
+      return shuffle(customList.map(q => Object.assign({}, q, { options: shuffle(q.options) })));
+    }
+    const topics = Array.from(state.config.topics);
+    const mode = state.config.mode;
+    if (mode === 'pdf_examples') {
+      return shuffle(PDF_EXAMPLES.filter(q => topics.includes(q.topic)).map(normStatic));
+    }
+
+    const count = state.config.qCount;
+    const questions = [];
+    const usedIds = new Set();
+
+    const weakPool = Object.values(loadWeakMap()).filter(w => topics.includes(w.topic));
+    const maxWeak = Math.min(weakPool.length, Math.floor(count * 0.30));
+    for (const w of shuffle(weakPool).slice(0, maxWeak)) {
+      if (mode === 'dynamic_apply' && state.config.inputMode === 'type' && typeof w.numAns !== 'number') continue;
+      questions.push(Object.assign({}, w, { fromWeak: true, options: shuffle(w.options) }));
+      usedIds.add(w.id);
+    }
+
+    const fPool = shuffle(FORMULA_BANK.filter(q => topics.includes(q.topic)));
+    const pPool = shuffle(PDF_EXAMPLES.filter(q => topics.includes(q.topic)));
+    let fi = 0, pi = 0, guard = 0;
+
+    while (questions.length < count && guard < 400) {
+      guard++;
+      let q = null;
+      if (mode === 'formula_recall') q = fi < fPool.length ? normStatic(fPool[fi++]) : genDynamicQ(pick(topics));
+      else if (mode === 'dynamic_apply') q = genDynamicQ(pick(topics));
+      else {
+        const r = Math.random();
+        if (r < 0.42 && fi < fPool.length) q = normStatic(fPool[fi++]);
+        else if (r < 0.65 && pi < pPool.length) q = normStatic(pPool[pi++]);
+        else q = genDynamicQ(pick(topics));
+      }
+      if (q && !usedIds.has(q.id)) { usedIds.add(q.id); questions.push(q); }
+    }
+    return shuffle(questions);
+  }
+
+  function stopTicker() { if (state.exam.tickerId !== null) { clearInterval(state.exam.tickerId); state.exam.tickerId = null; } }
+
+  function startExam(opts = {}) {
+    stopTicker();
+    const { customList = null, isRetryWrong = false, isWeakDrill = false } = opts;
+    const questions = buildQuestionSet(customList);
+    if (!questions.length) { showToast('No questions available.'); return; }
+    state.exam = {
+      active: true, isRetryWrong, isWeakDrill, questions,
+      currentIndex: 0, responses: [], liveScore: 0,
+      timeLeft: state.config.speedSec, qStartPerf: 0,
+      tickerId: null, isLocked: false, typedVal: ''
+    };
+    switchView('exam');
+    renderCurrentQuestion();
+  }
+
+  function isTypeModeForQ(q) {
+    return state.config.inputMode === 'type' && typeof q.numAns === 'number';
+  }
+
+  function renderCurrentQuestion() {
+    stopTicker();
+    const ex = state.exam;
+    if (ex.currentIndex >= ex.questions.length) { finishExam(false); return; }
+
+    const q = ex.questions[ex.currentIndex];
+    ex.isLocked = false; ex.typedVal = ''; ex.timeLeft = state.config.speedSec; ex.qStartPerf = performance.now();
+
+    $('examQCounter').textContent = `Q ${ex.currentIndex + 1} / ${ex.questions.length}`;
+    $('examLiveScore').textContent = `Score: ${Number(ex.liveScore.toFixed(2))}`;
+
+    const tm = getTopicMeta(q.topic);
+    const bt = $('badgeTopic'); bt.className = `badge ${tm.cls}`; bt.textContent = tm.name;
+    $('badgeQType').textContent = q.qType;
+    $('badgeWeakItem').classList.toggle('hidden', !q.fromWeak);
+    $('examSvgWrap').innerHTML = SVGS[q.svg] || '';
+    $('questionText').innerHTML = state.lang === 'hi' ? q.qHi : q.qEn;
+
+    $('questionStage').classList.remove('flash-correct', 'flash-wrong', 'flash-timeout');
+    updateTimerUI();
+
+    if (isTypeModeForQ(q)) {
+      $('mcqContainer').classList.add('hidden');
+      $('typeContainer').classList.remove('hidden');
+      updateTypeDisplay();
+    } else {
+      $('mcqContainer').classList.remove('hidden');
+      $('typeContainer').classList.add('hidden');
+      const keys = ['A', 'B', 'C', 'D'];
+      $('mcqContainer').innerHTML = q.options.map((opt, idx) => `
+        <button class="option-btn" data-idx="${idx}"><span class="option-key">${keys[idx]}</span><span>${opt}</span></button>
+      `).join('');
+      $('mcqContainer').querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleMcq(q.options[Number(btn.getAttribute('data-idx'))], btn));
+      });
+    }
+
+    if (state.config.speedSec > 0) {
+      $('examProgressTrack').classList.remove('hidden');
+      ex.tickerId = setInterval(() => {
+        if (!state.exam.active || state.exam.isLocked) return;
+        state.exam.timeLeft -= 1;
+        updateTimerUI();
+        if (state.exam.timeLeft <= 0) handleTimeout(false);
+      }, 1000);
+    } else {
+      $('examProgressTrack').classList.add('hidden');
+    }
+  }
+
+  function updateTimerUI() {
+    const pill = $('examTimerPill'), fill = $('examProgressFill');
+    if (state.config.speedSec === 0) {
+      pill.textContent = '∞'; pill.className = 'timer-pill calm';
+      return;
+    }
+    const pct = (Math.max(0, state.exam.timeLeft) / state.config.speedSec) * 100;
+    pill.textContent = `${Math.max(0, state.exam.timeLeft)}s`;
+    fill.style.width = `${pct}%`;
+    pill.className = 'timer-pill'; fill.className = 'progress-fill';
+    if (pct <= 25) { pill.classList.add('red'); fill.classList.add('red'); }
+    else if (pct <= 55) { pill.classList.add('amber'); fill.classList.add('amber'); }
+  }
+
+  function updateTypeDisplay() {
+    const disp = $('typeDisplay'), dict = I18N[state.lang] || I18N.en;
+    if (!state.exam.typedVal) { disp.textContent = dict.typePlaceholder; disp.classList.add('placeholder'); }
+    else { disp.textContent = state.exam.typedVal; disp.classList.remove('placeholder'); }
+  }
+
+  function recordAndAdvance(ok, userDisp, btn) {
+    const ex = state.exam, q = ex.questions[ex.currentIndex];
+    const rawSec = Number(((performance.now() - ex.qStartPerf) / 1000).toFixed(1));
+    const timeSpent = state.config.speedSec > 0 ? Math.min(state.config.speedSec, Math.max(0.1, rawSec)) : Math.max(0.1, rawSec);
+    const pos = state.config.marking === 'ssc' ? 2 : 1, neg = state.config.marking === 'ssc' ? 0.5 : 0.33;
+    ex.liveScore += ok ? pos : -neg;
+    ex.responses.push({ q, userAnswer: userDisp, status: ok ? 'correct' : 'wrong', timeSpent });
+    playTone(ok ? 'correct' : 'wrong');
+
+    if (recordWeakOutcome(q, ok)) showToast(state.lang === 'hi' ? '🎉 3/3 सही! Weak Locker से अनलॉक!' : '🎉 3/3 Streak! Graduated from Weak Locker!');
+    $('questionStage').classList.add(ok ? 'flash-correct' : 'flash-wrong');
+    if (btn) btn.classList.add(ok ? 'opt-correct' : 'opt-wrong');
+
+    setTimeout(() => { if (!state.exam.active) return; state.exam.currentIndex++; renderCurrentQuestion(); }, 270);
+  }
+
+  function handleMcq(opt, btn) {
+    if (!state.exam.active || state.exam.isLocked) return;
+    state.exam.isLocked = true; stopTicker();
+    recordAndAdvance(opt === state.exam.questions[state.exam.currentIndex].ans, opt, btn);
+  }
+
+  function handleTypeSubmit() {
+    const ex = state.exam;
+    if (!ex.active || ex.isLocked || !ex.typedVal || ex.typedVal === '.') return;
+    ex.isLocked = true; stopTicker();
+    const q = ex.questions[ex.currentIndex];
+    const ok = Math.abs(Number(ex.typedVal) - q.numAns) < 0.05;
+    recordAndAdvance(ok, ex.typedVal, null);
+  }
+
+  function handleTimeout(manualSkip) {
+    const ex = state.exam;
+    if (!ex.active || ex.isLocked) return;
+    ex.isLocked = true; stopTicker();
+    const q = ex.questions[ex.currentIndex];
+    const rawSec = Number(((performance.now() - ex.qStartPerf) / 1000).toFixed(1));
+    const timeSpent = manualSkip ? Math.max(0.1, rawSec) : state.config.speedSec;
+    ex.responses.push({ q, userAnswer: null, status: 'skipped', timeSpent });
+    playTone('timeout'); recordWeakOutcome(q, false);
+    $('questionStage').classList.add('flash-timeout');
+    setTimeout(() => { if (!state.exam.active) return; state.exam.currentIndex++; renderCurrentQuestion(); }, manualSkip ? 200 : 300);
+  }
+
+  function emitPostMessage(rec) {
+    const payload = {
+      type: 'CBT_TEST_COMPLETE', testId: TEST_ID, testFile: TEST_FILE, testName: TEST_NAME,
+      subject: SUBJECT, candidate: CANDIDATE, score: rec.score, maxScore: rec.maxScore,
+      correct: rec.correct, wrong: rec.wrong, skipped: rec.skipped, total: rec.total,
+      accuracy: rec.accuracy, avgSpeed: rec.avgSpeed, timestamp: rec.timestamp
+    };
+    try {
+      window.parent.postMessage(payload, '*');
+      state.syncLog.unshift(`${new Date().toLocaleTimeString()} — Emitted CBT_TEST_COMPLETE (Score: ${rec.score}/${rec.maxScore}, Acc: ${rec.accuracy}%)`);
+    } catch (e) {}
+  }
+
+  function finishExam(earlyQuit) {
+    stopTicker();
+    const ex = state.exam; ex.active = false;
+    if (earlyQuit) {
+      for (let i = ex.responses.length; i < ex.questions.length; i++) ex.responses.push({ q: ex.questions[i], userAnswer: null, status: 'skipped', timeSpent: 0 });
+    }
+    const total = ex.questions.length, pos = state.config.marking === 'ssc' ? 2 : 1, neg = state.config.marking === 'ssc' ? 0.5 : 0.33, maxScore = total * pos;
+    let correct = 0, wrong = 0, skipped = 0, totalTime = 0, timedCount = 0;
+    const tStats = { cone: { c: 0, t: 0 }, frus: { c: 0, t: 0 }, sph: { c: 0, t: 0 }, hemi: { c: 0, t: 0 } };
+
+    for (const r of ex.responses) {
+      if (r.status === 'correct') correct++; else if (r.status === 'wrong') wrong++; else skipped++;
+      if (r.timeSpent > 0) { totalTime += r.timeSpent; timedCount++; }
+      if (tStats[r.q.topic]) { tStats[r.q.topic].t++; if (r.status === 'correct') tStats[r.q.topic].c++; }
+    }
+
+    const score = Number((correct * pos - wrong * neg).toFixed(2));
+    const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+    const avgSpeed = timedCount > 0 ? Number((totalTime / timedCount).toFixed(1)) : 0;
+    const timestamp = new Date().toISOString();
+
+    const record = {
+      id: `${TEST_ID}_${Date.now()}`, testId: TEST_ID, testName: TEST_NAME, subject: SUBJECT, candidate: CANDIDATE,
+      mode: ex.isRetryWrong ? 'Retry Wrong' : (ex.isWeakDrill ? 'Weak Drill' : `${state.config.mode} (${state.config.speedSec === 0 ? '∞' : state.config.speedSec + 's'})`),
+      marking: state.config.marking, score, maxScore, total, correct, wrong, skipped, accuracy, avgSpeed, tStats, timestamp, note: ''
+    };
+
+    if (!ex.isRetryWrong) { appendAttemptToMaster(record); emitPostMessage(record); }
+    state.lastResult = { record, responses: ex.responses };
+    state.reviewFilter = 'all';
+    renderResultScreen();
+    switchView('result');
+    if (accuracy >= 80) fireConfetti();
+  }
+
+  /* ==========================================================================
+     RESULT SCREEN & 5-COLOR SCORE BAR
+     ========================================================================== */
+  function getScoreZone(pct) {
+    if (pct >= 95) return { color: '#eab308', label: '🥇 Gold Mastery (95–100%)' };
+    if (pct >= 86) return { color: '#16a34a', label: 'Green Zone (86–95%)' };
+    if (pct >= 66) return { color: '#2563eb', label: 'Blue Zone (66–85%)' };
+    if (pct >= 46) return { color: '#f59e0b', label: 'Yellow Zone (46–65%)' };
+    return { color: '#dc2626', label: 'Red Zone (0–45%)' };
+  }
+
+  function renderResultScreen() {
+    const { record, responses } = state.lastResult;
+    const repeats = getM3D2Attempts().length;
+    const hi = state.lang === 'hi';
+
+    const banner = $('celebrateBanner');
+    banner.classList.toggle('hidden', record.accuracy < 80);
+    banner.classList.toggle('gold', record.accuracy >= 96);
+    if (record.accuracy >= 96) {
+      $('celTitle').textContent = hi ? '🥇 गोल्ड ट्रॉफी! 96%+ मास्टरी!' : '🥇 Gold Trophy! 96%+ Mastery Achieved!';
+      $('celSub').textContent = hi ? 'शंकु, छिन्नक और गोले के सभी 3D सूत्र पक्के हो गए हैं!' : 'Cone, Frustum & Sphere 3D formulas are locked in!';
+      $('celIcon').textContent = '🥇';
+    } else {
+      $('celTitle').textContent = hi ? 'शानदार 3D विज़ुअल रिकॉल!' : 'Superb 3D Visual Recall!';
+      $('celSub').textContent = hi ? '80%+ एक्यूरेसी! 96% लक्ष्य के बहुत करीब हैं।' : '80%+ Accuracy achieved! Closing in on the 96% target.';
+      $('celIcon').textContent = '🏆';
+    }
+
+    $('resHeaderTag').textContent = `Repeat #${repeats} • ${record.mode}`;
+    const z = getScoreZone(record.accuracy);
+    $('scoreBarZone').textContent = z.label;
+    $('scoreBarPct').textContent = `${record.accuracy}% (Target: 96%)`;
+    $('scoreBarFill').style.width = `${record.accuracy}%`;
+    $('scoreBarFill').style.background = z.color;
+
+    $('resScore').textContent = `${record.score} / ${record.maxScore}`;
+    $('resScoreLabel').textContent = record.marking === 'ssc' ? 'Net Score (+2 / −0.5)' : 'Net Score (+1 / −0.33)';
+    $('resAccuracy').textContent = `${record.accuracy}%`;
+    $('resAvgSpeed').textContent = `${record.avgSpeed}s`;
+    $('resBreakdown').textContent = `${record.correct} / ${record.wrong} / ${record.skipped}`;
+
+    $('topicBreakdownGrid').innerHTML = ['cone', 'frus', 'sph', 'hemi'].map(t => {
+      const st = record.tStats[t] || { c: 0, t: 0 };
+      const pct = st.t > 0 ? `${Math.round((st.c / st.t) * 100)}%` : '—';
+      const tm = getTopicMeta(t);
+      return `<div class="tb-card"><div><span class="badge ${tm.cls}">${tm.name}</span></div><div class="tb-stat">${pct}</div><div class="tb-sub">${st.c} / ${st.t}</div></div>`;
+    }).join('');
+
+    $('btnRetryWrong').classList.toggle('hidden', responses.filter(r => r.status !== 'correct').length === 0);
+    renderReviewList();
+  }
+
+  function renderReviewList() {
+    const { responses } = state.lastResult;
+    let list = responses;
+    if (state.reviewFilter === 'wrong_skip') list = responses.filter(r => r.status !== 'correct');
+    else if (state.reviewFilter === 'correct') list = responses.filter(r => r.status === 'correct');
+
+    $('reviewFilterPills').querySelectorAll('.filter-pill').forEach(p => p.classList.toggle('active', p.getAttribute('data-filter') === state.reviewFilter));
+    if (!list.length) { $('reviewList').innerHTML = `<div style="text-align:center;padding:18px;color:var(--slate-500);font-size:13px;">No questions match this filter.</div>`; return; }
+
+    const hi = state.lang === 'hi';
+    $('reviewList').innerHTML = list.map((r, i) => {
+      const tm = getTopicMeta(r.q.topic);
+      const stL = r.status === 'correct' ? (hi ? 'सही' : 'Correct') : (r.status === 'wrong' ? (hi ? 'गलत' : 'Wrong') : (hi ? 'छोड़ा गया' : 'Skipped'));
+      return `
+        <div class="review-item st-${r.status}">
+          <div class="review-head">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;"><strong>#${i + 1}</strong><span class="badge ${tm.cls}">${tm.name}</span><span class="badge b-mode">${r.q.qType}</span></div>
+            <div style="display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;"><span style="color:var(--slate-500);">${r.timeSpent}s</span><span class="st-tag ${r.status}">${stL}</span></div>
+          </div>
+          <div class="review-body-flex"><div class="review-svg-mini">${SVGS[r.q.svg] || ''}</div><div class="review-q-text">${hi ? r.q.qHi : r.q.qEn}</div></div>
+          <div class="review-ans-row"><span>${hi ? 'आपका उत्तर' : 'Your Answer'}: <strong>${r.userAnswer === null ? '—' : r.userAnswer}</strong></span><span>${hi ? 'सही उत्तर' : 'Correct'}: <strong style="color:var(--green-600);">${r.q.ans}</strong></span></div>
+          <div class="trick-box"><span class="trick-title">${hi ? 'शॉर्टकट / हल:' : 'Shortcut / Solution:'}</span>${hi ? r.q.solHi : r.q.solEn}</div>
+        </div>`;
+    }).join('');
+  }
+
+  /* ==========================================================================
+     3-TAB MASTER TRACKER & SVG CHARTS
+     ========================================================================== */
+  function computeDailyStreak(atts) {
+    if (!atts.length) return 0;
+    const days = new Set(atts.map(a => (a.timestamp || '').slice(0, 10)).filter(Boolean));
+    let streak = 0; const d = new Date();
+    for (let i = 0; i < 365; i++) {
+      const k = d.toISOString().slice(0, 10);
+      if (days.has(k)) { streak++; d.setDate(d.getDate() - 1); } else if (i === 0) d.setDate(d.getDate() - 1); else break;
+    }
+    return streak;
+  }
+
+  function renderLineSVG(values, maxCeil, color, unit) {
+    if (!values.length) return `<div style="padding:26px 8px;text-align:center;color:var(--slate-400);font-size:12px;">Complete a test to view trend</div>`;
+    const w = 320, h = 120, pad = 22, hi = Math.max(maxCeil, ...values, 1);
+    const pts = values.map((v, i) => ({ x: values.length === 1 ? w / 2 : pad + (i * (w - pad * 2)) / (values.length - 1), y: h - pad - (v / hi) * (h - pad * 2), v }));
+    return `<svg class="svg-chart" viewBox="0 0 ${w} ${h}"><line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#cbd5e1" stroke-width="1"/><polyline fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}"/>${pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="${color}" stroke="#fff" stroke-width="1.5"/><text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" font-size="9" fill="#475569" font-weight="700">${p.v}${unit}</text>`).join('')}</svg>`;
+  }
+
+  function renderTracker() {
+    const atts = getM3D2Attempts(), total = atts.length, streak = computeDailyStreak(atts);
+    const bestAcc = total ? Math.max(...atts.map(a => a.accuracy || 0)) : 0;
+    const speeds = atts.map(a => a.avgSpeed).filter(v => v > 0);
+    const avgSpd = speeds.length ? `${(speeds.reduce((s, v) => s + v, 0) / speeds.length).toFixed(1)}s` : '—';
+
+    $('trTotalAttempts').textContent = total; $('trDailyStreak').textContent = `${streak}d`;
+    $('trBestAcc').textContent = `${bestAcc}%`; $('trAvgSpeed').textContent = avgSpd;
+
+    const target = total < 21 ? 21 : (total < 50 ? 50 : 101);
+    $('trMilestoneCount').textContent = `${total} / ${target}`;
+    $('trMilestoneFill').style.width = `${Math.min(100, Math.round((total / target) * 100))}%`;
+
+    const last12 = atts.slice(-12);
+    $('chartAccSvg').innerHTML = renderLineSVG(last12.map(a => a.accuracy || 0), 100, '#4f46e5', '%');
+    $('chartSpdSvg').innerHTML = renderLineSVG(last12.map(a => a.avgSpeed || 0), 20, '#16a34a', 's');
+
+    const tbody = $('historyTableBody');
+    if (!atts.length) { tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--slate-400);padding:18px;">No M3D 2 attempts yet.</td></tr>`; }
+    else {
+      tbody.innerHTML = atts.slice().reverse().map(a => `
+        <tr>
+          <td>${a.timestamp ? new Date(a.timestamp).toLocaleDateString() : '—'}</td>
+          <td>${a.mode || 'all_mix'}</td>
+          <td><strong>${a.score}/${a.maxScore || a.total}</strong></td>
+          <td>${a.accuracy}%</td><td>${a.avgSpeed}s</td>
+          <td><input class="note-input" data-aid="${a.id}" value="${(a.note || '').replace(/"/g, '&quot;')}" placeholder="Add note..."></td>
+        </tr>`).join('');
+      tbody.querySelectorAll('.note-input').forEach(inp => inp.addEventListener('change', () => { updateAttemptNote(inp.getAttribute('data-aid'), inp.value.trim()); showToast('Note saved'); }));
+    }
+
+    // Tab 2: Weak Locker
+    const weakList = Object.values(loadWeakMap());
+    $('btnTrackerDrillWeak').classList.toggle('hidden', weakList.length === 0);
+    $('btnClearWeakStep1').classList.toggle('hidden', weakList.length === 0);
+    $('clearWeakConfirmWrap').classList.add('hidden');
+    const hi = state.lang === 'hi';
+    if (!weakList.length) { $('weakLockerGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--slate-500);font-size:13px;">Weak Locker is empty! Great job.</div>`; }
+    else {
+      $('weakLockerGrid').innerHTML = weakList.map(w => {
+        const tm = getTopicMeta(w.topic), s = w.streak || 0;
+        const dots = [0, 1, 2].map(i => `<span class="streak-dot ${i < s ? 'filled' : ''}"></span>`).join('');
+        return `
+          <div class="weak-chip-card">
+            <div class="weak-chip-head"><div class="weak-mini-icon">${SVGS[w.svg] || ''}</div><div class="weak-chip-expr">${hi ? w.qHi : w.qEn}</div><button class="weak-remove-btn" data-wid="${w.id}">✕</button></div>
+            <div style="font-size:12px;color:var(--green-600);font-weight:800;">Ans: ${w.ans}</div>
+            <div class="weak-chip-bottom"><span class="badge ${tm.cls}">${tm.name}</span><span class="streak-dots">${dots} <strong>${s}/3</strong></span></div>
+          </div>`;
+      }).join('');
+      $('weakLockerGrid').querySelectorAll('.weak-remove-btn').forEach(btn => btn.addEventListener('click', () => { const m = loadWeakMap(); delete m[btn.getAttribute('data-wid')]; saveWeakMap(m); updateWeakBadge(); renderTracker(); showToast('Removed'); }));
+    }
+
+    if (state.syncLog.length) $('syncLogText').innerHTML = state.syncLog.slice(0, 5).map(l => `<div>• ${l}</div>`).join('');
+    $('resetConfirmWrap').classList.add('hidden'); $('btnResetStep1').classList.remove('hidden');
+  }
+
+  /* ==========================================================================
+     CSV / JSON BACKUP & SAFE MERGE IMPORT
+     ========================================================================== */
+  function dl(c, f, m) { const u = URL.createObjectURL(new Blob([c], { type: m })); const a = document.createElement('a'); a.href = u; a.download = f; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u); }
+  function exportCSV() {
+    const a = getM3D2Attempts(); if (!a.length) { showToast('No attempts'); return; }
+    const h = ['Date', 'Mode', 'Score', 'MaxScore', 'Correct', 'Wrong', 'Skipped', 'Accuracy%', 'AvgSpeed', 'Note'];
+    dl([h.join(','), ...a.map(x => [x.timestamp, x.mode, x.score, x.maxScore, x.correct, x.wrong, x.skipped, x.accuracy, x.avgSpeed, `"${(x.note || '').replace(/"/g, '""')}"`].join(','))].join('\n'), 'mens3d_2_cone_sphere.csv', 'text/csv');
+    showToast('CSV exported');
+  }
+  function exportJSON() {
+    dl(JSON.stringify({ exportedAt: new Date().toISOString(), testId: TEST_ID, weakList: loadWeakMap(), attempts: getM3D2Attempts() }, null, 2), 'mens3d_2_cone_sphere_backup.json', 'application/json');
+    showToast('JSON backup downloaded');
+  }
+  function importJSON(file) {
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const p = JSON.parse(r.result); let added = 0;
+        if (Array.isArray(p.attempts)) {
+          const m = readMasterTrackerRaw(), ex = new Set(m.attempts.map(x => x && x.id));
+          for (const it of p.attempts) if (it && it.id && !ex.has(it.id)) { m.attempts.push(it); added++; }
+          writeMasterTrackerRaw(m);
+        }
+        if (p.weakList && typeof p.weakList === 'object') saveWeakMap(Object.assign({}, p.weakList, loadWeakMap()));
+        updateWeakBadge(); renderTracker(); showToast(`Safely merged ${added} new attempts`);
+      } catch (e) { showToast('Invalid JSON file'); }
+    };
+    r.readAsText(file);
+  }
+
+  /* ==========================================================================
+     EVENT LISTENERS
+     ========================================================================== */
+  $('navPractice').addEventListener('click', () => { if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; } switchView('start'); });
+  $('navCards').addEventListener('click', () => { if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; } switchView('cards'); });
+  $('navTracker').addEventListener('click', () => { if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; } switchView('tracker'); });
+  $('langToggle').addEventListener('click', () => { state.lang = state.lang === 'en' ? 'hi' : 'en'; localStorage.setItem(LANG_KEY, state.lang); applyLanguage(); });
+  $('soundToggle').addEventListener('click', () => { state.soundOn = !state.soundOn; localStorage.setItem(SOUND_KEY, state.soundOn ? 'on' : 'off'); applyLanguage(); });
+
+  $('modeGrid').querySelectorAll('.mode-card').forEach(btn => btn.addEventListener('click', () => {
+    $('modeGrid').querySelectorAll('.mode-card').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected'); state.config.mode = btn.getAttribute('data-mode');
+    $('qCountWrap').classList.toggle('hidden', state.config.mode === 'pdf_examples');
+  }));
+  $('topicChipsGrid').querySelectorAll('.topic-chip').forEach(btn => btn.addEventListener('click', () => {
+    const t = btn.getAttribute('data-topic');
+    if (state.config.topics.has(t)) { if (state.config.topics.size <= 1) { showToast('Keep at least 1 topic active'); return; } state.config.topics.delete(t); btn.classList.remove('active'); }
+    else { state.config.topics.add(t); btn.classList.add('active'); }
+    $('activeTopicCount').textContent = `${state.config.topics.size} / 4 Active`;
+  }));
+  $('inputModeRow').querySelectorAll('.chip-btn').forEach(btn => btn.addEventListener('click', () => { $('inputModeRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); state.config.inputMode = btn.getAttribute('data-input'); }));
+  $('speedRow').querySelectorAll('.chip-btn').forEach(btn => btn.addEventListener('click', () => { $('speedRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); state.config.speedSec = Number(btn.getAttribute('data-speed')); }));
+  $('markingRow').querySelectorAll('.chip-btn').forEach(btn => btn.addEventListener('click', () => { $('markingRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); state.config.marking = btn.getAttribute('data-mark'); }));
+  $('qCountRow').querySelectorAll('.chip-btn').forEach(btn => btn.addEventListener('click', () => { $('qCountRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); state.config.qCount = Number(btn.getAttribute('data-count')); }));
+
+  $('btnStartTest').addEventListener('click', () => startExam());
+  function startWeakDrill() { const l = Object.values(loadWeakMap()).map(w => Object.assign({}, w, { fromWeak: true })); if (!l.length) { showToast('Weak Locker is empty'); return; } startExam({ customList: l, isWeakDrill: true }); }
+  $('btnStartWeak').addEventListener('click', startWeakDrill);
+  $('btnTrackerDrillWeak').addEventListener('click', startWeakDrill);
+
+  // Flip Deck listeners
+  $('fcFilterRow').querySelectorAll('.filter-pill').forEach(p => p.addEventListener('click', () => {
+    const c = p.getAttribute('data-fcat'); state.deck.filter = c;
+    state.deck.list = c === 'all' ? FORMULA_CARDS.slice() : FORMULA_CARDS.filter(x => x.cat === c);
+    state.deck.idx = 0; state.deck.flipped = false; renderDeckCard();
+  }));
+  $('deckCard').addEventListener('click', () => { state.deck.flipped = !state.deck.flipped; renderDeckCard(); });
+  $('btnDeckFlip').addEventListener('click', () => { state.deck.flipped = !state.deck.flipped; renderDeckCard(); });
+  $('btnDeckPrev').addEventListener('click', () => { state.deck.idx = (state.deck.idx - 1 + state.deck.list.length) % state.deck.list.length; state.deck.flipped = false; renderDeckCard(); });
+  $('btnDeckNext').addEventListener('click', () => { state.deck.idx = (state.deck.idx + 1) % state.deck.list.length; state.deck.flipped = false; renderDeckCard(); });
+  $('btnDeckShuffle').addEventListener('click', () => { state.deck.list = shuffle(state.deck.list); state.deck.idx = 0; state.deck.flipped = false; renderDeckCard(); showToast('Deck shuffled'); });
+  $('btnDeckMarkWeak').addEventListener('click', () => {
+    const c = state.deck.list[state.deck.idx]; if (!c) return;
+    const matchQ = FORMULA_BANK.find(q => q.svg === c.svg);
+    if (matchQ) recordWeakOutcome(normStatic(matchQ), false);
+    else recordWeakOutcome({ id: `fcw_${c.id}`, topic: c.cat, qType: 'Formula Card', svg: c.svg, qEn: c.titleEn, qHi: c.titleHi, ans: c.formula, options: [c.formula, '4πr²', '3πr²', 'πrl'], solEn: c.hookEn, solHi: c.hookHi }, false);
+    showToast(state.lang === 'hi' ? '🔒 Weak Locker में सेव किया गया!' : '🔒 Added to Weak Locker!');
+  });
+
+  // Numpad & Exam controls
+  $('numpadGrid').querySelectorAll('.num-key').forEach(btn => btn.addEventListener('click', () => {
+    if (!state.exam.active || state.exam.isLocked) return;
+    const k = btn.getAttribute('data-key');
+    if (k === 'clear') state.exam.typedVal = '';
+    else if (k === 'back') state.exam.typedVal = state.exam.typedVal.slice(0, -1);
+    else if (k === 'enter') { handleTypeSubmit(); return; }
+    else if (k === '.' && state.exam.typedVal.includes('.')) return;
+    else if (state.exam.typedVal.length < 10) state.exam.typedVal += k;
+    updateTypeDisplay();
+  }));
+  $('btnSkipQ').addEventListener('click', () => handleTimeout(true));
+  $('btnQuitExam').addEventListener('click', () => $('quitModal').classList.remove('hidden'));
+  $('btnModalCancel').addEventListener('click', () => $('quitModal').classList.add('hidden'));
+  $('btnModalConfirm').addEventListener('click', () => { $('quitModal').classList.add('hidden'); finishExam(true); });
+
+  document.addEventListener('keydown', (e) => {
+    if (!state.exam.active || state.exam.isLocked) return;
+    const q = state.exam.questions[state.exam.currentIndex]; if (!q) return;
+    if (isTypeModeForQ(q)) {
+      if (/^[0-9]$/.test(e.key) && state.exam.typedVal.length < 10) { state.exam.typedVal += e.key; updateTypeDisplay(); }
+      else if (e.key === '.' && !state.exam.typedVal.includes('.')) { state.exam.typedVal += '.'; updateTypeDisplay(); }
+      else if (e.key === 'Backspace') { state.exam.typedVal = state.exam.typedVal.slice(0, -1); updateTypeDisplay(); }
+      else if (e.key === 'Enter') handleTypeSubmit();
+    } else {
+      const m = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+      const k = e.key.toLowerCase();
+      if (k in m) { const btns = $('mcqContainer').querySelectorAll('.option-btn'); if (btns[m[k]]) btns[m[k]].click(); }
+    }
+  });
+
+  // Result buttons
+  $('btnRetryWrong').addEventListener('click', () => startExam({ customList: state.lastResult.responses.filter(r => r.status !== 'correct').map(r => r.q), isRetryWrong: true }));
+  $('btnNewSame').addEventListener('click', () => startExam());
+  $('btnHome').addEventListener('click', () => switchView('start'));
+  $('reviewFilterPills').querySelectorAll('.filter-pill').forEach(p => p.addEventListener('click', () => { state.reviewFilter = p.getAttribute('data-filter'); renderReviewList(); }));
+
+  // Tracker tabs & inline confirmations
+  document.querySelectorAll('.tracker-tab').forEach(tab => tab.addEventListener('click', () => {
+    state.trackerTab = tab.getAttribute('data-tab');
+    document.querySelectorAll('.tracker-tab').forEach(t => t.classList.toggle('active', t === tab));
+    $('trackerTabAnalytics').classList.toggle('hidden', state.trackerTab !== 'analytics');
+    $('trackerTabWeak').classList.toggle('hidden', state.trackerTab !== 'weak');
+    $('trackerTabSync').classList.toggle('hidden', state.trackerTab !== 'sync');
+  }));
+  $('btnClearWeakStep1').addEventListener('click', () => { $('btnClearWeakStep1').classList.add('hidden'); $('clearWeakConfirmWrap').classList.remove('hidden'); });
+  $('btnClearWeakCancel').addEventListener('click', () => { $('clearWeakConfirmWrap').classList.add('hidden'); $('btnClearWeakStep1').classList.remove('hidden'); });
+  $('btnClearWeakConfirm').addEventListener('click', () => { saveWeakMap({}); updateWeakBadge(); renderTracker(); showToast('Weak Locker cleared'); });
+
+  $('btnResetStep1').addEventListener('click', () => { $('btnResetStep1').classList.add('hidden'); $('resetConfirmWrap').classList.remove('hidden'); });
+  $('btnResetCancel').addEventListener('click', () => { $('resetConfirmWrap').classList.add('hidden'); $('btnResetStep1').classList.remove('hidden'); });
+  $('btnResetConfirm').addEventListener('click', () => {
+    const m = readMasterTrackerRaw(); m.attempts = m.attempts.filter(a => !a || a.testId !== TEST_ID);
+    writeMasterTrackerRaw(m); saveWeakMap({}); updateWeakBadge(); renderTracker(); showToast('M3D 2 local data reset');
+  });
+
+  $('btnManualResync').addEventListener('click', () => { const a = getM3D2Attempts(); if (!a.length) { showToast('No attempts'); return; } emitPostMessage(a[a.length - 1]); renderTracker(); showToast('Resync signal sent'); });
+  $('btnExportCsv').addEventListener('click', exportCSV);
+  $('btnExportJson').addEventListener('click', exportJSON);
+  $('btnImportJson').addEventListener('click', () => $('jsonFileInput').click());
+  $('jsonFileInput').addEventListener('change', (e) => { importJSON(e.target.files[0]); e.target.value = ''; });
+
+  applyLanguage();
+  renderStartSummary();
+  renderDeckCard();
+})();
+</script>
+</body>
+</html>
