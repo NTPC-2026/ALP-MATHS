@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>M2D 2: Quadrilaterals &amp; Paths — Visual Formula CBT</title>
+<style>
+  /* ==========================================================================
+     DESIGN TOKENS & RESET (100% Offline Native CSS — Zero External CDNs)
+     ========================================================================== */
+  :root {
+    --navy-950: #0b1120;
+    --navy-900: #111827;
+    --indigo-900: #1e1b4b;
+    --indigo-700: #3730a3;
+    --indigo-600: #4f46e5;
+    --indigo-500: #6366f1;
+    --indigo-100: #e0e7ff;
+    --indigo-50: #eef2ff;
+    --blue-600: #2563eb;
+    --blue-100: #dbeafe;
+    --green-600: #16a34a;
+    --green-500: #22c55e;
+    --green-100: #dcfce7;
+    --green-50: #f0fdf4;
+    --amber-600: #d97706;
+    --amber-500: #f59e0b;
+    --amber-100: #fef3c7;
+    --amber-50: #fffbeb;
+    --red-600: #dc2626;
+    --red-500: #ef4444;
+    --red-100: #fee2e2;
+    --red-50: #fef2f2;
+    --teal-700: #0f766e;
+    --teal-100: #ccfbf1;
+    --purple-700: #7e22ce;
+    --purple-100: #f3e8ff;
+    --rose-700: #be123c;
+    --rose-100: #ffe4e6;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --white: #ffffff;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.09);
+    --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.14);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--slate-100);
+    color: var(--slate-900);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-color: transparent; }
+  .hidden { display: none !important; }
+
+  /* Stacked Math Fractions */
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; line-height: 1.1; font-size: 0.88em;
+  }
+  .frac .num { border-bottom: 1.8px solid currentColor; padding: 0 4px 2px; }
+  .frac .den { padding: 2px 4px 0; }
+  sup { font-size: 0.68em; vertical-align: super; line-height: 0; }
+  sub { font-size: 0.68em; vertical-align: sub; line-height: 0; }
+
+  /* ==========================================================================
+     HEADER & NAVIGATION
+     ========================================================================== */
+  .app-header {
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--indigo-900) 100%);
+    color: var(--white);
+    padding: 10px 14px;
+    position: sticky; top: 0; z-index: 40;
+    box-shadow: var(--shadow-md);
+  }
+  .header-inner {
+    max-width: 980px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(99, 102, 241, 0.28);
+    border: 1px solid rgba(165, 180, 252, 0.35);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: #c7d2fe; margin-top: 2px; }
+
+  .header-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .nav-pills {
+    display: flex; background: rgba(255, 255, 255, 0.12);
+    padding: 3px; border-radius: 10px; gap: 3px;
+  }
+  .nav-pill {
+    color: #cbd5e1; font-size: 12px; font-weight: 700;
+    padding: 6px 10px; border-radius: 7px; transition: all 0.15s ease;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .nav-pill.active { background: var(--white); color: var(--navy-950); box-shadow: var(--shadow-sm); }
+  .nav-badge {
+    background: var(--amber-500); color: var(--navy-950);
+    font-size: 10px; font-weight: 800; min-width: 18px; height: 18px;
+    padding: 0 5px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .lang-toggle {
+    background: rgba(255, 255, 255, 0.14); color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .lang-toggle:hover { background: rgba(255, 255, 255, 0.22); }
+
+  /* ==========================================================================
+     LAYOUT & CARDS
+     ========================================================================== */
+  .container { max-width: 980px; margin: 0 auto; padding: 12px 12px 48px; }
+  .card {
+    background: var(--white); border-radius: var(--radius-lg);
+    border: 1px solid var(--slate-200); box-shadow: var(--shadow-sm);
+    padding: 16px; margin-bottom: 12px;
+  }
+  .section-label {
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--slate-500); margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+
+  /* Summary Strip & Badges */
+  .summary-strip {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    border: 1px solid #a5b4fc; border-radius: var(--radius-md);
+    padding: 11px 14px; margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .strip-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .strip-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--white); border: 1px solid var(--slate-200);
+    padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--slate-800);
+  }
+  .strip-pill.amber { background: var(--amber-50); border-color: #fcd34d; color: var(--amber-600); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+  }
+  .b-quad { background: var(--slate-200); color: var(--slate-700); }
+  .b-rect { background: var(--amber-100); color: #b45309; }
+  .b-sq { background: var(--blue-100); color: var(--blue-600); }
+  .b-para { background: var(--teal-100); color: var(--teal-700); }
+  .b-rhom { background: var(--purple-100); color: var(--purple-700); }
+  .b-trap { background: var(--green-100); color: var(--green-600); }
+  .b-kite { background: var(--rose-100); color: var(--rose-700); }
+  .b-mode { background: var(--indigo-100); color: var(--indigo-700); }
+  .b-weak { background: var(--amber-100); color: var(--amber-600); border: 1px solid #fcd34d; }
+
+  /* ==========================================================================
+     MODE & CONFIG SELECTORS
+     ========================================================================== */
+  .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  @media (max-width: 600px) { .mode-grid { grid-template-columns: 1fr; } }
+  .mode-card {
+    text-align: left; padding: 11px 13px; border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200); background: var(--slate-50);
+    transition: all 0.15s ease;
+  }
+  .mode-card:hover { border-color: var(--indigo-500); background: var(--white); }
+  .mode-card.selected {
+    border-color: var(--indigo-600); background: var(--indigo-50);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  }
+  .mode-card-title { font-size: 13.5px; font-weight: 800; color: var(--slate-900); margin-bottom: 3px; }
+  .mode-card-desc { font-size: 11.8px; color: var(--slate-600); line-height: 1.35; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-btn {
+    flex: 1 1 auto; min-width: 74px; padding: 9px 10px; border-radius: var(--radius-sm);
+    border: 2px solid var(--slate-200); background: var(--white); color: var(--slate-700);
+    font-size: 12.5px; font-weight: 700; text-align: center; transition: all 0.15s ease;
+  }
+  .chip-btn:hover { border-color: var(--indigo-500); }
+  .chip-btn.selected { border-color: var(--indigo-600); background: var(--indigo-600); color: var(--white); }
+  .config-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .config-grid-2 { grid-template-columns: 1fr; } }
+
+  /* Buttons */
+  .btn-primary {
+    width: 100%; padding: 13px 18px; border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--indigo-600) 0%, var(--indigo-700) 100%);
+    color: var(--white); font-size: 15px; font-weight: 800;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    transition: transform 0.12s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-primary:active { transform: scale(0.985); }
+  .btn-secondary {
+    padding: 9px 14px; border-radius: var(--radius-sm);
+    background: var(--slate-100); border: 1px solid var(--slate-300);
+    color: var(--slate-800); font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-secondary:hover { background: var(--slate-200); }
+  .btn-amber {
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    background: var(--amber-600); color: var(--white);
+    font-size: 12.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-amber:hover { background: #b45309; }
+  .btn-danger-outline {
+    padding: 7px 12px; border-radius: var(--radius-sm);
+    border: 1px solid #fca5a5; background: var(--red-50); color: var(--red-600);
+    font-size: 12px; font-weight: 700;
+  }
+  .btn-danger-outline:hover { background: var(--red-100); }
+  .btn-danger-solid {
+    padding: 7px 12px; border-radius: var(--radius-sm);
+    background: var(--red-600); color: var(--white); font-size: 12.5px; font-weight: 700;
+  }
+
+  /* ==========================================================================
+     VISUAL FORMULA FLIP-CARDS VIEW
+     ========================================================================== */
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .filter-pill {
+    padding: 6px 11px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    background: var(--slate-100); color: var(--slate-600); border: 1px solid var(--slate-200);
+  }
+  .filter-pill.active { background: var(--navy-950); color: var(--white); border-color: var(--navy-950); }
+
+  .fc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
+  .fc-card {
+    background: var(--white); border: 2px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 13px; cursor: pointer;
+    transition: all 0.2s ease; display: flex; flex-direction: column; justify-content: space-between; gap: 9px;
+  }
+  .fc-card:hover { border-color: var(--indigo-500); box-shadow: var(--shadow-md); }
+  .fc-card.flipped { border-color: var(--green-500); background: var(--green-50); }
+  .fc-svg-box {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-sm); padding: 6px;
+    display: flex; align-items: center; justify-content: center; height: 122px;
+  }
+  .fc-svg-box svg { max-height: 108px; width: auto; max-width: 100%; }
+  .fc-front-title { font-size: 13.5px; font-weight: 800; color: var(--navy-950); text-align: center; }
+  .fc-tap-hint { font-size: 11px; color: var(--indigo-600); font-weight: 700; text-align: center; }
+  .fc-back {
+    background: var(--white); border: 1px dashed var(--green-600);
+    border-radius: var(--radius-sm); padding: 9px; text-align: center;
+  }
+  .fc-formula { font-size: 15px; font-weight: 800; color: var(--navy-950); margin-bottom: 5px; line-height: 1.4; }
+  .fc-hook { font-size: 11.5px; color: var(--slate-600); line-height: 1.4; }
+
+  /* ==========================================================================
+     LIVE CBT EXAM SCREEN
+     ========================================================================== */
+  .exam-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+  }
+  .exam-left-meta { display: flex; align-items: center; gap: 8px; }
+  .q-counter {
+    font-size: 13.5px; font-weight: 800; color: var(--navy-950);
+    background: var(--slate-100); padding: 6px 11px; border-radius: 8px;
+  }
+  .live-score-pill {
+    font-family: var(--font-mono); font-size: 12.5px; font-weight: 800;
+    color: var(--indigo-700); background: var(--indigo-50);
+    border: 1px solid var(--indigo-100); padding: 6px 10px; border-radius: 8px;
+  }
+  .timer-pill {
+    font-family: var(--font-mono); font-size: 15.5px; font-weight: 800;
+    padding: 5px 14px; border-radius: 8px;
+    background: var(--green-100); color: var(--green-600);
+    min-width: 68px; text-align: center; transition: background 0.2s, color 0.2s;
+  }
+  .timer-pill.amber { background: var(--amber-100); color: var(--amber-600); }
+  .timer-pill.red { background: var(--red-100); color: var(--red-600); }
+  .timer-pill.calm { background: var(--slate-100); color: var(--slate-600); }
+
+  .progress-track {
+    width: 100%; height: 8px; background: var(--slate-200);
+    border-radius: 99px; overflow: hidden; margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%; width: 100%; background: var(--green-500);
+    border-radius: 99px; transition: width 0.25s linear, background-color 0.2s ease;
+  }
+  .progress-fill.amber { background: var(--amber-500); }
+  .progress-fill.red { background: var(--red-500); }
+
+  .question-stage {
+    text-align: center; padding: 15px 14px;
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); margin-bottom: 14px;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .question-stage.flash-correct { background: var(--green-50); border-color: var(--green-500); }
+  .question-stage.flash-wrong { background: var(--red-50); border-color: var(--red-500); }
+  .question-stage.flash-timeout { background: var(--amber-50); border-color: var(--amber-500); }
+
+  .stage-badges { display: flex; justify-content: center; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; }
+  .exam-svg-wrap {
+    display: flex; justify-content: center; align-items: center;
+    margin: 4px auto 10px; max-height: 145px;
+  }
+  .exam-svg-wrap svg { max-height: 138px; width: auto; max-width: 100%; }
+  .question-text {
+    font-size: clamp(16px, 4vw, 19.5px); font-weight: 800; color: var(--navy-950);
+    line-height: 1.4; max-width: 720px; margin: 0 auto;
+  }
+
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 520px) { .options-grid { grid-template-columns: 1fr; } }
+  .option-btn {
+    padding: 13px 14px 13px 40px; border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200); background: var(--white);
+    font-size: clamp(14.5px, 3.8vw, 17px); font-weight: 800; color: var(--navy-950);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; transition: all 0.12s ease; min-height: 56px;
+  }
+  .option-btn:hover { border-color: var(--indigo-500); background: var(--indigo-50); }
+  .option-btn:active { transform: scale(0.98); }
+  .option-key {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    font-size: 11.5px; font-weight: 800; color: var(--slate-600);
+    background: var(--slate-100); width: 24px; height: 24px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option-btn.opt-correct { background: var(--green-100); border-color: var(--green-600); color: var(--green-600); }
+  .option-btn.opt-wrong { background: var(--red-100); border-color: var(--red-600); color: var(--red-600); }
+
+  /* Custom Numpad (for Dynamic Apply Type Answer Mode) */
+  .type-display {
+    width: 100%; max-width: 340px; margin: 0 auto 10px;
+    padding: 10px 14px; border-radius: var(--radius-md);
+    border: 2px solid var(--indigo-500); background: var(--white);
+    font-family: var(--font-mono); font-size: 25px; font-weight: 800;
+    text-align: center; color: var(--navy-950); min-height: 50px; letter-spacing: 0.04em;
+  }
+  .type-display.placeholder {
+    color: var(--slate-400); font-size: 14px; font-family: var(--font-sans);
+    font-weight: 600; display: flex; align-items: center; justify-content: center;
+  }
+  .numpad-grid {
+    max-width: 340px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  }
+  .num-key {
+    padding: 12px 8px; border-radius: var(--radius-sm);
+    background: var(--slate-100); border: 1px solid var(--slate-300);
+    font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--navy-950);
+  }
+  .num-key:active { background: var(--slate-200); transform: scale(0.96); }
+  .num-key.key-sym { background: var(--indigo-50); color: var(--indigo-700); border-color: var(--indigo-100); }
+  .num-key.key-clear { background: var(--red-50); color: var(--red-600); border-color: #fca5a5; font-family: var(--font-sans); font-size: 13.5px; }
+  .num-key.key-back { background: var(--amber-50); color: var(--amber-600); border-color: #fcd34d; font-family: var(--font-sans); font-size: 16px; }
+  .numpad-actions {
+    max-width: 340px; margin: 9px auto 0;
+    display: grid; grid-template-columns: 1fr 2fr; gap: 8px;
+  }
+  .exam-footer-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+  .kbd-hint { text-align: center; font-size: 11px; color: var(--slate-400); margin-top: 8px; }
+
+  /* ==========================================================================
+     RESULT & SHORTCUT REVIEW SCREEN
+     ========================================================================== */
+  .celebrate-banner {
+    background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+    color: var(--white); border-radius: var(--radius-md);
+    padding: 13px 16px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi-card {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 11px 10px; text-align: center;
+  }
+  .kpi-val { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--navy-950); }
+  .kpi-val.green { color: var(--green-600); }
+  .kpi-val.indigo { color: var(--indigo-600); }
+  .kpi-label { font-size: 11px; font-weight: 600; color: var(--slate-500); margin-top: 3px; }
+
+  .shape-breakdown-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .sb-row {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-sm); padding: 8px 11px;
+  }
+  .sb-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; font-size: 12px; }
+  .sb-track { height: 7px; background: var(--slate-200); border-radius: 99px; overflow: hidden; }
+  .sb-fill { height: 100%; background: var(--indigo-600); border-radius: 99px; }
+  .sb-fill.strong { background: var(--green-500); }
+  .sb-fill.weak { background: var(--red-500); }
+  .sb-tag { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px; }
+  .sb-tag.strong { background: var(--green-100); color: var(--green-600); }
+  .sb-tag.weak { background: var(--red-100); color: var(--red-600); }
+
+  .result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .result-actions > button { flex: 1 1 140px; }
+
+  .review-item {
+    border: 1px solid var(--slate-200); border-radius: var(--radius-md);
+    padding: 12px 13px; margin-bottom: 10px; background: var(--white);
+  }
+  .review-item.st-wrong { border-left: 4px solid var(--red-500); }
+  .review-item.st-skipped { border-left: 4px solid var(--amber-500); }
+  .review-item.st-correct { border-left: 4px solid var(--green-500); }
+  .review-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .review-body-flex { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .review-svg-mini {
+    width: 108px; height: 80px; background: var(--slate-50);
+    border: 1px solid var(--slate-200); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 4px;
+  }
+  .review-svg-mini svg { max-height: 70px; max-width: 100%; width: auto; }
+  .review-q-text { font-size: 14px; font-weight: 800; color: var(--navy-950); flex: 1 1 220px; }
+  .st-tag { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+  .st-tag.correct { background: var(--green-100); color: var(--green-600); }
+  .st-tag.wrong { background: var(--red-100); color: var(--red-600); }
+  .st-tag.skipped { background: var(--amber-100); color: var(--amber-600); }
+  .review-ans-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--slate-700); margin-bottom: 8px; }
+  .trick-box {
+    background: var(--slate-50); border: 1px dashed var(--indigo-500);
+    border-radius: var(--radius-sm); padding: 8px 11px; font-size: 12.5px; color: var(--slate-800); line-height: 1.5;
+  }
+  .trick-title { font-weight: 800; color: var(--indigo-700); margin-right: 4px; }
+
+  /* ==========================================================================
+     3-TAB MASTER TRACKER
+     ========================================================================== */
+  .tracker-tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--slate-200); margin-bottom: 14px; overflow-x: auto; }
+  .tracker-tab {
+    padding: 9px 14px; font-size: 13px; font-weight: 700;
+    color: var(--slate-500); border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
+  }
+  .tracker-tab.active { color: var(--indigo-600); border-bottom-color: var(--indigo-600); }
+
+  .milestone-box {
+    background: var(--indigo-50); border: 1px solid var(--indigo-100);
+    border-radius: var(--radius-md); padding: 11px 14px; margin-bottom: 14px;
+  }
+  .milestone-head { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--indigo-700); margin-bottom: 6px; }
+  .milestone-bar { height: 8px; background: var(--white); border-radius: 99px; overflow: hidden; }
+  .milestone-fill { height: 100%; background: var(--indigo-600); border-radius: 99px; transition: width 0.4s ease; }
+
+  .charts-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 700px) { .charts-grid-2 { grid-template-columns: 1fr; } }
+  .chart-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 12px; }
+  .chart-title { font-size: 12px; font-weight: 700; color: var(--slate-700); margin-bottom: 8px; }
+  .svg-chart { width: 100%; height: auto; display: block; }
+
+  .weak-list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .weak-chip-card {
+    background: var(--amber-50); border: 1px solid #fcd34d;
+    border-radius: var(--radius-sm); padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .weak-chip-head { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
+  .weak-mini-icon {
+    width: 48px; height: 38px; background: var(--white); border: 1px solid #fde68a;
+    border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 2px;
+  }
+  .weak-mini-icon svg { max-height: 34px; max-width: 100%; width: auto; }
+  .weak-chip-expr { font-size: 12.5px; font-weight: 800; color: var(--navy-950); line-height: 1.3; flex: 1; }
+  .weak-remove-btn { font-size: 14px; color: var(--slate-500); padding: 0 4px; border-radius: 4px; }
+  .weak-remove-btn:hover { background: var(--red-100); color: var(--red-600); }
+  .weak-chip-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--slate-600); }
+  .streak-dots { display: inline-flex; align-items: center; gap: 4px; }
+  .streak-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--slate-300); border: 1px solid var(--slate-400); }
+  .streak-dot.filled { background: var(--green-500); border-color: var(--green-600); }
+
+  .table-wrap { overflow-x: auto; margin-bottom: 12px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .data-table th {
+    text-align: left; padding: 8px; background: var(--slate-100);
+    color: var(--slate-600); font-weight: 700; border-bottom: 1px solid var(--slate-200); white-space: nowrap;
+  }
+  .data-table td { padding: 8px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+  .note-input {
+    width: 100%; min-width: 130px; padding: 5px 8px;
+    border: 1px solid var(--slate-300); border-radius: 6px; font-size: 12px; background: var(--slate-50);
+  }
+  .note-input:focus { outline: none; border-color: var(--indigo-500); background: var(--white); }
+
+  .sync-log-box {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-sm); padding: 12px; margin-bottom: 14px; font-size: 12.5px;
+  }
+  .backup-bar { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--slate-200); align-items: center; }
+
+  /* Inline Modal & Toast */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+    display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+  }
+  .modal-box {
+    background: var(--white); border-radius: var(--radius-lg);
+    max-width: 380px; width: 100%; padding: 20px; box-shadow: var(--shadow-lg);
+  }
+  .modal-title { font-size: 16px; font-weight: 800; color: var(--navy-950); margin-bottom: 8px; }
+  .modal-desc { font-size: 13.5px; color: var(--slate-600); margin-bottom: 18px; line-height: 1.45; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+  .toast-wrap { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 120; pointer-events: none; }
+  .toast {
+    background: var(--navy-950); color: var(--white);
+    padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 600;
+    box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(12px);
+    transition: all 0.25s ease; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ==========================================================================
+     TOP NAVIGATION BAR
+     ========================================================================== -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c7d2fe" stroke-width="2.1" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="1"/>
+          <line x1="3" y1="19" x2="21" y2="5" stroke-dasharray="2.5 2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title" data-i18n="appTitle">M2D 2: Quadrilaterals &amp; Paths</div>
+        <div class="brand-sub" data-i18n="appSub">Candidate: Sk Attarul • Visual Formula CBT (Pages 95–102)</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="nav-pills" role="tablist">
+        <button class="nav-pill" id="navCards" data-i18n="navCards">Formula Cards</button>
+        <button class="nav-pill active" id="navPractice" data-i18n="navPractice">Practice CBT</button>
+        <button class="nav-pill" id="navTracker">
+          <span data-i18n="navTracker">Tracker / Analytics</span>
+          <span class="nav-badge" id="headerWeakBadge">0</span>
+        </button>
+      </div>
+      <button class="lang-toggle" id="langToggle" title="Switch Language">EN / हिं</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ==========================================================================
+       VIEW 1: START / CONFIG SCREEN
+       ========================================================================== -->
+  <section id="viewStart">
+    <div class="summary-strip">
+      <div class="strip-pills">
+        <span class="strip-pill" id="stripRepeats">Repeats: 0 / 21</span>
+        <span class="strip-pill amber" id="stripWeak">Weak Locker: 0</span>
+        <span class="strip-pill" id="stripMarking">RRB (+1 / −0.33)</span>
+      </div>
+      <button class="btn-amber hidden" id="btnStartWeak" data-i18n="practiceWeakBtn">Practice Weak Locker</button>
+    </div>
+
+    <div class="card">
+      <div class="section-label" data-i18n="secMode">1. Select Practice Mode</div>
+      <div class="mode-grid" id="modeGrid">
+        <button class="mode-card selected" data-mode="all_mix">
+          <div class="mode-card-title" data-i18n="modeAllTitle">All Mix (Recommended)</div>
+          <div class="mode-card-desc" data-i18n="modeAllDesc">Balanced mix of Formula Recall, Dynamic Apply &amp; all 8 PDF Examples + 30% Weak Locker.</div>
+        </button>
+        <button class="mode-card" data-mode="formula_recall">
+          <div class="mode-card-title" data-i18n="modeFormTitle">Formula Recall (Look-Alike Traps)</div>
+          <div class="mode-card-desc" data-i18n="modeFormDesc">Inside vs Outside vs Cross paths, Parallelogram vs Rhombus laws, Trapezium midpoints.</div>
+        </button>
+        <button class="mode-card" data-mode="dynamic_apply">
+          <div class="mode-card-title" data-i18n="modeDynTitle">Dynamic Apply (Fresh Numbers)</div>
+          <div class="mode-card-desc" data-i18n="modeDynDesc">Verified random numericals every attempt — supports both MCQ &amp; Type Answer (Numpad)!</div>
+        </button>
+        <button class="mode-card" data-mode="pdf_examples">
+          <div class="mode-card-title" data-i18n="modePdfTitle">PDF Examples (All 8)</div>
+          <div class="mode-card-desc" data-i18n="modePdfDesc">All 8 verbatim solved quadrilateral examples from GP Publication pages 95–101.</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="config-grid-2">
+        <div id="inputModeWrap">
+          <div class="section-label" data-i18n="secInput">2. Answer Input (Dynamic Apply)</div>
+          <div class="chip-row" id="inputModeRow">
+            <button class="chip-btn selected" data-input="mcq" data-i18n="inputMcq">MCQ Mode</button>
+            <button class="chip-btn" data-input="type" data-i18n="inputType">Type Answer (Numpad)</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-label" data-i18n="secMarking">3. Marking Scheme</div>
+          <div class="chip-row" id="markingRow">
+            <button class="chip-btn selected" data-mark="rrb">RRB (+1 / −0.33)</button>
+            <button class="chip-btn" data-mark="ssc">SSC (+2 / −0.5)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-grid-2" style="margin-top: 14px;">
+        <div>
+          <div class="section-label" data-i18n="secSpeed">4. Speed Level</div>
+          <div class="chip-row" id="speedRow">
+            <button class="chip-btn" data-speed="18" data-i18n="spdLearn">Learn (18s)</button>
+            <button class="chip-btn selected" data-speed="12" data-i18n="spdExam">Exam (12s)</button>
+            <button class="chip-btn" data-speed="7" data-i18n="spdTopper">Topper (7s)</button>
+            <button class="chip-btn" data-speed="0" data-i18n="spdNone">No Timer</button>
+          </div>
+        </div>
+        <div id="qCountWrap">
+          <div class="section-label" data-i18n="secQCount">5. Question Count</div>
+          <div class="chip-row" id="qCountRow">
+            <button class="chip-btn" data-count="10">10 Qs</button>
+            <button class="chip-btn" data-count="15">15 Qs</button>
+            <button class="chip-btn selected" data-count="20">20 Qs</button>
+            <button class="chip-btn" data-count="25">25 Qs</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px;">
+        <button class="btn-primary" id="btnStartTest">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span data-i18n="startBtn">Start Quadrilaterals CBT</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 2: VISUAL FORMULA FLIP-CARDS TAB
+       ========================================================================== -->
+  <section id="viewCards" class="hidden">
+    <div class="card">
+      <div class="section-label">
+        <span data-i18n="fcHeader">Visual Formula Flip-Cards (All 7 Shapes &amp; 3 Paths)</span>
+        <button class="btn-secondary" id="btnFlipAll" style="padding:5px 10px;font-size:11.5px;" data-i18n="fcRevealAll">Reveal / Hide All</button>
+      </div>
+      <div class="filter-pills" id="fcFilterRow">
+        <button class="filter-pill active" data-fcat="all" data-i18n="filterAll">All</button>
+        <button class="filter-pill" data-fcat="quad">Quad</button>
+        <button class="filter-pill" data-fcat="rect">Rect &amp; Paths</button>
+        <button class="filter-pill" data-fcat="sq">Square</button>
+        <button class="filter-pill" data-fcat="para">Parallelogram</button>
+        <button class="filter-pill" data-fcat="rhom">Rhombus</button>
+        <button class="filter-pill" data-fcat="trap">Trapezium</button>
+        <button class="filter-pill" data-fcat="kite">Kite</button>
+      </div>
+      <div class="fc-grid" id="fcGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 3: LIVE CBT EXAM SCREEN
+       ========================================================================== -->
+  <section id="viewExam" class="hidden">
+    <div class="card">
+      <div class="exam-topbar">
+        <div class="exam-left-meta">
+          <div class="q-counter" id="examQCounter">Q 1 / 20</div>
+          <div class="live-score-pill" id="examLiveScore">Score: 0</div>
+        </div>
+        <div class="timer-pill" id="examTimerPill">12s</div>
+      </div>
+
+      <div class="progress-track" id="examProgressTrack">
+        <div class="progress-fill" id="examProgressFill"></div>
+      </div>
+
+      <div class="question-stage" id="questionStage">
+        <div class="stage-badges">
+          <span class="badge b-rect" id="badgeShape">Rectangle</span>
+          <span class="badge b-mode" id="badgeQType">Formula Recall</span>
+          <span class="badge b-weak hidden" id="badgeWeakItem" data-i18n="weakBadge">Weak Locker</span>
+        </div>
+        <div class="exam-svg-wrap" id="examSvgWrap"></div>
+        <div class="question-text" id="questionText"></div>
+      </div>
+
+      <!-- MCQ Options -->
+      <div id="mcqContainer" class="options-grid"></div>
+
+      <!-- Custom Numpad (Active in Dynamic Apply Type Mode) -->
+      <div id="typeContainer" class="hidden">
+        <div class="type-display placeholder" id="typeDisplay" data-i18n="typePlaceholder">Type numeric answer...</div>
+        <div class="numpad-grid" id="numpadGrid">
+          <button class="num-key" data-key="1">1</button>
+          <button class="num-key" data-key="2">2</button>
+          <button class="num-key" data-key="3">3</button>
+          <button class="num-key" data-key="4">4</button>
+          <button class="num-key" data-key="5">5</button>
+          <button class="num-key" data-key="6">6</button>
+          <button class="num-key" data-key="7">7</button>
+          <button class="num-key" data-key="8">8</button>
+          <button class="num-key" data-key="9">9</button>
+          <button class="num-key key-sym" data-key=".">.</button>
+          <button class="num-key" data-key="0">0</button>
+          <button class="num-key key-back" data-key="back">⌫</button>
+        </div>
+        <div class="numpad-actions">
+          <button class="num-key key-clear" id="btnTypeClear" data-i18n="keyClear">Clear</button>
+          <button class="btn-primary" id="btnTypeSubmit" data-i18n="submitAnsBtn">Check / Enter ↵</button>
+        </div>
+      </div>
+
+      <div class="exam-footer-actions">
+        <button class="btn-secondary" id="btnSkipQ" data-i18n="skipBtn">Skip / Next</button>
+        <button class="btn-danger-outline" id="btnQuitExam" data-i18n="submitEndBtn">Submit / End</button>
+      </div>
+      <div class="kbd-hint" data-i18n="kbdHint">Shortcuts: Keys A/B/C/D or 1/2/3/4 (MCQ) • Digits + Enter (Numpad)</div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 4: RESULT & SHORTCUT REVIEW SCREEN
+       ========================================================================== -->
+  <section id="viewResult" class="hidden">
+    <div id="celebrateBanner" class="celebrate-banner hidden">
+      <div>
+        <div style="font-size:15px;font-weight:800;" data-i18n="celTitle">Excellent Quadrilateral Recall!</div>
+        <div style="font-size:12px;opacity:0.95;" data-i18n="celSub">80%+ Accuracy achieved. Your 2D mensuration formulas are locking in!</div>
+      </div>
+      <div style="font-size:26px;">🏆</div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">
+        <span id="resHeaderTag">Result Summary</span>
+        <span style="color:var(--green-600);font-size:11px;" data-i18n="syncPill">● Saved &amp; Synced to play.html</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val indigo" id="resScore">0</div>
+          <div class="kpi-label" id="resScoreLabel">Net Score (+1/−0.33)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val green" id="resAccuracy">0%</div>
+          <div class="kpi-label" data-i18n="kpiAccuracy">Accuracy</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="resAvgSpeed">0.0s</div>
+          <div class="kpi-label" data-i18n="kpiSpeed">Avg Speed / Q</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="resBreakdown">0/0/0</div>
+          <div class="kpi-label" data-i18n="kpiBreakdown">C / W / S</div>
+        </div>
+      </div>
+
+      <div class="section-label" data-i18n="secShapePerf">Shape-Wise Accuracy Breakdown</div>
+      <div class="shape-breakdown-list" id="shapeBreakdownList"></div>
+
+      <div class="result-actions">
+        <button class="btn-amber" id="btnRetryWrong" data-i18n="retryWrongBtn">Retry Wrong Only</button>
+        <button class="btn-primary" id="btnNewSame" data-i18n="newSameBtn">New Random Test</button>
+        <button class="btn-secondary" id="btnHome" data-i18n="homeBtn">Home</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" data-i18n="secReview">Smart Shortcut Review</div>
+      <div class="filter-pills" id="reviewFilterPills">
+        <button class="filter-pill active" data-filter="all" data-i18n="filterAll">All</button>
+        <button class="filter-pill" data-filter="wrong_skip" data-i18n="filterWrong">Wrong / Skipped</button>
+        <button class="filter-pill" data-filter="correct" data-i18n="filterCorrect">Correct</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 5: 3-TAB OFFLINE MASTER TRACKER
+       ========================================================================== -->
+  <section id="viewTracker" class="hidden">
+    <div class="card">
+      <div class="tracker-tabs" role="tablist">
+        <button class="tracker-tab active" data-tab="progress" data-i18n="tabProgress">Progress &amp; Charts</button>
+        <button class="tracker-tab" data-tab="weak" data-i18n="tabWeak">Weak Locker</button>
+        <button class="tracker-tab" data-tab="sync" data-i18n="tabSync">Sync &amp; Data</button>
+      </div>
+
+      <!-- TAB 1: PROGRESS & CHARTS -->
+      <div id="trackerTabProgress">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val indigo" id="trTotalRepeats">0</div>
+            <div class="kpi-label" data-i18n="trRepeats">Total Repeats</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val green" id="trDailyStreak">0d</div>
+            <div class="kpi-label" data-i18n="trStreak">Daily Streak</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="trBestAcc">0%</div>
+            <div class="kpi-label" data-i18n="trBestAcc">Best Accuracy</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="trBestSpeed">—</div>
+            <div class="kpi-label" data-i18n="trBestSpd">Best Avg Speed</div>
+          </div>
+        </div>
+
+        <div class="milestone-box">
+          <div class="milestone-head">
+            <span data-i18n="trMilestoneTitle">21 / 101 Repeat Mastery Milestone</span>
+            <span id="trMilestoneCount">0 / 21</span>
+          </div>
+          <div class="milestone-bar">
+            <div class="milestone-fill" id="trMilestoneFill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div class="charts-grid-2">
+          <div class="chart-card">
+            <div class="chart-title" data-i18n="chartAcc">Accuracy % Trend (Last 12)</div>
+            <div id="chartAccSvg"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title" data-i18n="chartSpd">Avg Speed (sec/Q) Trend</div>
+            <div id="chartSpdSvg"></div>
+          </div>
+        </div>
+
+        <div class="section-label" data-i18n="secHistory">Attempt History &amp; Study Notes</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="thDate">Date</th>
+                <th data-i18n="thMode">Mode</th>
+                <th data-i18n="thScore">Score</th>
+                <th data-i18n="thAcc">Acc %</th>
+                <th data-i18n="thSpd">Avg Spd</th>
+                <th data-i18n="thNotes">Study Note</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: WEAK LOCKER -->
+      <div id="trackerTabWeak" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <div style="font-size:14px;font-weight:700;" data-i18n="weakHead">Locked Weak Formulas (3/3 Streak to Graduate)</div>
+            <div style="font-size:12px;color:var(--slate-500);" data-i18n="weakSub">Up to 30% of every new All Mix test pulls automatically from this locker.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button class="btn-amber" id="btnTrackerDrillWeak" data-i18n="drillWeakNow">Drill Weak Now</button>
+            <button class="btn-danger-outline" id="btnClearWeakStep1" data-i18n="clearAll">Clear All</button>
+            <span id="clearWeakConfirmWrap" class="hidden" style="display:inline-flex;gap:6px;align-items:center;">
+              <button class="btn-danger-solid" id="btnClearWeakConfirm" data-i18n="confirmClear">Confirm Clear</button>
+              <button class="btn-secondary" id="btnClearWeakCancel" style="padding:6px 10px;font-size:12px;" data-i18n="cancelBtn">Cancel</button>
+            </span>
+          </div>
+        </div>
+        <div id="weakLockerGrid" class="weak-list-grid"></div>
+      </div>
+
+      <!-- TAB 3: SYNC & DATA -->
+      <div id="trackerTabSync" class="hidden">
+        <div class="sync-log-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <div style="font-weight:700;color:var(--navy-950);" data-i18n="syncHead">Google Sheets (play.html / Mock_Tracker) Sync Log</div>
+            <button class="btn-secondary" id="btnManualResync" style="padding:5px 10px;font-size:12px;" data-i18n="resyncBtn">Manual Resync Last</button>
+          </div>
+          <div id="syncLogText" style="color:var(--slate-600);">Ready to emit CBT_TEST_COMPLETE to parent play.html on test submit.</div>
+        </div>
+
+        <div class="backup-bar">
+          <button class="btn-secondary" id="btnExportCsv" data-i18n="exportCsv">Export CSV</button>
+          <button class="btn-secondary" id="btnExportJson" data-i18n="exportJson">JSON Backup Export</button>
+          <button class="btn-secondary" id="btnImportJson" data-i18n="importJson">Safe Merge JSON Import</button>
+          <input type="file" id="jsonFileInput" accept=".json" class="hidden">
+
+          <button class="btn-danger-outline" id="btnResetStep1" data-i18n="resetBtn">Reset M2D 2 Data</button>
+          <span id="resetConfirmWrap" class="hidden" style="display:inline-flex;gap:6px;align-items:center;">
+            <button class="btn-danger-solid" id="btnResetConfirm" data-i18n="confirmReset">Confirm Reset</button>
+            <button class="btn-secondary" id="btnResetCancel" style="padding:6px 10px;font-size:12px;" data-i18n="cancelBtn">Cancel</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- INLINE QUIT MODAL (Zero browser confirm()) -->
+<div id="quitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-title" data-i18n="modalQuitTitle">Submit / End Test Early?</div>
+    <div class="modal-desc" data-i18n="modalQuitDesc">Remaining unanswered questions will be marked as skipped. Completed answers will be scored and saved.</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="btnModalCancel" data-i18n="modalCancel">Continue Test</button>
+      <button class="btn-danger-solid" id="btnModalConfirm" data-i18n="modalConfirm">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap"><div id="toastEl" class="toast"></div></div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ==========================================================================
+     CONSTANTS & STORAGE KEYS
+     ========================================================================== */
+  const TEST_ID = 'mens2d-2-quadrilaterals';
+  const TEST_FILE = 'mens2d-2-quadrilaterals.html';
+  const TEST_NAME = 'M2D 2: Quadrilaterals & Paths';
+  const SUBJECT = 'Formulas';
+  const CANDIDATE = 'Sk Attarul';
+  const WEAK_KEY = 'sk_attarul_mens2d_2_weak_v1';
+  const MASTER_TRACKER_KEY = 'sk_attarul_cbt_master_tracker_v1';
+  const LANG_KEY = 'sk_attarul_mens2d_2_lang_v1';
+
+  function F(num, den) {
+    return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+  }
+
+  /* ==========================================================================
+     BILINGUAL DICTIONARY (EN / HI)
+     ========================================================================== */
+  const I18N = {
+    en: {
+      appTitle: 'M2D 2: Quadrilaterals & Paths',
+      appSub: 'Candidate: Sk Attarul • Visual Formula CBT (Pages 95–102)',
+      navCards: 'Formula Cards',
+      navPractice: 'Practice CBT',
+      navTracker: 'Tracker / Analytics',
+      practiceWeakBtn: 'Practice Weak Locker',
+      secMode: '1. Select Practice Mode',
+      modeAllTitle: 'All Mix (Recommended)',
+      modeAllDesc: 'Balanced mix of Formula Recall, Dynamic Apply & all 8 PDF Examples + 30% Weak Locker.',
+      modeFormTitle: 'Formula Recall (Look-Alike Traps)',
+      modeFormDesc: 'Inside vs Outside vs Cross paths, Parallelogram vs Rhombus laws, Trapezium midpoints.',
+      modeDynTitle: 'Dynamic Apply (Fresh Numbers)',
+      modeDynDesc: 'Verified random numericals every attempt — supports both MCQ & Type Answer (Numpad)!',
+      modePdfTitle: 'PDF Examples (All 8)',
+      modePdfDesc: 'All 8 verbatim solved quadrilateral examples from GP Publication pages 95–101.',
+      secInput: '2. Answer Input (Dynamic Apply)',
+      inputMcq: 'MCQ Mode',
+      inputType: 'Type Answer (Numpad)',
+      secMarking: '3. Marking Scheme',
+      secSpeed: '4. Speed Level',
+      spdLearn: 'Learn (18s)',
+      spdExam: 'Exam (12s)',
+      spdTopper: 'Topper (7s)',
+      spdNone: 'No Timer',
+      secQCount: '5. Question Count',
+      startBtn: 'Start Quadrilaterals CBT',
+      fcHeader: 'Visual Formula Flip-Cards (All 7 Shapes & 3 Paths)',
+      fcRevealAll: 'Reveal / Hide All',
+      weakBadge: 'Weak Locker',
+      typePlaceholder: 'Type numeric answer...',
+      keyClear: 'Clear',
+      submitAnsBtn: 'Check / Enter ↵',
+      skipBtn: 'Skip / Next',
+      submitEndBtn: 'Submit / End',
+      kbdHint: 'Shortcuts: Keys A/B/C/D or 1/2/3/4 (MCQ) • Digits + Enter (Numpad)',
+      celTitle: 'Excellent Quadrilateral Recall!',
+      celSub: '80%+ Accuracy achieved. Your 2D mensuration formulas are locking in!',
+      syncPill: '● Saved & Synced to play.html',
+      kpiAccuracy: 'Accuracy',
+      kpiSpeed: 'Avg Speed / Q',
+      kpiBreakdown: 'C / W / S',
+      secShapePerf: 'Shape-Wise Accuracy Breakdown',
+      retryWrongBtn: 'Retry Wrong Only',
+      newSameBtn: 'New Random Test',
+      homeBtn: 'Home',
+      secReview: 'Smart Shortcut Review',
+      filterAll: 'All',
+      filterWrong: 'Wrong / Skipped',
+      filterCorrect: 'Correct',
+      tabProgress: 'Progress & Charts',
+      tabWeak: 'Weak Locker',
+      tabSync: 'Sync & Data',
+      trRepeats: 'Total Repeats',
+      trStreak: 'Daily Streak',
+      trBestAcc: 'Best Accuracy',
+      trBestSpd: 'Best Avg Speed',
+      trMilestoneTitle: '21 / 101 Repeat Mastery Milestone',
+      chartAcc: 'Accuracy % Trend (Last 12)',
+      chartSpd: 'Avg Speed (sec/Q) Trend',
+      secHistory: 'Attempt History & Study Notes',
+      thDate: 'Date',
+      thMode: 'Mode',
+      thScore: 'Score',
+      thAcc: 'Acc %',
+      thSpd: 'Avg Spd',
+      thNotes: 'Study Note',
+      weakHead: 'Locked Weak Formulas (3/3 Streak to Graduate)',
+      weakSub: 'Up to 30% of every new All Mix test pulls automatically from this locker.',
+      drillWeakNow: 'Drill Weak Now',
+      clearAll: 'Clear All',
+      confirmClear: 'Confirm Clear',
+      cancelBtn: 'Cancel',
+      syncHead: 'Google Sheets (play.html / Mock_Tracker) Sync Log',
+      resyncBtn: 'Manual Resync Last',
+      exportCsv: 'Export CSV',
+      exportJson: 'JSON Backup Export',
+      importJson: 'Safe Merge JSON Import',
+      resetBtn: 'Reset M2D 2 Data',
+      confirmReset: 'Confirm Reset',
+      modalQuitTitle: 'Submit / End Test Early?',
+      modalQuitDesc: 'Remaining unanswered questions will be marked as skipped. Completed answers will be scored and saved.',
+      modalCancel: 'Continue Test',
+      modalConfirm: 'Submit Now'
+    },
+    hi: {
+      appTitle: 'M2D 2: चतुर्भुज और रास्ते (Quadrilaterals)',
+      appSub: 'अभ्यर्थी: Sk Attarul • विज़ुअल फॉर्मूला CBT (पेज 95–102)',
+      navCards: 'फॉर्मूला कार्ड्स',
+      navPractice: 'प्रैक्टिस CBT',
+      navTracker: 'ट्रैकर / एनालिटिक्स',
+      practiceWeakBtn: 'Weak लॉकर अभ्यास करें',
+      secMode: '1. प्रैक्टिस मोड चुनें',
+      modeAllTitle: 'ऑल मिक्स (सर्वश्रेष्ठ)',
+      modeAllDesc: 'फॉर्मूला रिकॉल, डायनामिक अभ्यास और सभी 8 PDF उदाहरण + 30% Weak लॉकर।',
+      modeFormTitle: 'फॉर्मूला रिकॉल (कन्फ्यूज़न ट्रैप)',
+      modeFormDesc: 'अंदर/बाहर/क्रॉस रास्ते, समांतर बनाम समचतुर्भुज नियम और समलंब के मध्य-बिंदु।',
+      modeDynTitle: 'डायनामिक न्यूमेरिकल अभ्यास',
+      modeDynDesc: 'हर टेस्ट में नए नंबर — MCQ और टाइप उत्तर (Numpad) दोनों उपलब्ध!',
+      modePdfTitle: 'PDF के सभी 8 उदाहरण',
+      modePdfDesc: 'GP Publication पेज 95–101 के सभी 8 हल किए गए चतुर्भुज उदाहरण।',
+      secInput: '2. उत्तर इनपुट (डायनामिक अभ्यास)',
+      inputMcq: 'MCQ मोड',
+      inputType: 'टाइप उत्तर (Numpad)',
+      secMarking: '3. मार्किंग स्कीम',
+      secSpeed: '4. स्पीड लेवल',
+      spdLearn: 'लर्न (18s)',
+      spdExam: 'एग्जाम (12s)',
+      spdTopper: 'टॉपर (7s)',
+      spdNone: 'बिना टाइमर',
+      secQCount: '5. प्रश्नों की संख्या',
+      startBtn: 'चतुर्भुज CBT शुरू करें',
+      fcHeader: 'विज़ुअल फॉर्मूला फ्लैशकार्ड्स (सभी 7 आकृतियाँ व 3 रास्ते)',
+      fcRevealAll: 'सभी दिखाएं / छिपाएं',
+      weakBadge: 'कमज़ोर सूची',
+      typePlaceholder: 'संख्यात्मक उत्तर टाइप करें...',
+      keyClear: 'साफ़ करें',
+      submitAnsBtn: 'जाँचें / जमा करें ↵',
+      skipBtn: 'छोड़ें / अगला',
+      submitEndBtn: 'समाप्त / सबमिट करें',
+      kbdHint: 'शॉर्टकट: MCQ के लिए A/B/C/D या 1/2/3/4 • Numpad में अंक + Enter',
+      celTitle: 'शानदार चतुर्भुज फॉर्मूला रिकॉल!',
+      celSub: '80%+ एक्यूरेसी! आपके 2D मेंसुरेशन सूत्र पक्के हो रहे हैं!',
+      syncPill: '● सेव व play.html पर सिंक',
+      kpiAccuracy: 'एक्यूरेसी',
+      kpiSpeed: 'औसत गति / प्रश्न',
+      kpiBreakdown: 'सही / गलत / छोड़े',
+      secShapePerf: 'आकृति-वाइज़ एक्यूरेसी विश्लेषण',
+      retryWrongBtn: 'केवल गलत प्रश्न दोहराएं',
+      newSameBtn: 'नया रैंडम टेस्ट दें',
+      homeBtn: 'होम',
+      secReview: 'स्मार्ट शॉर्टकट रिव्यू',
+      filterAll: 'सभी',
+      filterWrong: 'गलत / छोड़े गए',
+      filterCorrect: 'सही',
+      tabProgress: 'प्रोग्रेस और ग्राफ',
+      tabWeak: 'Weak लॉकर',
+      tabSync: 'सिंक और डेटा',
+      trRepeats: 'कुल रिपीट',
+      trStreak: 'डेली स्ट्रीक',
+      trBestAcc: 'सर्वश्रेष्ठ एक्यूरेसी',
+      trBestSpd: 'सबसे तेज़ गति',
+      trMilestoneTitle: '21 / 101 रिपीट मास्टरी माइलस्टोन',
+      chartAcc: 'एक्यूरेसी % ट्रेंड (पिछले 12)',
+      chartSpd: 'औसत गति (सेकंड/प्रश्न) ट्रेंड',
+      secHistory: 'अटेम्प्ट इतिहास और स्टडी नोट्स',
+      thDate: 'दिनांक',
+      thMode: 'मोड',
+      thScore: 'स्कोर',
+      thAcc: 'एक्यूरेसी',
+      thSpd: 'औसत गति',
+      thNotes: 'नोट (ऑटो-सेव)',
+      weakHead: 'लॉक किए गए कमज़ोर सूत्र (3/3 सही पर अनलॉक)',
+      weakSub: 'हर नए ऑल मिक्स टेस्ट में 30% तक सवाल इसी लॉकर से आते हैं।',
+      drillWeakNow: 'अभी Weak ड्रिल करें',
+      clearAll: 'सब साफ़ करें',
+      confirmClear: 'हाँ, साफ़ करें',
+      cancelBtn: 'रद्द करें',
+      syncHead: 'Google Sheets (play.html / Mock_Tracker) सिंक लॉग',
+      resyncBtn: 'अंतिम टेस्ट री-सिंक करें',
+      exportCsv: 'CSV एक्सपोर्ट',
+      exportJson: 'JSON बैकअप एक्सपोर्ट',
+      importJson: 'JSON सुरक्षित इम्पोर्ट',
+      resetBtn: 'M2D 2 डेटा रीसेट करें',
+      confirmReset: 'हाँ, रीसेट करें',
+      modalQuitTitle: 'क्या टेस्ट अभी समाप्त करें?',
+      modalQuitDesc: 'बाकी बचे प्रश्न छोड़े गए (Skipped) माने जाएंगे। हल किए गए प्रश्नों का स्कोर सेव होगा।',
+      modalCancel: 'टेस्ट जारी रखें',
+      modalConfirm: 'अभी सबमिट करें'
+    }
+  };
+
+  /* ==========================================================================
+     CRISP INLINE SVG DIAGRAM LIBRARY (11 QUADRILATERAL & PATH DIAGRAMS)
+     ========================================================================== */
+  const SVGS = {
+    quad_gen: `
+      <svg viewBox="0 0 220 148" aria-label="General Quadrilateral">
+        <polygon points="36,42 158,22 192,108 58,128" fill="#f1f5f9" stroke="#334155" stroke-width="2.3" stroke-linejoin="round"/>
+        <line x1="36" y1="42" x2="192" y2="108" stroke="#4f46e5" stroke-width="2.2"/>
+        <line x1="158" y1="22" x2="136" y2="84" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+        <line x1="58" y1="128" x2="82" y2="62" stroke="#16a34a" stroke-width="2" stroke-dasharray="3 2"/>
+        <text x="24" y="42" font-size="12" font-weight="800" fill="#0f172a">A</text>
+        <text x="162" y="18" font-size="12" font-weight="800" fill="#0f172a">B</text>
+        <text x="197" y="114" font-size="12" font-weight="800" fill="#0f172a">C</text>
+        <text x="48" y="142" font-size="12" font-weight="800" fill="#0f172a">D</text>
+        <text x="152" y="58" font-size="12" font-weight="800" fill="#dc2626">h₁</text>
+        <text x="58" y="98" font-size="12" font-weight="800" fill="#16a34a">h₂</text>
+        <text x="108" y="88" font-size="11" font-weight="800" fill="#4f46e5">AC</text>
+      </svg>`,
+    rect_circle: `
+      <svg viewBox="0 0 220 145" aria-label="Rectangle with Largest Circle">
+        <rect x="26" y="28" width="168" height="88" fill="#eff6ff" stroke="#2563eb" stroke-width="2.4"/>
+        <circle cx="110" cy="72" r="44" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+        <line x1="110" y1="72" x2="110" y2="28" stroke="#dc2626" stroke-width="2"/>
+        <circle cx="110" cy="72" r="2.8" fill="#0f172a"/>
+        <text x="116" y="54" font-size="11.5" font-weight="800" fill="#dc2626">r=b/2</text>
+        <text x="110" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">l</text>
+        <text x="14" y="76" font-size="13" font-weight="800" fill="#1d4ed8">b</text>
+      </svg>`,
+    rect_in: `
+      <svg viewBox="0 0 220 145" aria-label="Path Inside Rectangle">
+        <rect x="24" y="20" width="172" height="100" fill="#fde68a" stroke="#b45309" stroke-width="2.4"/>
+        <rect x="44" y="38" width="132" height="64" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+        <text x="110" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">Inner Park</text>
+        <text x="34" y="73" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">w</text>
+        <text x="186" y="73" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">w</text>
+        <text x="110" y="136" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">L (Outer)</text>
+        <text x="12" y="74" font-size="12.5" font-weight="800" fill="#0f172a">B</text>
+      </svg>`,
+    rect_out: `
+      <svg viewBox="0 0 220 145" aria-label="Path Outside Rectangle">
+        <rect x="20" y="18" width="180" height="106" fill="#bbf7d0" stroke="#15803d" stroke-width="2.2"/>
+        <rect x="44" y="38" width="132" height="66" fill="#ffffff" stroke="#15803d" stroke-width="2.4"/>
+        <text x="110" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">Park (L × B)</text>
+        <text x="32" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">w</text>
+        <text x="188" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">w</text>
+        <text x="110" y="32" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">w</text>
+      </svg>`,
+    rect_cross: `
+      <svg viewBox="0 0 220 145" aria-label="Cross Paths in Rectangle">
+        <rect x="24" y="20" width="172" height="100" fill="#fefce8" stroke="#334155" stroke-width="2.2"/>
+        <rect x="24" y="59" width="172" height="22" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+        <rect x="99" y="20" width="22" height="100" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+        <rect x="99" y="59" width="22" height="22" fill="#0284c7"/>
+        <text x="60" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">w</text>
+        <text x="110" y="136" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">L</text>
+        <text x="12" y="74" font-size="12.5" font-weight="800" fill="#0f172a">B</text>
+      </svg>`,
+    sq_diag: `
+      <svg viewBox="0 0 220 145" aria-label="Square with Diagonal">
+        <rect x="60" y="20" width="100" height="100" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <line x1="60" y1="20" x2="160" y2="120" stroke="#4f46e5" stroke-width="2.2"/>
+        <text x="110" y="15" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">a</text>
+        <text x="48" y="74" font-size="12.5" font-weight="800" fill="#b45309">a</text>
+        <text x="170" y="74" font-size="12.5" font-weight="800" fill="#b45309">a</text>
+        <text x="110" y="136" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">a</text>
+        <text x="122" y="64" font-size="13" font-weight="800" fill="#4f46e5">√2a</text>
+      </svg>`,
+    sq_circles: `
+      <svg viewBox="0 0 220 150" aria-label="Square Incircle and Circumcircle">
+        <circle cx="110" cy="75" r="64" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+        <rect x="65" y="30" width="90" height="90" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+        <circle cx="110" cy="75" r="45" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+        <line x1="110" y1="75" x2="155" y2="75" stroke="#4f46e5" stroke-width="2"/>
+        <line x1="110" y1="75" x2="155" y2="30" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+        <circle cx="110" cy="75" r="2.8" fill="#0f172a"/>
+        <text x="132" y="90" font-size="12" font-weight="800" fill="#4f46e5">r</text>
+        <text x="126" y="48" font-size="12" font-weight="800" fill="#dc2626">R</text>
+      </svg>`,
+    para_diag: `
+      <svg viewBox="0 0 220 145" aria-label="Parallelogram with Diagonals">
+        <polygon points="56,26 196,26 164,116 24,116" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.4" stroke-linejoin="round"/>
+        <line x1="56" y1="26" x2="164" y2="116" stroke="#4f46e5" stroke-width="2"/>
+        <line x1="196" y1="26" x2="24" y2="116" stroke="#dc2626" stroke-width="2"/>
+        <text x="126" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">l</text>
+        <text x="94" y="133" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">l</text>
+        <text x="28" y="72" font-size="13" font-weight="800" fill="#0f766e">b</text>
+        <text x="188" y="78" font-size="13" font-weight="800" fill="#0f766e">b</text>
+        <text x="86" y="54" font-size="11.5" font-weight="800" fill="#4f46e5">d₁</text>
+        <text x="142" y="54" font-size="11.5" font-weight="800" fill="#dc2626">d₂</text>
+      </svg>`,
+    rhom_diag: `
+      <svg viewBox="0 0 220 148" aria-label="Rhombus with 90 degree Diagonals">
+        <polygon points="110,16 184,74 110,132 36,74" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.4" stroke-linejoin="round"/>
+        <line x1="110" y1="16" x2="110" y2="132" stroke="#4f46e5" stroke-width="2"/>
+        <line x1="36" y1="74" x2="184" y2="74" stroke="#dc2626" stroke-width="2"/>
+        <rect x="110" y="63" width="11" height="11" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+        <text x="155" y="42" font-size="13" font-weight="800" fill="#7e22ce">a</text>
+        <text x="116" y="44" font-size="11.5" font-weight="800" fill="#4f46e5">d₁</text>
+        <text x="148" y="88" font-size="11.5" font-weight="800" fill="#dc2626">d₂</text>
+      </svg>`,
+    trap_mid: `
+      <svg viewBox="0 0 220 145" aria-label="Trapezium">
+        <polygon points="62,24 158,24 194,118 26,118" fill="#dcfce7" stroke="#16a34a" stroke-width="2.4" stroke-linejoin="round"/>
+        <line x1="62" y1="24" x2="62" y2="118" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <line x1="44" y1="71" x2="176" y2="71" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2"/>
+        <rect x="62" y="107" width="11" height="11" fill="none" stroke="#4f46e5" stroke-width="1.4"/>
+        <text x="110" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">a</text>
+        <text x="110" y="135" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">b</text>
+        <text x="70" y="96" font-size="12" font-weight="800" fill="#4f46e5">h</text>
+        <text x="136" y="66" font-size="10.5" font-weight="800" fill="#dc2626">(a+b)/2</text>
+      </svg>`,
+    kite_diag: `
+      <svg viewBox="0 0 220 148" aria-label="Kite">
+        <polygon points="110,14 166,54 110,136 54,54" fill="#ffe4e6" stroke="#be123c" stroke-width="2.4" stroke-linejoin="round"/>
+        <line x1="110" y1="14" x2="110" y2="136" stroke="#4f46e5" stroke-width="2"/>
+        <line x1="54" y1="54" x2="166" y2="54" stroke="#0f766e" stroke-width="2"/>
+        <rect x="110" y="54" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+        <text x="116" y="104" font-size="12" font-weight="800" fill="#4f46e5">d₁</text>
+        <text x="138" y="48" font-size="12" font-weight="800" fill="#0f766e">d₂</text>
+      </svg>`
+  };
+
+  /* ==========================================================================
+     VISUAL FORMULA FLIP-CARDS DATA (ALL 7 SHAPES + 3 PATHS)
+     ========================================================================== */
+  const FORMULA_CARDS = [
+    { shape: 'quad', svg: 'quad_gen', titleEn: 'General Quadrilateral', titleHi: 'सामान्य चतुर्भुज', formula: `∠A+∠B+∠C+∠D = 360°<br>Area = ${F('1', '2')} × AC × (h<sub>1</sub> + h<sub>2</sub>)`, hookEn: 'Half × diagonal × sum of perpendiculars dropped on it.', hookHi: '1/2 × विकर्ण × उस पर डाले गए लंबों का योग।' },
+    { shape: 'rect', svg: 'rect_circle', titleEn: 'Rectangle & Largest Circle Inside', titleHi: 'आयत और अंदर बना सबसे बड़ा वृत्त', formula: `Area = l×b | P = 2(l+b) | d = √(l<sup>2</sup>+b<sup>2</sup>)<br>Largest Circle = π(${F('b', '2')})<sup>2</sup>`, hookEn: 'Diameter of largest circle inside rectangle = smaller side (breadth b).', hookHi: 'आयत के अंदर सबसे बड़े वृत्त का व्यास = चौड़ाई (b)।' },
+    { shape: 'rect', svg: 'rect_in', titleEn: 'Path INSIDE Rectangular Park', titleHi: 'आयताकार पार्क के अंदर रास्ता', formula: `Area = 2w(L + B − 2w)`, hookEn: 'Trap alert: INSIDE subtracts 2w (−2w).', hookHi: 'याद रखें: अंदर (Inside) के रास्ते में −2w होता है।' },
+    { shape: 'rect', svg: 'rect_out', titleEn: 'Path OUTSIDE Rectangular Park', titleHi: 'आयताकार पार्क के बाहर रास्ता', formula: `Area = 2w(L + B + 2w)`, hookEn: 'Trap alert: OUTSIDE adds 2w (+2w).', hookHi: 'याद रखें: बाहर (Outside) के रास्ते में +2w होता है।' },
+    { shape: 'rect', svg: 'rect_cross', titleEn: 'Cross Paths Through Middle', titleHi: 'बीच से गुज़रने वाले क्रॉस रास्ते', formula: `Area = w(L + B − w)`, hookEn: 'No "2" outside! Subtract w once for the overlapping center square.', hookHi: 'बाहर 2 नहीं होता! बीच का वर्ग एक बार घटाते हैं (−w)।' },
+    { shape: 'sq', svg: 'sq_diag', titleEn: 'Square: Area, Perimeter & Diagonal', titleHi: 'वर्ग: क्षेत्रफल, परिमाप और विकर्ण', formula: `Area = a<sup>2</sup> = ${F('d<sup>2</sup>', '2')} | P = 4a | d = a√2`, hookEn: 'Use d²/2 directly whenever diagonal is given or asked!', hookHi: 'जब विकर्ण दिया हो या निकालना हो, सीधा d²/2 लगाएं।' },
+    { shape: 'sq', svg: 'sq_circles', titleEn: 'Square: Inradius (r) & Circumradius (R)', titleHi: 'वर्ग: अंतःत्रिज्या (r) व परित्रिज्या (R)', formula: `r = ${F('a', '2')} | R = ${F('a', '√2')} | R : r = √2 : 1`, hookEn: 'Area(Circumcircle) : Area(Incircle) = 2 : 1.', hookHi: 'परिवृत्त : अंतःवृत्त क्षेत्रफल अनुपात = 2 : 1।' },
+    { shape: 'para', svg: 'para_diag', titleEn: 'Parallelogram: Area & Diagonal Law', titleHi: 'समांतर चतुर्भुज: क्षेत्रफल व विकर्ण नियम', formula: `Area = Base×h = l×b×sinθ<br>d<sub>1</sub><sup>2</sup> + d<sub>2</sub><sup>2</sup> = 2(l<sup>2</sup> + b<sup>2</sup>)`, hookEn: 'Sum of squares of diagonals = sum of squares of all 4 sides.', hookHi: 'दोनों विकर्णों के वर्गों का योग = चारों भुजाओं के वर्गों का योग।' },
+    { shape: 'rhom', svg: 'rhom_diag', titleEn: 'Rhombus: Area, Side & Height', titleHi: 'समचतुर्भुज: क्षेत्रफल, भुजा व ऊँचाई', formula: `Area = ${F('1', '2')}d<sub>1</sub>d<sub>2</sub> = a<sup>2</sup>sinθ | d<sub>1</sub><sup>2</sup>+d<sub>2</sub><sup>2</sup> = 4a<sup>2</sup><br>h = ${F('d<sub>1</sub>d<sub>2</sub>', '√(d<sub>1</sub><sup>2</sup>+d<sub>2</sub><sup>2</sup>)')}`, hookEn: 'Diagonals bisect at 90°! Side a = (1/2)√(d₁²+d₂²).', hookHi: 'विकर्ण 90° पर समद्विभाजित करते हैं! भुजा a = (1/2)√(d₁²+d₂²)।' },
+    { shape: 'trap', svg: 'trap_mid', titleEn: 'Trapezium: Area & Midpoint Lines', titleHi: 'समलंब चतुर्भुज: क्षेत्रफल व मध्य-बिंदु रेखाएँ', formula: `Area = ${F('1', '2')}(a+b)h<br>Non-parallel midpoints = ${F('a+b', '2')} | Diagonal midpoints = ${F('b−a', '2')}`, hookEn: 'Trap alert: Non-parallel midpoints = ADD (a+b)/2; Diagonal midpoints = SUBTRACT (b−a)/2.', hookHi: 'असमांतर भुजाओं के मध्य-बिंदु = (a+b)/2; विकर्णों के मध्य-बिंदु = (b−a)/2।' },
+    { shape: 'kite', svg: 'kite_diag', titleEn: 'Kite (Diagonals at 90°)', titleHi: 'पतंग (विकर्ण 90° पर)', formula: `Area = ${F('1', '2')} × d<sub>1</sub> × d<sub>2</sub>`, hookEn: 'Main diagonal bisects the other at 90°.', hookHi: 'मुख्य विकर्ण दूसरे विकर्ण को 90° पर समद्विभाजित करता है।' }
+  ];
+
+  /* ==========================================================================
+     MODE 1: FORMULA RECALL BANK (LOOK-ALIKE CONFUSION TRAPS)
+     ========================================================================== */
+  const FORMULA_BANK = [
+    {
+      id: 'qf_gen_area', shape: 'quad', qType: 'Formula Recall', svg: 'quad_gen',
+      qEn: 'Area of a general quadrilateral ABCD with diagonal AC and perpendiculars h₁, h₂ on it:',
+      qHi: 'विकर्ण AC और उस पर डाले गए लंब h₁, h₂ वाले चतुर्भुज ABCD का क्षेत्रफल:',
+      ans: `${F('1', '2')} × AC × (h<sub>1</sub> + h<sub>2</sub>)`,
+      wrongs: [`AC × (h<sub>1</sub> + h<sub>2</sub>)`, `${F('1', '2')} × AC × (h<sub>1</sub> − h<sub>2</sub>)`, `${F('1', '2')} × AC × h<sub>1</sub> × h<sub>2</sub>`],
+      solEn: 'Area of Quad = (1/2) × diagonal × (sum of perpendiculars on it).',
+      solHi: 'चतुर्भुज का क्षेत्रफल = (1/2) × विकर्ण × (लंबों का योग)।'
+    },
+    {
+      id: 'qf_rect_circle', shape: 'rect', qType: 'Formula Recall', svg: 'rect_circle',
+      qEn: 'Area of the largest circle that can be drawn inside a rectangle of length l and breadth b (l > b):',
+      qHi: 'लंबाई l और चौड़ाई b (l > b) वाले आयत के अंदर बने सबसे बड़े वृत्त का क्षेत्रफल:',
+      ans: `π × (${F('b', '2')})<sup>2</sup>`,
+      wrongs: [`π × (${F('l', '2')})<sup>2</sup>`, `π × b<sup>2</sup>`, `π × (${F('l + b', '4')})<sup>2</sup>`],
+      solEn: 'Largest circle diameter = breadth b → radius = b/2 → Area = π(b/2)².',
+      solHi: 'सबसे बड़े वृत्त का व्यास = चौड़ाई b → त्रिज्या = b/2 → क्षेत्रफल = π(b/2)²।'
+    },
+    {
+      id: 'qf_path_in', shape: 'rect', qType: 'Formula Recall', svg: 'rect_in',
+      qEn: 'A path of uniform width w runs INSIDE a rectangular park (L × B). Area of the path =',
+      qHi: 'आयताकार पार्क (L × B) के अंदर w चौड़ाई का रास्ता है। रास्ते का क्षेत्रफल =',
+      ans: `2w(L + B − 2w)`,
+      wrongs: [`2w(L + B + 2w)`, `w(L + B − w)`, `2w(L + B − w)`],
+      solEn: 'Path INSIDE subtracts 2w: Area = 2w(L + B − 2w).',
+      solHi: 'अंदर के रास्ते के लिए: 2w(L + B − 2w)।'
+    },
+    {
+      id: 'qf_path_out', shape: 'rect', qType: 'Formula Recall', svg: 'rect_out',
+      qEn: 'A path of uniform width w runs OUTSIDE a rectangular park (L × B). Area of the path =',
+      qHi: 'आयताकार पार्क (L × B) के बाहर w चौड़ाई का रास्ता है। रास्ते का क्षेत्रफल =',
+      ans: `2w(L + B + 2w)`,
+      wrongs: [`2w(L + B − 2w)`, `w(L + B + w)`, `2w(L + B + w)`],
+      solEn: 'Path OUTSIDE adds 2w: Area = 2w(L + B + 2w).',
+      solHi: 'बाहर के रास्ते के लिए: 2w(L + B + 2w)।'
+    },
+    {
+      id: 'qf_path_cross', shape: 'rect', qType: 'Formula Recall', svg: 'rect_cross',
+      qEn: 'Two paths of width w cross each other perpendicularly through the middle of a park (L × B). Area =',
+      qHi: 'पार्क (L × B) के बीच से w चौड़ाई के दो रास्ते समकोण पर काटते हैं। रास्तों का क्षेत्रफल =',
+      ans: `w(L + B − w)`,
+      wrongs: [`2w(L + B − 2w)`, `w(L + B + w)`, `2w(L + B − w)`],
+      solEn: 'Cross paths area = Lw + Bw − w² = w(L + B − w).',
+      solHi: 'क्रॉस रास्तों का क्षेत्रफल = w(L + B − w)।'
+    },
+    {
+      id: 'qf_sq_rR', shape: 'sq', qType: 'Formula Recall', svg: 'sq_circles',
+      qEn: 'For a square of side "a", what are its Inradius (r) and Circumradius (R)?',
+      qHi: 'भुजा "a" वाले वर्ग की अंतःत्रिज्या (r) और परित्रिज्या (R) क्या हैं?',
+      ans: `r = ${F('a', '2')}, R = ${F('a', '√2')}`,
+      wrongs: [`r = ${F('a', '√2')}, R = ${F('a', '2')}`, `r = ${F('a', '2√3')}, R = ${F('a', '√3')}`, `r = ${F('a', '4')}, R = ${F('a', '2')}`],
+      solEn: 'Square: Inradius r = a/2, Circumradius R = d/2 = a/√2. Ratio R:r = √2:1.',
+      solHi: 'वर्ग: r = a/2 और R = a/√2 (अनुपात R:r = √2:1)।'
+    },
+    {
+      id: 'qf_sq_area_d', shape: 'sq', qType: 'Formula Recall', svg: 'sq_diag',
+      qEn: 'Area of a square in terms of its diagonal (d) is:',
+      qHi: 'विकर्ण (d) के रूप में वर्ग का क्षेत्रफल क्या होता है?',
+      ans: `${F('d<sup>2</sup>', '2')}`,
+      wrongs: [`${F('d<sup>2</sup>', '4')}`, `d<sup>2</sup>`, `2d<sup>2</sup>`],
+      solEn: 'Since d = a√2 → a² = d²/2.',
+      solHi: 'चूँकि d = a√2, अतः क्षेत्रफल a² = d²/2।'
+    },
+    {
+      id: 'qf_para_law', shape: 'para', qType: 'Formula Recall', svg: 'para_diag',
+      qEn: 'In a parallelogram with adjacent sides l, b and diagonals d₁, d₂, which relation holds?',
+      qHi: 'भुजाओं l, b और विकर्णों d₁, d₂ वाले समांतर चतुर्भुज में कौन-सा संबंध सही है?',
+      ans: `d<sub>1</sub><sup>2</sup> + d<sub>2</sub><sup>2</sup> = 2(l<sup>2</sup> + b<sup>2</sup>)`,
+      wrongs: [`d<sub>1</sub><sup>2</sup> + d<sub>2</sub><sup>2</sup> = l<sup>2</sup> + b<sup>2</sup>`, `d<sub>1</sub><sup>2</sup> + d<sub>2</sub><sup>2</sup> = 4(l<sup>2</sup> + b<sup>2</sup>)`, `d<sub>1</sub><sup>2</sup> − d<sub>2</sub><sup>2</sup> = 2(l<sup>2</sup> − b<sup>2</sup>)`],
+      solEn: 'Sum of squares of diagonals = sum of squares of all 4 sides = 2(l² + b²).',
+      solHi: 'विकर्णों के वर्गों का योग = 2(l² + b²)।'
+    },
+    {
+      id: 'qf_rhom_law', shape: 'rhom', qType: 'Formula Recall', svg: 'rhom_diag',
+      qEn: 'In a rhombus of side "a" and diagonals d₁, d₂, the diagonal-side relation is:',
+      qHi: 'भुजा "a" और विकर्णों d₁, d₂ वाले समचतुर्भुज में सही संबंध है:',
+      ans: `d<sub>1</sub><sup>2</sup> + d<sub>2</sub><sup>2</sup> = 4a<sup>2</sup>`,
+      wrongs: [`d<sub>1</sub><sup>2</sup> + d<sub>2</sub><sup>2</sup> = 2a<sup>2</sup>`, `d<sub>1</sub><sup>2</sup> + d<sub>2</sub><sup>2</sup> = a<sup>2</sup>`, `d<sub>1</sub> + d<sub>2</sub> = 4a`],
+      solEn: 'Since (d₁/2)² + (d₂/2)² = a² → d₁² + d₂² = 4a².',
+      solHi: 'समचतुर्भुज में d₁² + d₂² = 4a² होता है।'
+    },
+    {
+      id: 'qf_rhom_h', shape: 'rhom', qType: 'Formula Recall', svg: 'rhom_diag',
+      qEn: 'Height (distance between parallel sides) of a rhombus in terms of diagonals d₁ and d₂:',
+      qHi: 'विकर्णों d₁ और d₂ के रूप में समचतुर्भुज की ऊँचाई (समांतर भुजाओं के बीच की दूरी):',
+      ans: `${F('d<sub>1</sub> × d<sub>2</sub>', '√(d<sub>1</sub><sup>2</sup> + d<sub>2</sub><sup>2</sup>)')}`,
+      wrongs: [`${F('d<sub>1</sub> × d<sub>2</sub>', '2√(d<sub>1</sub><sup>2</sup> + d<sub>2</sub><sup>2</sup>)')}`, `${F('1', '2')}√(d<sub>1</sub><sup>2</sup> + d<sub>2</sub><sup>2</sup>)`, `${F('2 d<sub>1</sub>d<sub>2</sub>', 'd<sub>1</sub> + d<sub>2</sub>')}`],
+      solEn: 'Area = a×h = (1/2)d₁d₂ and a = (1/2)√(d₁²+d₂²) → h = d₁d₂ / √(d₁²+d₂²).',
+      solHi: 'ऊँचाई h = (d₁ × d₂) / √(d₁² + d₂²)।'
+    },
+    {
+      id: 'qf_trap_diag_mid', shape: 'trap', qType: 'Formula Recall', svg: 'trap_mid',
+      qEn: 'In a trapezium (parallel sides a, b with b > a), length of the line joining the midpoints of the DIAGONALS is:',
+      qHi: 'समलंब (समांतर भुजाएँ a, b; b > a) के विकर्णों के मध्य-बिंदुओं को मिलाने वाली रेखा की लंबाई:',
+      ans: `${F('1', '2')}(b − a)`,
+      wrongs: [`${F('1', '2')}(a + b)`, `b − a`, `${F('2ab', 'a + b')}`],
+      solEn: 'Midpoints of DIAGONALS = (b − a)/2. (Midpoints of non-parallel sides = (a + b)/2).',
+      solHi: 'विकर्णों के मध्य-बिंदु = (b − a)/2। (असमांतर भुजाओं के मध्य-बिंदु = (a + b)/2)।'
+    },
+    {
+      id: 'qf_trap_side_mid', shape: 'trap', qType: 'Formula Recall', svg: 'trap_mid',
+      qEn: 'Length of the line joining the midpoints of the NON-PARALLEL sides of a trapezium (parallel sides a, b):',
+      qHi: 'समलंब चतुर्भुज की असमांतर भुजाओं के मध्य-बिंदुओं को मिलाने वाली रेखा की लंबाई:',
+      ans: `${F('1', '2')}(a + b)`,
+      wrongs: [`${F('1', '2')}(b − a)`, `a + b`, `√(ab)`],
+      solEn: 'Median (midpoints of non-parallel sides) = (a + b)/2.',
+      solHi: 'असमांतर भुजाओं के मध्य-बिंदुओं को मिलाने वाली रेखा = (a + b)/2।'
+    },
+    {
+      id: 'qf_kite_area', shape: 'kite', qType: 'Formula Recall', svg: 'kite_diag',
+      qEn: 'A kite has diagonals d₁ and d₂ intersecting at 90°. Its Area is:',
+      qHi: '90° पर काटने वाले विकर्णों d₁ और d₂ वाली पतंग (Kite) का क्षेत्रफल है:',
+      ans: `${F('1', '2')} × d<sub>1</sub> × d<sub>2</sub>`,
+      wrongs: [`d<sub>1</sub> × d<sub>2</sub>`, `${F('1', '4')} × d<sub>1</sub> × d<sub>2</sub>`, `${F('1', '2')}(d<sub>1</sub> + d<sub>2</sub>)`],
+      solEn: 'Any quadrilateral with perpendicular diagonals has Area = (1/2) × d₁ × d₂.',
+      solHi: 'लंबवत विकर्ण वाले चतुर्भुज (पतंग/समचतुर्भुज) का क्षेत्रफल = (1/2) × d₁ × d₂।'
+    }
+  ];
+
+  /* ==========================================================================
+     MODE 3: ALL 8 VERBATIM PDF SOLVED EXAMPLES (PAGES 95–101)
+     ========================================================================== */
+  const PDF_EXAMPLES = [
+    {
+      id: 'qpdf_1', shape: 'quad', qType: 'PDF Example #1', svg: 'quad_gen',
+      qEn: 'The area of quadrilateral ABCD is 299 cm². Perpendiculars from B and D to diagonal AC are 11 cm and 12 cm. Find diagonal AC (in cm).',
+      qHi: 'चतुर्भुज ABCD का क्षेत्रफल 299 cm² है। B और D से विकर्ण AC पर लंब क्रमशः 11 cm और 12 cm हैं। विकर्ण AC ज्ञात करें।',
+      ans: '26 cm', wrongs: ['21 cm', '29 cm', '24 cm'],
+      solEn: '299 = (1/2) × AC × (11 + 12) → 299 = (23/2) × AC → AC = 26 cm.',
+      solHi: '299 = (1/2) × AC × (11 + 12) → AC = (299 × 2)/23 = 26 cm।'
+    },
+    {
+      id: 'qpdf_2', shape: 'rect', qType: 'PDF Example #2', svg: 'rect_circle',
+      qEn: 'The length and breadth of a rectangle are 11 cm and 6 cm respectively. What is its perimeter (in cm)?',
+      qHi: 'एक आयत की लंबाई और चौड़ाई क्रमशः 11 cm और 6 cm है। आयत का परिमाप (cm में) क्या है?',
+      ans: '34 cm', wrongs: ['32 cm', '36 cm', '30 cm'],
+      solEn: 'Perimeter = 2(l + b) = 2(11 + 6) = 34 cm.',
+      solHi: 'परिमाप = 2(11 + 6) = 34 cm।'
+    },
+    {
+      id: 'qpdf_3', shape: 'rect', qType: 'PDF Example #3', svg: 'rect_out',
+      qEn: 'There is a rectangular garden of 150 m × 60 m. A 2 m wide path is built outside the garden. What is the area of the path (in sq m)?',
+      qHi: '150 m × 60 m के आयताकार बगीचे के बाहर 2 m चौड़ा रास्ता बनाया गया है। रास्ते का क्षेत्रफल (वर्ग m में) क्या है?',
+      ans: '856 m²', wrongs: ['973 m²', '879 m²', '896 m²'],
+      solEn: 'Outside path = 2w(L + B + 2w) = 4(150 + 60 + 4) = 4 × 214 = 856 m².',
+      solHi: 'बाहरी रास्ता = 2×2(150 + 60 + 4) = 4 × 214 = 856 m²।'
+    },
+    {
+      id: 'qpdf_4', shape: 'sq', qType: 'PDF Example #4', svg: 'sq_diag',
+      qEn: 'The area of a square is 81 sq cm. What is the diagonal of that square (in cm)?',
+      qHi: 'एक वर्ग का क्षेत्रफल 81 वर्ग cm है। उस वर्ग का विकर्ण (cm में) क्या है?',
+      ans: '9√2 cm', wrongs: ['9√3 cm', '8√2 cm', '7√3 cm'],
+      solEn: 'Area = d²/2 → 81 = d²/2 → d² = 162 → d = 9√2 cm.',
+      solHi: 'क्षेत्रफल = d²/2 → 81 = d²/2 → d = 9√2 cm।'
+    },
+    {
+      id: 'qpdf_5', shape: 'sq', qType: 'PDF Example #5', svg: 'sq_diag',
+      qEn: 'The perimeter of a square is 160 cm. What is the diagonal of that square (in cm)?',
+      qHi: 'एक वर्ग का परिमाप 160 cm है। उस वर्ग का विकर्ण (cm में) क्या है?',
+      ans: '40√2 cm', wrongs: ['40√3 cm', '40√6 cm', '40 cm'],
+      solEn: '4a = 160 → a = 40 cm → Diagonal = a√2 = 40√2 cm.',
+      solHi: '4a = 160 → a = 40 cm → विकर्ण = 40√2 cm।'
+    },
+    {
+      id: 'qpdf_6', shape: 'para', qType: 'PDF Example #6', svg: 'para_diag',
+      qEn: 'The diagonals of a parallelogram are 22 cm and 16 cm. If the length of one side is 17 cm, find its perimeter.',
+      qHi: 'एक समांतर चतुर्भुज के विकर्ण 22 cm और 16 cm हैं। यदि एक भुजा 17 cm है, तो परिमाप ज्ञात करें।',
+      ans: '52 cm', wrongs: ['54 cm', '56 cm', '50 cm'],
+      solEn: 'd₁² + d₂² = 2(a² + b²) → 484 + 256 = 2(289 + b²) → 370 − 289 = b² → b = 9. Perimeter = 2(17 + 9) = 52 cm.',
+      solHi: '22² + 16² = 2(17² + b²) → b² = 81 → b = 9। परिमाप = 2(17 + 9) = 52 cm।'
+    },
+    {
+      id: 'qpdf_7', shape: 'rhom', qType: 'PDF Example #7', svg: 'rhom_diag',
+      qEn: 'The area of a rhombus is 840 sq cm and its side is 37 cm. What is the sum of its diagonals (d₁ + d₂)?',
+      qHi: 'एक समचतुर्भुज का क्षेत्रफल 840 वर्ग cm और भुजा 37 cm है। इसके विकर्णों का योग (d₁ + d₂) क्या है?',
+      ans: '94 cm', wrongs: ['89 cm', '82 cm', '47 cm'],
+      solEn: 'd₁d₂ = 1680; d₁² + d₂² = 4×37² = 5476. (d₁+d₂)² = 5476 + 3360 = 8836 → d₁ + d₂ = 94 cm. (Or triplet 12-35-37 → d₁=24, d₂=70 → sum=94!)',
+      solHi: 'ट्रिप्लेट (12, 35, 37) से विकर्ण = 24 और 70 → योग = 24 + 70 = 94 cm।'
+    },
+    {
+      id: 'qpdf_8', shape: 'trap', qType: 'PDF Example #8', svg: 'trap_mid',
+      qEn: 'The difference of parallel sides of a trapezium is 12 cm, perpendicular distance is 60 cm, and area is 1380 cm². Find each parallel side.',
+      qHi: 'समलंब की समांतर भुजाओं का अंतर 12 cm, ऊँचाई 60 cm और क्षेत्रफल 1380 cm² है। दोनों समांतर भुजाएँ ज्ञात करें।',
+      ans: '29 cm, 17 cm', wrongs: ['31 cm, 19 cm', '24 cm, 12 cm', '27 cm, 15 cm'],
+      solEn: '1380 = (1/2)(x+y)×60 → x + y = 46; x − y = 12 → x = 29 cm, y = 17 cm.',
+      solHi: 'x + y = 46 और x − y = 12 → x = 29 cm, y = 17 cm।'
+    }
+  ];
+
+  /* ==========================================================================
+     MODE 2: DYNAMIC APPLY GENERATOR (100% MATHEMATICALLY VERIFIED NUMBERS)
+     ========================================================================== */
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function numOpts(ans, unit = '') {
+    const set = new Set([`${ans}${unit}`]);
+    const step = ans >= 300 ? 10 : (ans >= 60 ? 4 : 2);
+    for (const d of shuffle([-step * 2, -step, step, step * 2, 1, -1, 6, -6])) {
+      if (set.size >= 4) break;
+      const v = Number((ans + d).toFixed(2));
+      if (v > 0 && v !== ans) set.add(`${v}${unit}`);
+    }
+    return shuffle(Array.from(set));
+  }
+
+  function genDynamicQ() {
+    const type = pick(['quad_area', 'path_in', 'path_out', 'path_cross', 'sq_area_d', 'para_peri', 'rhom_area', 'rhom_sum', 'trap_area', 'trap_mid', 'kite_area']);
+
+    if (type === 'quad_area') {
+      const ac = randInt(12, 30) * 2;
+      const h1 = randInt(7, 18), h2 = randInt(8, 20);
+      const ans = (ac * (h1 + h2)) / 2;
+      return {
+        id: `dq_quad_${ac}_${h1}_${h2}`, shape: 'quad', qType: 'Dynamic Apply', svg: 'quad_gen', numericAns: ans,
+        qEn: `Diagonal AC of quadrilateral ABCD is ${ac} cm, and perpendiculars on it are ${h1} cm and ${h2} cm. Find its area (cm²).`,
+        qHi: `चतुर्भुज ABCD का विकर्ण AC = ${ac} cm और उस पर लंब ${h1} cm व ${h2} cm हैं। क्षेत्रफल (cm²) ज्ञात करें।`,
+        ans: `${ans} cm²`, options: numOpts(ans, ' cm²'),
+        solEn: `Area = (1/2) × ${ac} × (${h1} + ${h2}) = ${ac / 2} × ${h1 + h2} = ${ans} cm².`,
+        solHi: `क्षेत्रफल = (1/2) × ${ac} × (${h1} + ${h2}) = ${ans} cm²।`
+      };
+    }
+
+    if (type === 'path_in') {
+      const L = randInt(24, 60), B = randInt(16, L - 4), w = pick([2, 3, 4]);
+      const ans = 2 * w * (L + B - 2 * w);
+      return {
+        id: `dq_pin_${L}_${B}_${w}`, shape: 'rect', qType: 'Dynamic Apply', svg: 'rect_in', numericAns: ans,
+        qEn: `A rectangular park is ${L} m × ${B} m. A ${w} m wide path runs INSIDE it. Find the area of the path (m²).`,
+        qHi: `${L} m × ${B} m के आयताकार पार्क के अंदर ${w} m चौड़ा रास्ता है। रास्ते का क्षेत्रफल (m²) ज्ञात करें।`,
+        ans: `${ans} m²`, options: numOpts(ans, ' m²'),
+        solEn: `Inside Path = 2w(L + B − 2w) = ${2 * w}(${L} + ${B} − ${2 * w}) = ${ans} m².`,
+        solHi: `अंदर का रास्ता = 2×${w}(${L} + ${B} − ${2 * w}) = ${ans} m²।`
+      };
+    }
+
+    if (type === 'path_out') {
+      const L = randInt(20, 60), B = randInt(14, L - 4), w = pick([2, 3, 4]);
+      const ans = 2 * w * (L + B + 2 * w);
+      return {
+        id: `dq_pout_${L}_${B}_${w}`, shape: 'rect', qType: 'Dynamic Apply', svg: 'rect_out', numericAns: ans,
+        qEn: `A rectangular park is ${L} m × ${B} m. A ${w} m wide path runs OUTSIDE it. Find the area of the path (m²).`,
+        qHi: `${L} m × ${B} m के आयताकार पार्क के बाहर ${w} m चौड़ा रास्ता है। रास्ते का क्षेत्रफल (m²) ज्ञात करें।`,
+        ans: `${ans} m²`, options: numOpts(ans, ' m²'),
+        solEn: `Outside Path = 2w(L + B + 2w) = ${2 * w}(${L} + ${B} + ${2 * w}) = ${ans} m².`,
+        solHi: `बाहरी रास्ता = 2×${w}(${L} + ${B} + ${2 * w}) = ${ans} m²।`
+      };
+    }
+
+    if (type === 'path_cross') {
+      const L = randInt(30, 80), B = randInt(20, L - 6), w = pick([2, 3, 4, 5]);
+      const ans = w * (L + B - w);
+      return {
+        id: `dq_pcross_${L}_${B}_${w}`, shape: 'rect', qType: 'Dynamic Apply', svg: 'rect_cross', numericAns: ans,
+        qEn: `Two ${w} m wide paths cross perpendicularly through the middle of a ${L} m × ${B} m park. Find the area of the paths (m²).`,
+        qHi: `${L} m × ${B} m पार्क के बीच से ${w} m चौड़े दो रास्ते समकोण पर काटते हैं। रास्तों का क्षेत्रफल (m²) ज्ञात करें।`,
+        ans: `${ans} m²`, options: numOpts(ans, ' m²'),
+        solEn: `Cross Paths = w(L + B − w) = ${w}(${L} + ${B} − ${w}) = ${ans} m².`,
+        solHi: `क्रॉस रास्ते = ${w}(${L} + ${B} − ${w}) = ${ans} m²।`
+      };
+    }
+
+    if (type === 'sq_area_d') {
+      const d = pick([8, 10, 12, 14, 16, 18, 20, 22, 24, 26]);
+      const ans = (d * d) / 2;
+      return {
+        id: `dq_sqd_${d}`, shape: 'sq', qType: 'Dynamic Apply', svg: 'sq_diag', numericAns: ans,
+        qEn: `The diagonal of a square is ${d} cm. Find its area (cm²).`,
+        qHi: `एक वर्ग का विकर्ण ${d} cm है। इसका क्षेत्रफल (cm²) ज्ञात करें।`,
+        ans: `${ans} cm²`, options: numOpts(ans, ' cm²'),
+        solEn: `Area = d²/2 = ${d}² / 2 = ${d * d} / 2 = ${ans} cm².`,
+        solHi: `क्षेत्रफल = d²/2 = ${d * d} / 2 = ${ans} cm²।`
+      };
+    }
+
+    if (type === 'para_peri') {
+      // Verified exact integer parallelogram sets [l, b, d1, d2]
+      const [l, b, d1, d2] = pick([[17, 9, 22, 16], [13, 9, 20, 10], [9, 7, 14, 8], [25, 15, 38, 16], [21, 13, 32, 14], [11, 5, 16, 6]]);
+      const ans = 2 * (l + b);
+      return {
+        id: `dq_para_${l}_${b}`, shape: 'para', qType: 'Dynamic Apply', svg: 'para_diag', numericAns: ans,
+        qEn: `Diagonals of a parallelogram are ${d1} cm and ${d2} cm. If one side is ${l} cm, find its perimeter (cm).`,
+        qHi: `समांतर चतुर्भुज के विकर्ण ${d1} cm और ${d2} cm हैं। यदि एक भुजा ${l} cm है, तो परिमाप (cm) ज्ञात करें।`,
+        ans: `${ans} cm`, options: numOpts(ans, ' cm'),
+        solEn: `d₁² + d₂² = 2(l² + b²) → ${d1 * d1} + ${d2 * d2} = 2(${l * l} + b²) → b = ${b}. Perimeter = 2(${l} + ${b}) = ${ans} cm.`,
+        solHi: `${d1}² + ${d2}² = 2(${l}² + b²) → b = ${b}। परिमाप = 2(${l} + ${b}) = ${ans} cm।`
+      };
+    }
+
+    if (type === 'rhom_area' || type === 'rhom_sum') {
+      const [h1, h2, a] = pick([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [12, 35, 37], [9, 12, 15]]);
+      const d1 = h1 * 2, d2 = h2 * 2;
+      const area = (d1 * d2) / 2;
+      if (type === 'rhom_area') {
+        return {
+          id: `dq_rha_${a}_${d1}`, shape: 'rhom', qType: 'Dynamic Apply', svg: 'rhom_diag', numericAns: area,
+          qEn: `A rhombus has side ${a} cm and one diagonal ${d1} cm. Find its area (cm²).`,
+          qHi: `एक समचतुर्भुज की भुजा ${a} cm और एक विकर्ण ${d1} cm है। इसका क्षेत्रफल (cm²) ज्ञात करें।`,
+          ans: `${area} cm²`, options: numOpts(area, ' cm²'),
+          solEn: `Half-diagonal = ${h1}. By triplet (${h1}, ${h2}, ${a}), other diagonal d₂ = ${d2}. Area = (1/2)×${d1}×${d2} = ${area} cm².`,
+          solHi: `ट्रिप्लेट (${h1}, ${h2}, ${a}) से दूसरा विकर्ण = ${d2}। क्षेत्रफल = (1/2)×${d1}×${d2} = ${area} cm²।`
+        };
+      }
+      const sumD = d1 + d2;
+      return {
+        id: `dq_rhs_${a}`, shape: 'rhom', qType: 'Dynamic Apply', svg: 'rhom_diag', numericAns: sumD,
+        qEn: `A rhombus has area ${area} cm² and side ${a} cm. Find the sum of its diagonals (d₁ + d₂) in cm.`,
+        qHi: `एक समचतुर्भुज का क्षेत्रफल ${area} cm² और भुजा ${a} cm है। इसके विकर्णों का योग (d₁ + d₂) ज्ञात करें।`,
+        ans: `${sumD} cm`, options: numOpts(sumD, ' cm'),
+        solEn: `(d₁+d₂)² = 4a² + 4(Area) = ${4 * a * a} + ${4 * area} = ${sumD * sumD} → d₁ + d₂ = ${sumD} cm.`,
+        solHi: `(d₁+d₂)² = 4a² + 4×क्षेत्रफल = ${sumD * sumD} → d₁ + d₂ = ${sumD} cm।`
+      };
+    }
+
+    if (type === 'trap_area') {
+      const a = randInt(12, 26), b = a + randInt(6, 18), h = randInt(4, 15) * 2;
+      const ans = ((a + b) * h) / 2;
+      return {
+        id: `dq_ta_${a}_${b}_${h}`, shape: 'trap', qType: 'Dynamic Apply', svg: 'trap_mid', numericAns: ans,
+        qEn: `Parallel sides of a trapezium are ${a} cm and ${b} cm, and height is ${h} cm. Find its area (cm²).`,
+        qHi: `समलंब की समांतर भुजाएँ ${a} cm व ${b} cm और ऊँचाई ${h} cm है। क्षेत्रफल (cm²) ज्ञात करें।`,
+        ans: `${ans} cm²`, options: numOpts(ans, ' cm²'),
+        solEn: `Area = (1/2) × (${a} + ${b}) × ${h} = ${ans} cm².`,
+        solHi: `क्षेत्रफल = (1/2) × (${a} + ${b}) × ${h} = ${ans} cm²।`
+      };
+    }
+
+    if (type === 'trap_mid') {
+      const a = randInt(10, 24) * 2;
+      const b = a + randInt(4, 14) * 2;
+      const askDiag = Math.random() < 0.5;
+      const ans = askDiag ? (b - a) / 2 : (a + b) / 2;
+      return {
+        id: `dq_tm_${a}_${b}_${askDiag ? 'd' : 's'}`, shape: 'trap', qType: 'Dynamic Apply', svg: 'trap_mid', numericAns: ans,
+        qEn: askDiag
+          ? `Parallel sides of a trapezium are ${a} cm and ${b} cm. Find the length of the line joining the midpoints of its DIAGONALS (cm).`
+          : `Parallel sides of a trapezium are ${a} cm and ${b} cm. Find the length of the line joining the midpoints of its NON-PARALLEL sides (cm).`,
+        qHi: askDiag
+          ? `समलंब की समांतर भुजाएँ ${a} cm और ${b} cm हैं। इसके विकर्णों के मध्य-बिंदुओं को मिलाने वाली रेखा की लंबाई ज्ञात करें।`
+          : `समलंब की समांतर भुजाएँ ${a} cm और ${b} cm हैं। इसकी असमांतर भुजाओं के मध्य-बिंदुओं को मिलाने वाली रेखा की लंबाई ज्ञात करें।`,
+        ans: `${ans} cm`, options: numOpts(ans, ' cm'),
+        solEn: askDiag ? `Diagonal midpoints = (b − a)/2 = (${b} − ${a})/2 = ${ans} cm.` : `Non-parallel midpoints = (a + b)/2 = (${a} + ${b})/2 = ${ans} cm.`,
+        solHi: askDiag ? `(b − a)/2 = (${b} − ${a})/2 = ${ans} cm।` : `(a + b)/2 = (${a} + ${b})/2 = ${ans} cm।`
+      };
+    }
+
+    // kite_area
+    const d1 = randInt(6, 20) * 2, d2 = randInt(8, 22) * 2;
+    const ans = (d1 * d2) / 2;
+    return {
+      id: `dq_kite_${d1}_${d2}`, shape: 'kite', qType: 'Dynamic Apply', svg: 'kite_diag', numericAns: ans,
+      qEn: `The diagonals of a kite are ${d1} cm and ${d2} cm. Find its area (cm²).`,
+      qHi: `एक पतंग (Kite) के विकर्ण ${d1} cm और ${d2} cm हैं। इसका क्षेत्रफल (cm²) ज्ञात करें।`,
+      ans: `${ans} cm²`, options: numOpts(ans, ' cm²'),
+      solEn: `Area = (1/2) × d₁ × d₂ = (1/2) × ${d1} × ${d2} = ${ans} cm².`,
+      solHi: `क्षेत्रफल = (1/2) × ${d1} × ${d2} = ${ans} cm²।`
+    };
+  }
+
+  /* ==========================================================================
+     APPLICATION STATE
+     ========================================================================== */
+  const state = {
+    lang: localStorage.getItem(LANG_KEY) || 'en',
+    view: 'start', // start | cards | exam | result | tracker
+    config: {
+      mode: 'all_mix', // all_mix | formula_recall | dynamic_apply | pdf_examples
+      inputMode: 'mcq', // mcq | type (for dynamic_apply)
+      speedSec: 12, // 18 | 12 | 7 | 0 (No Timer)
+      marking: 'rrb', // rrb | ssc
+      qCount: 20
+    },
+    exam: {
+      active: false, isRetryWrong: false, isWeakDrill: false,
+      questions: [], currentIndex: 0, responses: [], liveScore: 0,
+      timeLeft: 12, qStartPerf: 0, tickerId: null, isLocked: false, typedVal: ''
+    },
+    fcFilter: 'all',
+    fcAllFlipped: false,
+    lastResult: null,
+    reviewFilter: 'all',
+    trackerTab: 'progress',
+    syncLog: []
+  };
+
+  const $ = (id) => document.getElementById(id);
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('toastEl');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  /* ==========================================================================
+     STORAGE: WEAK LOCKER & SHARED MASTER TRACKER
+     ========================================================================== */
+  function loadWeakMap() {
+    try {
+      const raw = localStorage.getItem(WEAK_KEY);
+      const p = raw ? JSON.parse(raw) : {};
+      return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {};
+    } catch (e) { return {}; }
+  }
+  function saveWeakMap(map) {
+    try { localStorage.setItem(WEAK_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function updateWeakBadge() {
+    $('headerWeakBadge').textContent = Object.keys(loadWeakMap()).length;
+  }
+
+  function recordWeakOutcome(q, isCorrect) {
+    const map = loadWeakMap();
+    let graduated = false;
+    if (isCorrect) {
+      if (map[q.id]) {
+        map[q.id].streak = (map[q.id].streak || 0) + 1;
+        if (map[q.id].streak >= 3) { delete map[q.id]; graduated = true; }
+        saveWeakMap(map);
+      }
+    } else {
+      map[q.id] = {
+        id: q.id, shape: q.shape, qType: q.qType, svg: q.svg,
+        qEn: q.qEn, qHi: q.qHi, ans: q.ans, numericAns: q.numericAns || null,
+        options: q.options, solEn: q.solEn, solHi: q.solHi,
+        streak: 0, lastMissed: Date.now()
+      };
+      saveWeakMap(map);
+    }
+    updateWeakBadge();
+    return graduated;
+  }
+
+  function readMasterTrackerRaw() {
+    try {
+      const raw = localStorage.getItem(MASTER_TRACKER_KEY);
+      if (!raw) return { attempts: [] };
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return { _isArrayRoot: true, attempts: parsed };
+      if (parsed && typeof parsed === 'object') {
+        if (!Array.isArray(parsed.attempts)) parsed.attempts = [];
+        return parsed;
+      }
+      return { attempts: [] };
+    } catch (e) { return { attempts: [] }; }
+  }
+  function writeMasterTrackerRaw(wrapper) {
+    try {
+      if (wrapper._isArrayRoot) localStorage.setItem(MASTER_TRACKER_KEY, JSON.stringify(wrapper.attempts));
+      else {
+        const copy = Object.assign({}, wrapper);
+        delete copy._isArrayRoot;
+        localStorage.setItem(MASTER_TRACKER_KEY, JSON.stringify(copy));
+      }
+    } catch (e) {}
+  }
+  function getM2D2Attempts() {
+    return readMasterTrackerRaw().attempts.filter(a => a && a.testId === TEST_ID);
+  }
+  function appendAttemptToMaster(record) {
+    const data = readMasterTrackerRaw();
+    data.attempts.push(record);
+    writeMasterTrackerRaw(data);
+  }
+  function updateAttemptNote(attemptId, noteText) {
+    const data = readMasterTrackerRaw();
+    const found = data.attempts.find(a => a && a.id === attemptId);
+    if (found) { found.note = noteText; writeMasterTrackerRaw(data); }
+  }
+
+  /* ==========================================================================
+     QUESTION SET BUILDER
+     ========================================================================== */
+  function normStatic(item) {
+    return Object.assign({}, item, {
+      options: item.options ? shuffle(item.options) : shuffle([item.ans, ...item.wrongs]),
+      fromWeak: false
+    });
+  }
+
+  function buildQuestionSet(customList) {
+    if (customList && customList.length) {
+      return shuffle(customList.map(q => Object.assign({}, q, { options: shuffle(q.options) })));
+    }
+    const mode = state.config.mode;
+    if (mode === 'pdf_examples') {
+      return shuffle(PDF_EXAMPLES.map(normStatic));
+    }
+
+    const count = state.config.qCount;
+    const questions = [];
+    const usedIds = new Set();
+
+    // Up to 30% from Weak Locker
+    const weakPool = Object.values(loadWeakMap());
+    const maxWeak = Math.min(weakPool.length, Math.floor(count * 0.30));
+    for (const w of shuffle(weakPool).slice(0, maxWeak)) {
+      if (mode === 'dynamic_apply' && state.config.inputMode === 'type' && !w.numericAns) continue;
+      questions.push(Object.assign({}, w, { fromWeak: true, options: shuffle(w.options) }));
+      usedIds.add(w.id);
+    }
+
+    const fPool = shuffle(FORMULA_BANK);
+    const pPool = shuffle(PDF_EXAMPLES);
+    let fi = 0, pi = 0, guard = 0;
+
+    while (questions.length < count && guard < 400) {
+      guard++;
+      let q = null;
+      if (mode === 'formula_recall') {
+        q = fi < fPool.length ? normStatic(fPool[fi++]) : genDynamicQ();
+      } else if (mode === 'dynamic_apply') {
+        q = genDynamicQ();
+      } else {
+        const r = Math.random();
+        if (r < 0.42 && fi < fPool.length) q = normStatic(fPool[fi++]);
+        else if (r < 0.68 && pi < pPool.length) q = normStatic(pPool[pi++]);
+        else q = genDynamicQ();
+      }
+      if (q && !usedIds.has(q.id)) {
+        usedIds.add(q.id);
+        questions.push(q);
+      }
+    }
+    return shuffle(questions);
+  }
+
+  /* ==========================================================================
+     SHAPE LABELS & VIEW ROUTING
+     ========================================================================== */
+  function getShapeMeta(code) {
+    const hi = state.lang === 'hi';
+    const map = {
+      quad: { name: hi ? 'चतुर्भुज' : 'General Quad', cls: 'b-quad' },
+      rect: { name: hi ? 'आयत व रास्ते' : 'Rect & Paths', cls: 'b-rect' },
+      sq: { name: hi ? 'वर्ग' : 'Square', cls: 'b-sq' },
+      para: { name: hi ? 'समांतर चतुर्भुज' : 'Parallelogram', cls: 'b-para' },
+      rhom: { name: hi ? 'समचतुर्भुज' : 'Rhombus', cls: 'b-rhom' },
+      trap: { name: hi ? 'समलंब' : 'Trapezium', cls: 'b-trap' },
+      kite: { name: hi ? 'पतंग' : 'Kite', cls: 'b-kite' }
+    };
+    return map[code] || map.quad;
+  }
+
+  function applyLanguage() {
+    const dict = I18N[state.lang] || I18N.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    $('langToggle').textContent = state.lang === 'en' ? 'EN / हिं' : 'हिं / EN';
+    renderStartSummary();
+    if (state.view === 'cards') renderFormulaCards();
+    if (state.view === 'exam' && state.exam.active) {
+      const q = state.exam.questions[state.exam.currentIndex];
+      if (q) $('questionText').innerHTML = state.lang === 'hi' ? q.qHi : q.qEn;
+    }
+    if (state.view === 'result' && state.lastResult) renderResultScreen();
+    if (state.view === 'tracker') renderTracker();
+  }
+
+  function switchView(name) {
+    state.view = name;
+    $('viewStart').classList.toggle('hidden', name !== 'start');
+    $('viewCards').classList.toggle('hidden', name !== 'cards');
+    $('viewExam').classList.toggle('hidden', name !== 'exam');
+    $('viewResult').classList.toggle('hidden', name !== 'result');
+    $('viewTracker').classList.toggle('hidden', name !== 'tracker');
+
+    $('navCards').classList.toggle('active', name === 'cards');
+    $('navPractice').classList.toggle('active', name === 'start' || name === 'exam' || name === 'result');
+    $('navTracker').classList.toggle('active', name === 'tracker');
+
+    if (name === 'start') renderStartSummary();
+    if (name === 'cards') renderFormulaCards();
+    if (name === 'tracker') renderTracker();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderStartSummary() {
+    const repeats = getM2D2Attempts().length;
+    const target = repeats < 21 ? 21 : 101;
+    const weakCount = Object.keys(loadWeakMap()).length;
+    const hi = state.lang === 'hi';
+    $('stripRepeats').textContent = hi ? `रिपीट: ${repeats} / ${target}` : `Repeats: ${repeats} / ${target}`;
+    $('stripWeak').textContent = hi ? `Weak लॉकर: ${weakCount}` : `Weak Locker: ${weakCount}`;
+    $('stripMarking').textContent = state.config.marking === 'rrb' ? 'RRB (+1 / −0.33)' : 'SSC (+2 / −0.5)';
+    $('btnStartWeak').classList.toggle('hidden', weakCount === 0);
+    updateWeakBadge();
+  }
+
+  /* ==========================================================================
+     VISUAL FORMULA FLIP-CARDS
+     ========================================================================== */
+  function renderFormulaCards() {
+    const hi = state.lang === 'hi';
+    const list = state.fcFilter === 'all' ? FORMULA_CARDS : FORMULA_CARDS.filter(c => c.shape === state.fcFilter);
+    $('fcFilterRow').querySelectorAll('.filter-pill').forEach(p => {
+      p.classList.toggle('active', p.getAttribute('data-fcat') === state.fcFilter);
+    });
+
+    $('fcGrid').innerHTML = list.map((c, idx) => {
+      const sm = getShapeMeta(c.shape);
+      const fl = state.fcAllFlipped ? 'flipped' : '';
+      return `
+        <div class="fc-card ${fl}">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge ${sm.cls}">${sm.name}</span>
+            <span style="font-size:10.5px;color:var(--slate-400);font-weight:700;">#${idx + 1}</span>
+          </div>
+          <div class="fc-svg-box">${SVGS[c.svg]}</div>
+          <div class="fc-front-title">${hi ? c.titleHi : c.titleEn}</div>
+          <div class="fc-tap-hint ${state.fcAllFlipped ? 'hidden' : ''}">${hi ? '👆 सूत्र देखने के लिए टैप करें' : '👆 Tap to reveal formula'}</div>
+          <div class="fc-back ${state.fcAllFlipped ? '' : 'hidden'}">
+            <div class="fc-formula">${c.formula}</div>
+            <div class="fc-hook">${hi ? c.hookHi : c.hookEn}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    $('fcGrid').querySelectorAll('.fc-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const isF = card.classList.toggle('flipped');
+        card.querySelector('.fc-tap-hint').classList.toggle('hidden', isF);
+        card.querySelector('.fc-back').classList.toggle('hidden', !isF);
+      });
+    });
+  }
+
+  /* ==========================================================================
+     LIVE CBT EXAM ENGINE (SINGLE 1000ms MASTER TICKER + MUTEX)
+     ========================================================================== */
+  function stopTicker() {
+    if (state.exam.tickerId !== null) {
+      clearInterval(state.exam.tickerId);
+      state.exam.tickerId = null;
+    }
+  }
+
+  function startExam(opts = {}) {
+    stopTicker();
+    const { customList = null, isRetryWrong = false, isWeakDrill = false } = opts;
+    const questions = buildQuestionSet(customList);
+    if (!questions.length) { showToast('No questions available.'); return; }
+
+    state.exam = {
+      active: true, isRetryWrong, isWeakDrill, questions,
+      currentIndex: 0, responses: [], liveScore: 0,
+      timeLeft: state.config.speedSec, qStartPerf: 0,
+      tickerId: null, isLocked: false, typedVal: ''
+    };
+    switchView('exam');
+    renderCurrentQuestion();
+  }
+
+  function isTypeModeForQ(q) {
+    return state.config.inputMode === 'type' && typeof q.numericAns === 'number';
+  }
+
+  function renderCurrentQuestion() {
+    stopTicker();
+    const ex = state.exam;
+    if (ex.currentIndex >= ex.questions.length) {
+      finishExam(false);
+      return;
+    }
+
+    const q = ex.questions[ex.currentIndex];
+    ex.isLocked = false;
+    ex.typedVal = '';
+    ex.timeLeft = state.config.speedSec;
+    ex.qStartPerf = performance.now();
+
+    $('examQCounter').textContent = `Q ${ex.currentIndex + 1} / ${ex.questions.length}`;
+    $('examLiveScore').textContent = `Score: ${Number(ex.liveScore.toFixed(2))}`;
+
+    const sm = getShapeMeta(q.shape);
+    const bs = $('badgeShape');
+    bs.className = `badge ${sm.cls}`;
+    bs.textContent = sm.name;
+    $('badgeQType').textContent = q.qType;
+    $('badgeWeakItem').classList.toggle('hidden', !q.fromWeak);
+    $('examSvgWrap').innerHTML = SVGS[q.svg] || '';
+    $('questionText').innerHTML = state.lang === 'hi' ? q.qHi : q.qEn;
+
+    const stage = $('questionStage');
+    stage.classList.remove('flash-correct', 'flash-wrong', 'flash-timeout');
+    updateTimerUI();
+
+    if (isTypeModeForQ(q)) {
+      $('mcqContainer').classList.add('hidden');
+      $('typeContainer').classList.remove('hidden');
+      updateTypeDisplay();
+    } else {
+      $('mcqContainer').classList.remove('hidden');
+      $('typeContainer').classList.add('hidden');
+      const keys = ['A', 'B', 'C', 'D'];
+      $('mcqContainer').innerHTML = q.options.map((opt, idx) => `
+        <button class="option-btn" data-idx="${idx}">
+          <span class="option-key">${keys[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+      $('mcqContainer').querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-idx'));
+          handleMcqAnswer(q.options[idx], btn);
+        });
+      });
+    }
+
+    if (state.config.speedSec > 0) {
+      $('examProgressTrack').classList.remove('hidden');
+      ex.tickerId = setInterval(() => {
+        if (!state.exam.active || state.exam.isLocked) return;
+        state.exam.timeLeft -= 1;
+        updateTimerUI();
+        if (state.exam.timeLeft <= 0) handleTimeout(false);
+      }, 1000);
+    } else {
+      $('examProgressTrack').classList.add('hidden');
+    }
+  }
+
+  function updateTimerUI() {
+    const pill = $('examTimerPill');
+    const fill = $('examProgressFill');
+    if (state.config.speedSec === 0) {
+      pill.textContent = '∞';
+      pill.className = 'timer-pill calm';
+      return;
+    }
+    const total = state.config.speedSec;
+    const left = Math.max(0, state.exam.timeLeft);
+    const pct = (left / total) * 100;
+    pill.textContent = `${left}s`;
+    fill.style.width = `${pct}%`;
+    pill.className = 'timer-pill';
+    fill.className = 'progress-fill';
+    if (pct <= 25) { pill.classList.add('red'); fill.classList.add('red'); }
+    else if (pct <= 55) { pill.classList.add('amber'); fill.classList.add('amber'); }
+  }
+
+  function updateTypeDisplay() {
+    const disp = $('typeDisplay');
+    const dict = I18N[state.lang] || I18N.en;
+    if (!state.exam.typedVal) {
+      disp.textContent = dict.typePlaceholder;
+      disp.classList.add('placeholder');
+    } else {
+      disp.textContent = state.exam.typedVal;
+      disp.classList.remove('placeholder');
+    }
+  }
+
+  function recordAndAdvance(isCorrect, userDisplay, clickedBtn) {
+    const ex = state.exam;
+    const q = ex.questions[ex.currentIndex];
+    const rawSec = Number(((performance.now() - ex.qStartPerf) / 1000).toFixed(1));
+    const timeSpent = state.config.speedSec > 0 ? Math.min(state.config.speedSec, Math.max(0.1, rawSec)) : Math.max(0.1, rawSec);
+    const pos = state.config.marking === 'ssc' ? 2 : 1;
+    const neg = state.config.marking === 'ssc' ? 0.5 : 0.33;
+
+    ex.liveScore += isCorrect ? pos : -neg;
+    ex.responses.push({ q, userAnswer: userDisplay, status: isCorrect ? 'correct' : 'wrong', timeSpent });
+
+    const grad = recordWeakOutcome(q, isCorrect);
+    if (grad) showToast(state.lang === 'hi' ? '🎉 3/3 सही! Weak Locker से अनलॉक!' : '🎉 3/3 Streak! Graduated from Weak Locker!');
+
+    $('questionStage').classList.add(isCorrect ? 'flash-correct' : 'flash-wrong');
+    if (clickedBtn) clickedBtn.classList.add(isCorrect ? 'opt-correct' : 'opt-wrong');
+
+    setTimeout(() => {
+      if (!state.exam.active) return;
+      state.exam.currentIndex++;
+      renderCurrentQuestion();
+    }, 260);
+  }
+
+  function handleMcqAnswer(userOpt, clickedBtn) {
+    const ex = state.exam;
+    if (!ex.active || ex.isLocked) return;
+    ex.isLocked = true;
+    stopTicker();
+    const q = ex.questions[ex.currentIndex];
+    recordAndAdvance(userOpt === q.ans, userOpt, clickedBtn);
+  }
+
+  function handleTypeSubmit() {
+    const ex = state.exam;
+    if (!ex.active || ex.isLocked || !ex.typedVal || ex.typedVal === '.') return;
+    ex.isLocked = true;
+    stopTicker();
+    const q = ex.questions[ex.currentIndex];
+    const val = Number(ex.typedVal);
+    const ok = Math.abs(val - q.numericAns) < 0.01;
+    recordAndAdvance(ok, ex.typedVal, null);
+  }
+
+  function handleTimeout(manualSkip) {
+    const ex = state.exam;
+    if (!ex.active || ex.isLocked) return;
+    ex.isLocked = true;
+    stopTicker();
+    const q = ex.questions[ex.currentIndex];
+    const rawSec = Number(((performance.now() - ex.qStartPerf) / 1000).toFixed(1));
+    const timeSpent = manualSkip ? Math.max(0.1, rawSec) : state.config.speedSec;
+
+    ex.responses.push({ q, userAnswer: null, status: 'skipped', timeSpent });
+    recordWeakOutcome(q, false);
+    $('questionStage').classList.add('flash-timeout');
+
+    setTimeout(() => {
+      if (!state.exam.active) return;
+      state.exam.currentIndex++;
+      renderCurrentQuestion();
+    }, manualSkip ? 200 : 300);
+  }
+
+  function emitPostMessage(record) {
+    const payload = {
+      type: 'CBT_TEST_COMPLETE',
+      testId: TEST_ID,
+      testFile: TEST_FILE,
+      testName: TEST_NAME,
+      subject: SUBJECT,
+      candidate: CANDIDATE,
+      score: record.score,
+      maxScore: record.maxScore,
+      correct: record.correct,
+      wrong: record.wrong,
+      skipped: record.skipped,
+      total: record.total,
+      accuracy: record.accuracy,
+      avgSpeed: record.avgSpeed,
+      timestamp: record.timestamp
+    };
+    try {
+      window.parent.postMessage(payload, '*');
+      state.syncLog.unshift(`${new Date().toLocaleTimeString()} — Emitted CBT_TEST_COMPLETE (Score: ${record.score}/${record.maxScore}, Acc: ${record.accuracy}%)`);
+    } catch (e) {}
+  }
+
+  function finishExam(earlyQuit) {
+    stopTicker();
+    const ex = state.exam;
+    ex.active = false;
+
+    if (earlyQuit) {
+      for (let i = ex.responses.length; i < ex.questions.length; i++) {
+        ex.responses.push({ q: ex.questions[i], userAnswer: null, status: 'skipped', timeSpent: 0 });
+      }
+    }
+
+    const total = ex.questions.length;
+    const pos = state.config.marking === 'ssc' ? 2 : 1;
+    const neg = state.config.marking === 'ssc' ? 0.5 : 0.33;
+    const maxScore = total * pos;
+
+    let correct = 0, wrong = 0, skipped = 0, totalTime = 0, timedCount = 0;
+    const sStats = {};
+
+    for (const r of ex.responses) {
+      if (r.status === 'correct') correct++;
+      else if (r.status === 'wrong') wrong++;
+      else skipped++;
+      if (r.timeSpent > 0) { totalTime += r.timeSpent; timedCount++; }
+      const s = r.q.shape;
+      if (!sStats[s]) sStats[s] = { c: 0, t: 0 };
+      sStats[s].t++;
+      if (r.status === 'correct') sStats[s].c++;
+    }
+
+    const score = Number((correct * pos - wrong * neg).toFixed(2));
+    const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+    const avgSpeed = timedCount > 0 ? Number((totalTime / timedCount).toFixed(1)) : 0;
+    const timestamp = new Date().toISOString();
+
+    const record = {
+      id: `${TEST_ID}_${Date.now()}`,
+      testId: TEST_ID,
+      testName: TEST_NAME,
+      subject: SUBJECT,
+      candidate: CANDIDATE,
+      mode: ex.isRetryWrong ? 'Retry Wrong' : (ex.isWeakDrill ? 'Weak Drill' : state.config.mode),
+      speedSec: state.config.speedSec,
+      marking: state.config.marking,
+      score, maxScore, total, correct, wrong, skipped, accuracy, avgSpeed,
+      sStats, timestamp, note: ''
+    };
+
+    if (!ex.isRetryWrong) {
+      appendAttemptToMaster(record);
+      emitPostMessage(record);
+    }
+
+    state.lastResult = { record, responses: ex.responses };
+    state.reviewFilter = 'all';
+    renderResultScreen();
+    switchView('result');
+  }
+
+  /* ==========================================================================
+     RESULT SCREEN & SHAPE-WISE BREAKDOWN
+     ========================================================================== */
+  function renderResultScreen() {
+    const { record, responses } = state.lastResult;
+    const repeatCount = getM2D2Attempts().length;
+
+    $('celebrateBanner').classList.toggle('hidden', record.accuracy < 80);
+    $('resHeaderTag').textContent = `Repeat #${repeatCount} • ${record.mode} (${record.speedSec === 0 ? 'No Timer' : record.speedSec + 's'})`;
+    $('resScore').textContent = `${record.score} / ${record.maxScore}`;
+    $('resScoreLabel').textContent = record.marking === 'ssc' ? 'Net Score (+2 / −0.5)' : 'Net Score (+1 / −0.33)';
+    $('resAccuracy').textContent = `${record.accuracy}%`;
+    $('resAvgSpeed').textContent = `${record.avgSpeed}s`;
+    $('resBreakdown').textContent = `${record.correct} / ${record.wrong} / ${record.skipped}`;
+
+    const shapes = Object.keys(record.sStats || {});
+    const rows = shapes.map(s => {
+      const st = record.sStats[s];
+      return { s, pct: Math.round((st.c / st.t) * 100), c: st.c, t: st.t };
+    });
+    const maxP = rows.length ? Math.max(...rows.map(r => r.pct)) : 100;
+    const minP = rows.length ? Math.min(...rows.map(r => r.pct)) : 0;
+
+    $('shapeBreakdownList').innerHTML = rows.map(r => {
+      const sm = getShapeMeta(r.s);
+      const isStrong = rows.length > 1 && r.pct === maxP && r.pct >= 75;
+      const isWeak = rows.length > 1 && r.pct === minP && r.pct < maxP;
+      const fillCls = isStrong ? 'strong' : (isWeak ? 'weak' : '');
+      const tag = isStrong
+        ? `<span class="sb-tag strong">${state.lang === 'hi' ? 'मज़बूत' : 'Strongest'}</span>`
+        : (isWeak ? `<span class="sb-tag weak">${state.lang === 'hi' ? 'रिवीज़न करें' : 'Needs Revision'}</span>` : '');
+      return `
+        <div class="sb-row">
+          <div class="sb-top">
+            <div style="display:flex;align-items:center;gap:6px;"><span class="badge ${sm.cls}">${sm.name}</span>${tag}</div>
+            <strong style="font-family:var(--font-mono);">${r.pct}% (${r.c}/${r.t})</strong>
+          </div>
+          <div class="sb-track"><div class="sb-fill ${fillCls}" style="width:${r.pct}%"></div></div>
+        </div>
+      `;
+    }).join('');
+
+    $('btnRetryWrong').classList.toggle('hidden', responses.filter(r => r.status !== 'correct').length === 0);
+    renderReviewList();
+  }
+
+  function renderReviewList() {
+    const { responses } = state.lastResult;
+    let filtered = responses;
+    if (state.reviewFilter === 'wrong_skip') filtered = responses.filter(r => r.status !== 'correct');
+    else if (state.reviewFilter === 'correct') filtered = responses.filter(r => r.status === 'correct');
+
+    $('reviewFilterPills').querySelectorAll('.filter-pill').forEach(p => {
+      p.classList.toggle('active', p.getAttribute('data-filter') === state.reviewFilter);
+    });
+
+    if (!filtered.length) {
+      $('reviewList').innerHTML = `<div style="text-align:center;padding:18px;color:var(--slate-500);font-size:13px;">No questions match this filter.</div>`;
+      return;
+    }
+
+    const hi = state.lang === 'hi';
+    $('reviewList').innerHTML = filtered.map((r, i) => {
+      const sm = getShapeMeta(r.q.shape);
+      const stLabel = r.status === 'correct' ? (hi ? 'सही' : 'Correct') : (r.status === 'wrong' ? (hi ? 'गलत' : 'Wrong') : (hi ? 'छोड़ा गया' : 'Skipped'));
+      return `
+        <div class="review-item st-${r.status}">
+          <div class="review-head">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <strong>#${i + 1}</strong>
+              <span class="badge ${sm.cls}">${sm.name}</span>
+              <span class="badge b-mode">${r.q.qType}</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;">
+              <span style="color:var(--slate-500);">${r.timeSpent}s</span>
+              <span class="st-tag ${r.status}">${stLabel}</span>
+            </div>
+          </div>
+          <div class="review-body-flex">
+            <div class="review-svg-mini">${SVGS[r.q.svg] || ''}</div>
+            <div class="review-q-text">${hi ? r.q.qHi : r.q.qEn}</div>
+          </div>
+          <div class="review-ans-row">
+            <span>${hi ? 'आपका उत्तर' : 'Your Answer'}: <strong>${r.userAnswer === null ? '—' : r.userAnswer}</strong></span>
+            <span>${hi ? 'सही उत्तर' : 'Correct'}: <strong style="color:var(--green-600);">${r.q.ans}</strong></span>
+          </div>
+          <div class="trick-box">
+            <span class="trick-title">${hi ? 'शॉर्टकट / हल:' : 'Shortcut / Solution:'}</span>${hi ? r.q.solHi : r.q.solEn}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* ==========================================================================
+     3-TAB MASTER TRACKER & SVG CHARTS
+     ========================================================================== */
+  function computeDailyStreak(attempts) {
+    if (!attempts.length) return 0;
+    const days = new Set(attempts.map(a => (a.timestamp || '').slice(0, 10)).filter(Boolean));
+    let streak = 0;
+    const d = new Date();
+    for (let i = 0; i < 365; i++) {
+      const key = d.toISOString().slice(0, 10);
+      if (days.has(key)) { streak++; d.setDate(d.getDate() - 1); }
+      else if (i === 0) d.setDate(d.getDate() - 1);
+      else break;
+    }
+    return streak;
+  }
+
+  function renderLineSVG(values, maxCeil, color, unit) {
+    if (!values.length) {
+      return `<div style="padding:26px 8px;text-align:center;color:var(--slate-400);font-size:12px;">Complete a test to view trend</div>`;
+    }
+    const w = 320, h = 120, pad = 22;
+    const hi = Math.max(maxCeil, ...values, 1);
+    const pts = values.map((v, i) => {
+      const x = values.length === 1 ? w / 2 : pad + (i * (w - pad * 2)) / (values.length - 1);
+      const y = h - pad - (v / hi) * (h - pad * 2);
+      return { x, y, v };
+    });
+    const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    const dots = pts.map(p => `
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="${color}" stroke="#fff" stroke-width="1.5"/>
+      <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" font-size="9" fill="#475569" font-weight="700">${p.v}${unit}</text>
+    `).join('');
+    return `
+      <svg class="svg-chart" viewBox="0 0 ${w} ${h}">
+        <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#cbd5e1" stroke-width="1"/>
+        <polyline fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>
+        ${dots}
+      </svg>
+    `;
+  }
+
+  function renderTracker() {
+    const attempts = getM2D2Attempts();
+    const total = attempts.length;
+    const streak = computeDailyStreak(attempts);
+    const bestAcc = total ? Math.max(...attempts.map(a => a.accuracy || 0)) : 0;
+    const speeds = attempts.map(a => a.avgSpeed).filter(v => v > 0);
+    const bestSpd = speeds.length ? `${Math.min(...speeds)}s` : '—';
+
+    $('trTotalRepeats').textContent = total;
+    $('trDailyStreak').textContent = `${streak}d`;
+    $('trBestAcc').textContent = `${bestAcc}%`;
+    $('trBestSpeed').textContent = bestSpd;
+
+    const target = total < 21 ? 21 : 101;
+    $('trMilestoneCount').textContent = `${total} / ${target}`;
+    $('trMilestoneFill').style.width = `${Math.min(100, Math.round((total / target) * 100))}%`;
+
+    const last12 = attempts.slice(-12);
+    $('chartAccSvg').innerHTML = renderLineSVG(last12.map(a => a.accuracy || 0), 100, '#4f46e5', '%');
+    $('chartSpdSvg').innerHTML = renderLineSVG(last12.map(a => a.avgSpeed || 0), 18, '#16a34a', 's');
+
+    const tbody = $('historyTableBody');
+    if (!attempts.length) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--slate-400);padding:18px;">No M2D 2 attempts recorded yet.</td></tr>`;
+    } else {
+      tbody.innerHTML = attempts.slice().reverse().map(a => {
+        const dt = a.timestamp ? new Date(a.timestamp).toLocaleDateString() : '—';
+        const safeNote = (a.note || '').replace(/"/g, '&quot;');
+        return `
+          <tr>
+            <td>${dt}</td>
+            <td>${a.mode || 'all_mix'}</td>
+            <td><strong>${a.score}/${a.maxScore || a.total}</strong></td>
+            <td>${a.accuracy}%</td>
+            <td>${a.avgSpeed}s</td>
+            <td><input class="note-input" data-aid="${a.id}" value="${safeNote}" placeholder="Add note..."></td>
+          </tr>
+        `;
+      }).join('');
+      tbody.querySelectorAll('.note-input').forEach(inp => {
+        inp.addEventListener('change', () => {
+          updateAttemptNote(inp.getAttribute('data-aid'), inp.value.trim());
+          showToast('Note saved');
+        });
+      });
+    }
+
+    // Tab 2: Weak Locker
+    const weakList = Object.values(loadWeakMap());
+    $('btnTrackerDrillWeak').classList.toggle('hidden', weakList.length === 0);
+    $('btnClearWeakStep1').classList.toggle('hidden', weakList.length === 0);
+    $('clearWeakConfirmWrap').classList.add('hidden');
+
+    const hi = state.lang === 'hi';
+    if (!weakList.length) {
+      $('weakLockerGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--slate-500);font-size:13px;">Weak Locker is empty! Great job.</div>`;
+    } else {
+      $('weakLockerGrid').innerHTML = weakList.map(w => {
+        const sm = getShapeMeta(w.shape);
+        const s = w.streak || 0;
+        const dots = [0, 1, 2].map(idx => `<span class="streak-dot ${idx < s ? 'filled' : ''}"></span>`).join('');
+        return `
+          <div class="weak-chip-card">
+            <div class="weak-chip-head">
+              <div class="weak-mini-icon">${SVGS[w.svg] || ''}</div>
+              <div class="weak-chip-expr">${hi ? w.qHi : w.qEn}</div>
+              <button class="weak-remove-btn" data-wid="${w.id}" title="Remove">✕</button>
+            </div>
+            <div style="font-size:12px;color:var(--green-600);font-weight:800;">Ans: ${w.ans}</div>
+            <div class="weak-chip-bottom">
+              <span class="badge ${sm.cls}">${sm.name}</span>
+              <span class="streak-dots">${dots} <strong>${s}/3</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      $('weakLockerGrid').querySelectorAll('.weak-remove-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const map = loadWeakMap();
+          delete map[btn.getAttribute('data-wid')];
+          saveWeakMap(map);
+          updateWeakBadge();
+          renderTracker();
+          showToast('Removed from Weak Locker');
+        });
+      });
+    }
+
+    // Tab 3: Sync Log
+    if (state.syncLog.length) {
+      $('syncLogText').innerHTML = state.syncLog.slice(0, 5).map(l => `<div>• ${l}</div>`).join('');
+    }
+    $('resetConfirmWrap').classList.add('hidden');
+    $('btnResetStep1').classList.remove('hidden');
+  }
+
+  /* ==========================================================================
+     BACKUP: CSV EXPORT, JSON EXPORT & SAFE MERGE IMPORT
+     ========================================================================== */
+  function downloadFile(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportCSV() {
+    const attempts = getM2D2Attempts();
+    if (!attempts.length) { showToast('No attempts to export'); return; }
+    const header = ['Date', 'Mode', 'SpeedSec', 'Score', 'MaxScore', 'Correct', 'Wrong', 'Skipped', 'Accuracy%', 'AvgSpeed', 'Note'];
+    const rows = attempts.map(a => [
+      a.timestamp, a.mode, a.speedSec, a.score, a.maxScore, a.correct, a.wrong, a.skipped, a.accuracy, a.avgSpeed, `"${(a.note || '').replace(/"/g, '""')}"`
+    ]);
+    downloadFile([header.join(','), ...rows.map(r => r.join(','))].join('\n'), 'mens2d_2_quadrilaterals_history.csv', 'text/csv');
+    showToast('CSV exported');
+  }
+
+  function exportJSON() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      testId: TEST_ID,
+      weakList: loadWeakMap(),
+      attempts: getM2D2Attempts()
+    };
+    downloadFile(JSON.stringify(payload, null, 2), 'mens2d_2_quadrilaterals_backup.json', 'application/json');
+    showToast('JSON backup downloaded');
+  }
+
+  function handleJsonImport(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        let added = 0;
+        if (Array.isArray(parsed.attempts)) {
+          const master = readMasterTrackerRaw();
+          const existing = new Set(master.attempts.map(x => x && x.id));
+          for (const item of parsed.attempts) {
+            if (item && item.id && !existing.has(item.id)) {
+              master.attempts.push(item);
+              added++;
+            }
+          }
+          writeMasterTrackerRaw(master);
+        }
+        if (parsed.weakList && typeof parsed.weakList === 'object') {
+          saveWeakMap(Object.assign({}, parsed.weakList, loadWeakMap()));
+        }
+        updateWeakBadge();
+        renderTracker();
+        showToast(`Safely merged ${added} new attempts`);
+      } catch (e) { showToast('Invalid JSON backup file'); }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ==========================================================================
+     EVENT LISTENERS
+     ========================================================================== */
+  $('navCards').addEventListener('click', () => {
+    if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; }
+    switchView('cards');
+  });
+  $('navPractice').addEventListener('click', () => {
+    if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; }
+    switchView('start');
+  });
+  $('navTracker').addEventListener('click', () => {
+    if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; }
+    switchView('tracker');
+  });
+  $('langToggle').addEventListener('click', () => {
+    state.lang = state.lang === 'en' ? 'hi' : 'en';
+    localStorage.setItem(LANG_KEY, state.lang);
+    applyLanguage();
+  });
+
+  // Start screen config
+  $('modeGrid').querySelectorAll('.mode-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('modeGrid').querySelectorAll('.mode-card').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.mode = btn.getAttribute('data-mode');
+      $('qCountWrap').classList.toggle('hidden', state.config.mode === 'pdf_examples');
+    });
+  });
+  $('inputModeRow').querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('inputModeRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.inputMode = btn.getAttribute('data-input');
+    });
+  });
+  $('markingRow').querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('markingRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.marking = btn.getAttribute('data-mark');
+      renderStartSummary();
+    });
+  });
+  $('speedRow').querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('speedRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.speedSec = Number(btn.getAttribute('data-speed'));
+    });
+  });
+  $('qCountRow').querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('qCountRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.qCount = Number(btn.getAttribute('data-count'));
+    });
+  });
+
+  $('btnStartTest').addEventListener('click', () => startExam());
+
+  function startWeakDrill() {
+    const list = Object.values(loadWeakMap()).map(w => Object.assign({}, w, { fromWeak: true }));
+    if (!list.length) { showToast('Weak Locker is empty'); return; }
+    startExam({ customList: list, isWeakDrill: true });
+  }
+  $('btnStartWeak').addEventListener('click', startWeakDrill);
+  $('btnTrackerDrillWeak').addEventListener('click', startWeakDrill);
+
+  // Formula Cards controls
+  $('fcFilterRow').querySelectorAll('.filter-pill').forEach(p => {
+    p.addEventListener('click', () => {
+      state.fcFilter = p.getAttribute('data-fcat');
+      renderFormulaCards();
+    });
+  });
+  $('btnFlipAll').addEventListener('click', () => {
+    state.fcAllFlipped = !state.fcAllFlipped;
+    renderFormulaCards();
+  });
+
+  // Numpad clicks
+  $('numpadGrid').querySelectorAll('.num-key').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!state.exam.active || state.exam.isLocked) return;
+      const k = btn.getAttribute('data-key');
+      if (k === 'back') state.exam.typedVal = state.exam.typedVal.slice(0, -1);
+      else if (k === '.' && state.exam.typedVal.includes('.')) return;
+      else if (state.exam.typedVal.length < 8) state.exam.typedVal += k;
+      updateTypeDisplay();
+    });
+  });
+  $('btnTypeClear').addEventListener('click', () => {
+    if (!state.exam.active || state.exam.isLocked) return;
+    state.exam.typedVal = '';
+    updateTypeDisplay();
+  });
+  $('btnTypeSubmit').addEventListener('click', handleTypeSubmit);
+
+  $('btnSkipQ').addEventListener('click', () => handleTimeout(true));
+  $('btnQuitExam').addEventListener('click', () => $('quitModal').classList.remove('hidden'));
+  $('btnModalCancel').addEventListener('click', () => $('quitModal').classList.add('hidden'));
+  $('btnModalConfirm').addEventListener('click', () => {
+    $('quitModal').classList.add('hidden');
+    finishExam(true);
+  });
+
+  // Physical Keyboard Support
+  document.addEventListener('keydown', (e) => {
+    if (!state.exam.active || state.exam.isLocked) return;
+    const q = state.exam.questions[state.exam.currentIndex];
+    if (!q) return;
+    if (isTypeModeForQ(q)) {
+      if (/^[0-9]$/.test(e.key) && state.exam.typedVal.length < 8) {
+        state.exam.typedVal += e.key; updateTypeDisplay();
+      } else if (e.key === '.' && !state.exam.typedVal.includes('.')) {
+        state.exam.typedVal += '.'; updateTypeDisplay();
+      } else if (e.key === 'Backspace') {
+        state.exam.typedVal = state.exam.typedVal.slice(0, -1); updateTypeDisplay();
+      } else if (e.key === 'Enter') {
+        handleTypeSubmit();
+      }
+    } else {
+      const k = e.key.toLowerCase();
+      const map = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+      if (k in map) {
+        const btns = $('mcqContainer').querySelectorAll('.option-btn');
+        if (btns[map[k]]) btns[map[k]].click();
+      }
+    }
+  });
+
+  // Result buttons
+  $('btnRetryWrong').addEventListener('click', () => {
+    const missed = state.lastResult.responses.filter(r => r.status !== 'correct').map(r => r.q);
+    startExam({ customList: missed, isRetryWrong: true });
+  });
+  $('btnNewSame').addEventListener('click', () => startExam());
+  $('btnHome').addEventListener('click', () => switchView('start'));
+
+  $('reviewFilterPills').querySelectorAll('.filter-pill').forEach(p => {
+    p.addEventListener('click', () => {
+      state.reviewFilter = p.getAttribute('data-filter');
+      renderReviewList();
+    });
+  });
+
+  // Tracker tabs
+  document.querySelectorAll('.tracker-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      state.trackerTab = tab.getAttribute('data-tab');
+      document.querySelectorAll('.tracker-tab').forEach(t => t.classList.toggle('active', t === tab));
+      $('trackerTabProgress').classList.toggle('hidden', state.trackerTab !== 'progress');
+      $('trackerTabWeak').classList.toggle('hidden', state.trackerTab !== 'weak');
+      $('trackerTabSync').classList.toggle('hidden', state.trackerTab !== 'sync');
+    });
+  });
+
+  // Two-step inline Clear Weak Locker
+  $('btnClearWeakStep1').addEventListener('click', () => {
+    $('btnClearWeakStep1').classList.add('hidden');
+    $('clearWeakConfirmWrap').classList.remove('hidden');
+  });
+  $('btnClearWeakCancel').addEventListener('click', () => {
+    $('clearWeakConfirmWrap').classList.add('hidden');
+    $('btnClearWeakStep1').classList.remove('hidden');
+  });
+  $('btnClearWeakConfirm').addEventListener('click', () => {
+    saveWeakMap({});
+    updateWeakBadge();
+    renderTracker();
+    showToast('Weak Locker cleared');
+  });
+
+  // Two-step inline Reset M2D 2 Data
+  $('btnResetStep1').addEventListener('click', () => {
+    $('btnResetStep1').classList.add('hidden');
+    $('resetConfirmWrap').classList.remove('hidden');
+  });
+  $('btnResetCancel').addEventListener('click', () => {
+    $('resetConfirmWrap').classList.add('hidden');
+    $('btnResetStep1').classList.remove('hidden');
+  });
+  $('btnResetConfirm').addEventListener('click', () => {
+    const master = readMasterTrackerRaw();
+    master.attempts = master.attempts.filter(a => !a || a.testId !== TEST_ID);
+    writeMasterTrackerRaw(master);
+    saveWeakMap({});
+    updateWeakBadge();
+    renderTracker();
+    showToast('M2D 2 local data reset');
+  });
+
+  // Sync & Backup
+  $('btnManualResync').addEventListener('click', () => {
+    const attempts = getM2D2Attempts();
+    if (!attempts.length) { showToast('No attempts to sync yet'); return; }
+    emitPostMessage(attempts[attempts.length - 1]);
+    renderTracker();
+    showToast('Resync signal sent to play.html');
+  });
+  $('btnExportCsv').addEventListener('click', exportCSV);
+  $('btnExportJson').addEventListener('click', exportJSON);
+  $('btnImportJson').addEventListener('click', () => $('jsonFileInput').click());
+  $('jsonFileInput').addEventListener('change', (e) => {
+    handleJsonImport(e.target.files[0]);
+    e.target.value = '';
+  });
+
+  // Initialize
+  applyLanguage();
+  renderStartSummary();
+})();
+</script>
+</body>
+</html>
