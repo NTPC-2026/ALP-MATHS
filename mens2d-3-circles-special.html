@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>M2D 3: Circles, Shaded Regions &amp; Special Figures — Visual CBT</title>
+<style>
+  /* ==========================================================================
+     DESIGN TOKENS & RESET (100% Offline Native CSS — Zero External CDNs)
+     ========================================================================== */
+  :root {
+    --navy-950: #0f172a;
+    --indigo-950: #1e1b4b;
+    --indigo-700: #3730a3;
+    --indigo-600: #4f46e5;
+    --indigo-500: #6366f1;
+    --indigo-100: #e0e7ff;
+    --indigo-50: #eef2ff;
+    --blue-600: #2563eb;
+    --blue-100: #dbeafe;
+    --green-600: #16a34a;
+    --green-500: #22c55e;
+    --green-100: #dcfce7;
+    --green-50: #f0fdf4;
+    --amber-600: #d97706;
+    --amber-500: #f59e0b;
+    --amber-100: #fef3c7;
+    --amber-50: #fffbeb;
+    --red-600: #dc2626;
+    --red-500: #ef4444;
+    --red-100: #fee2e2;
+    --red-50: #fef2f2;
+    --teal-700: #0f766e;
+    --teal-100: #ccfbf1;
+    --purple-700: #7e22ce;
+    --purple-100: #f3e8ff;
+    --coral-600: #e11d48;
+    --coral-100: #ffe4e6;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --white: #ffffff;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.09);
+    --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.14);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--slate-100);
+    color: var(--slate-900);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button, input { font-family: inherit; }
+  button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-color: transparent; }
+  .hidden { display: none !important; }
+
+  /* Stacked Native HTML Math Fractions */
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 3px; line-height: 1.1; font-size: 0.88em;
+  }
+  .frac .num { border-bottom: 1.8px solid currentColor; padding: 0 4px 2px; }
+  .frac .den { padding: 2px 4px 0; }
+  sup { font-size: 0.68em; vertical-align: super; line-height: 0; }
+  sub { font-size: 0.68em; vertical-align: sub; line-height: 0; }
+
+  /* ==========================================================================
+     HEADER & NAVIGATION
+     ========================================================================== */
+  .app-header {
+    background: linear-gradient(135deg, var(--navy-950) 0%, var(--indigo-950) 100%);
+    color: var(--white);
+    padding: 10px 14px;
+    position: sticky; top: 0; z-index: 40;
+    box-shadow: var(--shadow-md);
+  }
+  .header-inner {
+    max-width: 980px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(99, 102, 241, 0.28);
+    border: 1px solid rgba(165, 180, 252, 0.35);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: #c7d2fe; margin-top: 2px; }
+
+  .header-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .nav-pills {
+    display: flex; background: rgba(255, 255, 255, 0.12);
+    padding: 3px; border-radius: 10px; gap: 3px;
+  }
+  .nav-pill {
+    color: #cbd5e1; font-size: 12px; font-weight: 700;
+    padding: 6px 10px; border-radius: 7px; transition: all 0.15s ease;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .nav-pill.active { background: var(--white); color: var(--navy-950); box-shadow: var(--shadow-sm); }
+  .nav-badge {
+    background: var(--amber-500); color: var(--navy-950);
+    font-size: 10px; font-weight: 800; min-width: 18px; height: 18px;
+    padding: 0 5px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .lang-toggle {
+    background: rgba(255, 255, 255, 0.14); color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .lang-toggle:hover { background: rgba(255, 255, 255, 0.22); }
+
+  /* ==========================================================================
+     LAYOUT, CARDS & BADGES
+     ========================================================================== */
+  .container { max-width: 980px; margin: 0 auto; padding: 12px 12px 48px; }
+  .card {
+    background: var(--white); border-radius: var(--radius-lg);
+    border: 1px solid var(--slate-200); box-shadow: var(--shadow-sm);
+    padding: 16px; margin-bottom: 12px;
+  }
+  .section-label {
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--slate-500); margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+
+  .summary-strip {
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    border: 1px solid #a5b4fc; border-radius: var(--radius-md);
+    padding: 11px 14px; margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .strip-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .strip-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--white); border: 1px solid var(--slate-200);
+    padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--slate-800);
+  }
+  .strip-pill.amber { background: var(--amber-50); border-color: #fcd34d; color: var(--amber-600); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+  }
+  .b-circ { background: var(--amber-100); color: #b45309; }
+  .b-sec { background: var(--blue-100); color: var(--blue-600); }
+  .b-shad { background: var(--green-100); color: var(--green-600); }
+  .b-ins { background: var(--purple-100); color: var(--purple-700); }
+  .b-mode { background: var(--indigo-100); color: var(--indigo-700); }
+  .b-weak { background: var(--amber-100); color: var(--amber-600); border: 1px solid #fcd34d; }
+
+  /* ==========================================================================
+     BUTTONS & CHIPS
+     ========================================================================== */
+  .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  @media (max-width: 600px) { .mode-grid { grid-template-columns: 1fr; } }
+  .mode-card {
+    text-align: left; padding: 11px 13px; border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200); background: var(--slate-50);
+    transition: all 0.15s ease;
+  }
+  .mode-card:hover { border-color: var(--indigo-500); background: var(--white); }
+  .mode-card.selected {
+    border-color: var(--indigo-600); background: var(--indigo-50);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  }
+  .mode-card-title { font-size: 13.5px; font-weight: 800; color: var(--slate-900); margin-bottom: 3px; }
+  .mode-card-desc { font-size: 11.8px; color: var(--slate-600); line-height: 1.35; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip-btn {
+    flex: 1 1 auto; min-width: 74px; padding: 9px 10px; border-radius: var(--radius-sm);
+    border: 2px solid var(--slate-200); background: var(--white); color: var(--slate-700);
+    font-size: 12.5px; font-weight: 700; text-align: center; transition: all 0.15s ease;
+  }
+  .chip-btn:hover { border-color: var(--indigo-500); }
+  .chip-btn.selected { border-color: var(--indigo-600); background: var(--indigo-600); color: var(--white); }
+  .config-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .config-grid-2 { grid-template-columns: 1fr; } }
+
+  .btn-primary {
+    width: 100%; padding: 13px 18px; border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--indigo-600) 0%, var(--indigo-700) 100%);
+    color: var(--white); font-size: 15px; font-weight: 800;
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    transition: transform 0.12s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-primary:active { transform: scale(0.985); }
+  .btn-secondary {
+    padding: 9px 14px; border-radius: var(--radius-sm);
+    background: var(--slate-100); border: 1px solid var(--slate-300);
+    color: var(--slate-800); font-size: 13px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-secondary:hover { background: var(--slate-200); }
+  .btn-amber {
+    padding: 8px 14px; border-radius: var(--radius-sm);
+    background: var(--amber-600); color: var(--white);
+    font-size: 12.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-amber:hover { background: #b45309; }
+  .btn-danger-outline {
+    padding: 7px 12px; border-radius: var(--radius-sm);
+    border: 1px solid #fca5a5; background: var(--red-50); color: var(--red-600);
+    font-size: 12px; font-weight: 700;
+  }
+  .btn-danger-outline:hover { background: var(--red-100); }
+  .btn-danger-solid {
+    padding: 7px 12px; border-radius: var(--radius-sm);
+    background: var(--red-600); color: var(--white); font-size: 12.5px; font-weight: 700;
+  }
+
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .filter-pill {
+    padding: 6px 11px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    background: var(--slate-100); color: var(--slate-600); border: 1px solid var(--slate-200);
+  }
+  .filter-pill.active { background: var(--navy-950); color: var(--white); border-color: var(--navy-950); }
+
+  /* ==========================================================================
+     VIEW 1: INTERACTIVE VISUAL FORMULA FLIP DECK
+     ========================================================================== */
+  .deck-stage {
+    max-width: 560px; margin: 0 auto;
+  }
+  .deck-card {
+    background: var(--white); border: 2px solid var(--indigo-100);
+    border-radius: var(--radius-lg); padding: 18px;
+    box-shadow: var(--shadow-md); cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+    min-height: 320px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .deck-card.flipped {
+    border-color: var(--green-500); background: var(--green-50);
+  }
+  .deck-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;
+  }
+  .deck-counter { font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--slate-500); }
+  .deck-svg-box {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 10px;
+    display: flex; align-items: center; justify-content: center; height: 155px; margin-bottom: 12px;
+  }
+  .deck-svg-box svg { max-height: 138px; width: auto; max-width: 100%; }
+  .deck-title { font-size: 16px; font-weight: 800; color: var(--navy-950); text-align: center; margin-bottom: 6px; }
+  .deck-tap-hint { font-size: 12px; color: var(--indigo-600); font-weight: 700; text-align: center; padding: 8px 0; }
+  .deck-back {
+    background: var(--white); border: 1.5px dashed var(--green-600);
+    border-radius: var(--radius-md); padding: 12px; text-align: center;
+  }
+  .deck-formula { font-size: 16.5px; font-weight: 800; color: var(--navy-950); line-height: 1.5; margin-bottom: 6px; }
+  .deck-hook { font-size: 12.5px; color: var(--slate-700); line-height: 1.45; }
+
+  .deck-controls {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-top: 14px;
+  }
+  .deck-controls > button { flex: 1 1 auto; }
+
+  /* ==========================================================================
+     VIEW 2: LIVE CBT EXAM SCREEN
+     ========================================================================== */
+  .exam-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+  }
+  .exam-left-meta { display: flex; align-items: center; gap: 8px; }
+  .q-counter {
+    font-size: 13.5px; font-weight: 800; color: var(--navy-950);
+    background: var(--slate-100); padding: 6px 11px; border-radius: 8px;
+  }
+  .live-score-pill {
+    font-family: var(--font-mono); font-size: 12.5px; font-weight: 800;
+    color: var(--indigo-700); background: var(--indigo-50);
+    border: 1px solid var(--indigo-100); padding: 6px 10px; border-radius: 8px;
+  }
+  .timer-pill {
+    font-family: var(--font-mono); font-size: 15.5px; font-weight: 800;
+    padding: 5px 14px; border-radius: 8px;
+    background: var(--green-100); color: var(--green-600);
+    min-width: 68px; text-align: center; transition: background 0.2s, color 0.2s;
+  }
+  .timer-pill.amber { background: var(--amber-100); color: var(--amber-600); }
+  .timer-pill.red { background: var(--red-100); color: var(--red-600); }
+
+  .progress-track {
+    width: 100%; height: 8px; background: var(--slate-200);
+    border-radius: 99px; overflow: hidden; margin-bottom: 14px;
+  }
+  .progress-fill {
+    height: 100%; width: 100%; background: var(--green-500);
+    border-radius: 99px; transition: width 0.25s linear, background-color 0.2s ease;
+  }
+  .progress-fill.amber { background: var(--amber-500); }
+  .progress-fill.red { background: var(--red-500); }
+
+  .question-stage {
+    text-align: center; padding: 15px 14px;
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); margin-bottom: 14px;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .question-stage.flash-correct { background: var(--green-50); border-color: var(--green-500); }
+  .question-stage.flash-wrong { background: var(--red-50); border-color: var(--red-500); }
+  .question-stage.flash-timeout { background: var(--amber-50); border-color: var(--amber-500); }
+
+  .stage-badges { display: flex; justify-content: center; gap: 6px; margin-bottom: 9px; flex-wrap: wrap; }
+  .exam-svg-wrap {
+    display: flex; justify-content: center; align-items: center;
+    margin: 4px auto 10px; max-height: 145px;
+  }
+  .exam-svg-wrap svg { max-height: 138px; width: auto; max-width: 100%; }
+  .question-text {
+    font-size: clamp(15.5px, 4vw, 19.5px); font-weight: 800; color: var(--navy-950);
+    line-height: 1.4; max-width: 720px; margin: 0 auto;
+  }
+
+  .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 520px) { .options-grid { grid-template-columns: 1fr; } }
+  .option-btn {
+    padding: 13px 14px 13px 40px; border-radius: var(--radius-md);
+    border: 2px solid var(--slate-200); background: var(--white);
+    font-size: clamp(14.5px, 3.8vw, 17px); font-weight: 800; color: var(--navy-950);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; transition: all 0.12s ease; min-height: 56px;
+  }
+  .option-btn:hover { border-color: var(--indigo-500); background: var(--indigo-50); }
+  .option-btn:active { transform: scale(0.98); }
+  .option-key {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    font-size: 11.5px; font-weight: 800; color: var(--slate-600);
+    background: var(--slate-100); width: 24px; height: 24px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option-btn.opt-correct { background: var(--green-100); border-color: var(--green-600); color: var(--green-600); }
+  .option-btn.opt-wrong { background: var(--red-100); border-color: var(--red-600); color: var(--red-600); }
+
+  /* Custom Numpad (0-9, ., /, Backspace, C, Enter) */
+  .type-display {
+    width: 100%; max-width: 350px; margin: 0 auto 10px;
+    padding: 10px 14px; border-radius: var(--radius-md);
+    border: 2px solid var(--indigo-500); background: var(--white);
+    font-family: var(--font-mono); font-size: 25px; font-weight: 800;
+    text-align: center; color: var(--navy-950); min-height: 50px; letter-spacing: 0.04em;
+  }
+  .type-display.placeholder {
+    color: var(--slate-400); font-size: 14px; font-family: var(--font-sans);
+    font-weight: 600; display: flex; align-items: center; justify-content: center;
+  }
+  .numpad-grid {
+    max-width: 350px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px;
+  }
+  .num-key {
+    padding: 12px 6px; border-radius: var(--radius-sm);
+    background: var(--slate-100); border: 1px solid var(--slate-300);
+    font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--navy-950);
+  }
+  .num-key:active { background: var(--slate-200); transform: scale(0.96); }
+  .num-key.key-sym { background: var(--indigo-50); color: var(--indigo-700); border-color: var(--indigo-100); }
+  .num-key.key-clear { background: var(--red-50); color: var(--red-600); border-color: #fca5a5; font-family: var(--font-sans); font-size: 14px; }
+  .num-key.key-back { background: var(--amber-50); color: var(--amber-600); border-color: #fcd34d; font-family: var(--font-sans); font-size: 16px; }
+  .num-key.key-enter {
+    background: linear-gradient(135deg, var(--indigo-600) 0%, var(--indigo-700) 100%);
+    color: var(--white); border: none; font-family: var(--font-sans); font-size: 16px; font-weight: 800;
+  }
+
+  .exam-footer-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+  .kbd-hint { text-align: center; font-size: 11px; color: var(--slate-400); margin-top: 8px; }
+
+  /* ==========================================================================
+     RESULT & SHORTCUT REVIEW SCREEN
+     ========================================================================== */
+  .celebrate-banner {
+    background: linear-gradient(135deg, #16a34a 0%, #059669 100%);
+    color: var(--white); border-radius: var(--radius-md);
+    padding: 13px 16px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  .kpi-card {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md); padding: 11px 10px; text-align: center;
+  }
+  .kpi-val { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--navy-950); }
+  .kpi-val.green { color: var(--green-600); }
+  .kpi-val.indigo { color: var(--indigo-600); }
+  .kpi-label { font-size: 11px; font-weight: 600; color: var(--slate-500); margin-top: 3px; }
+
+  .topic-breakdown-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
+  }
+  @media (max-width: 640px) { .topic-breakdown-grid { grid-template-columns: repeat(2, 1fr); } }
+  .tb-card {
+    border: 1px solid var(--slate-200); border-radius: var(--radius-sm);
+    padding: 9px 10px; background: var(--white); text-align: center;
+  }
+  .tb-stat { font-family: var(--font-mono); font-size: 16px; font-weight: 800; color: var(--navy-950); margin-top: 4px; }
+  .tb-sub { font-size: 10.5px; color: var(--slate-500); }
+
+  .result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .result-actions > button { flex: 1 1 140px; }
+
+  .review-item {
+    border: 1px solid var(--slate-200); border-radius: var(--radius-md);
+    padding: 12px 13px; margin-bottom: 10px; background: var(--white);
+  }
+  .review-item.st-wrong { border-left: 4px solid var(--red-500); }
+  .review-item.st-skipped { border-left: 4px solid var(--amber-500); }
+  .review-item.st-correct { border-left: 4px solid var(--green-500); }
+  .review-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .review-body-flex { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .review-svg-mini {
+    width: 108px; height: 80px; background: var(--slate-50);
+    border: 1px solid var(--slate-200); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 4px;
+  }
+  .review-svg-mini svg { max-height: 70px; max-width: 100%; width: auto; }
+  .review-q-text { font-size: 14px; font-weight: 800; color: var(--navy-950); flex: 1 1 220px; }
+  .st-tag { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+  .st-tag.correct { background: var(--green-100); color: var(--green-600); }
+  .st-tag.wrong { background: var(--red-100); color: var(--red-600); }
+  .st-tag.skipped { background: var(--amber-100); color: var(--amber-600); }
+  .review-ans-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--slate-700); margin-bottom: 8px; }
+  .trick-box {
+    background: var(--slate-50); border: 1px dashed var(--indigo-500);
+    border-radius: var(--radius-sm); padding: 8px 11px; font-size: 12.5px; color: var(--slate-800); line-height: 1.5;
+  }
+  .trick-title { font-weight: 800; color: var(--indigo-700); margin-right: 4px; }
+
+  /* ==========================================================================
+     3-TAB MASTER TRACKER
+     ========================================================================== */
+  .tracker-tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--slate-200); margin-bottom: 14px; overflow-x: auto; }
+  .tracker-tab {
+    padding: 9px 14px; font-size: 13px; font-weight: 700;
+    color: var(--slate-500); border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap;
+  }
+  .tracker-tab.active { color: var(--indigo-600); border-bottom-color: var(--indigo-600); }
+
+  .milestone-box {
+    background: var(--indigo-50); border: 1px solid var(--indigo-100);
+    border-radius: var(--radius-md); padding: 11px 14px; margin-bottom: 14px;
+  }
+  .milestone-head { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--indigo-700); margin-bottom: 6px; }
+  .milestone-bar { height: 8px; background: var(--white); border-radius: 99px; overflow: hidden; }
+  .milestone-fill { height: 100%; background: var(--indigo-600); border-radius: 99px; transition: width 0.4s ease; }
+
+  .charts-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 700px) { .charts-grid-2 { grid-template-columns: 1fr; } }
+  .chart-card { background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 12px; }
+  .chart-title { font-size: 12px; font-weight: 700; color: var(--slate-700); margin-bottom: 8px; }
+  .svg-chart { width: 100%; height: auto; display: block; }
+
+  .weak-list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .weak-chip-card {
+    background: var(--amber-50); border: 1px solid #fcd34d;
+    border-radius: var(--radius-sm); padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .weak-chip-head { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
+  .weak-mini-icon {
+    width: 48px; height: 38px; background: var(--white); border: 1px solid #fde68a;
+    border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 2px;
+  }
+  .weak-mini-icon svg { max-height: 34px; max-width: 100%; width: auto; }
+  .weak-chip-expr { font-size: 12.5px; font-weight: 800; color: var(--navy-950); line-height: 1.3; flex: 1; }
+  .weak-remove-btn { font-size: 14px; color: var(--slate-500); padding: 0 4px; border-radius: 4px; }
+  .weak-remove-btn:hover { background: var(--red-100); color: var(--red-600); }
+  .weak-chip-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--slate-600); }
+  .streak-dots { display: inline-flex; align-items: center; gap: 4px; }
+  .streak-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--slate-300); border: 1px solid var(--slate-400); }
+  .streak-dot.filled { background: var(--green-500); border-color: var(--green-600); }
+
+  .table-wrap { overflow-x: auto; margin-bottom: 12px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .data-table th {
+    text-align: left; padding: 8px; background: var(--slate-100);
+    color: var(--slate-600); font-weight: 700; border-bottom: 1px solid var(--slate-200); white-space: nowrap;
+  }
+  .data-table td { padding: 8px; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+  .note-input {
+    width: 100%; min-width: 130px; padding: 5px 8px;
+    border: 1px solid var(--slate-300); border-radius: 6px; font-size: 12px; background: var(--slate-50);
+  }
+  .note-input:focus { outline: none; border-color: var(--indigo-500); background: var(--white); }
+
+  .sync-log-box {
+    background: var(--slate-50); border: 1px solid var(--slate-200);
+    border-radius: var(--radius-sm); padding: 12px; margin-bottom: 14px; font-size: 12.5px;
+  }
+  .backup-bar { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--slate-200); align-items: center; }
+
+  /* Inline Modal & Toast */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+    display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+  }
+  .modal-box {
+    background: var(--white); border-radius: var(--radius-lg);
+    max-width: 380px; width: 100%; padding: 20px; box-shadow: var(--shadow-lg);
+  }
+  .modal-title { font-size: 16px; font-weight: 800; color: var(--navy-950); margin-bottom: 8px; }
+  .modal-desc { font-size: 13.5px; color: var(--slate-600); margin-bottom: 18px; line-height: 1.45; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+  .toast-wrap { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 120; pointer-events: none; }
+  .toast {
+    background: var(--navy-950); color: var(--white);
+    padding: 10px 18px; border-radius: 99px; font-size: 13px; font-weight: 600;
+    box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(12px);
+    transition: all 0.25s ease; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ==========================================================================
+     HEADER
+     ========================================================================== -->
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c7d2fe" stroke-width="2.1">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 12 L19 7" stroke-dasharray="2.5 2"/>
+          <circle cx="12" cy="12" r="2" fill="#c7d2fe"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title" data-i18n="appTitle">M2D 3: Circles &amp; Special Figures</div>
+        <div class="brand-sub" data-i18n="appSub">Mensuration-2D Visual CBT • Candidate: Sk Attarul</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="nav-pills" role="tablist">
+        <button class="nav-pill" id="navCards" data-i18n="navCards">Formula Cards</button>
+        <button class="nav-pill active" id="navPractice" data-i18n="navPractice">Practice CBT</button>
+        <button class="nav-pill" id="navTracker">
+          <span data-i18n="navTracker">Tracker</span>
+          <span class="nav-badge" id="headerWeakBadge">0</span>
+        </button>
+      </div>
+      <button class="lang-toggle" id="langToggle" title="Switch Language">EN / हिं</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- ==========================================================================
+       VIEW 1: INTERACTIVE VISUAL FORMULA FLIP DECK (18 CARDS)
+       ========================================================================== -->
+  <section id="viewCards" class="hidden">
+    <div class="card">
+      <div class="section-label" data-i18n="fcHeader">Visual Formula Flip Deck (Pages 102–107)</div>
+      <div class="filter-pills" id="fcFilterRow">
+        <button class="filter-pill active" data-fcat="all" data-i18n="fcAll">All (18)</button>
+        <button class="filter-pill" data-fcat="circ" data-i18n="fcCirc">Circles &amp; Semicircles</button>
+        <button class="filter-pill" data-fcat="sec" data-i18n="fcSec">Sector / Ring / Band / Clocks</button>
+        <button class="filter-pill" data-fcat="shad" data-i18n="fcShad">Shaded Regions</button>
+        <button class="filter-pill" data-fcat="ins" data-i18n="fcIns">Inscribed &amp; Quadrant</button>
+      </div>
+
+      <div class="deck-stage">
+        <div class="deck-card" id="deckCard">
+          <div class="deck-top">
+            <span class="badge b-circ" id="deckCatBadge">Circles</span>
+            <span class="deck-counter" id="deckCounter">1 / 18</span>
+          </div>
+          <div class="deck-svg-box" id="deckSvgBox"></div>
+          <div class="deck-title" id="deckTitle">Circle: Area, Circumference &amp; Ratio</div>
+          <div class="deck-tap-hint" id="deckTapHint" data-i18n="tapReveal">👆 Tap card to flip &amp; reveal formula</div>
+          <div class="deck-back hidden" id="deckBack">
+            <div class="deck-formula" id="deckFormula"></div>
+            <div class="deck-hook" id="deckHook"></div>
+          </div>
+        </div>
+
+        <div class="deck-controls">
+          <button class="btn-secondary" id="btnDeckPrev" data-i18n="prevBtn">← Prev</button>
+          <button class="btn-secondary" id="btnDeckShuffle" data-i18n="shuffleBtn">🔀 Shuffle</button>
+          <button class="btn-amber" id="btnDeckMarkWeak" data-i18n="markWeakBtn">🔒 Mark Weak</button>
+          <button class="btn-secondary" id="btnDeckNext" data-i18n="nextBtn">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 2: PRACTICE CBT CONFIG SCREEN
+       ========================================================================== -->
+  <section id="viewStart">
+    <div class="summary-strip">
+      <div class="strip-pills">
+        <span class="strip-pill" id="stripRepeats">Repeats: 0 / 21</span>
+        <span class="strip-pill amber" id="stripWeak">Weak Locker: 0</span>
+        <span class="strip-pill" id="stripMarking">RRB (+1 / −0.33)</span>
+      </div>
+      <button class="btn-amber hidden" id="btnStartWeak" data-i18n="practiceWeakBtn">Practice Weak Locker</button>
+    </div>
+
+    <div class="card">
+      <div class="section-label" data-i18n="secMode">1. Select Practice Mode</div>
+      <div class="mode-grid" id="modeGrid">
+        <button class="mode-card selected" data-mode="all_mix">
+          <div class="mode-card-title" data-i18n="modeAllTitle">All Mix (Recommended)</div>
+          <div class="mode-card-desc" data-i18n="modeAllDesc">Balanced mix of Formula Recall, Dynamic Apply &amp; PDF Examples + 30% Weak Locker.</div>
+        </button>
+        <button class="mode-card" data-mode="formula_recall">
+          <div class="mode-card-title" data-i18n="modeFormTitle">Formula Recall (Traps)</div>
+          <div class="mode-card-desc" data-i18n="modeFormDesc">SVG diagrams + 4 look-alike traps: (4/7)a² vs (3/14)a² vs (4/5)r², (36/7)r vs (25/7)r.</div>
+        </button>
+        <button class="mode-card" data-mode="dynamic_apply">
+          <div class="mode-card-title" data-i18n="modeDynTitle">Dynamic Apply</div>
+          <div class="mode-card-desc" data-i18n="modeDynDesc">Fresh random numbers across all 15+ patterns — supports MCQ &amp; Type Answer (Numpad)!</div>
+        </button>
+        <button class="mode-card" data-mode="pdf_examples">
+          <div class="mode-card-title" data-i18n="modePdfTitle">PDF Solved Examples</div>
+          <div class="mode-card-desc" data-i18n="modePdfDesc">All 4 verbatim GP Publication examples (pp. 102–104) + 4 high-yield exam twins.</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="config-grid-2">
+        <div>
+          <div class="section-label" data-i18n="secInput">2. Answer Input (Dynamic Apply)</div>
+          <div class="chip-row" id="inputModeRow">
+            <button class="chip-btn selected" data-input="mcq" data-i18n="inputMcq">MCQ Mode</button>
+            <button class="chip-btn" data-input="type" data-i18n="inputType">Type Answer (Numpad)</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-label" data-i18n="secMarking">3. Marking Scheme</div>
+          <div class="chip-row" id="markingRow">
+            <button class="chip-btn selected" data-mark="rrb">RRB (+1 / −0.33)</button>
+            <button class="chip-btn" data-mark="ssc">SSC (+2 / −0.5)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-grid-2" style="margin-top: 14px;">
+        <div>
+          <div class="section-label" data-i18n="secSpeed">4. Speed Level (Auto-Advance)</div>
+          <div class="chip-row" id="speedRow">
+            <button class="chip-btn" data-speed="15" data-i18n="spdLearn">Learn (15s)</button>
+            <button class="chip-btn selected" data-speed="10" data-i18n="spdExam">Exam (10s)</button>
+            <button class="chip-btn" data-speed="6" data-i18n="spdTopper">Topper (6s)</button>
+          </div>
+        </div>
+        <div id="qCountWrap">
+          <div class="section-label" data-i18n="secQCount">5. Question Count</div>
+          <div class="chip-row" id="qCountRow">
+            <button class="chip-btn" data-count="10">10 Qs</button>
+            <button class="chip-btn" data-count="15">15 Qs</button>
+            <button class="chip-btn selected" data-count="20">20 Qs</button>
+            <button class="chip-btn" data-count="25">25 Qs</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px;">
+        <button class="btn-primary" id="btnStartTest">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span data-i18n="startBtn">Start Circles &amp; Special Figures CBT</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 3: LIVE CBT EXAM SCREEN
+       ========================================================================== -->
+  <section id="viewExam" class="hidden">
+    <div class="card">
+      <div class="exam-topbar">
+        <div class="exam-left-meta">
+          <div class="q-counter" id="examQCounter">Q 1 / 20</div>
+          <div class="live-score-pill" id="examLiveScore">Score: 0</div>
+        </div>
+        <div class="timer-pill" id="examTimerPill">10s</div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="examProgressFill"></div>
+      </div>
+
+      <div class="question-stage" id="questionStage">
+        <div class="stage-badges">
+          <span class="badge b-circ" id="badgeTopic">Circles</span>
+          <span class="badge b-mode" id="badgeQType">Formula Recall</span>
+          <span class="badge b-weak hidden" id="badgeWeakItem" data-i18n="weakBadge">Weak Locker</span>
+        </div>
+        <div class="exam-svg-wrap" id="examSvgWrap"></div>
+        <div class="question-text" id="questionText"></div>
+      </div>
+
+      <!-- MCQ Container -->
+      <div id="mcqContainer" class="options-grid"></div>
+
+      <!-- Custom Numpad (0-9, ., /, Backspace, C, Enter) -->
+      <div id="typeContainer" class="hidden">
+        <div class="type-display placeholder" id="typeDisplay" data-i18n="typePlaceholder">Type numeric answer...</div>
+        <div class="numpad-grid" id="numpadGrid">
+          <button class="num-key" data-key="1">1</button>
+          <button class="num-key" data-key="2">2</button>
+          <button class="num-key" data-key="3">3</button>
+          <button class="num-key key-back" data-key="back">⌫</button>
+
+          <button class="num-key" data-key="4">4</button>
+          <button class="num-key" data-key="5">5</button>
+          <button class="num-key" data-key="6">6</button>
+          <button class="num-key key-clear" data-key="clear">C</button>
+
+          <button class="num-key" data-key="7">7</button>
+          <button class="num-key" data-key="8">8</button>
+          <button class="num-key" data-key="9">9</button>
+          <button class="num-key key-sym" data-key="/">/</button>
+
+          <button class="num-key key-sym" data-key=".">.</button>
+          <button class="num-key" data-key="0">0</button>
+          <button class="num-key key-enter" style="grid-column: span 2;" data-key="enter">Check ↵</button>
+        </div>
+      </div>
+
+      <div class="exam-footer-actions">
+        <button class="btn-secondary" id="btnSkipQ" data-i18n="skipBtn">Skip / Next</button>
+        <button class="btn-danger-outline" id="btnQuitExam" data-i18n="submitEndBtn">Submit / End</button>
+      </div>
+      <div class="kbd-hint" data-i18n="kbdHint">Shortcuts: Keys A/B/C/D or 1/2/3/4 (MCQ) • Digits + Enter (Numpad)</div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 4: RESULT & SHORTCUT REVIEW SCREEN
+       ========================================================================== -->
+  <section id="viewResult" class="hidden">
+    <div id="celebrateBanner" class="celebrate-banner hidden">
+      <div>
+        <div style="font-size:15px;font-weight:800;" data-i18n="celTitle">Superb Circles &amp; Shaded Regions Recall!</div>
+        <div style="font-size:12px;opacity:0.95;" data-i18n="celSub">80%+ Accuracy achieved. Every special 2D shortcut is locking in!</div>
+      </div>
+      <div style="font-size:26px;">🏆</div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">
+        <span id="resHeaderTag">Result Summary</span>
+        <span style="color:var(--green-600);font-size:11px;" data-i18n="syncPill">● Saved &amp; Synced to play.html</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val indigo" id="resScore">0</div>
+          <div class="kpi-label" id="resScoreLabel">Net Score (+1/−0.33)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val green" id="resAccuracy">0%</div>
+          <div class="kpi-label" data-i18n="kpiAccuracy">Accuracy</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="resAvgSpeed">0.0s</div>
+          <div class="kpi-label" data-i18n="kpiSpeed">Avg Speed / Q</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val" id="resBreakdown">0/0/0</div>
+          <div class="kpi-label" data-i18n="kpiBreakdown">C / W / S</div>
+        </div>
+      </div>
+
+      <div class="section-label" data-i18n="secTopicPerf">Topic-Wise Breakdown</div>
+      <div class="topic-breakdown-grid" id="topicBreakdownGrid"></div>
+
+      <div class="result-actions">
+        <button class="btn-amber" id="btnRetryWrong" data-i18n="retryWrongBtn">Retry Wrong Only</button>
+        <button class="btn-primary" id="btnNewSame" data-i18n="newSameBtn">New Attempt</button>
+        <button class="btn-secondary" id="btnHome" data-i18n="homeBtn">Home</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label" data-i18n="secReview">Shortcut Review Cards</div>
+      <div class="filter-pills" id="reviewFilterPills">
+        <button class="filter-pill active" data-filter="all" data-i18n="filterAll">All</button>
+        <button class="filter-pill" data-filter="wrong_skip" data-i18n="filterWrong">Wrong &amp; Skipped</button>
+        <button class="filter-pill" data-filter="correct" data-i18n="filterCorrect">Correct</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 5: 3-TAB MASTER TRACKER
+       ========================================================================== -->
+  <section id="viewTracker" class="hidden">
+    <div class="card">
+      <div class="tracker-tabs" role="tablist">
+        <button class="tracker-tab active" data-tab="analytics" data-i18n="tabAnalytics">Analytics &amp; History</button>
+        <button class="tracker-tab" data-tab="weak" data-i18n="tabWeak">Weak Locker</button>
+        <button class="tracker-tab" data-tab="sync" data-i18n="tabSync">Sync &amp; Data</button>
+      </div>
+
+      <!-- TAB 1: ANALYTICS & HISTORY -->
+      <div id="trackerTabAnalytics">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val indigo" id="trTotalRepeats">0</div>
+            <div class="kpi-label" data-i18n="trRepeats">Total Repeats</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val green" id="trDailyStreak">0d</div>
+            <div class="kpi-label" data-i18n="trStreak">Daily Streak</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="trBestAcc">0%</div>
+            <div class="kpi-label" data-i18n="trBestAcc">Best Accuracy</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val" id="trBestSpeed">—</div>
+            <div class="kpi-label" data-i18n="trBestSpd">Best Avg Speed</div>
+          </div>
+        </div>
+
+        <div class="milestone-box">
+          <div class="milestone-head">
+            <span data-i18n="trMilestoneTitle">21 / 50 / 101 Mastery Progress</span>
+            <span id="trMilestoneCount">0 / 21</span>
+          </div>
+          <div class="milestone-bar">
+            <div class="milestone-fill" id="trMilestoneFill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div class="charts-grid-2">
+          <div class="chart-card">
+            <div class="chart-title" data-i18n="chartAcc">Accuracy % Trend (Last 12)</div>
+            <div id="chartAccSvg"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title" data-i18n="chartSpd">Avg Speed (sec/Q) Trend</div>
+            <div id="chartSpdSvg"></div>
+          </div>
+        </div>
+
+        <div class="section-label" data-i18n="secHistory">Attempt History &amp; Inline Study Notes</div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="thDate">Date</th>
+                <th data-i18n="thMode">Mode</th>
+                <th data-i18n="thScore">Score</th>
+                <th data-i18n="thAcc">Acc %</th>
+                <th data-i18n="thSpd">Avg Spd</th>
+                <th data-i18n="thNotes">Study Note</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: WEAK LOCKER -->
+      <div id="trackerTabWeak" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <div style="font-size:14px;font-weight:700;" data-i18n="weakHead">Locked Weak Formulas (3/3 Streak to Unlock)</div>
+            <div style="font-size:12px;color:var(--slate-500);" data-i18n="weakSub">Up to 30% of every new test automatically pulls from this locker.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button class="btn-amber" id="btnTrackerDrillWeak" data-i18n="drillWeakNow">Drill Weak List Now</button>
+            <button class="btn-danger-outline" id="btnClearWeakStep1" data-i18n="clearAll">Clear All</button>
+            <span id="clearWeakConfirmWrap" class="hidden" style="display:inline-flex;gap:6px;align-items:center;">
+              <button class="btn-danger-solid" id="btnClearWeakConfirm" data-i18n="confirmClear">Confirm Clear</button>
+              <button class="btn-secondary" id="btnClearWeakCancel" style="padding:6px 10px;font-size:12px;" data-i18n="cancelBtn">Cancel</button>
+            </span>
+          </div>
+        </div>
+        <div id="weakLockerGrid" class="weak-list-grid"></div>
+      </div>
+
+      <!-- TAB 3: SYNC & DATA -->
+      <div id="trackerTabSync" class="hidden">
+        <div class="sync-log-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <div style="font-weight:700;color:var(--navy-950);" data-i18n="syncHead">Google Sheets (play.html / Mock_Tracker) postMessage Sync Log</div>
+            <button class="btn-secondary" id="btnManualResync" style="padding:5px 10px;font-size:12px;" data-i18n="resyncBtn">Manual Resync Last</button>
+          </div>
+          <div id="syncLogText" style="color:var(--slate-600);">Ready to emit CBT_TEST_COMPLETE to parent play.html on test finish.</div>
+        </div>
+
+        <div class="backup-bar">
+          <button class="btn-secondary" id="btnExportCsv" data-i18n="exportCsv">Export CSV</button>
+          <button class="btn-secondary" id="btnExportJson" data-i18n="exportJson">Export JSON Backup</button>
+          <button class="btn-secondary" id="btnImportJson" data-i18n="importJson">Safe Merge Import JSON</button>
+          <input type="file" id="jsonFileInput" accept=".json" class="hidden">
+
+          <button class="btn-danger-outline" id="btnResetStep1" data-i18n="resetBtn">Reset M2D 3 Data</button>
+          <span id="resetConfirmWrap" class="hidden" style="display:inline-flex;gap:6px;align-items:center;">
+            <button class="btn-danger-solid" id="btnResetConfirm" data-i18n="confirmReset">Confirm Reset</button>
+            <button class="btn-secondary" id="btnResetCancel" style="padding:6px 10px;font-size:12px;" data-i18n="cancelBtn">Cancel</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- INLINE QUIT MODAL -->
+<div id="quitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-title" data-i18n="modalQuitTitle">Submit / End Test Early?</div>
+    <div class="modal-desc" data-i18n="modalQuitDesc">Remaining unanswered questions will be marked as skipped. Completed answers will be scored and saved.</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="btnModalCancel" data-i18n="modalCancel">Continue Test</button>
+      <button class="btn-danger-solid" id="btnModalConfirm" data-i18n="modalConfirm">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap"><div id="toastEl" class="toast"></div></div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ==========================================================================
+     CONSTANTS & STORAGE KEYS
+     ========================================================================== */
+  const TEST_ID = 'mens2d-3-circles-special.html';
+  const TEST_FILE = 'mens2d-3-circles-special.html';
+  const TEST_NAME = 'M2D 3: Circles & Special Figures';
+  const SUBJECT = 'Formulas';
+  const CANDIDATE = 'Sk Attarul';
+  const WEAK_KEY = 'sk_attarul_mens2d3_weak_v1';
+  const MASTER_TRACKER_KEY = 'sk_attarul_cbt_master_tracker_v1';
+  const LANG_KEY = 'sk_attarul_mens2d3_lang_v1';
+
+  function F(num, den) {
+    return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+  }
+
+  /* ==========================================================================
+     BILINGUAL DICTIONARY (EN / HI)
+     ========================================================================== */
+  const I18N = {
+    en: {
+      appTitle: 'M2D 3: Circles & Special Figures',
+      appSub: 'Mensuration-2D Visual CBT • Candidate: Sk Attarul',
+      navCards: 'Formula Cards',
+      navPractice: 'Practice CBT',
+      navTracker: 'Tracker',
+      fcHeader: 'Visual Formula Flip Deck (Pages 102–107)',
+      fcAll: 'All (18)',
+      fcCirc: 'Circles & Semicircles',
+      fcSec: 'Sector / Ring / Band / Clocks',
+      fcShad: 'Shaded Regions',
+      fcIns: 'Inscribed & Quadrant',
+      tapReveal: '👆 Tap card to flip & reveal formula',
+      prevBtn: '← Prev',
+      shuffleBtn: '🔀 Shuffle',
+      markWeakBtn: '🔒 Mark Weak',
+      nextBtn: 'Next →',
+      practiceWeakBtn: 'Practice Weak Locker',
+      secMode: '1. Select Practice Mode',
+      modeAllTitle: 'All Mix (Recommended)',
+      modeAllDesc: 'Balanced mix of Formula Recall, Dynamic Apply & PDF Examples + 30% Weak Locker.',
+      modeFormTitle: 'Formula Recall (Traps)',
+      modeFormDesc: 'SVG diagrams + 4 look-alike traps: (4/7)a² vs (3/14)a² vs (4/5)r², (36/7)r vs (25/7)r.',
+      modeDynTitle: 'Dynamic Apply',
+      modeDynDesc: 'Fresh random numbers across all 15+ patterns — supports MCQ & Type Answer (Numpad)!',
+      modePdfTitle: 'PDF Solved Examples',
+      modePdfDesc: 'All 4 verbatim GP Publication examples (pp. 102–104) + 4 high-yield exam twins.',
+      secInput: '2. Answer Input (Dynamic Apply)',
+      inputMcq: 'MCQ Mode',
+      inputType: 'Type Answer (Numpad)',
+      secMarking: '3. Marking Scheme',
+      secSpeed: '4. Speed Level (Auto-Advance)',
+      spdLearn: 'Learn (15s)',
+      spdExam: 'Exam (10s)',
+      spdTopper: 'Topper (6s)',
+      secQCount: '5. Question Count',
+      startBtn: 'Start Circles & Special Figures CBT',
+      weakBadge: 'Weak Locker',
+      typePlaceholder: 'Type numeric answer...',
+      skipBtn: 'Skip / Next',
+      submitEndBtn: 'Submit / End',
+      kbdHint: 'Shortcuts: Keys A/B/C/D or 1/2/3/4 (MCQ) • Digits + Enter (Numpad)',
+      celTitle: 'Superb Circles & Shaded Regions Recall!',
+      celSub: '80%+ Accuracy achieved. Every special 2D shortcut is locking in!',
+      syncPill: '● Saved & Synced to play.html',
+      kpiAccuracy: 'Accuracy',
+      kpiSpeed: 'Avg Speed / Q',
+      kpiBreakdown: 'C / W / S',
+      secTopicPerf: 'Topic-Wise Breakdown',
+      retryWrongBtn: 'Retry Wrong Only',
+      newSameBtn: 'New Attempt',
+      homeBtn: 'Home',
+      secReview: 'Shortcut Review Cards',
+      filterAll: 'All',
+      filterWrong: 'Wrong & Skipped',
+      filterCorrect: 'Correct',
+      tabAnalytics: 'Analytics & History',
+      tabWeak: 'Weak Locker',
+      tabSync: 'Sync & Data',
+      trRepeats: 'Total Repeats',
+      trStreak: 'Daily Streak',
+      trBestAcc: 'Best Accuracy',
+      trBestSpd: 'Best Avg Speed',
+      trMilestoneTitle: '21 / 50 / 101 Mastery Progress',
+      chartAcc: 'Accuracy % Trend (Last 12)',
+      chartSpd: 'Avg Speed (sec/Q) Trend',
+      secHistory: 'Attempt History & Inline Study Notes',
+      thDate: 'Date',
+      thMode: 'Mode',
+      thScore: 'Score',
+      thAcc: 'Acc %',
+      thSpd: 'Avg Spd',
+      thNotes: 'Study Note',
+      weakHead: 'Locked Weak Formulas (3/3 Streak to Unlock)',
+      weakSub: 'Up to 30% of every new test automatically pulls from this locker.',
+      drillWeakNow: 'Drill Weak List Now',
+      clearAll: 'Clear All',
+      confirmClear: 'Confirm Clear',
+      cancelBtn: 'Cancel',
+      syncHead: 'Google Sheets (play.html / Mock_Tracker) postMessage Sync Log',
+      resyncBtn: 'Manual Resync Last',
+      exportCsv: 'Export CSV',
+      exportJson: 'Export JSON Backup',
+      importJson: 'Safe Merge Import JSON',
+      resetBtn: 'Reset M2D 3 Data',
+      confirmReset: 'Confirm Reset',
+      modalQuitTitle: 'Submit / End Test Early?',
+      modalQuitDesc: 'Remaining unanswered questions will be marked as skipped. Completed answers will be scored and saved.',
+      modalCancel: 'Continue Test',
+      modalConfirm: 'Submit Now'
+    },
+    hi: {
+      appTitle: 'M2D 3: वृत्त, छायांकित भाग और विशेष आकृतियाँ',
+      appSub: 'मेंसुरेशन-2D विज़ुअल CBT • अभ्यर्थी: Sk Attarul',
+      navCards: 'फॉर्मूला कार्ड्स',
+      navPractice: 'प्रैक्टिस CBT',
+      navTracker: 'ट्रैकर',
+      fcHeader: 'विज़ुअल फॉर्मूला फ्लिप डेक (पेज 102–107)',
+      fcAll: 'सभी (18)',
+      fcCirc: 'वृत्त व अर्धवृत्त',
+      fcSec: 'त्रिज्यखंड / वलय / बैंड / घड़ी',
+      fcShad: 'छायांकित भाग',
+      fcIns: 'अंतर्निहित व चतुर्थांश',
+      tapReveal: '👆 सूत्र देखने के लिए कार्ड पर टैप करें',
+      prevBtn: '← पिछला',
+      shuffleBtn: '🔀 शफल',
+      markWeakBtn: '🔒 Weak में डालें',
+      nextBtn: 'अगला →',
+      practiceWeakBtn: 'Weak लॉकर अभ्यास करें',
+      secMode: '1. प्रैक्टिस मोड चुनें',
+      modeAllTitle: 'ऑल मिक्स (सर्वश्रेष्ठ)',
+      modeAllDesc: 'फॉर्मूला रिकॉल, डायनामिक अभ्यास और PDF उदाहरण + 30% Weak लॉकर।',
+      modeFormTitle: 'फॉर्मूला रिकॉल (ट्रैप)',
+      modeFormDesc: 'SVG डायग्राम + कन्फ्यूज़न ट्रैप: (4/7)a² बनाम (3/14)a² बनाम (4/5)r², (36/7)r बनाम (25/7)r।',
+      modeDynTitle: 'डायनामिक न्यूमेरिकल अभ्यास',
+      modeDynDesc: 'सभी 15+ पैटर्न पर नए नंबर — MCQ और टाइप उत्तर (Numpad) दोनों उपलब्ध!',
+      modePdfTitle: 'PDF के हल उदाहरण',
+      modePdfDesc: 'GP Publication (पेज 102–104) के सभी 4 उदाहरण + 4 एग्जाम ट्विन्स।',
+      secInput: '2. उत्तर इनपुट (डायनामिक अभ्यास)',
+      inputMcq: 'MCQ मोड',
+      inputType: 'टाइप उत्तर (Numpad)',
+      secMarking: '3. मार्किंग स्कीम',
+      secSpeed: '4. स्पीड लेवल (ऑटो-एडवांस)',
+      spdLearn: 'लर्न (15s)',
+      spdExam: 'एग्जाम (10s)',
+      spdTopper: 'टॉपर (6s)',
+      secQCount: '5. प्रश्नों की संख्या',
+      startBtn: 'वृत्त व विशेष आकृतियाँ CBT शुरू करें',
+      weakBadge: 'कमज़ोर सूची',
+      typePlaceholder: 'संख्यात्मक उत्तर टाइप करें...',
+      skipBtn: 'छोड़ें / अगला',
+      submitEndBtn: 'समाप्त / सबमिट करें',
+      kbdHint: 'शॉर्टकट: MCQ के लिए A/B/C/D या 1/2/3/4 • Numpad में अंक + Enter',
+      celTitle: 'वृत्त व छायांकित भागों में शानदार प्रदर्शन!',
+      celSub: '80%+ एक्यूरेसी! सभी विशेष 2D शॉर्टकट दिमाग में पक्के हो रहे हैं!',
+      syncPill: '● सेव व play.html पर सिंक',
+      kpiAccuracy: 'एक्यूरेसी',
+      kpiSpeed: 'औसत गति / प्रश्न',
+      kpiBreakdown: 'सही / गलत / छोड़े',
+      secTopicPerf: 'टॉपिक-वाइज़ विश्लेषण',
+      retryWrongBtn: 'केवल गलत प्रश्न दोहराएं',
+      newSameBtn: 'नया अटेम्प्ट',
+      homeBtn: 'होम',
+      secReview: 'शॉर्टकट रिव्यू कार्ड्स',
+      filterAll: 'सभी',
+      filterWrong: 'गलत और छोड़े गए',
+      filterCorrect: 'सही',
+      tabAnalytics: 'एनालिटिक्स और इतिहास',
+      tabWeak: 'Weak लॉकर',
+      tabSync: 'सिंक और डेटा',
+      trRepeats: 'कुल रिपीट',
+      trStreak: 'डेली स्ट्रीक',
+      trBestAcc: 'सर्वश्रेष्ठ एक्यूरेसी',
+      trBestSpd: 'सबसे तेज़ गति',
+      trMilestoneTitle: '21 / 50 / 101 मास्टरी प्रोग्रेस',
+      chartAcc: 'एक्यूरेसी % ट्रेंड (पिछले 12)',
+      chartSpd: 'औसत गति (सेकंड/प्रश्न) ट्रेंड',
+      secHistory: 'अटेम्प्ट इतिहास और स्टडी नोट्स',
+      thDate: 'दिनांक',
+      thMode: 'मोड',
+      thScore: 'स्कोर',
+      thAcc: 'एक्यूरेसी',
+      thSpd: 'औसत गति',
+      thNotes: 'स्टडी नोट',
+      weakHead: 'लॉक किए गए कमज़ोर सूत्र (3/3 सही पर अनलॉक)',
+      weakSub: 'हर नए टेस्ट में 30% तक सवाल अपने आप इसी लॉकर से आते हैं।',
+      drillWeakNow: 'अभी Weak लिस्ट ड्रिल करें',
+      clearAll: 'सब साफ़ करें',
+      confirmClear: 'हाँ, साफ़ करें',
+      cancelBtn: 'रद्द करें',
+      syncHead: 'Google Sheets (play.html / Mock_Tracker) postMessage सिंक लॉग',
+      resyncBtn: 'अंतिम टेस्ट री-सिंक करें',
+      exportCsv: 'CSV एक्सपोर्ट',
+      exportJson: 'JSON बैकअप एक्सपोर्ट',
+      importJson: 'JSON सुरक्षित इम्पोर्ट',
+      resetBtn: 'M2D 3 डेटा रीसेट करें',
+      confirmReset: 'हाँ, रीसेट करें',
+      modalQuitTitle: 'क्या टेस्ट अभी समाप्त करें?',
+      modalQuitDesc: 'बाकी बचे प्रश्न छोड़े गए (Skipped) माने जाएंगे। हल किए गए प्रश्नों का स्कोर सेव होगा।',
+      modalCancel: 'टेस्ट जारी रखें',
+      modalConfirm: 'अभी सबमिट करें'
+    }
+  };
+
+  /* ==========================================================================
+     CRISP INLINE SVG DIAGRAM LIBRARY (17 GEOMETRY DIAGRAMS)
+     ========================================================================== */
+  const SVGS = {
+    circle: `
+      <svg viewBox="0 0 220 148" aria-label="Circle">
+        <circle cx="110" cy="74" r="56" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <line x1="110" y1="74" x2="166" y2="74" stroke="#dc2626" stroke-width="2.2"/>
+        <circle cx="110" cy="74" r="3.5" fill="#0f172a"/>
+        <text x="138" y="67" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">r</text>
+        <text x="110" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">r : C : A = 7 : 44 : 154</text>
+      </svg>`,
+    semicircle: `
+      <svg viewBox="0 0 220 140" aria-label="Semicircle">
+        <path d="M 36,104 A 74,74 0 0,1 184,104 Z" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5"/>
+        <circle cx="110" cy="104" r="3.2" fill="#0f172a"/>
+        <line x1="110" y1="104" x2="110" y2="30" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="3 2"/>
+        <text x="73" y="122" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">r</text>
+        <text x="147" y="122" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">r</text>
+        <text x="110" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#4f46e5">πr</text>
+      </svg>`,
+    sector: `
+      <svg viewBox="0 0 220 148" aria-label="Sector and Arc">
+        <circle cx="110" cy="74" r="56" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+        <path d="M 110,74 L 154,109 A 56,56 0 0,1 66,109 Z" fill="#fdba74" stroke="#ea580c" stroke-width="2.4"/>
+        <circle cx="110" cy="74" r="3" fill="#0f172a"/>
+        <text x="110" y="99" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3412">θ</text>
+        <text x="142" y="88" font-size="12" font-weight="800" fill="#9a3412">r</text>
+        <text x="110" y="142" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ea580c">Arc (l)</text>
+      </svg>`,
+    minor_segment: `
+      <svg viewBox="0 0 220 148" aria-label="Minor Segment">
+        <circle cx="110" cy="74" r="56" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+        <path d="M 110,74 L 62,102 L 158,102 Z" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+        <path d="M 62,102 A 56,56 0 0,0 158,102 Z" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
+        <circle cx="110" cy="74" r="3" fill="#0f172a"/>
+        <text x="110" y="94" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">60°</text>
+        <text x="76" y="82" font-size="11" font-weight="800" fill="#1d4ed8">r</text>
+        <text x="140" y="82" font-size="11" font-weight="800" fill="#1d4ed8">r</text>
+        <text x="110" y="121" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">Segment</text>
+      </svg>`,
+    ring: `
+      <svg viewBox="0 0 220 148" aria-label="Concentric Ring">
+        <circle cx="110" cy="74" r="58" fill="#fde047" stroke="#ca8a04" stroke-width="2.2"/>
+        <circle cx="110" cy="74" r="35" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+        <circle cx="110" cy="74" r="3" fill="#0f172a"/>
+        <line x1="110" y1="74" x2="84" y2="97" stroke="#0284c7" stroke-width="2"/>
+        <line x1="110" y1="74" x2="152" y2="114" stroke="#b45309" stroke-width="2"/>
+        <text x="88" y="82" font-size="12" font-weight="800" fill="#0369a1">r</text>
+        <text x="138" y="92" font-size="12.5" font-weight="800" fill="#92400e">R</text>
+      </svg>`,
+    rubber_band_3: `
+      <svg viewBox="0 0 220 148" aria-label="Rubber Band Around 3 Circles">
+        <path d="M 110,20 A 26,26 0 0,1 132,33 L 158,78 A 26,26 0 0,1 136,117 L 84,117 A 26,26 0 0,1 62,78 L 88,33 A 26,26 0 0,1 110,20 Z" fill="none" stroke="#dc2626" stroke-width="3"/>
+        <circle cx="110" cy="46" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <circle cx="84" cy="91" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <circle cx="136" cy="91" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <line x1="84" y1="91" x2="136" y2="91" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="3 2"/>
+        <text x="110" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">3 Circles → 6r + 2πr</text>
+      </svg>`,
+    rubber_band_4: `
+      <svg viewBox="0 0 220 148" aria-label="Rubber Band Around 4 Circles">
+        <rect x="60" y="20" width="100" height="100" rx="25" fill="none" stroke="#dc2626" stroke-width="3"/>
+        <circle cx="85" cy="45" r="23" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+        <circle cx="135" cy="45" r="23" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+        <circle cx="85" cy="95" r="23" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+        <circle cx="135" cy="95" r="23" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+        <text x="110" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">4 Circles → 8r + 2πr</text>
+      </svg>`,
+    clock: `
+      <svg viewBox="0 0 220 148" aria-label="Clock Angle">
+        <circle cx="110" cy="74" r="56" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+        <text x="110" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">12</text>
+        <text x="155" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">3</text>
+        <text x="110" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">6</text>
+        <text x="65" y="78" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">9</text>
+        <line x1="110" y1="74" x2="110" y2="38" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="110" y1="74" x2="142" y2="86" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="110" cy="74" r="4" fill="#0f172a"/>
+        <text x="128" y="64" font-size="12" font-weight="800" fill="#7e22ce">θ</text>
+      </svg>`,
+    cyclic_quad: `
+      <svg viewBox="0 0 220 148" aria-label="Cyclic Quadrilateral">
+        <circle cx="110" cy="74" r="58" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <polygon points="74,28 158,42 146,120 60,104" fill="#fefce8" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+        <text x="116" y="28" font-size="12" font-weight="800" fill="#0f172a">c</text>
+        <text x="160" y="84" font-size="12" font-weight="800" fill="#0f172a">b</text>
+        <text x="102" y="128" font-size="12" font-weight="800" fill="#0f172a">a</text>
+        <text x="54" y="68" font-size="12" font-weight="800" fill="#0f172a">d</text>
+      </svg>`,
+    wheel: `
+      <svg viewBox="0 0 220 140" aria-label="Wheel Revolutions">
+        <line x1="20" y1="114" x2="200" y2="114" stroke="#334155" stroke-width="2.5"/>
+        <circle cx="74" cy="70" r="42" fill="#f1f5f9" stroke="#1e293b" stroke-width="4"/>
+        <circle cx="74" cy="70" r="6" fill="#dc2626"/>
+        <line x1="74" y1="70" x2="116" y2="70" stroke="#dc2626" stroke-width="2"/>
+        <text x="95" y="64" font-size="11.5" font-weight="800" fill="#dc2626">r</text>
+        <path d="M 126,70 L 186,70" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr)"/>
+        <text x="156" y="60" text-anchor="middle" font-size="11.5" font-weight="800" fill="#2563eb">n rev</text>
+        <text x="156" y="88" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">d = 2πrn</text>
+      </svg>`,
+    shaded_4circles: `
+      <svg viewBox="0 0 220 148" aria-label="4 Touching Circles Shaded Center">
+        <rect x="60" y="24" width="100" height="100" fill="#fde047" stroke="#b45309" stroke-width="1.5"/>
+        <circle cx="60" cy="24" r="50" fill="#ffffff" stroke="#334155" stroke-width="1.8" clip-path="inset(0)"/>
+        <path d="M 60,24 L 110,24 A 50,50 0 0,1 60,74 Z" fill="#fefce8" stroke="#334155" stroke-width="1.8"/>
+        <path d="M 160,24 L 160,74 A 50,50 0 0,1 110,24 Z" fill="#fefce8" stroke="#334155" stroke-width="1.8"/>
+        <path d="M 60,124 L 60,74 A 50,50 0 0,1 110,124 Z" fill="#fefce8" stroke="#334155" stroke-width="1.8"/>
+        <path d="M 160,124 L 110,124 A 50,50 0 0,1 160,74 Z" fill="#fefce8" stroke="#334155" stroke-width="1.8"/>
+        <text x="85" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">r</text>
+        <text x="135" y="18" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">r</text>
+        <text x="110" y="78" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">Shaded</text>
+      </svg>`,
+    shaded_sq_quad: `
+      <svg viewBox="0 0 220 148" aria-label="Square minus 1 Quadrant">
+        <rect x="60" y="20" width="100" height="100" fill="#86efac" stroke="#15803d" stroke-width="2.2"/>
+        <path d="M 160,120 L 60,120 A 100,100 0 0,1 160,20 Z" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+        <text x="110" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">a</text>
+        <text x="48" y="74" font-size="12" font-weight="800" fill="#0f172a">a</text>
+        <text x="126" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">πa²/4</text>
+      </svg>`,
+    shaded_leaf: `
+      <svg viewBox="0 0 220 148" aria-label="Leaf inside Square">
+        <rect x="60" y="20" width="100" height="100" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+        <path d="M 60,120 A 100,100 0 0,1 160,20 A 100,100 0 0,1 60,120 Z" fill="#facc15" stroke="#b45309" stroke-width="2"/>
+        <text x="110" y="74" text-anchor="middle" font-size="12" font-weight="800" fill="#713f12">Leaf</text>
+        <text x="110" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">a</text>
+        <text x="48" y="74" font-size="12" font-weight="800" fill="#0f172a">a</text>
+      </svg>`,
+    right_tri_semis: `
+      <svg viewBox="0 0 220 148" aria-label="Semicircles on Right Triangle">
+        <path d="M 74,36 A 34,34 0 0,0 74,104 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+        <path d="M 74,104 A 40,40 0 0,0 154,104 Z" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+        <path d="M 74,36 A 52.5,52.5 0 0,1 154,104 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+        <polygon points="74,36 74,104 154,104" fill="#bbf7d0" stroke="#0f172a" stroke-width="2"/>
+        <rect x="74" y="94" width="10" height="10" fill="none" stroke="#0f172a" stroke-width="1.4"/>
+        <text x="56" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">b</text>
+        <text x="114" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#15803d">a</text>
+        <text x="136" y="54" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">c</text>
+      </svg>`,
+    semi_tri: `
+      <svg viewBox="0 0 220 140" aria-label="Largest Triangle in Semicircle">
+        <path d="M 36,108 A 74,74 0 0,1 184,108 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/>
+        <polygon points="36,108 110,34 184,108" fill="#fde047" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="110" y1="34" x2="110" y2="108" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2"/>
+        <text x="117" y="76" font-size="12" font-weight="800" fill="#dc2626">r</text>
+        <text x="72" y="124" font-size="12" font-weight="800" fill="#0f172a">r</text>
+        <text x="148" y="124" font-size="12" font-weight="800" fill="#0f172a">r</text>
+      </svg>`,
+    semi_sq: `
+      <svg viewBox="0 0 220 140" aria-label="Largest Square in Semicircle">
+        <path d="M 36,108 A 74,74 0 0,1 184,108 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="2.2"/>
+        <rect x="77" y="42" width="66" height="66" fill="#fff7ed" stroke="#1e293b" stroke-width="2.2"/>
+        <line x1="110" y1="108" x2="143" y2="42" stroke="#dc2626" stroke-width="2"/>
+        <text x="120" y="74" font-size="11.5" font-weight="800" fill="#dc2626">r</text>
+        <text x="150" y="78" font-size="12" font-weight="800" fill="#0f172a">a</text>
+        <text x="92" y="123" font-size="11" font-weight="800" fill="#0f172a">a/2</text>
+      </svg>`,
+    semi_circle: `
+      <svg viewBox="0 0 220 140" aria-label="Largest Circle in Semicircle">
+        <path d="M 36,108 A 74,74 0 0,1 184,108 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.2"/>
+        <circle cx="110" cy="71" r="37" fill="#e0f2fe" stroke="#1e293b" stroke-width="2.2"/>
+        <line x1="110" y1="34" x2="110" y2="108" stroke="#dc2626" stroke-width="2"/>
+        <text x="116" y="74" font-size="12" font-weight="800" fill="#dc2626">r</text>
+        <text x="72" y="124" font-size="12" font-weight="800" fill="#0f172a">r</text>
+        <text x="148" y="124" font-size="12" font-weight="800" fill="#0f172a">r</text>
+      </svg>`,
+    quadrant: `
+      <svg viewBox="0 0 220 140" aria-label="Quadrant">
+        <path d="M 66,114 L 66,24 A 90,90 0 0,1 156,114 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+        <rect x="66" y="100" width="14" height="14" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+        <text x="52" y="72" font-size="13" font-weight="800" fill="#0f172a">r</text>
+        <text x="112" y="131" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">r</text>
+      </svg>`
+  };
+
+  /* ==========================================================================
+     18 VISUAL FORMULA FLIP-CARDS (ZERO OMISSIONS, PAGES 102–107)
+     ========================================================================== */
+  const FORMULA_CARDS = [
+    { id: 'fc1', cat: 'circ', svg: 'circle', titleEn: 'Circle: Area, Perimeter & 7:44:154 Ratio', titleHi: 'वृत्त: क्षेत्रफल, परिधि व 7:44:154 अनुपात', formula: `Area = πr<sup>2</sup> = ${F('πd<sup>2</sup>', '4')} | C = 2πr = πd`, hookEn: 'Golden Ratio: r : C : A = 7 : 44 : 154 (if r scales by k → C×k, A×k²).', hookHi: 'गोल्डन अनुपात: r : C : A = 7 : 44 : 154 (r को k गुना करने पर A = 154k²)।' },
+    { id: 'fc2', cat: 'circ', svg: 'semicircle', titleEn: 'Semi-Circle: Area & Perimeter', titleHi: 'अर्धवृत्त: क्षेत्रफल व परिमाप', formula: `Area = ${F('πr<sup>2</sup>', '2')} | P = πr + 2r = ${F('36', '7')}r`, hookEn: 'Direct shortcut: Semicircle Perimeter = (36/7) × r (with π = 22/7).', hookHi: 'सीधा शॉर्टकट: अर्धवृत्त का परिमाप = (36/7) × r।' },
+    { id: 'fc3', cat: 'sec', svg: 'sector', titleEn: 'Sector & Arc Length', titleHi: 'त्रिज्यखंड और चाप की लंबाई', formula: `Arc l = ${F('θ', '360°')}×2πr | Area = ${F('θ', '360°')}×πr<sup>2</sup> = ${F('1', '2')}lr`, hookEn: 'Use Area = (1/2)lr directly when arc length l and radius r are given!', hookHi: 'जब चाप l और त्रिज्या r दिया हो तो सीधा (1/2)lr लगाएं।' },
+    { id: 'fc4', cat: 'sec', svg: 'minor_segment', titleEn: 'Minor Segment of a Circle', titleHi: 'वृत्त का लघु वृत्तखंड (Minor Segment)', formula: `Area = Sector Area − Triangle Area`, hookEn: 'For θ = 60° (chord = r): Area = πr²/6 − (√3/4)r².', hookHi: 'θ = 60° (जीवा = r) के लिए: πr²/6 − (√3/4)r²।' },
+    { id: 'fc5', cat: 'sec', svg: 'ring', titleEn: 'Concentric Ring / Circular Path', titleHi: 'संकेन्द्रीय वलय (Ring)', formula: `Area = π(R<sup>2</sup> − r<sup>2</sup>) = π(R + r)(R − r)`, hookEn: 'Always factor as (R + r)(R − r) for 2-second mental calculation!', hookHi: 'तेज़ गणना के लिए हमेशा π(R+r)(R−r) का उपयोग करें।' },
+    { id: 'fc6', cat: 'sec', svg: 'rubber_band_3', titleEn: 'Rubber Band Rule (General & 3 Circles)', titleHi: 'रबर बैंड नियम (सामान्य व 3 वृत्त)', formula: `Length = (n × d) + 2πr<br>3 Circles = 6r + 2πr`, hookEn: 'n = number of circles touching the band, d = 2r.', hookHi: 'n = बैंड को छूने वाले वृत्तों की संख्या, व्यास d = 2r।' },
+    { id: 'fc7', cat: 'sec', svg: 'rubber_band_4', titleEn: 'Rubber Band: 4 Circles & 6 Circles', titleHi: 'रबर बैंड: 4 वृत्त व 6 वृत्त', formula: `4 Circles = 8r + 2πr<br>6 Circles = 12r + 2πr`, hookEn: 'Curved corners always add up to 1 full circle (2πr)!', hookHi: 'सभी मुड़े हुए कोने मिलकर हमेशा 1 पूरा वृत्त (2πr) बनाते हैं।' },
+    { id: 'fc8', cat: 'sec', svg: 'clock', titleEn: 'Clocks: Hand Speeds & Angle', titleHi: 'घड़ी: सुइयों की गति और कोण', formula: `Min = 6°/min | Hr = ${F('1', '2')}°/min<br>θ = |${F('11', '2')}M − 30H|`, hookEn: 'If θ > 180°, reflex/smaller angle = 360° − θ.', hookHi: 'यदि कोण 180° से बड़ा आए तो 360° में से घटा दें।' },
+    { id: 'fc9', cat: 'sec', svg: 'cyclic_quad', titleEn: 'Cyclic Quadrilateral (Brahmagupta)', titleHi: 'चक्रीय चतुर्भुज का क्षेत्रफल', formula: `s = ${F('a+b+c+d', '2')}<br>Area = √[(s−a)(s−b)(s−c)(s−d)]`, hookEn: 'Extension of Heron\'s formula for a quad inscribed in a circle.', hookHi: 'वृत्त के अंदर बने चतुर्भुज के लिए हेरोन सूत्र का विस्तार।' },
+    { id: 'fc10', cat: 'sec', svg: 'wheel', titleEn: 'Wheel Revolutions & Distance', titleHi: 'पहिये के चक्कर और कुल दूरी', formula: `Distance (d) = 2πrn`, hookEn: '1 revolution = circumference 2πr. Multiply by n revolutions.', hookHi: '1 चक्कर = परिधि (2πr), अतः n चक्कर में दूरी = 2πrn।' },
+    { id: 'fc11', cat: 'shad', svg: 'shaded_4circles', titleEn: 'Shaded Area: 4 Touching Circles', titleHi: 'छायांकित भाग: 4 स्पर्श करते वृत्त', formula: `Area = 4r<sup>2</sup> − πr<sup>2</sup> = r<sup>2</sup>(4 − π) = ${F('6', '7')}r<sup>2</sup>`, hookEn: 'Square of side 2r minus 4 quadrants (= 1 circle).', hookHi: '2r भुजा का वर्ग − 4 चतुर्थांश (= 1 वृत्त) = (6/7)r²।' },
+    { id: 'fc12', cat: 'shad', svg: 'shaded_sq_quad', titleEn: 'Shaded Area: Square Minus 1 Quadrant', titleHi: 'छायांकित भाग: वर्ग − 1 चतुर्थांश', formula: `Area = a<sup>2</sup> − ${F('πa<sup>2</sup>', '4')} = ${F('a<sup>2</sup>', '4')}(4 − π) = ${F('3', '14')}a<sup>2</sup>`, hookEn: 'With π = 22/7, (4 − 22/7)/4 = (6/7)/4 = 3/14 of square area.', hookHi: 'π = 22/7 रखने पर यह वर्ग के क्षेत्रफल का (3/14)a² होता है।' },
+    { id: 'fc13', cat: 'shad', svg: 'shaded_leaf', titleEn: 'Shaded Leaf / Lens Inside Square', titleHi: 'वर्ग के अंदर पत्ती (Leaf) का क्षेत्रफल', formula: `Leaf = ${F('a<sup>2</sup>', '2')}(π − 2) = ${F('4', '7')}a<sup>2</sup> (57.14%)`, hookEn: 'Each white corner = (3/14)a². Both corners = (6/14)a² = (3/7)a².', hookHi: 'पत्ती = (4/7)a² (57.14%); प्रत्येक सफेद कोना = (3/14)a²।' },
+    { id: 'fc14', cat: 'shad', svg: 'right_tri_semis', titleEn: 'Semicircles on Right Triangle Sides', titleHi: 'समकोण त्रिभुज की भुजाओं पर अर्धवृत्त', formula: `Area(c) = Area(a) + Area(b)`, hookEn: 'Direct Pythagoras extension: semicircle on hypotenuse = sum of other two!', hookHi: 'कर्ण पर बने अर्धवृत्त का क्षेत्रफल = अन्य दोनों अर्धवृत्तों का योग।' },
+    { id: 'fc15', cat: 'ins', svg: 'semi_tri', titleEn: 'Largest Triangle in a Semicircle', titleHi: 'अर्धवृत्त में सबसे बड़ा त्रिभुज', formula: `Area = r<sup>2</sup>`, hookEn: 'Base = 2r (diameter), Height = r → Area = (1/2)(2r)(r) = r².', hookHi: 'आधार = 2r, ऊँचाई = r → क्षेत्रफल = (1/2)(2r)(r) = r²।' },
+    { id: 'fc16', cat: 'ins', svg: 'semi_sq', titleEn: 'Largest Square in a Semicircle', titleHi: 'अर्धवृत्त में सबसे बड़ा वर्ग', formula: `Side = ${F('2', '√5')}r &nbsp;|&nbsp; Area = ${F('4', '5')}r<sup>2</sup>`, hookEn: 'Pythagoras: a² + (a/2)² = r² → (5/4)a² = r² → a² = (4/5)r².', hookHi: 'पाइथागोरस से: भुजा = (2/√5)r और क्षेत्रफल = (4/5)r²।' },
+    { id: 'fc17', cat: 'ins', svg: 'semi_circle', titleEn: 'Largest Circle in a Semicircle', titleHi: 'अर्धवृत्त में सबसे बड़ा वृत्त', formula: `Area = ${F('πr<sup>2</sup>', '4')}`, hookEn: 'Inscribed circle has diameter = r → radius = r/2 → Area = πr²/4.', hookHi: 'अंदर के वृत्त की त्रिज्या = r/2 → क्षेत्रफल = πr²/4।' },
+    { id: 'fc18', cat: 'ins', svg: 'quadrant', titleEn: 'Quadrant: Area & Perimeter', titleHi: 'चतुर्थांश (Quadrant): क्षेत्रफल व परिमाप', formula: `Area = ${F('πr<sup>2</sup>', '4')} | P = ${F('πr', '2')} + 2r = ${F('25', '7')}r`, hookEn: 'Trap alert: Semicircle P = (36/7)r, Quadrant P = (25/7)r!', hookHi: 'अंतर याद रखें: अर्धवृत्त परिमाप = (36/7)r, चतुर्थांश = (25/7)r।' }
+  ];
+
+  /* ==========================================================================
+     MODE 1: FORMULA RECALL BANK (DANGEROUS LOOK-ALIKE TRAPS)
+     ========================================================================== */
+  const FORMULA_BANK = [
+    {
+      id: 'c3f_leaf', topic: 'shad', qType: 'Formula Recall', svg: 'shaded_leaf',
+      qEn: 'Area of the shaded Leaf / Lens formed inside a square of side "a" (with π = 22/7):',
+      qHi: 'भुजा "a" वाले वर्ग के अंदर बनी छायांकित पत्ती (Leaf) का क्षेत्रफल (π = 22/7):',
+      ans: `${F('4', '7')}a<sup>2</sup>`,
+      wrongs: [`${F('3', '14')}a<sup>2</sup>`, `${F('4', '5')}a<sup>2</sup>`, `${F('6', '7')}a<sup>2</sup>`],
+      solEn: 'Leaf area = (a²/2)(π − 2) = (4/7)a² = 57.14% of square area.',
+      solHi: 'पत्ती का क्षेत्रफल = (a²/2)(π − 2) = (4/7)a² (57.14%)।'
+    },
+    {
+      id: 'c3f_sq_quad', topic: 'shad', qType: 'Formula Recall', svg: 'shaded_sq_quad',
+      qEn: 'Area of the shaded region (Square of side a minus 1 quadrant of radius a):',
+      qHi: 'वर्ग (भुजा a) में से 1 चतुर्थांश घटाने पर छायांकित भाग का क्षेत्रफल:',
+      ans: `${F('a<sup>2</sup>', '4')}(4 − π) = ${F('3', '14')}a<sup>2</sup>`,
+      wrongs: [`a<sup>2</sup>(4 − π) = ${F('6', '7')}a<sup>2</sup>`, `${F('a<sup>2</sup>', '2')}(π − 2) = ${F('4', '7')}a<sup>2</sup>`, `${F('4', '5')}a<sup>2</sup>`],
+      solEn: 'a² − πa²/4 = (a²/4)(4 − π) = (3/14)a².',
+      solHi: 'a² − πa²/4 = (a²/4)(4 − π) = (3/14)a²।'
+    },
+    {
+      id: 'c3f_4circ', topic: 'shad', qType: 'Formula Recall', svg: 'shaded_4circles',
+      qEn: 'Area of the central shaded region bounded by 4 touching circles of radius "r":',
+      qHi: 'त्रिज्या "r" वाले 4 स्पर्श करते वृत्तों के बीच के छायांकित भाग का क्षेत्रफल:',
+      ans: `r<sup>2</sup>(4 − π) = ${F('6', '7')}r<sup>2</sup>`,
+      wrongs: [`${F('r<sup>2</sup>', '4')}(4 − π) = ${F('3', '14')}r<sup>2</sup>`, `${F('4', '7')}r<sup>2</sup>`, `4r<sup>2</sup> − 2πr<sup>2</sup>`],
+      solEn: 'Square(2r)² − 4 quadrants = 4r² − πr² = r²(4 − π) = (6/7)r².',
+      solHi: '4r² − πr² = r²(4 − π) = (6/7)r²।'
+    },
+    {
+      id: 'c3f_semi_p', topic: 'circ', qType: 'Formula Recall', svg: 'semicircle',
+      qEn: 'Perimeter of a Semi-Circle of radius r (taking π = 22/7):',
+      qHi: 'त्रिज्या r वाले अर्धवृत्त का परिमाप (π = 22/7 लेने पर):',
+      ans: `${F('36', '7')}r`,
+      wrongs: [`${F('25', '7')}r`, `${F('22', '7')}r`, `${F('44', '7')}r`],
+      solEn: 'Perimeter = πr + 2r = r(22/7 + 2) = (36/7)r.',
+      solHi: 'परिमाप = πr + 2r = (36/7)r।'
+    },
+    {
+      id: 'c3f_quad_p', topic: 'ins', qType: 'Formula Recall', svg: 'quadrant',
+      qEn: 'Perimeter of a Quadrant of radius r (taking π = 22/7):',
+      qHi: 'त्रिज्या r वाले चतुर्थांश (Quadrant) का परिमाप (π = 22/7):',
+      ans: `${F('25', '7')}r`,
+      wrongs: [`${F('36', '7')}r`, `${F('11', '7')}r`, `${F('22', '7')}r`],
+      solEn: 'Quadrant perimeter = πr/2 + 2r = r(11/7 + 2) = (25/7)r.',
+      solHi: 'चतुर्थांश का परिमाप = πr/2 + 2r = (25/7)r।'
+    },
+    {
+      id: 'c3f_semi_sq_a', topic: 'ins', qType: 'Formula Recall', svg: 'semi_sq',
+      qEn: 'Area of the largest square that can be inscribed in a semicircle of radius r:',
+      qHi: 'त्रिज्या r वाले अर्धवृत्त में बने सबसे बड़े वर्ग का क्षेत्रफल:',
+      ans: `${F('4', '5')}r<sup>2</sup>`,
+      wrongs: [`${F('2', '√5')}r<sup>2</sup>`, `${F('4', '7')}r<sup>2</sup>`, `r<sup>2</sup>`],
+      solEn: 'Side = (2/√5)r → Area = (4/5)r².',
+      solHi: 'भुजा = (2/√5)r → क्षेत्रफल = (4/5)r²।'
+    },
+    {
+      id: 'c3f_semi_sq_s', topic: 'ins', qType: 'Formula Recall', svg: 'semi_sq',
+      qEn: 'Side of the largest square inscribed in a semicircle of radius r:',
+      qHi: 'त्रिज्या r वाले अर्धवृत्त में बने सबसे बड़े वर्ग की भुजा:',
+      ans: `${F('2', '√5')}r`,
+      wrongs: [`${F('4', '5')}r`, `${F('r', '√2')}`, `${F('√5', '2')}r`],
+      solEn: 'a² + (a/2)² = r² → a = (2/√5)r.',
+      solHi: 'भुजा a = (2/√5)r।'
+    },
+    {
+      id: 'c3f_semi_tri', topic: 'ins', qType: 'Formula Recall', svg: 'semi_tri',
+      qEn: 'Area of the largest triangle inscribed in a semicircle of radius r:',
+      qHi: 'त्रिज्या r वाले अर्धवृत्त में बने सबसे बड़े त्रिभुज का क्षेत्रफल:',
+      ans: `r<sup>2</sup>`,
+      wrongs: [`${F('1', '2')}r<sup>2</sup>`, `2r<sup>2</sup>`, `${F('πr<sup>2</sup>', '4')}`],
+      solEn: 'Base = 2r, Height = r → Area = (1/2) × 2r × r = r².',
+      solHi: 'आधार = 2r, ऊँचाई = r → क्षेत्रफल = r²।'
+    },
+    {
+      id: 'c3f_semi_circ', topic: 'ins', qType: 'Formula Recall', svg: 'semi_circle',
+      qEn: 'Area of the largest circle inscribed inside a semicircle of radius r:',
+      qHi: 'त्रिज्या r वाले अर्धवृत्त के अंदर बने सबसे बड़े वृत्त का क्षेत्रफल:',
+      ans: `${F('πr<sup>2</sup>', '4')}`,
+      wrongs: [`${F('πr<sup>2</sup>', '2')}`, `${F('πr<sup>2</sup>', '8')}`, `r<sup>2</sup>`],
+      solEn: 'Diameter of inner circle = r → radius = r/2 → Area = π(r/2)² = πr²/4.',
+      solHi: 'अंदर के वृत्त की त्रिज्या = r/2 → क्षेत्रफल = πr²/4।'
+    },
+    {
+      id: 'c3f_band', topic: 'sec', qType: 'Formula Recall', svg: 'rubber_band_3',
+      qEn: 'Length of a tight rubber band around 3 identical circles of radius r:',
+      qHi: 'त्रिज्या r वाले 3 समान वृत्तों के चारों ओर बंधे रबर बैंड की लंबाई:',
+      ans: `6r + 2πr`,
+      wrongs: [`3r + 2πr`, `6r + πr`, `8r + 2πr`],
+      solEn: 'Formula: (n × d) + 2πr = (3 × 2r) + 2πr = 6r + 2πr.',
+      solHi: 'सूत्र: (n × 2r) + 2πr = 6r + 2πr।'
+    },
+    {
+      id: 'c3f_clock', topic: 'sec', qType: 'Formula Recall', svg: 'clock',
+      qEn: 'Angle θ between the hour hand (H) and minute hand (M) of a clock is:',
+      qHi: 'घड़ी की घंटे (H) और मिनट (M) की सुई के बीच का कोण θ है:',
+      ans: `|${F('11', '2')}M − 30H|`,
+      wrongs: [`|${F('11', '2')}H − 30M|`, `|6M − 30H|`, `|${F('11', '2')}M + 30H|`],
+      solEn: 'Angle = |(11/2)×Minutes − 30×Hours|.',
+      solHi: 'कोण = |(11/2)×M − 30×H|।'
+    },
+    {
+      id: 'c3f_cyclic', topic: 'sec', qType: 'Formula Recall', svg: 'cyclic_quad',
+      qEn: 'Area of a cyclic quadrilateral with sides a, b, c, d and semi-perimeter s:',
+      qHi: 'भुजाओं a, b, c, d और अर्ध-परिमाप s वाले चक्रीय चतुर्भुज का क्षेत्रफल:',
+      ans: `√[(s−a)(s−b)(s−c)(s−d)]`,
+      wrongs: [`√[s(s−a)(s−b)(s−c)]`, `${F('1', '2')}(a+b+c+d)`, `√(abcd)`],
+      solEn: 'Brahmagupta\'s formula: √[(s−a)(s−b)(s−c)(s−d)].',
+      solHi: 'चक्रीय चतुर्भुज क्षेत्रफल = √[(s−a)(s−b)(s−c)(s−d)]।'
+    },
+    {
+      id: 'c3f_ring', topic: 'sec', qType: 'Formula Recall', svg: 'ring',
+      qEn: 'Area of a concentric ring with outer radius R and inner radius r:',
+      qHi: 'बाहरी त्रिज्या R और आंतरिक त्रिज्या r वाले संकेन्द्रीय वलय (Ring) का क्षेत्रफल:',
+      ans: `π(R + r)(R − r)`,
+      wrongs: [`π(R − r)<sup>2</sup>`, `2π(R − r)`, `π(R<sup>2</sup> + r<sup>2</sup>)`],
+      solEn: 'Area of Ring = π(R² − r²) = π(R + r)(R − r).',
+      solHi: 'वलय का क्षेत्रफल = π(R² − r²) = π(R + r)(R − r)।'
+    },
+    {
+      id: 'c3f_rt_semi', topic: 'shad', qType: 'Formula Recall', svg: 'right_tri_semis',
+      qEn: 'Semicircles are drawn on the 3 sides (legs a, b; hypotenuse c) of a right triangle. Which relation is true?',
+      qHi: 'समकोण त्रिभुज की तीनों भुजाओं (a, b और कर्ण c) पर अर्धवृत्त बनाए गए हैं। सही संबंध है:',
+      ans: `Area(c) = Area(a) + Area(b)`,
+      wrongs: [`Area(c) = Area(a) × Area(b)`, `Area(c) = 2[Area(a) + Area(b)]`, `Area(c) = Area(a) − Area(b)`],
+      solEn: 'Since c² = a² + b², multiplying by π/8 gives Area(c) = Area(a) + Area(b).',
+      solHi: 'Area(c) = Area(a) + Area(b)।'
+    }
+  ];
+
+  /* ==========================================================================
+     MODE 3: ALL 4 VERBATIM PDF EXAMPLES (PP. 102–104) + 4 EXAM TWINS
+     ========================================================================== */
+  const PDF_EXAMPLES = [
+    {
+      id: 'c3pdf_1', topic: 'circ', qType: 'PDF Example #1 (p.102)', svg: 'circle',
+      qEn: 'The circumference of a circle is 111 cm more than its radius. What is the area of the circle?',
+      qHi: 'एक वृत्त की परिधि उसकी त्रिज्या से 111 cm अधिक है। वृत्त का क्षेत्रफल क्या है?',
+      ans: '1386 cm²', wrongs: ['308 cm²', '616 cm²', '1232 cm²'],
+      solEn: 'Ratio r : C : A = 7 : 44 : 154. Diff = 44 − 7 = 37 units → 111 cm (1 unit = 3). Area = 154 × 3² = 154 × 9 = 1386 cm².',
+      solHi: 'अनुपात 7 : 44 : 154 → अंतर 37 = 111 (×3)। क्षेत्रफल = 154 × 3² = 1386 cm²।'
+    },
+    {
+      id: 'c3pdf_2', topic: 'ins', qType: 'PDF Example #2 (p.103)', svg: 'semi_sq',
+      qEn: '10 cm is the radius of a semicircle. Find the area of the largest square that can be drawn inside it.',
+      qHi: 'एक अर्धवृत्त की त्रिज्या 10 cm है। इसके अंदर खींचे जा सकने वाले सबसे बड़े वर्ग का क्षेत्रफल ज्ञात करें।',
+      ans: '80 cm²', wrongs: ['120 cm²', '70 cm²', '90 cm²'],
+      solEn: 'Largest square area in semicircle = (4/5)r² = (4/5) × 10² = 80 cm².',
+      solHi: 'अर्धवृत्त में सबसे बड़े वर्ग का क्षेत्रफल = (4/5)r² = (4/5) × 100 = 80 cm²।'
+    },
+    {
+      id: 'c3pdf_3', topic: 'circ', qType: 'PDF Example #3 (p.103)', svg: 'semicircle',
+      qEn: 'If the perimeter of a semicircle is 187.2 cm, then find its radius (in cm).',
+      qHi: 'यदि एक अर्धवृत्त का परिमाप 187.2 cm है, तो इसकी त्रिज्या (cm में) ज्ञात करें।',
+      ans: '36.4 cm', wrongs: ['33.6 cm', '32.2 cm', '37.8 cm'],
+      solEn: 'Perimeter = (36/7)r = 187.2 → r = (187.2 × 7) / 36 = 5.2 × 7 = 36.4 cm.',
+      solHi: '(36/7)r = 187.2 → r = (187.2 × 7)/36 = 36.4 cm।'
+    },
+    {
+      id: 'c3pdf_4', topic: 'sec', qType: 'PDF Example #4 (p.104)', svg: 'minor_segment',
+      qEn: 'A circle has radius 12 cm. Two radii are drawn such that the chord joining their endpoints has length 12 cm. Find the area of the minor segment.',
+      qHi: '12 cm त्रिज्या वाले वृत्त में दो त्रिज्याओं के सिरों को मिलाने वाली जीवा 12 cm है। लघु वृत्तखंड (minor segment) का क्षेत्रफल ज्ञात करें।',
+      ans: '(24π − 36√3) sq.cm', wrongs: ['(12π − 18√3) sq.cm', '(12π − 36√3) sq.cm', '(24π − 18√3) sq.cm'],
+      solEn: 'Chord = radius = 12 → Equilateral Δ (θ = 60°). Sector = π(12)²/6 = 24π. Δ = (√3/4)(12)² = 36√3 → (24π − 36√3) cm².',
+      solHi: 'जीवा = त्रिज्या = 12 → θ = 60°। त्रिज्यखंड (24π) − समबाहु त्रिभुज (36√3) = (24π − 36√3) cm²।'
+    },
+    {
+      id: 'c3pdf_5', topic: 'circ', qType: 'Exam Twin #1', svg: 'circle',
+      qEn: 'The circumference of a circle is 74 cm more than its radius. What is the area of the circle?',
+      qHi: 'एक वृत्त की परिधि उसकी त्रिज्या से 74 cm अधिक है। वृत्त का क्षेत्रफल क्या है?',
+      ans: '616 cm²', wrongs: ['308 cm²', '1386 cm²', '154 cm²'],
+      solEn: '37 units = 74 → 1 unit = 2. Area = 154 × 2² = 616 cm².',
+      solHi: '37 यूनिट = 74 (×2) → क्षेत्रफल = 154 × 4 = 616 cm²।'
+    },
+    {
+      id: 'c3pdf_6', topic: 'ins', qType: 'Exam Twin #2', svg: 'semi_sq',
+      qEn: '15 cm is the radius of a semicircle. Find the area of the largest square drawn inside it.',
+      qHi: '15 cm त्रिज्या वाले अर्धवृत्त के अंदर बने सबसे बड़े वर्ग का क्षेत्रफल ज्ञात करें।',
+      ans: '180 cm²', wrongs: ['225 cm²', '150 cm²', '160 cm²'],
+      solEn: 'Area = (4/5) × 15² = (4/5) × 225 = 180 cm².',
+      solHi: 'क्षेत्रफल = (4/5) × 225 = 180 cm²।'
+    },
+    {
+      id: 'c3pdf_7', topic: 'circ', qType: 'Exam Twin #3', svg: 'semicircle',
+      qEn: 'If the perimeter of a semicircle is 72 cm, find its radius (in cm).',
+      qHi: 'यदि एक अर्धवृत्त का परिमाप 72 cm है, तो इसकी त्रिज्या (cm में) ज्ञात करें।',
+      ans: '14 cm', wrongs: ['7 cm', '21 cm', '28 cm'],
+      solEn: '(36/7)r = 72 → r = 2 × 7 = 14 cm.',
+      solHi: '(36/7)r = 72 → r = 14 cm।'
+    },
+    {
+      id: 'c3pdf_8', topic: 'sec', qType: 'Exam Twin #4', svg: 'minor_segment',
+      qEn: 'A circle has radius 6 cm and a chord of length 6 cm. What is the area of the minor segment?',
+      qHi: '6 cm त्रिज्या वाले वृत्त की जीवा 6 cm है। लघु वृत्तखंड का क्षेत्रफल क्या है?',
+      ans: '(6π − 9√3) sq.cm', wrongs: ['(12π − 9√3) sq.cm', '(6π − 18√3) sq.cm', '(3π − 9√3) sq.cm'],
+      solEn: 'θ = 60° → π(36)/6 − (√3/4)(36) = (6π − 9√3) cm².',
+      solHi: 'θ = 60° → 6π − 9√3 cm²।'
+    }
+  ];
+
+  /* ==========================================================================
+     MODE 2: DYNAMIC APPLY GENERATOR (15 VERIFIED NUMERICAL PATTERNS)
+     ========================================================================== */
+  function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function numOpts(ans, unit = '') {
+    const set = new Set([`${ans}${unit}`]);
+    const step = ans >= 300 ? 14 : (ans >= 60 ? 6 : 2);
+    for (const d of shuffle([-step * 2, -step, step, step * 2, 1, -1, 4, -4])) {
+      if (set.size >= 4) break;
+      const v = Number((ans + d).toFixed(2));
+      if (v > 0 && v !== ans) set.add(`${v}${unit}`);
+    }
+    return shuffle(Array.from(set));
+  }
+
+  function genDynamicQ() {
+    const type = pick([
+      'circ_ratio', 'semi_peri', 'sector_lr', 'ring_area', 'clock_angle',
+      'wheel_dist', 'shad_4c', 'shad_sqq', 'shad_leaf', 'rt_semis',
+      'semi_tri', 'semi_sq', 'quad_peri', 'quad_area', 'band_num'
+    ]);
+
+    if (type === 'circ_ratio') {
+      const k = pick([2, 3, 4, 5]);
+      const r = 7 * k, area = 154 * k * k;
+      return {
+        id: `d3_cr_${k}`, topic: 'circ', qType: 'Dynamic Apply', svg: 'circle', numericAns: area,
+        qEn: `Radius of a circle is ${r} cm. Using 7:44:154 ratio, find its area (cm²).`,
+        qHi: `एक वृत्त की त्रिज्या ${r} cm है। 7:44:154 अनुपात से क्षेत्रफल (cm²) ज्ञात करें।`,
+        ans: `${area} cm²`, options: numOpts(area, ' cm²'),
+        solEn: `r = 7 × ${k} → Area = 154 × ${k}² = ${area} cm².`,
+        solHi: `r = 7 × ${k} → क्षेत्रफल = 154 × ${k}² = ${area} cm²।`
+      };
+    }
+
+    if (type === 'semi_peri') {
+      const k = pick([1, 2, 3, 4, 5]);
+      const r = 7 * k, peri = 36 * k;
+      return {
+        id: `d3_sp_${k}`, topic: 'circ', qType: 'Dynamic Apply', svg: 'semicircle', numericAns: peri,
+        qEn: `Radius of a semicircle is ${r} cm. Find its perimeter in cm (π = 22/7).`,
+        qHi: `अर्धवृत्त की त्रिज्या ${r} cm है। इसका परिमाप (cm में) ज्ञात करें।`,
+        ans: `${peri} cm`, options: numOpts(peri, ' cm'),
+        solEn: `Perimeter = (36/7) × ${r} = 36 × ${k} = ${peri} cm.`,
+        solHi: `परिमाप = (36/7) × ${r} = ${peri} cm।`
+      };
+    }
+
+    if (type === 'sector_lr') {
+      const r = pick([8, 10, 12, 14, 16, 20]), l = pick([6, 9, 11, 13, 15, 18]);
+      const ans = (l * r) / 2;
+      return {
+        id: `d3_slr_${r}_${l}`, topic: 'sec', qType: 'Dynamic Apply', svg: 'sector', numericAns: ans,
+        qEn: `A sector has radius ${r} cm and arc length ${l} cm. Find its area (cm²).`,
+        qHi: `एक त्रिज्यखंड की त्रिज्या ${r} cm और चाप की लंबाई ${l} cm है। क्षेत्रफल (cm²) ज्ञात करें।`,
+        ans: `${ans} cm²`, options: numOpts(ans, ' cm²'),
+        solEn: `Area = (1/2) × l × r = (1/2) × ${l} × ${r} = ${ans} cm².`,
+        solHi: `क्षेत्रफल = (1/2) × ${l} × ${r} = ${ans} cm²।`
+      };
+    }
+
+    if (type === 'ring_area') {
+      const r = pick([7, 14, 10, 11]), R = r + 7;
+      const ans = 22 * (R + r); // (22/7)*(R+r)*7
+      return {
+        id: `d3_ring_${R}_${r}`, topic: 'sec', qType: 'Dynamic Apply', svg: 'ring', numericAns: ans,
+        qEn: `A circular ring has outer radius ${R} cm and inner radius ${r} cm. Find its area in cm² (π = 22/7).`,
+        qHi: `एक वलय की बाहरी त्रिज्या ${R} cm और आंतरिक त्रिज्या ${r} cm है। क्षेत्रफल (cm²) ज्ञात करें।`,
+        ans: `${ans} cm²`, options: numOpts(ans, ' cm²'),
+        solEn: `Area = (22/7)(${R}+${r})(${R}−${r}) = (22/7)(${R + r})(7) = ${ans} cm².`,
+        solHi: `क्षेत्रफल = (22/7) × ${R + r} × 7 = ${ans} cm²।`
+      };
+    }
+
+    if (type === 'clock_angle') {
+      const H = pick([2, 3, 4, 5, 7, 8, 9, 10]);
+      const M = pick([10, 20, 30, 40, 50]);
+      let ang = Math.abs(5.5 * M - 30 * H);
+      if (ang > 180) ang = 360 - ang;
+      return {
+        id: `d3_clk_${H}_${M}`, topic: 'sec', qType: 'Dynamic Apply', svg: 'clock', numericAns: ang,
+        qEn: `Find the smaller angle (in degrees) between the hands of a clock at ${H}:${M}.`,
+        qHi: `${H}:${M} बजे घड़ी की दोनों सुइयों के बीच का छोटा कोण (डिग्री में) ज्ञात करें।`,
+        ans: `${ang}°`, options: numOpts(ang, '°'),
+        solEn: `|(11/2)×${M} − 30×${H}| = |${5.5 * M} − ${30 * H}| → smaller angle = ${ang}°.`,
+        solHi: `|(11/2)×${M} − 30×${H}| → छोटा कोण = ${ang}°।`
+      };
+    }
+
+    if (type === 'wheel_dist') {
+      const r = pick([7, 14, 21, 35]);
+      const n = pick([5, 10, 20, 25]);
+      const dist = (44 * (r / 7)) * n;
+      return {
+        id: `d3_wh_${r}_${n}`, topic: 'sec', qType: 'Dynamic Apply', svg: 'wheel', numericAns: dist,
+        qEn: `A wheel of radius ${r} cm makes ${n} revolutions. Find the total distance covered in cm (π = 22/7).`,
+        qHi: `${r} cm त्रिज्या का पहिया ${n} चक्कर लगाता है। कुल तय दूरी (cm में) ज्ञात करें।`,
+        ans: `${dist} cm`, options: numOpts(dist, ' cm'),
+        solEn: `Distance = 2πrn = 2 × (22/7) × ${r} × ${n} = ${dist} cm.`,
+        solHi: `दूरी = 2 × (22/7) × ${r} × ${n} = ${dist} cm।`
+      };
+    }
+
+    if (type === 'shad_4c') {
+      const r = pick([7, 14, 21]);
+      const ans = (6 * r * r) / 7;
+      return {
+        id: `d3_s4c_${r}`, topic: 'shad', qType: 'Dynamic Apply', svg: 'shaded_4circles', numericAns: ans,
+        qEn: `Four equal circles of radius ${r} cm touch each other externally. Find the area enclosed between them (cm²).`,
+        qHi: `${r} cm त्रिज्या के 4 समान वृत्त एक-दूसरे को बाहर से स्पर्श करते हैं। उनके बीच का छायांकित क्षेत्रफल (cm²) ज्ञात करें।`,
+        ans: `${ans} cm²`, options: numOpts(ans, ' cm²'),
+        solEn: `Shaded area = (6/7)r² = (6/7) × ${r}² = ${ans} cm².`,
+        solHi: `छायांकित क्षेत्रफल = (6/7)r² = (6/7) × ${r * r} = ${ans} cm²।`
+      };
+    }
+
+    if (type === 'shad_sqq') {
+      const a = pick([14, 28, 42]);
+      const ans = (3 * a * a) / 14;
+      return {
+        id: `d3_ssq_${a}`, topic: 'shad', qType: 'Dynamic Apply', svg: 'shaded_sq_quad', numericAns: ans,
+        qEn: `Inside a square of side ${a} cm, one quadrant of radius ${a} cm is cut out. Find the remaining shaded area (cm²).`,
+        qHi: `${a} cm भुजा के वर्ग से ${a} cm त्रिज्या का एक चतुर्थांश काट दिया गया। शेष छायांकित क्षेत्रफल (cm²) ज्ञात करें।`,
+        ans: `${ans} cm²`, options: numOpts(ans, ' cm²'),
+        solEn: `Area = (3/14)a² = (3/14) × ${a}² = ${ans} cm².`,
+        solHi: `क्षेत्रफल = (3/14)a² = (3/14) × ${a * a} = ${ans} cm²।`
+      };
+    }
+
+    if (type === 'shad_leaf') {
+      const a = pick([7, 14, 21, 28]);
+      const ans = (4 * a * a) / 7;
+      return {
+        id: `d3_sleaf_${a}`, topic: 'shad', qType: 'Dynamic Apply', svg: 'shaded_leaf', numericAns: ans,
+        qEn: `Find the area of the shaded leaf formed by two quadrants inside a square of side ${a} cm (π = 22/7).`,
+        qHi: `${a} cm भुजा वाले वर्ग के अंदर दो चतुर्थांशों से बनी छायांकित पत्ती का क्षेत्रफल (cm²) ज्ञात करें।`,
+        ans: `${ans} cm²`, options: numOpts(ans, ' cm²'),
+        solEn: `Leaf Area = (4/7)a² = (4/7) × ${a}² = ${ans} cm².`,
+        solHi: `पत्ती का क्षेत्रफल = (4/7)a² = (4/7) × ${a * a} = ${ans} cm²।`
+      };
+    }
+
+    if (type === 'rt_semis') {
+      const a1 = randInt(12, 45), a2 = randInt(15, 55);
+      const ans = a1 + a2;
+      return {
+        id: `d3_rts_${a1}_${a2}`, topic: 'shad', qType: 'Dynamic Apply', svg: 'right_tri_semis', numericAns: ans,
+        qEn: `Semicircles on the two legs of a right triangle have areas ${a1} cm² and ${a2} cm². Find the area of the semicircle on the hypotenuse (cm²).`,
+        qHi: `समकोण त्रिभुज की दोनों छोटी भुजाओं पर बने अर्धवृत्तों का क्षेत्रफल ${a1} cm² और ${a2} cm² है। कर्ण पर बने अर्धवृत्त का क्षेत्रफल ज्ञात करें।`,
+        ans: `${ans} cm²`, options: numOpts(ans, ' cm²'),
+        solEn: `Area(c) = Area(a) + Area(b) = ${a1} + ${a2} = ${ans} cm².`,
+        solHi: `Area(c) = ${a1} + ${a2} = ${ans} cm²।`
+      };
+    }
+
+    if (type === 'semi_tri') {
+      const r = pick([6, 8, 9, 11, 12, 13, 15, 16]);
+      const ans = r * r;
+      return {
+        id: `d3_stri_${r}`, topic: 'ins', qType: 'Dynamic Apply', svg: 'semi_tri', numericAns: ans,
+        qEn: `Find the area of the largest triangle inscribed in a semicircle of radius ${r} cm.`,
+        qHi: `${r} cm त्रिज्या वाले अर्धवृत्त में बने सबसे बड़े त्रिभुज का क्षेत्रफल (cm²) ज्ञात करें।`,
+        ans: `${ans} cm²`, options: numOpts(ans, ' cm²'),
+        solEn: `Area = r² = ${r}² = ${ans} cm².`,
+        solHi: `क्षेत्रफल = r² = ${r}² = ${ans} cm²।`
+      };
+    }
+
+    if (type === 'semi_sq') {
+      const r = pick([5, 10, 15, 20, 25]);
+      const ans = (4 * r * r) / 5;
+      return {
+        id: `d3_ssq2_${r}`, topic: 'ins', qType: 'Dynamic Apply', svg: 'semi_sq', numericAns: ans,
+        qEn: `Find the area of the largest square inscribed in a semicircle of radius ${r} cm.`,
+        qHi: `${r} cm त्रिज्या वाले अर्धवृत्त में बने सबसे बड़े वर्ग का क्षेत्रफल (cm²) ज्ञात करें।`,
+        ans: `${ans} cm²`, options: numOpts(ans, ' cm²'),
+        solEn: `Area = (4/5)r² = (4/5) × ${r * r} = ${ans} cm².`,
+        solHi: `क्षेत्रफल = (4/5)r² = (4/5) × ${r * r} = ${ans} cm²।`
+      };
+    }
+
+    if (type === 'quad_peri') {
+      const k = pick([1, 2, 3, 4]);
+      const r = 7 * k, ans = 25 * k;
+      return {
+        id: `d3_qp_${k}`, topic: 'ins', qType: 'Dynamic Apply', svg: 'quadrant', numericAns: ans,
+        qEn: `Find the perimeter of a quadrant of radius ${r} cm (π = 22/7).`,
+        qHi: `${r} cm त्रिज्या वाले चतुर्थांश (Quadrant) का परिमाप (cm में) ज्ञात करें।`,
+        ans: `${ans} cm`, options: numOpts(ans, ' cm'),
+        solEn: `Perimeter = (25/7)r = (25/7) × ${r} = ${ans} cm.`,
+        solHi: `परिमाप = (25/7) × ${r} = ${ans} cm।`
+      };
+    }
+
+    if (type === 'quad_area') {
+      const k = pick([2, 4, 6]);
+      const r = 7 * k, ans = (154 * k * k) / 4;
+      return {
+        id: `d3_qa_${k}`, topic: 'ins', qType: 'Dynamic Apply', svg: 'quadrant', numericAns: ans,
+        qEn: `Find the area of a quadrant of radius ${r} cm (π = 22/7).`,
+        qHi: `${r} cm त्रिज्या वाले चतुर्थांश (Quadrant) का क्षेत्रफल (cm²) ज्ञात करें।`,
+        ans: `${ans} cm²`, options: numOpts(ans, ' cm²'),
+        solEn: `Area = πr²/4 = (154 × ${k}²)/4 = ${ans} cm².`,
+        solHi: `क्षेत्रफल = πr²/4 = ${ans} cm²।`
+      };
+    }
+
+    // band_num
+    const n = pick([3, 4]);
+    const r = pick([7, 14]);
+    const ans = n * 2 * r + 44 * (r / 7);
+    return {
+      id: `d3_bnd_${n}_${r}`, topic: 'sec', qType: 'Dynamic Apply', svg: n === 3 ? 'rubber_band_3' : 'rubber_band_4', numericAns: ans,
+      qEn: `Find the length of a tight rubber band around ${n} identical circles of radius ${r} cm (π = 22/7).`,
+      qHi: `${r} cm त्रिज्या वाले ${n} समान वृत्तों के चारों ओर बंधे रबर बैंड की लंबाई (cm में) ज्ञात करें।`,
+      ans: `${ans} cm`, options: numOpts(ans, ' cm'),
+      solEn: `Length = (${n} × 2r) + 2πr = ${n * 2 * r} + ${44 * (r / 7)} = ${ans} cm.`,
+      solHi: `लंबाई = ${n * 2 * r} + ${44 * (r / 7)} = ${ans} cm।`
+    };
+  }
+
+  /* ==========================================================================
+     STATE & DOM HELPERS
+     ========================================================================== */
+  const state = {
+    lang: localStorage.getItem(LANG_KEY) || 'en',
+    view: 'start', // cards | start | exam | result | tracker
+    deck: { filter: 'all', list: FORMULA_CARDS.slice(), idx: 0, flipped: false },
+    config: { mode: 'all_mix', inputMode: 'mcq', speedSec: 10, marking: 'rrb', qCount: 20 },
+    exam: {
+      active: false, isRetryWrong: false, isWeakDrill: false,
+      questions: [], currentIndex: 0, responses: [], liveScore: 0,
+      timeLeft: 10, qStartPerf: 0, tickerId: null, isLocked: false, typedVal: ''
+    },
+    lastResult: null,
+    reviewFilter: 'all',
+    trackerTab: 'analytics',
+    syncLog: []
+  };
+
+  const $ = (id) => document.getElementById(id);
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('toastEl');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+  }
+
+  /* ==========================================================================
+     STORAGE: WEAK LOCKER & SHARED MASTER TRACKER
+     ========================================================================== */
+  function loadWeakMap() {
+    try {
+      const raw = localStorage.getItem(WEAK_KEY);
+      const p = raw ? JSON.parse(raw) : {};
+      return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {};
+    } catch (e) { return {}; }
+  }
+  function saveWeakMap(map) {
+    try { localStorage.setItem(WEAK_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function updateWeakBadge() {
+    $('headerWeakBadge').textContent = Object.keys(loadWeakMap()).length;
+  }
+
+  function recordWeakOutcome(q, isCorrect) {
+    const map = loadWeakMap();
+    let graduated = false;
+    if (isCorrect) {
+      if (map[q.id]) {
+        map[q.id].streak = (map[q.id].streak || 0) + 1;
+        if (map[q.id].streak >= 3) { delete map[q.id]; graduated = true; }
+        saveWeakMap(map);
+      }
+    } else {
+      map[q.id] = {
+        id: q.id, topic: q.topic, qType: q.qType, svg: q.svg,
+        qEn: q.qEn, qHi: q.qHi, ans: q.ans, numericAns: q.numericAns || null,
+        options: q.options, solEn: q.solEn, solHi: q.solHi,
+        streak: 0, lastMissed: Date.now()
+      };
+      saveWeakMap(map);
+    }
+    updateWeakBadge();
+    return graduated;
+  }
+
+  function readMasterTrackerRaw() {
+    try {
+      const raw = localStorage.getItem(MASTER_TRACKER_KEY);
+      if (!raw) return { attempts: [] };
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return { _isArrayRoot: true, attempts: parsed };
+      if (parsed && typeof parsed === 'object') {
+        if (!Array.isArray(parsed.attempts)) parsed.attempts = [];
+        return parsed;
+      }
+      return { attempts: [] };
+    } catch (e) { return { attempts: [] }; }
+  }
+  function writeMasterTrackerRaw(wrapper) {
+    try {
+      if (wrapper._isArrayRoot) localStorage.setItem(MASTER_TRACKER_KEY, JSON.stringify(wrapper.attempts));
+      else {
+        const copy = Object.assign({}, wrapper);
+        delete copy._isArrayRoot;
+        localStorage.setItem(MASTER_TRACKER_KEY, JSON.stringify(copy));
+      }
+    } catch (e) {}
+  }
+  function getM2D3Attempts() {
+    return readMasterTrackerRaw().attempts.filter(a => a && a.testId === TEST_ID);
+  }
+  function appendAttemptToMaster(record) {
+    const data = readMasterTrackerRaw();
+    data.attempts.push(record);
+    writeMasterTrackerRaw(data);
+  }
+  function updateAttemptNote(attemptId, noteText) {
+    const data = readMasterTrackerRaw();
+    const found = data.attempts.find(a => a && a.id === attemptId);
+    if (found) { found.note = noteText; writeMasterTrackerRaw(data); }
+  }
+
+  /* ==========================================================================
+     TOPIC META & ROUTING
+     ========================================================================== */
+  function getTopicMeta(code) {
+    const hi = state.lang === 'hi';
+    const map = {
+      circ: { name: hi ? 'वृत्त व अर्धवृत्त' : 'Circles & Semi', cls: 'b-circ' },
+      sec: { name: hi ? 'त्रिज्यखंड / वलय / घड़ी' : 'Sector / Ring / Clock', cls: 'b-sec' },
+      shad: { name: hi ? 'छायांकित भाग' : 'Shaded Regions', cls: 'b-shad' },
+      ins: { name: hi ? 'अंतर्निहित व चतुर्थांश' : 'Inscribed & Quad', cls: 'b-ins' }
+    };
+    return map[code] || map.circ;
+  }
+
+  function applyLanguage() {
+    const dict = I18N[state.lang] || I18N.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    $('langToggle').textContent = state.lang === 'en' ? 'EN / हिं' : 'हिं / EN';
+    renderStartSummary();
+    if (state.view === 'cards') renderDeckCard();
+    if (state.view === 'exam' && state.exam.active) {
+      const q = state.exam.questions[state.exam.currentIndex];
+      if (q) $('questionText').innerHTML = state.lang === 'hi' ? q.qHi : q.qEn;
+    }
+    if (state.view === 'result' && state.lastResult) renderResultScreen();
+    if (state.view === 'tracker') renderTracker();
+  }
+
+  function switchView(name) {
+    state.view = name;
+    $('viewCards').classList.toggle('hidden', name !== 'cards');
+    $('viewStart').classList.toggle('hidden', name !== 'start');
+    $('viewExam').classList.toggle('hidden', name !== 'exam');
+    $('viewResult').classList.toggle('hidden', name !== 'result');
+    $('viewTracker').classList.toggle('hidden', name !== 'tracker');
+
+    $('navCards').classList.toggle('active', name === 'cards');
+    $('navPractice').classList.toggle('active', name === 'start' || name === 'exam' || name === 'result');
+    $('navTracker').classList.toggle('active', name === 'tracker');
+
+    if (name === 'cards') renderDeckCard();
+    if (name === 'start') renderStartSummary();
+    if (name === 'tracker') renderTracker();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderStartSummary() {
+    const repeats = getM2D3Attempts().length;
+    const target = repeats < 21 ? 21 : (repeats < 50 ? 50 : 101);
+    const weakCount = Object.keys(loadWeakMap()).length;
+    const hi = state.lang === 'hi';
+    $('stripRepeats').textContent = hi ? `रिपीट: ${repeats} / ${target}` : `Repeats: ${repeats} / ${target}`;
+    $('stripWeak').textContent = hi ? `Weak लॉकर: ${weakCount}` : `Weak Locker: ${weakCount}`;
+    $('stripMarking').textContent = state.config.marking === 'rrb' ? 'RRB (+1 / −0.33)' : 'SSC (+2 / −0.5)';
+    $('btnStartWeak').classList.toggle('hidden', weakCount === 0);
+    updateWeakBadge();
+  }
+
+  /* ==========================================================================
+     VIEW 1: INTERACTIVE FLIP DECK ENGINE
+     ========================================================================== */
+  function renderDeckCard() {
+    const d = state.deck;
+    if (!d.list.length) return;
+    if (d.idx >= d.list.length) d.idx = 0;
+    const c = d.list[d.idx];
+    const tm = getTopicMeta(c.cat);
+    const hi = state.lang === 'hi';
+
+    $('fcFilterRow').querySelectorAll('.filter-pill').forEach(p => {
+      p.classList.toggle('active', p.getAttribute('data-fcat') === d.filter);
+    });
+
+    const b = $('deckCatBadge');
+    b.className = `badge ${tm.cls}`;
+    b.textContent = tm.name;
+    $('deckCounter').textContent = `${d.idx + 1} / ${d.list.length}`;
+    $('deckSvgBox').innerHTML = SVGS[c.svg] || '';
+    $('deckTitle').textContent = hi ? c.titleHi : c.titleEn;
+    $('deckFormula').innerHTML = c.formula;
+    $('deckHook').textContent = hi ? c.hookHi : c.hookEn;
+
+    $('deckCard').classList.toggle('flipped', d.flipped);
+    $('deckTapHint').classList.toggle('hidden', d.flipped);
+    $('deckBack').classList.toggle('hidden', !d.flipped);
+  }
+
+  /* ==========================================================================
+     QUESTION SET BUILDER & LIVE CBT EXAM ENGINE
+     ========================================================================== */
+  function normStatic(item) {
+    return Object.assign({}, item, {
+      options: item.options ? shuffle(item.options) : shuffle([item.ans, ...item.wrongs]),
+      fromWeak: false
+    });
+  }
+
+  function buildQuestionSet(customList) {
+    if (customList && customList.length) {
+      return shuffle(customList.map(q => Object.assign({}, q, { options: shuffle(q.options) })));
+    }
+    const mode = state.config.mode;
+    if (mode === 'pdf_examples') return shuffle(PDF_EXAMPLES.map(normStatic));
+
+    const count = state.config.qCount;
+    const questions = [];
+    const usedIds = new Set();
+
+    const weakPool = Object.values(loadWeakMap());
+    const maxWeak = Math.min(weakPool.length, Math.floor(count * 0.30));
+    for (const w of shuffle(weakPool).slice(0, maxWeak)) {
+      if (mode === 'dynamic_apply' && state.config.inputMode === 'type' && !w.numericAns) continue;
+      questions.push(Object.assign({}, w, { fromWeak: true, options: shuffle(w.options) }));
+      usedIds.add(w.id);
+    }
+
+    const fPool = shuffle(FORMULA_BANK);
+    const pPool = shuffle(PDF_EXAMPLES);
+    let fi = 0, pi = 0, guard = 0;
+
+    while (questions.length < count && guard < 400) {
+      guard++;
+      let q = null;
+      if (mode === 'formula_recall') q = fi < fPool.length ? normStatic(fPool[fi++]) : genDynamicQ();
+      else if (mode === 'dynamic_apply') q = genDynamicQ();
+      else {
+        const r = Math.random();
+        if (r < 0.42 && fi < fPool.length) q = normStatic(fPool[fi++]);
+        else if (r < 0.65 && pi < pPool.length) q = normStatic(pPool[pi++]);
+        else q = genDynamicQ();
+      }
+      if (q && !usedIds.has(q.id)) { usedIds.add(q.id); questions.push(q); }
+    }
+    return shuffle(questions);
+  }
+
+  function stopTicker() {
+    if (state.exam.tickerId !== null) {
+      clearInterval(state.exam.tickerId);
+      state.exam.tickerId = null;
+    }
+  }
+
+  function startExam(opts = {}) {
+    stopTicker();
+    const { customList = null, isRetryWrong = false, isWeakDrill = false } = opts;
+    const questions = buildQuestionSet(customList);
+    if (!questions.length) { showToast('No questions available.'); return; }
+
+    state.exam = {
+      active: true, isRetryWrong, isWeakDrill, questions,
+      currentIndex: 0, responses: [], liveScore: 0,
+      timeLeft: state.config.speedSec, qStartPerf: 0,
+      tickerId: null, isLocked: false, typedVal: ''
+    };
+    switchView('exam');
+    renderCurrentQuestion();
+  }
+
+  function isTypeModeForQ(q) {
+    return state.config.inputMode === 'type' && typeof q.numericAns === 'number';
+  }
+
+  function renderCurrentQuestion() {
+    stopTicker();
+    const ex = state.exam;
+    if (ex.currentIndex >= ex.questions.length) { finishExam(false); return; }
+
+    const q = ex.questions[ex.currentIndex];
+    ex.isLocked = false;
+    ex.typedVal = '';
+    ex.timeLeft = state.config.speedSec;
+    ex.qStartPerf = performance.now();
+
+    $('examQCounter').textContent = `Q ${ex.currentIndex + 1} / ${ex.questions.length}`;
+    $('examLiveScore').textContent = `Score: ${Number(ex.liveScore.toFixed(2))}`;
+
+    const tm = getTopicMeta(q.topic);
+    const bt = $('badgeTopic');
+    bt.className = `badge ${tm.cls}`;
+    bt.textContent = tm.name;
+    $('badgeQType').textContent = q.qType;
+    $('badgeWeakItem').classList.toggle('hidden', !q.fromWeak);
+    $('examSvgWrap').innerHTML = SVGS[q.svg] || '';
+    $('questionText').innerHTML = state.lang === 'hi' ? q.qHi : q.qEn;
+
+    const stage = $('questionStage');
+    stage.classList.remove('flash-correct', 'flash-wrong', 'flash-timeout');
+    updateTimerUI();
+
+    if (isTypeModeForQ(q)) {
+      $('mcqContainer').classList.add('hidden');
+      $('typeContainer').classList.remove('hidden');
+      updateTypeDisplay();
+    } else {
+      $('mcqContainer').classList.remove('hidden');
+      $('typeContainer').classList.add('hidden');
+      const keys = ['A', 'B', 'C', 'D'];
+      $('mcqContainer').innerHTML = q.options.map((opt, idx) => `
+        <button class="option-btn" data-idx="${idx}">
+          <span class="option-key">${keys[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+      $('mcqContainer').querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-idx'));
+          handleMcqAnswer(q.options[idx], btn);
+        });
+      });
+    }
+
+    ex.tickerId = setInterval(() => {
+      if (!state.exam.active || state.exam.isLocked) return;
+      state.exam.timeLeft -= 1;
+      updateTimerUI();
+      if (state.exam.timeLeft <= 0) handleTimeout(false);
+    }, 1000);
+  }
+
+  function updateTimerUI() {
+    const total = state.config.speedSec;
+    const left = Math.max(0, state.exam.timeLeft);
+    const pct = (left / total) * 100;
+    const pill = $('examTimerPill');
+    const fill = $('examProgressFill');
+    pill.textContent = `${left}s`;
+    fill.style.width = `${pct}%`;
+    pill.className = 'timer-pill';
+    fill.className = 'progress-fill';
+    if (pct <= 25) { pill.classList.add('red'); fill.classList.add('red'); }
+    else if (pct <= 55) { pill.classList.add('amber'); fill.classList.add('amber'); }
+  }
+
+  function updateTypeDisplay() {
+    const disp = $('typeDisplay');
+    const dict = I18N[state.lang] || I18N.en;
+    if (!state.exam.typedVal) {
+      disp.textContent = dict.typePlaceholder;
+      disp.classList.add('placeholder');
+    } else {
+      disp.textContent = state.exam.typedVal;
+      disp.classList.remove('placeholder');
+    }
+  }
+
+  function recordAndAdvance(isCorrect, userDisplay, clickedBtn) {
+    const ex = state.exam;
+    const q = ex.questions[ex.currentIndex];
+    const timeSpent = Math.min(state.config.speedSec, Math.max(0.1, Number(((performance.now() - ex.qStartPerf) / 1000).toFixed(1))));
+    const pos = state.config.marking === 'ssc' ? 2 : 1;
+    const neg = state.config.marking === 'ssc' ? 0.5 : 0.33;
+
+    ex.liveScore += isCorrect ? pos : -neg;
+    ex.responses.push({ q, userAnswer: userDisplay, status: isCorrect ? 'correct' : 'wrong', timeSpent });
+
+    const grad = recordWeakOutcome(q, isCorrect);
+    if (grad) showToast(state.lang === 'hi' ? '🎉 3/3 सही! Weak Locker से अनलॉक!' : '🎉 3/3 Streak! Graduated from Weak Locker!');
+
+    $('questionStage').classList.add(isCorrect ? 'flash-correct' : 'flash-wrong');
+    if (clickedBtn) clickedBtn.classList.add(isCorrect ? 'opt-correct' : 'opt-wrong');
+
+    setTimeout(() => {
+      if (!state.exam.active) return;
+      state.exam.currentIndex++;
+      renderCurrentQuestion();
+    }, 260);
+  }
+
+  function handleMcqAnswer(userOpt, clickedBtn) {
+    const ex = state.exam;
+    if (!ex.active || ex.isLocked) return;
+    ex.isLocked = true;
+    stopTicker();
+    const q = ex.questions[ex.currentIndex];
+    recordAndAdvance(userOpt === q.ans, userOpt, clickedBtn);
+  }
+
+  function handleTypeSubmit() {
+    const ex = state.exam;
+    if (!ex.active || ex.isLocked || !ex.typedVal) return;
+    ex.isLocked = true;
+    stopTicker();
+    const q = ex.questions[ex.currentIndex];
+    let val = NaN;
+    if (ex.typedVal.includes('/')) {
+      const parts = ex.typedVal.split('/');
+      if (parts.length === 2 && Number(parts[1]) !== 0) val = Number(parts[0]) / Number(parts[1]);
+    } else {
+      val = Number(ex.typedVal);
+    }
+    const ok = !isNaN(val) && Math.abs(val - q.numericAns) < 0.05;
+    recordAndAdvance(ok, ex.typedVal, null);
+  }
+
+  function handleTimeout(manualSkip) {
+    const ex = state.exam;
+    if (!ex.active || ex.isLocked) return;
+    ex.isLocked = true;
+    stopTicker();
+    const q = ex.questions[ex.currentIndex];
+    const timeSpent = manualSkip
+      ? Math.min(state.config.speedSec, Math.max(0.1, Number(((performance.now() - ex.qStartPerf) / 1000).toFixed(1))))
+      : state.config.speedSec;
+
+    ex.responses.push({ q, userAnswer: null, status: 'skipped', timeSpent });
+    recordWeakOutcome(q, false);
+    $('questionStage').classList.add('flash-timeout');
+
+    setTimeout(() => {
+      if (!state.exam.active) return;
+      state.exam.currentIndex++;
+      renderCurrentQuestion();
+    }, manualSkip ? 200 : 300);
+  }
+
+  function emitPostMessage(record) {
+    const payload = {
+      type: 'CBT_TEST_COMPLETE',
+      testId: TEST_ID,
+      testFile: TEST_FILE,
+      testName: TEST_NAME,
+      subject: SUBJECT,
+      candidate: CANDIDATE,
+      score: record.score,
+      maxScore: record.maxScore,
+      correct: record.correct,
+      wrong: record.wrong,
+      skipped: record.skipped,
+      total: record.total,
+      accuracy: record.accuracy,
+      avgSpeed: record.avgSpeed,
+      avgTime: record.avgSpeed,
+      timestamp: record.timestamp
+    };
+    try {
+      window.parent.postMessage(payload, '*');
+      state.syncLog.unshift(`${new Date().toLocaleTimeString()} — Emitted CBT_TEST_COMPLETE (Score: ${record.score}/${record.maxScore}, Acc: ${record.accuracy}%)`);
+    } catch (e) {}
+  }
+
+  function finishExam(earlyQuit) {
+    stopTicker();
+    const ex = state.exam;
+    ex.active = false;
+
+    if (earlyQuit) {
+      for (let i = ex.responses.length; i < ex.questions.length; i++) {
+        ex.responses.push({ q: ex.questions[i], userAnswer: null, status: 'skipped', timeSpent: 0 });
+      }
+    }
+
+    const total = ex.questions.length;
+    const pos = state.config.marking === 'ssc' ? 2 : 1;
+    const neg = state.config.marking === 'ssc' ? 0.5 : 0.33;
+    const maxScore = total * pos;
+
+    let correct = 0, wrong = 0, skipped = 0, totalTime = 0, timedCount = 0;
+    const tStats = { circ: { c: 0, t: 0 }, sec: { c: 0, t: 0 }, shad: { c: 0, t: 0 }, ins: { c: 0, t: 0 } };
+
+    for (const r of ex.responses) {
+      if (r.status === 'correct') correct++;
+      else if (r.status === 'wrong') wrong++;
+      else skipped++;
+      if (r.timeSpent > 0) { totalTime += r.timeSpent; timedCount++; }
+      if (tStats[r.q.topic]) {
+        tStats[r.q.topic].t++;
+        if (r.status === 'correct') tStats[r.q.topic].c++;
+      }
+    }
+
+    const score = Number((correct * pos - wrong * neg).toFixed(2));
+    const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+    const avgSpeed = timedCount > 0 ? Number((totalTime / timedCount).toFixed(1)) : 0;
+    const timestamp = new Date().toISOString();
+
+    const record = {
+      id: `m2d3_${Date.now()}`,
+      testId: TEST_ID,
+      testName: TEST_NAME,
+      subject: SUBJECT,
+      candidate: CANDIDATE,
+      mode: ex.isRetryWrong ? 'Retry Wrong' : (ex.isWeakDrill ? 'Weak Drill' : state.config.mode),
+      speedSec: state.config.speedSec,
+      marking: state.config.marking,
+      score, maxScore, total, correct, wrong, skipped, accuracy, avgSpeed,
+      tStats, timestamp, note: ''
+    };
+
+    if (!ex.isRetryWrong) {
+      appendAttemptToMaster(record);
+      emitPostMessage(record);
+    }
+
+    state.lastResult = { record, responses: ex.responses };
+    state.reviewFilter = 'all';
+    renderResultScreen();
+    switchView('result');
+  }
+
+  /* ==========================================================================
+     RESULT SCREEN & SHORTCUT REVIEW
+     ========================================================================== */
+  function renderResultScreen() {
+    const { record, responses } = state.lastResult;
+    const repeatCount = getM2D3Attempts().length;
+
+    $('celebrateBanner').classList.toggle('hidden', record.accuracy < 80);
+    $('resHeaderTag').textContent = `Repeat #${repeatCount} • ${record.mode} (${record.speedSec}s)`;
+    $('resScore').textContent = `${record.score} / ${record.maxScore}`;
+    $('resScoreLabel').textContent = record.marking === 'ssc' ? 'Net Score (+2 / −0.5)' : 'Net Score (+1 / −0.33)';
+    $('resAccuracy').textContent = `${record.accuracy}%`;
+    $('resAvgSpeed').textContent = `${record.avgSpeed}s`;
+    $('resBreakdown').textContent = `${record.correct} / ${record.wrong} / ${record.skipped}`;
+
+    const topics = ['circ', 'sec', 'shad', 'ins'];
+    $('topicBreakdownGrid').innerHTML = topics.map(t => {
+      const st = record.tStats[t] || { c: 0, t: 0 };
+      const pct = st.t > 0 ? `${Math.round((st.c / st.t) * 100)}%` : '—';
+      const tm = getTopicMeta(t);
+      return `
+        <div class="tb-card">
+          <div><span class="badge ${tm.cls}">${tm.name}</span></div>
+          <div class="tb-stat">${pct}</div>
+          <div class="tb-sub">${st.c} / ${st.t}</div>
+        </div>
+      `;
+    }).join('');
+
+    $('btnRetryWrong').classList.toggle('hidden', responses.filter(r => r.status !== 'correct').length === 0);
+    renderReviewList();
+  }
+
+  function renderReviewList() {
+    const { responses } = state.lastResult;
+    let filtered = responses;
+    if (state.reviewFilter === 'wrong_skip') filtered = responses.filter(r => r.status !== 'correct');
+    else if (state.reviewFilter === 'correct') filtered = responses.filter(r => r.status === 'correct');
+
+    $('reviewFilterPills').querySelectorAll('.filter-pill').forEach(p => {
+      p.classList.toggle('active', p.getAttribute('data-filter') === state.reviewFilter);
+    });
+
+    if (!filtered.length) {
+      $('reviewList').innerHTML = `<div style="text-align:center;padding:18px;color:var(--slate-500);font-size:13px;">No questions match this filter.</div>`;
+      return;
+    }
+
+    const hi = state.lang === 'hi';
+    $('reviewList').innerHTML = filtered.map((r, i) => {
+      const tm = getTopicMeta(r.q.topic);
+      const stLabel = r.status === 'correct' ? (hi ? 'सही' : 'Correct') : (r.status === 'wrong' ? (hi ? 'गलत' : 'Wrong') : (hi ? 'छोड़ा गया' : 'Skipped'));
+      return `
+        <div class="review-item st-${r.status}">
+          <div class="review-head">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <strong>#${i + 1}</strong>
+              <span class="badge ${tm.cls}">${tm.name}</span>
+              <span class="badge b-mode">${r.q.qType}</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;font-size:12px;font-weight:700;">
+              <span style="color:var(--slate-500);">${r.timeSpent}s</span>
+              <span class="st-tag ${r.status}">${stLabel}</span>
+            </div>
+          </div>
+          <div class="review-body-flex">
+            <div class="review-svg-mini">${SVGS[r.q.svg] || ''}</div>
+            <div class="review-q-text">${hi ? r.q.qHi : r.q.qEn}</div>
+          </div>
+          <div class="review-ans-row">
+            <span>${hi ? 'आपका उत्तर' : 'Your Answer'}: <strong>${r.userAnswer === null ? '—' : r.userAnswer}</strong></span>
+            <span>${hi ? 'सही उत्तर' : 'Correct'}: <strong style="color:var(--green-600);">${r.q.ans}</strong></span>
+          </div>
+          <div class="trick-box">
+            <span class="trick-title">${hi ? 'शॉर्टकट / हल:' : 'Shortcut / Solution:'}</span>${hi ? r.q.solHi : r.q.solEn}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* ==========================================================================
+     3-TAB MASTER TRACKER & SVG CHARTS
+     ========================================================================== */
+  function computeDailyStreak(attempts) {
+    if (!attempts.length) return 0;
+    const days = new Set(attempts.map(a => (a.timestamp || '').slice(0, 10)).filter(Boolean));
+    let streak = 0;
+    const d = new Date();
+    for (let i = 0; i < 365; i++) {
+      const key = d.toISOString().slice(0, 10);
+      if (days.has(key)) { streak++; d.setDate(d.getDate() - 1); }
+      else if (i === 0) d.setDate(d.getDate() - 1);
+      else break;
+    }
+    return streak;
+  }
+
+  function renderLineSVG(values, maxCeil, color, unit) {
+    if (!values.length) {
+      return `<div style="padding:26px 8px;text-align:center;color:var(--slate-400);font-size:12px;">Complete a test to view trend</div>`;
+    }
+    const w = 320, h = 120, pad = 22;
+    const hi = Math.max(maxCeil, ...values, 1);
+    const pts = values.map((v, i) => {
+      const x = values.length === 1 ? w / 2 : pad + (i * (w - pad * 2)) / (values.length - 1);
+      const y = h - pad - (v / hi) * (h - pad * 2);
+      return { x, y, v };
+    });
+    const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    const dots = pts.map(p => `
+      <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.4" fill="${color}" stroke="#fff" stroke-width="1.5"/>
+      <text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" font-size="9" fill="#475569" font-weight="700">${p.v}${unit}</text>
+    `).join('');
+    return `
+      <svg class="svg-chart" viewBox="0 0 ${w} ${h}">
+        <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#cbd5e1" stroke-width="1"/>
+        <polyline fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>
+        ${dots}
+      </svg>
+    `;
+  }
+
+  function renderTracker() {
+    const attempts = getM2D3Attempts();
+    const total = attempts.length;
+    const streak = computeDailyStreak(attempts);
+    const bestAcc = total ? Math.max(...attempts.map(a => a.accuracy || 0)) : 0;
+    const speeds = attempts.map(a => a.avgSpeed).filter(v => v > 0);
+    const bestSpd = speeds.length ? `${Math.min(...speeds)}s` : '—';
+
+    $('trTotalRepeats').textContent = total;
+    $('trDailyStreak').textContent = `${streak}d`;
+    $('trBestAcc').textContent = `${bestAcc}%`;
+    $('trBestSpeed').textContent = bestSpd;
+
+    const target = total < 21 ? 21 : (total < 50 ? 50 : 101);
+    $('trMilestoneCount').textContent = `${total} / ${target}`;
+    $('trMilestoneFill').style.width = `${Math.min(100, Math.round((total / target) * 100))}%`;
+
+    const last12 = attempts.slice(-12);
+    $('chartAccSvg').innerHTML = renderLineSVG(last12.map(a => a.accuracy || 0), 100, '#4f46e5', '%');
+    $('chartSpdSvg').innerHTML = renderLineSVG(last12.map(a => a.avgSpeed || 0), 15, '#16a34a', 's');
+
+    const tbody = $('historyTableBody');
+    if (!attempts.length) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--slate-400);padding:18px;">No M2D 3 attempts recorded yet.</td></tr>`;
+    } else {
+      tbody.innerHTML = attempts.slice().reverse().map(a => {
+        const dt = a.timestamp ? new Date(a.timestamp).toLocaleDateString() : '—';
+        const safeNote = (a.note || '').replace(/"/g, '&quot;');
+        return `
+          <tr>
+            <td>${dt}</td>
+            <td>${a.mode || 'all_mix'}</td>
+            <td><strong>${a.score}/${a.maxScore || a.total}</strong></td>
+            <td>${a.accuracy}%</td>
+            <td>${a.avgSpeed}s</td>
+            <td><input class="note-input" data-aid="${a.id}" value="${safeNote}" placeholder="Add note..."></td>
+          </tr>
+        `;
+      }).join('');
+      tbody.querySelectorAll('.note-input').forEach(inp => {
+        inp.addEventListener('change', () => {
+          updateAttemptNote(inp.getAttribute('data-aid'), inp.value.trim());
+          showToast('Note saved');
+        });
+      });
+    }
+
+    // Tab 2: Weak Locker
+    const weakList = Object.values(loadWeakMap());
+    $('btnTrackerDrillWeak').classList.toggle('hidden', weakList.length === 0);
+    $('btnClearWeakStep1').classList.toggle('hidden', weakList.length === 0);
+    $('clearWeakConfirmWrap').classList.add('hidden');
+
+    const hi = state.lang === 'hi';
+    if (!weakList.length) {
+      $('weakLockerGrid').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--slate-500);font-size:13px;">Weak Locker is empty! Great job.</div>`;
+    } else {
+      $('weakLockerGrid').innerHTML = weakList.map(w => {
+        const tm = getTopicMeta(w.topic);
+        const s = w.streak || 0;
+        const dots = [0, 1, 2].map(idx => `<span class="streak-dot ${idx < s ? 'filled' : ''}"></span>`).join('');
+        return `
+          <div class="weak-chip-card">
+            <div class="weak-chip-head">
+              <div class="weak-mini-icon">${SVGS[w.svg] || ''}</div>
+              <div class="weak-chip-expr">${hi ? w.qHi : w.qEn}</div>
+              <button class="weak-remove-btn" data-wid="${w.id}" title="Remove">✕</button>
+            </div>
+            <div style="font-size:12px;color:var(--green-600);font-weight:800;">Ans: ${w.ans}</div>
+            <div class="weak-chip-bottom">
+              <span class="badge ${tm.cls}">${tm.name}</span>
+              <span class="streak-dots">${dots} <strong>${s}/3</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      $('weakLockerGrid').querySelectorAll('.weak-remove-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const map = loadWeakMap();
+          delete map[btn.getAttribute('data-wid')];
+          saveWeakMap(map);
+          updateWeakBadge();
+          renderTracker();
+          showToast('Removed from Weak Locker');
+        });
+      });
+    }
+
+    // Tab 3: Sync Log
+    if (state.syncLog.length) {
+      $('syncLogText').innerHTML = state.syncLog.slice(0, 5).map(l => `<div>• ${l}</div>`).join('');
+    }
+    $('resetConfirmWrap').classList.add('hidden');
+    $('btnResetStep1').classList.remove('hidden');
+  }
+
+  /* ==========================================================================
+     CSV / JSON BACKUP & SAFE MERGE IMPORT
+     ========================================================================== */
+  function downloadFile(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportCSV() {
+    const attempts = getM2D3Attempts();
+    if (!attempts.length) { showToast('No attempts to export'); return; }
+    const header = ['Date', 'Mode', 'SpeedSec', 'Score', 'MaxScore', 'Correct', 'Wrong', 'Skipped', 'Accuracy%', 'AvgSpeed', 'Note'];
+    const rows = attempts.map(a => [
+      a.timestamp, a.mode, a.speedSec, a.score, a.maxScore, a.correct, a.wrong, a.skipped, a.accuracy, a.avgSpeed, `"${(a.note || '').replace(/"/g, '""')}"`
+    ]);
+    downloadFile([header.join(','), ...rows.map(r => r.join(','))].join('\n'), 'mens2d_3_circles_history.csv', 'text/csv');
+    showToast('CSV exported');
+  }
+
+  function exportJSON() {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      testId: TEST_ID,
+      weakList: loadWeakMap(),
+      attempts: getM2D3Attempts()
+    };
+    downloadFile(JSON.stringify(payload, null, 2), 'mens2d_3_circles_backup.json', 'application/json');
+    showToast('JSON backup downloaded');
+  }
+
+  function handleJsonImport(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        let added = 0;
+        if (Array.isArray(parsed.attempts)) {
+          const master = readMasterTrackerRaw();
+          const existing = new Set(master.attempts.map(x => x && x.id));
+          for (const item of parsed.attempts) {
+            if (item && item.id && !existing.has(item.id)) {
+              master.attempts.push(item);
+              added++;
+            }
+          }
+          writeMasterTrackerRaw(master);
+        }
+        if (parsed.weakList && typeof parsed.weakList === 'object') {
+          saveWeakMap(Object.assign({}, parsed.weakList, loadWeakMap()));
+        }
+        updateWeakBadge();
+        renderTracker();
+        showToast(`Safely merged ${added} new attempts`);
+      } catch (e) { showToast('Invalid JSON backup file'); }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ==========================================================================
+     EVENT LISTENERS
+     ========================================================================== */
+  $('navCards').addEventListener('click', () => {
+    if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; }
+    switchView('cards');
+  });
+  $('navPractice').addEventListener('click', () => {
+    if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; }
+    switchView('start');
+  });
+  $('navTracker').addEventListener('click', () => {
+    if (state.exam.active) { $('quitModal').classList.remove('hidden'); return; }
+    switchView('tracker');
+  });
+  $('langToggle').addEventListener('click', () => {
+    state.lang = state.lang === 'en' ? 'hi' : 'en';
+    localStorage.setItem(LANG_KEY, state.lang);
+    applyLanguage();
+  });
+
+  // Flip Deck listeners
+  $('fcFilterRow').querySelectorAll('.filter-pill').forEach(p => {
+    p.addEventListener('click', () => {
+      const cat = p.getAttribute('data-fcat');
+      state.deck.filter = cat;
+      state.deck.list = cat === 'all' ? FORMULA_CARDS.slice() : FORMULA_CARDS.filter(c => c.cat === cat);
+      state.deck.idx = 0;
+      state.deck.flipped = false;
+      renderDeckCard();
+    });
+  });
+  $('deckCard').addEventListener('click', () => {
+    state.deck.flipped = !state.deck.flipped;
+    renderDeckCard();
+  });
+  $('btnDeckPrev').addEventListener('click', () => {
+    state.deck.idx = (state.deck.idx - 1 + state.deck.list.length) % state.deck.list.length;
+    state.deck.flipped = false;
+    renderDeckCard();
+  });
+  $('btnDeckNext').addEventListener('click', () => {
+    state.deck.idx = (state.deck.idx + 1) % state.deck.list.length;
+    state.deck.flipped = false;
+    renderDeckCard();
+  });
+  $('btnDeckShuffle').addEventListener('click', () => {
+    state.deck.list = shuffle(state.deck.list);
+    state.deck.idx = 0;
+    state.deck.flipped = false;
+    renderDeckCard();
+    showToast('Deck shuffled');
+  });
+  $('btnDeckMarkWeak').addEventListener('click', () => {
+    const c = state.deck.list[state.deck.idx];
+    if (!c) return;
+    // Push corresponding Formula Recall question or synthetic card into Weak Locker
+    const matchQ = FORMULA_BANK.find(q => q.svg === c.svg);
+    if (matchQ) {
+      recordWeakOutcome(normStatic(matchQ), false);
+    } else {
+      recordWeakOutcome({
+        id: `fcw_${c.id}`, topic: c.cat, qType: 'Formula Card', svg: c.svg,
+        qEn: `Recall formula for: ${c.titleEn}`, qHi: `सूत्र याद करें: ${c.titleHi}`,
+        ans: c.formula, options: [c.formula, 'πr²', '2πr', 'r²'],
+        solEn: c.hookEn, solHi: c.hookHi
+      }, false);
+    }
+    showToast(state.lang === 'hi' ? '🔒 Weak Locker में सेव किया गया!' : '🔒 Added to Weak Locker!');
+  });
+
+  // Config selectors
+  $('modeGrid').querySelectorAll('.mode-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('modeGrid').querySelectorAll('.mode-card').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.mode = btn.getAttribute('data-mode');
+      $('qCountWrap').classList.toggle('hidden', state.config.mode === 'pdf_examples');
+    });
+  });
+  $('inputModeRow').querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('inputModeRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.inputMode = btn.getAttribute('data-input');
+    });
+  });
+  $('markingRow').querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('markingRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.marking = btn.getAttribute('data-mark');
+      renderStartSummary();
+    });
+  });
+  $('speedRow').querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('speedRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.speedSec = Number(btn.getAttribute('data-speed'));
+    });
+  });
+  $('qCountRow').querySelectorAll('.chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $('qCountRow').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state.config.qCount = Number(btn.getAttribute('data-count'));
+    });
+  });
+
+  $('btnStartTest').addEventListener('click', () => startExam());
+
+  function startWeakDrill() {
+    const list = Object.values(loadWeakMap()).map(w => Object.assign({}, w, { fromWeak: true }));
+    if (!list.length) { showToast('Weak Locker is empty'); return; }
+    startExam({ customList: list, isWeakDrill: true });
+  }
+  $('btnStartWeak').addEventListener('click', startWeakDrill);
+  $('btnTrackerDrillWeak').addEventListener('click', startWeakDrill);
+
+  // Numpad
+  $('numpadGrid').querySelectorAll('.num-key').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!state.exam.active || state.exam.isLocked) return;
+      const k = btn.getAttribute('data-key');
+      if (k === 'clear') state.exam.typedVal = '';
+      else if (k === 'back') state.exam.typedVal = state.exam.typedVal.slice(0, -1);
+      else if (k === 'enter') { handleTypeSubmit(); return; }
+      else if (state.exam.typedVal.length < 10) state.exam.typedVal += k;
+      updateTypeDisplay();
+    });
+  });
+
+  $('btnSkipQ').addEventListener('click', () => handleTimeout(true));
+  $('btnQuitExam').addEventListener('click', () => $('quitModal').classList.remove('hidden'));
+  $('btnModalCancel').addEventListener('click', () => $('quitModal').classList.add('hidden'));
+  $('btnModalConfirm').addEventListener('click', () => {
+    $('quitModal').classList.add('hidden');
+    finishExam(true);
+  });
+
+  // Physical Keyboard Support
+  document.addEventListener('keydown', (e) => {
+    if (!state.exam.active || state.exam.isLocked) return;
+    const q = state.exam.questions[state.exam.currentIndex];
+    if (!q) return;
+    if (isTypeModeForQ(q)) {
+      if (/^[0-9./]$/.test(e.key) && state.exam.typedVal.length < 10) {
+        state.exam.typedVal += e.key; updateTypeDisplay();
+      } else if (e.key === 'Backspace') {
+        state.exam.typedVal = state.exam.typedVal.slice(0, -1); updateTypeDisplay();
+      } else if (e.key === 'Enter') {
+        handleTypeSubmit();
+      }
+    } else {
+      const k = e.key.toLowerCase();
+      const map = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+      if (k in map) {
+        const btns = $('mcqContainer').querySelectorAll('.option-btn');
+        if (btns[map[k]]) btns[map[k]].click();
+      }
+    }
+  });
+
+  // Result buttons
+  $('btnRetryWrong').addEventListener('click', () => {
+    const missed = state.lastResult.responses.filter(r => r.status !== 'correct').map(r => r.q);
+    startExam({ customList: missed, isRetryWrong: true });
+  });
+  $('btnNewSame').addEventListener('click', () => startExam());
+  $('btnHome').addEventListener('click', () => switchView('start'));
+
+  $('reviewFilterPills').querySelectorAll('.filter-pill').forEach(p => {
+    p.addEventListener('click', () => {
+      state.reviewFilter = p.getAttribute('data-filter');
+      renderReviewList();
+    });
+  });
+
+  // Tracker tabs
+  document.querySelectorAll('.tracker-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      state.trackerTab = tab.getAttribute('data-tab');
+      document.querySelectorAll('.tracker-tab').forEach(t => t.classList.toggle('active', t === tab));
+      $('trackerTabAnalytics').classList.toggle('hidden', state.trackerTab !== 'analytics');
+      $('trackerTabWeak').classList.toggle('hidden', state.trackerTab !== 'weak');
+      $('trackerTabSync').classList.toggle('hidden', state.trackerTab !== 'sync');
+    });
+  });
+
+  // Two-step inline Clear Weak Locker
+  $('btnClearWeakStep1').addEventListener('click', () => {
+    $('btnClearWeakStep1').classList.add('hidden');
+    $('clearWeakConfirmWrap').classList.remove('hidden');
+  });
+  $('btnClearWeakCancel').addEventListener('click', () => {
+    $('clearWeakConfirmWrap').classList.add('hidden');
+    $('btnClearWeakStep1').classList.remove('hidden');
+  });
+  $('btnClearWeakConfirm').addEventListener('click', () => {
+    saveWeakMap({});
+    updateWeakBadge();
+    renderTracker();
+    showToast('Weak Locker cleared');
+  });
+
+  // Two-step inline Reset M2D 3 Data
+  $('btnResetStep1').addEventListener('click', () => {
+    $('btnResetStep1').classList.add('hidden');
+    $('resetConfirmWrap').classList.remove('hidden');
+  });
+  $('btnResetCancel').addEventListener('click', () => {
+    $('resetConfirmWrap').classList.add('hidden');
+    $('btnResetStep1').classList.remove('hidden');
+  });
+  $('btnResetConfirm').addEventListener('click', () => {
+    const master = readMasterTrackerRaw();
+    master.attempts = master.attempts.filter(a => !a || a.testId !== TEST_ID);
+    writeMasterTrackerRaw(master);
+    saveWeakMap({});
+    updateWeakBadge();
+    renderTracker();
+    showToast('M2D 3 local data reset');
+  });
+
+  // Sync & Backup
+  $('btnManualResync').addEventListener('click', () => {
+    const attempts = getM2D3Attempts();
+    if (!attempts.length) { showToast('No attempts to sync yet'); return; }
+    emitPostMessage(attempts[attempts.length - 1]);
+    renderTracker();
+    showToast('Resync signal sent to play.html');
+  });
+  $('btnExportCsv').addEventListener('click', exportCSV);
+  $('btnExportJson').addEventListener('click', exportJSON);
+  $('btnImportJson').addEventListener('click', () => $('jsonFileInput').click());
+  $('jsonFileInput').addEventListener('change', (e) => {
+    handleJsonImport(e.target.files[0]);
+    e.target.value = '';
+  });
+
+  // Initialize
+  applyLanguage();
+  renderStartSummary();
+  renderDeckCard();
+})();
+</script>
+</body>
+</html>
