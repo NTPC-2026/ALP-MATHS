@@ -1,0 +1,3726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB NTPC 2026 — Environment CA (Part 1: Q1–Q61)</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.fact-btn {
+    background: #fefce8;
+    border-color: #fde047;
+    color: #854d0e;
+  }
+  .hdr-btn.fact-btn:hover { background: #fef08a; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 6px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-locked-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.warn { background: #fef3c7; color: #b45309; }
+  .q-timer-pill.danger {
+    background: #fee2e2;
+    color: #dc2626;
+    animation: pulseDanger 0.8s infinite;
+  }
+  @keyframes pulseDanger {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* 30s Progress Strip */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger { background: var(--red); }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover:not(.locked) {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-item.locked { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .pal-lock {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    font-size: 10px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 0 2px;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .auto-next-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #b45309;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt { background: #dcfce7; border-color: #86efac; }
+  .sol-opt.wrong-opt { background: #fee2e2; border-color: #fca5a5; }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  /* 10-SECOND GRAPHIC EXPLANATION CARD */
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    max-width: 840px;
+  }
+  .sol-box-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .sol-steps { flex: 1; min-width: 250px; }
+  .kw-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .kw-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #ffffff;
+    border: 1.5px solid #c7d2fe;
+    color: #1e293b;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .kw-chip.teal { border-color: #99f6e4; background: #f0fdfa; color: #115e59; }
+  .kw-chip.amber { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+  .kw-chip.green { border-color: #bbf7d0; background: #f0fdf4; color: #166534; }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+  .sol-trick {
+    margin-top: 8px;
+    padding: 9px 12px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    font-size: 12.8px;
+    color: #854d0e;
+    font-weight: 700;
+    line-height: 1.55;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .fact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fef9c3;
+    border: 1px solid #facc15;
+    padding: 3px 8px;
+    border-radius: 6px;
+    color: #713f12;
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch { position: relative; display: inline-block; width: 42px; height: 24px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1; transition: 0.2s; border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute; content: "";
+    height: 18px; width: 18px; left: 3px; bottom: 3px;
+    background: #fff; transition: 0.2s; border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .f-pill {
+    border: none; background: #f1f5f9; color: #475569;
+    padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px; border: none; border-radius: 999px;
+    color: #fff; font-weight: 800; font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none; background: transparent;
+    padding: 12px 16px; font-size: 13.5px; font-weight: 800;
+    color: #64748b; border-bottom: 3px solid transparent; white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body { flex: 1; overflow-y: auto; padding: 18px 20px 30px; }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px; font-weight: 800; color: #0f172a; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.trk-tbl th {
+    background: #1e293b; color: #fff; padding: 9px 10px;
+    text-align: left; font-weight: 700; white-space: nowrap;
+  }
+  table.trk-tbl td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff; font-weight: 800; color: #1e1b4b; border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px 7px;
+    font-size: 12px; min-width: 150px; background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px; border-radius: 8px; background: #f8fafc;
+    border-left: 4px solid var(--primary); font-size: 13.5px; line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* Fact Cards Modal */
+  .fc-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .fc-tab {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .fc-tab.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .fc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .fc-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #15803d;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .fc-item strong { color: #0f172a; display: block; margin-bottom: 2px; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 5000; padding: 16px;
+  }
+  .modal-card {
+    background: #fff; border-radius: 14px; max-width: 780px; width: 100%;
+    max-height: 88vh; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none; background: #f1f5f9; width: 30px; height: 30px;
+    border-radius: 8px; font-size: 16px; font-weight: 800; color: #475569; flex-shrink: 0;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px; border-top: 1px solid var(--border);
+    display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB NTPC 2026 — Environment CA (Part 1: Q1–Q61)</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn fact-btn" onclick="openFactCardsModal(1)">📚 Fact Cards (4)</button>
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle 30s chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs"></div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">Batch 1A • Q1</span>
+          <span class="q-locked-badge hidden" id="qLockedBadge">🔒 Time Up (Locked)</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill">⏱ <span id="qTimerText">00:30</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">30</span>:
+              <span class="time-seg" id="totSec">30</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">61</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="openFactCardsModal(1)" title="Fact Cards (4)">📚</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">RRB NTPC 2026 — Environment CA (Part 1: Q1–Q61)</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button class="hdr-btn fact-btn" onclick="openFactCardsModal(1)">📚 Fact Cards (4)</button>
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">Environment CA (Part 1: Q1–Q61) — Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 61</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">Batch 1A • Q1</span>
+            <span class="auto-next-tag hidden" id="solAutoNextBadge">⏱ Auto-Next (30s)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 61</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">All Part 1 (61)</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. TEST METADATA & OFFLINE SVG GRAPHIC GENERATORS (10-SECOND CARDS)
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB NTPC 2026 — Environment CA (Part 1: Q1–Q61)",
+  posMark: 1,
+  negMark: 1/3,
+  negDisplay: "-0.33",
+  secPerQuestion: 30,
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+function escXml(str) {
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function makeEnvCardSVG(title, badge, r1, r2, col = "#15803d") {
+  const tClip = title.length > 22 ? title.slice(0, 21) + "…" : title;
+  const l1 = r1.length > 32 ? r1.slice(0, 31) + "…" : r1;
+  const l2 = r2.length > 32 ? r2.slice(0, 31) + "…" : r2;
+  return `
+  <svg width="244" height="146" viewBox="0 0 244 146" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="244" height="146" rx="10" fill="#f8fafc" stroke="${col}" stroke-opacity="0.45" stroke-width="1.6"/>
+    <rect x="8" y="8" width="172" height="22" rx="6" fill="${col}"/>
+    <text x="16" y="22.5" font-size="8.4" font-weight="900" fill="#ffffff">${escXml(badge.slice(0,24).toUpperCase())}</text>
+    <circle cx="212" cy="24" r="14" fill="${col}" fill-opacity="0.14"/>
+    <text x="212" y="29" text-anchor="middle" font-size="14">🌳</text>
+    <line x1="10" y1="43" x2="234" y2="43" stroke="${col}" stroke-opacity="0.2" stroke-width="1"/>
+    <text x="12" y="67" font-size="12.6" font-weight="900" fill="#0f172a">${escXml(tClip)}</text>
+    <text x="12" y="89" font-size="9.2" font-weight="700" fill="#334155">• ${escXml(l1)}</text>
+    <text x="12" y="107" font-size="9.2" font-weight="700" fill="#475569">• ${escXml(l2)}</text>
+    <path d="M12,130 Q32,122 52,130 T92,130 T132,130 T172,130 T212,130 T232,130" fill="none" stroke="${col}" stroke-width="2.2" stroke-opacity="0.45"/>
+  </svg>`;
+}
+
+function makeSpecialSVG(type) {
+  if (type === "VAYU_RANK") {
+    return `
+    <svg width="244" height="146" viewBox="0 0 244 146" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="244" height="146" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-opacity="0.45" stroke-width="1.6"/>
+      <rect x="8" y="8" width="228" height="20" rx="6" fill="#15803d"/>
+      <text x="122" y="21.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#ffffff">🌬 5th SWACHH VAYU SARVEKSHAN 2026</text>
+      <text x="12" y="48" font-size="8.6" font-weight="900" fill="#14532d">1. Lucknow ★</text>
+      <rect x="86" y="38" width="146" height="13" rx="5" fill="#16a34a"/>
+      <text x="226" y="47.5" text-anchor="end" font-size="8" font-weight="900" fill="#fff">10L+ #1</text>
+      <text x="12" y="69" font-size="8.4" font-weight="800" fill="#334155">2. Indore</text>
+      <rect x="86" y="59" width="118" height="13" rx="5" fill="#0284c7"/>
+      <text x="198" y="68.5" text-anchor="end" font-size="8" font-weight="900" fill="#fff">2nd</text>
+      <text x="12" y="90" font-size="8.4" font-weight="800" fill="#334155">3. Jabalpur</text>
+      <rect x="86" y="80" width="94" height="13" rx="5" fill="#6366f1"/>
+      <text x="174" y="89.5" text-anchor="end" font-size="8" font-weight="900" fill="#fff">3rd</text>
+      <rect x="10" y="103" width="224" height="33" rx="6" fill="#ffffff" stroke="#bbf7d0"/>
+      <text x="122" y="116" text-anchor="middle" font-size="8.1" font-weight="800" fill="#0f172a">Cat 2 (3–10L): Rourkela (Odisha) #1</text>
+      <text x="122" y="129" text-anchor="middle" font-size="8.1" font-weight="800" fill="#15803d">Cat 3 (&lt;3L): Kalinganagar (Odisha) #1</text>
+    </svg>`;
+  }
+  if (type === "SONE_DEAL") {
+    return `
+    <svg width="244" height="146" viewBox="0 0 244 146" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="244" height="146" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-opacity="0.45" stroke-width="1.6"/>
+      <rect x="8" y="8" width="228" height="20" rx="6" fill="#0369a1"/>
+      <text x="122" y="21.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#ffffff">🌊 SONE RIVER WATER DEAL &amp; FLOW</text>
+      <text x="12" y="46" font-size="8.6" font-weight="900" fill="#0f172a">Bihar Share</text>
+      <rect x="84" y="36" width="144" height="14" rx="5" fill="#0284c7"/>
+      <text x="222" y="46" text-anchor="end" font-size="8.2" font-weight="900" fill="#fff">5.75 MAF</text>
+      <text x="12" y="68" font-size="8.6" font-weight="900" fill="#0f172a">Jharkhand</text>
+      <rect x="84" y="58" width="60" height="14" rx="5" fill="#16a34a"/>
+      <text x="139" y="68" text-anchor="end" font-size="8.2" font-weight="900" fill="#fff">2 MAF</text>
+      <rect x="10" y="82" width="224" height="54" rx="7" fill="#ffffff" stroke="#bae6fd"/>
+      <text x="122" y="96" text-anchor="middle" font-size="8.2" font-weight="900" fill="#0369a1">Amarkantak (CG) ➔ Maner, Patna (Ganga)</text>
+      <text x="122" y="111" text-anchor="middle" font-size="7.9" font-weight="800" fill="#334155">5 States: CG ➔ MP ➔ UP ➔ JH ➔ Bihar</text>
+      <text x="122" y="126" text-anchor="middle" font-size="7.6" font-weight="700" fill="#475569">Tributaries: Johila • Gopad • Rihand</text>
+    </svg>`;
+  }
+  if (type === "GLACIER_FLOW") {
+    return `
+    <svg width="244" height="146" viewBox="0 0 244 146" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="244" height="146" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-opacity="0.45" stroke-width="1.6"/>
+      <rect x="8" y="8" width="228" height="20" rx="6" fill="#dc2626"/>
+      <text x="122" y="21.5" text-anchor="middle" font-size="8.1" font-weight="800" fill="#ffffff">🏔 NEPAL FLASH FLOOD (26 AUG 2026)</text>
+      <rect x="14" y="35" width="216" height="22" rx="6" fill="#fee2e2" stroke="#fca5a5"/>
+      <text x="122" y="49" text-anchor="middle" font-size="8.4" font-weight="900" fill="#991b1b">Glacier Collapse @ Langtang Lirung Peak</text>
+      <text x="122" y="68" text-anchor="middle" font-size="10" font-weight="900" fill="#dc2626">▼</text>
+      <rect x="14" y="73" width="216" height="22" rx="6" fill="#ffffff" stroke="#fecaca"/>
+      <text x="122" y="87" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">Lende Khola ➔ Bhotekoshi ➔ Trishuli</text>
+      <text x="122" y="106" text-anchor="middle" font-size="10" font-weight="900" fill="#0284c7">▼</text>
+      <rect x="14" y="111" width="216" height="24" rx="6" fill="#e0f2fe" stroke="#7dd3fc"/>
+      <text x="122" y="126" text-anchor="middle" font-size="8.3" font-weight="900" fill="#0369a1">Narayani River ➔ Gandak River (Bihar)</text>
+    </svg>`;
+  }
+  if (type === "BONN_BAR") {
+    return `
+    <svg width="244" height="146" viewBox="0 0 244 146" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="244" height="146" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-opacity="0.45" stroke-width="1.6"/>
+      <rect x="8" y="8" width="228" height="20" rx="6" fill="#15803d"/>
+      <text x="122" y="21.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#ffffff">🌱 BONN CHALLENGE • INDIA PROGRESS</text>
+      <text x="14" y="48" font-size="8.8" font-weight="900" fill="#14532d">Restored (2011–20): 21.76 M ha ★</text>
+      <rect x="14" y="56" width="216" height="16" rx="6" fill="#e2e8f0"/>
+      <rect x="14" y="56" width="181" height="16" rx="6" fill="#16a34a"/>
+      <text x="104" y="67.5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#ffffff">83.7% of 2030 Target (26 M ha)</text>
+      <rect x="14" y="82" width="216" height="52" rx="6" fill="#ffffff" stroke="#bbf7d0"/>
+      <text x="122" y="97" text-anchor="middle" font-size="8.3" font-weight="900" fill="#0f172a">#1 State: Telangana (4.18 M ha) ➔ MP</text>
+      <text x="122" y="112" text-anchor="middle" font-size="8" font-weight="800" fill="#334155">Report by: MoEFCC &amp; IUCN</text>
+      <text x="122" y="126" text-anchor="middle" font-size="7.9" font-weight="700" fill="#15803d">Bonn (Germany, 2011): Global 350 M ha</text>
+    </svg>`;
+  }
+  if (type === "LEPIDOPTERA") {
+    return `
+    <svg width="244" height="146" viewBox="0 0 244 146" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="244" height="146" rx="10" fill="#eef2ff" stroke="#3b28cc" stroke-opacity="0.45" stroke-width="1.6"/>
+      <rect x="8" y="8" width="228" height="20" rx="6" fill="#3b28cc"/>
+      <text x="122" y="21.5" text-anchor="middle" font-size="8.1" font-weight="800" fill="#ffffff">🦋 ZSI CATALOGUE OF LEPIDOPTERA</text>
+      <text x="122" y="47" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0f172a">Total Species: 13,703</text>
+      <rect x="14" y="58" width="192" height="18" rx="4" fill="#6d28d9"/>
+      <rect x="206" y="58" width="24" height="18" rx="4" fill="#f59e0b"/>
+      <text x="110" y="70.5" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff">Moths: 12,286 (89.7%)</text>
+      <rect x="14" y="88" width="104" height="44" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+      <text x="66" y="106" text-anchor="middle" font-size="11" font-weight="900" fill="#b45309">1,417</text>
+      <text x="66" y="122" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">Butterflies</text>
+      <rect x="126" y="88" width="104" height="44" rx="7" fill="#ffffff" stroke="#c7d2fe"/>
+      <text x="178" y="106" text-anchor="middle" font-size="11" font-weight="900" fill="#6d28d9">12,286</text>
+      <text x="178" y="122" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">Moths</text>
+    </svg>`;
+  }
+  if (type === "GFRA_RANK") {
+    return `
+    <svg width="244" height="146" viewBox="0 0 244 146" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="244" height="146" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-opacity="0.45" stroke-width="1.6"/>
+      <rect x="8" y="8" width="228" height="20" rx="6" fill="#15803d"/>
+      <text x="122" y="21.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#ffffff">🌲 FAO GFRA 2025 • FOREST AREA</text>
+      <text x="12" y="48" font-size="8.6" font-weight="900" fill="#0f172a">#1 Russia</text>
+      <rect x="80" y="38" width="152" height="13" rx="5" fill="#15803d"/>
+      <text x="226" y="47.5" text-anchor="end" font-size="8" font-weight="900" fill="#fff">832.6 M ha</text>
+      <text x="12" y="69" font-size="8.6" font-weight="800" fill="#334155">#2 Brazil</text>
+      <rect x="80" y="59" width="106" height="13" rx="5" fill="#0284c7"/>
+      <text x="12" y="90" font-size="8.8" font-weight="900" fill="#3b28cc">#9 India ★</text>
+      <rect x="80" y="80" width="66" height="13" rx="5" fill="#3b28cc"/>
+      <text x="142" y="89.5" text-anchor="end" font-size="8" font-weight="900" fill="#fff">72.7 M ha</text>
+      <rect x="10" y="103" width="224" height="33" rx="6" fill="#ffffff" stroke="#bbf7d0"/>
+      <text x="122" y="116" text-anchor="middle" font-size="8.2" font-weight="900" fill="#15803d">India: #3 in Net Annual Forest Gain</text>
+      <text x="122" y="129" text-anchor="middle" font-size="7.9" font-weight="700" fill="#475569">World Forest: ~4.14 B ha (32% Land)</text>
+    </svg>`;
+  }
+  if (type === "TIGER_DENSITY") {
+    return `
+    <svg width="244" height="146" viewBox="0 0 244 146" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="244" height="146" rx="10" fill="#fffbeb" stroke="#b45309" stroke-opacity="0.45" stroke-width="1.6"/>
+      <rect x="8" y="8" width="228" height="20" rx="6" fill="#b45309"/>
+      <text x="122" y="21.5" text-anchor="middle" font-size="8.1" font-weight="800" fill="#ffffff">🐯 GLOBAL TIGER DENSITY TOP 3</text>
+      <text x="12" y="49" font-size="8.4" font-weight="800" fill="#0f172a">1. Bandipur (KA)</text>
+      <rect x="104" y="39" width="128" height="13" rx="5" fill="#d97706"/>
+      <text x="12" y="71" font-size="8.4" font-weight="800" fill="#0f172a">2. Corbett (UK)</text>
+      <rect x="104" y="61" width="114" height="13" rx="5" fill="#f59e0b"/>
+      <text x="12" y="93" font-size="8.5" font-weight="900" fill="#15803d">3. Kaziranga ★</text>
+      <rect x="104" y="83" width="100" height="13" rx="5" fill="#16a34a"/>
+      <text x="199" y="92.5" text-anchor="end" font-size="7.8" font-weight="900" fill="#fff">18.65/100</text>
+      <rect x="10" y="106" width="224" height="28" rx="6" fill="#ffffff" stroke="#fde68a"/>
+      <text x="122" y="123.5" text-anchor="middle" font-size="8.4" font-weight="900" fill="#92400e">Kaziranga (Assam): 148 Tigers (2024)</text>
+    </svg>`;
+  }
+  return "";
+}
+
+/* ============================================================================
+   2. 4 SUPPLEMENTARY PDF FACT CARDS MODAL ("📚 Fact Cards (4)")
+   ============================================================================ */
+let activeFactTab = 1;
+let fcPausedByModal = false;
+
+function openFactCardsModal(tabNo = 1) {
+  if (!isSubmitted && !document.getElementById("testView").classList.contains("hidden") && !isPaused) {
+    isPaused = true;
+    fcPausedByModal = true;
+  } else {
+    fcPausedByModal = false;
+  }
+  activeFactTab = tabNo;
+  renderFactCardsModal();
+}
+
+function renderFactCardsModal() {
+  const tabs = [
+    { id: 1, label: "1. Ramsar Summary (P.4)" },
+    { id: 2, label: "2. Sone River Map (P.7)" },
+    { id: 3, label: "3. Nepal Glacier Map (P.14)" },
+    { id: 4, label: "4. Carlsberg Ridge (P.58)" }
+  ];
+
+  let content = "";
+  if (activeFactTab === 1) {
+    content = `
+      <div style="text-align:center;margin-bottom:10px;">
+        <svg viewBox="0 0 460 110" style="width:100%;max-width:460px;height:auto;">
+          <rect x="0" y="0" width="460" height="110" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="230" y="24" text-anchor="middle" font-size="12" font-weight="900" fill="#14532d">RAMSAR CONVENTION ON WETLANDS (PAGE 4)</text>
+          <rect x="16" y="38" width="136" height="56" rx="8" fill="#ffffff" stroke="#86efac"/>
+          <text x="84" y="58" text-anchor="middle" font-size="14" font-weight="900" fill="#15803d">103</text>
+          <text x="84" y="76" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">India Total (#1 Asia)</text>
+          <rect x="162" y="38" width="136" height="56" rx="8" fill="#ffffff" stroke="#86efac"/>
+          <text x="230" y="58" text-anchor="middle" font-size="14" font-weight="900" fill="#3b28cc">20</text>
+          <text x="230" y="76" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Tamil Nadu (#1 State)</text>
+          <rect x="308" y="38" width="136" height="56" rx="8" fill="#ffffff" stroke="#86efac"/>
+          <text x="376" y="58" text-anchor="middle" font-size="14" font-weight="900" fill="#0284c7">14</text>
+          <text x="376" y="76" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Uttar Pradesh (#2)</text>
+        </svg>
+      </div>
+      <div class="fc-grid">
+        <div class="fc-item"><strong>Signed</strong>2 February 1971 (Ramsar, Iran)</div>
+        <div class="fc-item"><strong>Came Into Force</strong>21 December 1975</div>
+        <div class="fc-item"><strong>India Total</strong>103 Ramsar Sites (Highest in Asia)</div>
+        <div class="fc-item"><strong>Top States</strong>#1 Tamil Nadu (20) • #2 Uttar Pradesh (14)</div>
+      </div>`;
+  } else if (activeFactTab === 2) {
+    content = `
+      <div style="text-align:center;margin-bottom:10px;">
+        <svg viewBox="0 0 460 120" style="width:100%;max-width:460px;height:auto;">
+          <rect x="0" y="0" width="460" height="120" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="230" y="22" text-anchor="middle" font-size="11.5" font-weight="900" fill="#0c4a6e">SONE RIVER BASIN FLOW (PAGE 7)</text>
+          <path d="M 38,92 C 110,88 180,68 260,58 C 330,50 380,45 422,42" fill="none" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="38" cy="92" r="6" fill="#dc2626"/><text x="38" y="109" text-anchor="middle" font-size="8.5" font-weight="900" fill="#991b1b">Amarkantak (CG)</text>
+          <circle cx="135" cy="79" r="4.5" fill="#0369a1"/><text x="135" y="96" text-anchor="middle" font-size="8" font-weight="800" fill="#1e293b">Shahdol / Sidhi</text>
+          <circle cx="242" cy="60" r="4.5" fill="#0369a1"/><text x="242" y="78" text-anchor="middle" font-size="8" font-weight="800" fill="#1e293b">Sonbhadra (UP)</text>
+          <circle cx="335" cy="49" r="4.5" fill="#0369a1"/><text x="335" y="67" text-anchor="middle" font-size="8" font-weight="800" fill="#1e293b">Rohtas</text>
+          <circle cx="422" cy="42" r="6" fill="#16a34a"/><text x="410" y="34" text-anchor="middle" font-size="8.5" font-weight="900" fill="#14532d">Maner, Patna (Ganga)</text>
+        </svg>
+      </div>
+      <div class="fc-grid">
+        <div class="fc-item"><strong>Origin</strong>Amarkantak Hills, Maikal Range, Chhattisgarh</div>
+        <div class="fc-item"><strong>Merges With Ganga</strong>Near Maner, Patna (Bihar)</div>
+        <div class="fc-item"><strong>5 States</strong>Chhattisgarh → MP → UP → Jharkhand → Bihar</div>
+        <div class="fc-item"><strong>Tributaries &amp; Places</strong>Johila, Gopad, Rihand • Anuppur, Singroli, Sonbhadra, Rohtas</div>
+      </div>`;
+  } else if (activeFactTab === 3) {
+    content = `
+      <div style="text-align:center;margin-bottom:10px;">
+        <svg viewBox="0 0 460 115" style="width:100%;max-width:460px;height:auto;">
+          <rect x="0" y="0" width="460" height="115" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+          <text x="230" y="22" text-anchor="middle" font-size="11.5" font-weight="900" fill="#991b1b">LANGTANG LIRUNG GLACIER COLLAPSE PATH (PAGE 14)</text>
+          <rect x="14" y="42" width="96" height="44" rx="7" fill="#fee2e2" stroke="#dc2626"/>
+          <text x="62" y="61" text-anchor="middle" font-size="8.5" font-weight="900" fill="#991b1b">Glacier Collapse</text>
+          <text x="62" y="75" text-anchor="middle" font-size="7.8" font-weight="700" fill="#7f1d1d">Tibet/Nepal Border</text>
+          <text x="122" y="68" text-anchor="middle" font-size="13" font-weight="900" fill="#dc2626">➔</text>
+          <rect x="134" y="42" width="102" height="44" rx="7" fill="#fff" stroke="#fca5a5"/>
+          <text x="185" y="61" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0f172a">Lende Khola</text>
+          <text x="185" y="75" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">➔ Bhotekoshi River</text>
+          <text x="248" y="68" text-anchor="middle" font-size="13" font-weight="900" fill="#dc2626">➔</text>
+          <rect x="260" y="42" width="84" height="44" rx="7" fill="#fff" stroke="#fca5a5"/>
+          <text x="302" y="61" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0f172a">Syapru Besi</text>
+          <text x="302" y="75" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">Trishuli River</text>
+          <text x="356" y="68" text-anchor="middle" font-size="13" font-weight="900" fill="#0284c7">➔</text>
+          <rect x="368" y="42" width="78" height="44" rx="7" fill="#e0f2fe" stroke="#0284c7"/>
+          <text x="407" y="61" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0369a1">Narayani</text>
+          <text x="407" y="75" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0c4a6e">Gandak (Bihar)</text>
+        </svg>
+      </div>
+      <div class="fc-grid">
+        <div class="fc-item"><strong>Trigger</strong>Glacier Collapse near Langtang Lirung Peak (26 Aug 2026)</div>
+        <div class="fc-item"><strong>Impact</strong>Destroyed border checkpoint; hit Rasuwa, Nuwakot &amp; Dhading</div>
+      </div>`;
+  } else {
+    content = `
+      <div style="text-align:center;margin-bottom:10px;">
+        <svg viewBox="0 0 460 115" style="width:100%;max-width:460px;height:auto;">
+          <rect x="0" y="0" width="460" height="115" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+          <text x="230" y="22" text-anchor="middle" font-size="11.5" font-weight="900" fill="#1e3a8a">CARLSBERG RIDGE — TECTONIC BOUNDARY (PAGE 58)</text>
+          <rect x="24" y="40" width="144" height="52" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+          <text x="96" y="63" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1e3a8a">AFRICAN PLATE</text>
+          <text x="96" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1d4ed8">Yemen • Madagascar</text>
+          <text x="230" y="58" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626">◄ Divergent ►</text>
+          <text x="230" y="76" text-anchor="middle" font-size="9" font-weight="900" fill="#0f172a">Carlsberg Ridge</text>
+          <rect x="292" y="40" width="144" height="52" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+          <text x="364" y="63" text-anchor="middle" font-size="10.5" font-weight="900" fill="#14532d">INDO-AUSTRALIAN</text>
+          <text x="364" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803d">India • Indian Ocean</text>
+        </svg>
+      </div>
+      <div class="fc-grid">
+        <div class="fc-item"><strong>Location</strong>Northern section of Central Indian Ridge (b/w Yemen, India &amp; Madagascar)</div>
+        <div class="fc-item"><strong>Significance</strong>Divergent plate boundary; India's ISA contract for Polymetallic Sulphides</div>
+      </div>`;
+  }
+
+  openModal(
+    "📚 PDF Reference Fact Cards & Maps (4 Slides)",
+    `<div class="fc-tabs">
+      ${tabs.map(t => `<button class="fc-tab ${activeFactTab === t.id ? 'active' : ''}" onclick="activeFactTab=${t.id}; renderFactCardsModal()">${t.label}</button>`).join("")}
+    </div>${content}`,
+    `<button class="btn-primary" onclick="closeFactCardsModal()">Close</button>`,
+    false
+  );
+}
+
+function closeFactCardsModal() {
+  closeModal();
+  if (fcPausedByModal) { isPaused = false; fcPausedByModal = false; }
+}
+
+/* ============================================================================
+   3. ALL 61 VERBATIM QUESTIONS — ENVIRONMENT CA 2026 PART 1 (STRICTLY FROM PDF)
+   ============================================================================ */
+const ALL_QUESTIONS = [
+  /* ---------- BATCH 1A: Q1 - Q31 ---------- */
+  {
+    id: 1, chapter: "B1A", tag: "Ramsar • P.2", ans: 0,
+    q_en: `Sukhna Lake (सुखना झील), Recently Designated As A Ramsar Site, Is Located In Which Union Territory?`,
+    q_hi: `सुखना झील, जिसे हाल ही में रामसर साइट नामित किया गया है, किस केंद्र शासित प्रदेश में स्थित है?`,
+    opts: ["Chandigarh", "Delhi", "Jammu And Kashmir", "Ladakh"],
+    kp_en: ["1st Ramsar Site of Chandigarh", "Man-Made Lake @ Shivalik Foothills", "Announced by: Bhupender Yadav (MoEFCC)"],
+    kp_hi: ["चंडीगढ़ की पहली रामसर साइट", "मानव निर्मित झील • शिवालिक की तलहटी", "घोषणा: भूपेंद्र यादव (MoEFCC)"],
+    facts_en: ["Species: Common Pochard, Pallas's Fish Eagle, Black Pond Turtle"],
+    facts_hi: ["प्रजातियाँ: कॉमन पोचार्ड, पलास फिश ईगल, ब्लैक पॉन्ड टर्टल"],
+    svg: { title: "Chandigarh (Sukhna)", rows: ["1st Ramsar Site of Chandigarh", "Shivalik Foothills • Man-Made"], col: "#0369a1" }
+  },
+  {
+    id: 2, chapter: "B1A", tag: "Ramsar • P.3", ans: 2,
+    q_en: `Sauj Jheel (सौज झील), Recently Designated As A Ramsar Site, Is Located In Which State?`,
+    q_hi: `सौज झील, जिसे हाल ही में रामसर साइट नामित किया गया है, किस राज्य में स्थित है?`,
+    opts: ["Haryana", "Sikkim", "Uttar Pradesh", "Nagaland"],
+    kp_en: ["14th Ramsar Site of Uttar Pradesh", "Location: Mainpuri Dist., near Saman BS", "Species: Sarus Crane, Greater Spotted Eagle"],
+    kp_hi: ["उत्तर प्रदेश की 14वीं रामसर साइट", "स्थान: मैनपुरी जिला, समान पक्षी अभयारण्य के पास", "प्रजातियाँ: सारस क्रेन, ग्रेटर स्पॉटेड ईगल"],
+    facts_en: ["India Total: 103 Ramsar Sites • #1 TN (20), #2 UP (14)"],
+    facts_hi: ["भारत कुल: 103 रामसर स्थल • #1 तमिलनाडु (20), #2 UP (14)"],
+    svg: { title: "Uttar Pradesh (Sauj)", rows: ["14th Ramsar Site of UP", "Mainpuri • Sarus Crane"], col: "#15803d" }
+  },
+  {
+    id: 3, chapter: "B1A", tag: "Award • P.5", ans: 2,
+    q_en: `Which City Ranked First In The Above 10 Lakh Population Category In 5th Swachh Vayu Sarvekshan 2026? (PIB)`,
+    q_hi: `5वें स्वच्छ वायु सर्वेक्षण 2026 में 10 लाख से अधिक आबादी श्रेणी में किस शहर को पहला स्थान मिला? (PIB)`,
+    opts: ["Indore", "Jabalpur", "Lucknow", "Bhopal"],
+    kp_en: ["Cat 1 (10L+): #1 Lucknow, #2 Indore, #3 Jabalpur", "Conducted by: MoEFCC under NCAP"],
+    kp_hi: ["श्रेणी 1 (10L+): #1 लखनऊ, #2 इंदौर, #3 जबलपुर", "आयोजक: MoEFCC (NCAP के तहत)"],
+    facts_en: ["Cat 2 (3–10L): #1 Rourkela (Odisha)", "Cat 3 (<3L): #1 Kalinganagar (Odisha)"],
+    facts_hi: ["श्रेणी 2 (3–10L): #1 राउरकेला (ओडिशा)", "श्रेणी 3 (<3L): #1 कलिंगनगर (ओडिशा)"],
+    specialSvg: "VAYU_RANK"
+  },
+  {
+    id: 4, chapter: "B1A", tag: "River Deal • P.6", ans: 1,
+    q_en: `The Sone River Water Sharing Agreement Was Signed Between Which Two States?`,
+    q_hi: `सोन नदी जल बंटवारा समझौता किन दो राज्यों के बीच हुआ था?`,
+    opts: ["Bihar And Uttar Pradesh", "Bihar And Jharkhand", "Jharkhand And Chhattisgarh", "Bihar And Madhya Pradesh"],
+    kp_en: ["MoU @ New Delhi: Bihar (5.75 MAF) & Jharkhand (2 MAF)", "CMs: Samrat Choudhary & Hemant Soren (HM Amit Shah)"],
+    kp_hi: ["समझौता (नई दिल्ली): बिहार (5.75 MAF) व झारखंड (2 MAF)", "सीएम: सम्राट चौधरी व हेमंत सोरेन (गृह मंत्री अमित शाह)"],
+    facts_en: ["Origin: Amarkantak Hills (CG) → Merges with Ganga @ Maner, Patna"],
+    facts_hi: ["उद्गम: अमरकंटक पहाड़ियाँ (CG) → गंगा में विलय: मनेर, पटना"],
+    specialSvg: "SONE_DEAL"
+  },
+  {
+    id: 5, chapter: "B1A", tag: "First • P.8", ans: 3,
+    q_en: `India's 1st LNG-Powered Train Flagged Off From Which Railway Station?`,
+    q_hi: `भारत की पहली एलएनजी-संचालित ट्रेन को किस रेलवे स्टेशन से हरी झंडी दिखाई गई?`,
+    opts: ["Gandhinagar Railway Station", "Ahmedabad Junction", "Vadodara Railway Station", "Sabarmati Railway Station"],
+    kp_en: ["Location: Sabarmati Railway Station, Ahmedabad (GJ)", "Flagged off by: Union HM Amit Shah"],
+    kp_hi: ["स्थान: साबरमती रेलवे स्टेशन, अहमदाबाद (गुजरात)", "हरी झंडी: केंद्रीय गृह मंत्री अमित शाह"],
+    facts_en: ["Tech: LNG-Diesel Dual-Fuel System", "LNG = Liquefied Natural Gas"],
+    facts_hi: ["तकनीक: LNG-डीजल डुअल-फ्यूल सिस्टम", "LNG = लिक्विफाइड नेचुरल गैस"],
+    svg: { title: "Sabarmati Station", rows: ["Ahmedabad, Gujarat", "LNG-Diesel Dual-Fuel Train"], col: "#3b28cc" }
+  },
+  {
+    id: 6, chapter: "B1A", tag: "First • P.9", ans: 3,
+    q_en: `Asia's First Desert Night Safari Is Being Developed In Which State?`,
+    q_hi: `एशिया की पहली डेजर्ट नाइट सफारी किस राज्य में विकसित की जा रही है?`,
+    opts: ["Rajasthan", "Madhya Pradesh", "Maharashtra", "Gujarat"],
+    kp_en: ["Location: Deesa, Banaskantha, Gujarat", "Approved by: Central Zoo Authority (CZA)"],
+    kp_hi: ["स्थान: डीसा, बनासकांठा, गुजरात", "स्वीकृति: केंद्रीय चिड़ियाघर प्राधिकरण (CZA)"],
+    facts_en: ["Purpose: Wildlife Conservation & Eco-Tourism"],
+    facts_hi: ["उद्देश्य: वन्यजीव संरक्षण और इको-टूरिज्म"],
+    svg: { title: "Gujarat (Deesa)", rows: ["Asia's 1st Desert Night Safari", "Banaskantha • Approved by CZA"], col: "#b45309" }
+  },
+  {
+    id: 7, chapter: "B1A", tag: "Project • P.10", ans: 1,
+    q_en: `Kishau Multipurpose Project Is Being Developed On Which River?`,
+    q_hi: `किशाऊ बहुउद्देशीय परियोजना किस नदी पर विकसित की जा रही है?`,
+    opts: ["Yamuna", "Tons", "Sutlej", "Beas"],
+    kp_en: ["River: Tons (Largest Tributary of Yamuna)", "Dam: 232.6 m Concrete Gravity Dam"],
+    kp_hi: ["नदी: टोंस (यमुना की सबसे बड़ी सहायक नदी)", "बांध: 232.6 मीटर कंक्रीट ग्रेविटी डैम"],
+    facts_en: ["National Project (90% Central Funding)", "6 States/UT: HP, UK, UP, HR, RJ & Delhi"],
+    facts_hi: ["राष्ट्रीय परियोजना (90% केंद्र फंडिंग)", "6 राज्य/UT: HP, UK, UP, HR, RJ व दिल्ली"],
+    svg: { title: "Tons River (Kishau)", rows: ["232.6m Concrete Gravity Dam", "90% Central Funding • 6 States"], col: "#0284c7" }
+  },
+  {
+    id: 8, chapter: "B1A", tag: "First • P.11", ans: 2,
+    q_en: `Which Port Has Become India's 1st Scope-2 Emission-Free Major Port?`,
+    q_hi: `कौन सा बंदरगाह भारत का पहला स्कोप-2 उत्सर्जन-मुक्त प्रमुख बंदरगाह बन गया है?`,
+    opts: ["Jawaharlal Nehru Port", "Deendayal Port", "V.O. Chidambaranar Port", "Paradip Port"],
+    kp_en: ["V.O.C. Port (Tamil Nadu)", "Scope-2 = Indirect GHG from purchased electricity"],
+    kp_hi: ["वी.ओ.सी. बंदरगाह (तमिलनाडु)", "स्कोप-2 = खरीदी गई बिजली से अप्रत्यक्ष GHG उत्सर्जन"],
+    facts_en: ["Also 1st Port with ISO 50001 Energy Management certification"],
+    facts_hi: ["ISO 50001 ऊर्जा प्रबंधन प्रमाणन पाने वाला पहला बंदरगाह भी"],
+    svg: { title: "V.O.C. Port (TN)", rows: ["1st Scope-2 Emission-Free", "1st Port with ISO 50001"], col: "#15803d" }
+  },
+  {
+    id: 9, chapter: "B1A", tag: "First • P.12", ans: 2,
+    q_en: `Himachal Pradesh's First Ozone-Based Drinking Water Treatment Project Is Being Established In Which Place?`,
+    q_hi: `हिमाचल प्रदेश की पहली ओजोन-आधारित पेयजल उपचार परियोजना किस स्थान पर स्थापित की जा रही है?`,
+    opts: ["Dehradun", "Shimla", "Dehra", "Mandi"],
+    kp_en: ["Location: Dehra, Kangra District, HP", "Announced by: CM Sukhvinder Singh Sukhu"],
+    kp_hi: ["स्थान: देहरा, कांगड़ा जिला, हिमाचल प्रदेश", "घोषणा: सीएम सुखविंदर सिंह सुक्खू"],
+    facts_en: ["Tech: Ozone gas disinfects water & improves taste"],
+    facts_hi: ["तकनीक: ओजोन गैस पानी को कीटाणुरहित कर स्वाद सुधारती है"],
+    svg: { title: "Dehra, Kangra (HP)", rows: ["1st Ozone Water Project (HP)", "Disinfects & Improves Taste"], col: "#0284c7" }
+  },
+  {
+    id: 10, chapter: "B1A", tag: "Disaster • P.13", ans: 2,
+    q_en: `The August 2026 Flash Flood In Nepal Was Primarily Triggered By What Natural Event?`,
+    q_hi: `अगस्त 2026 में नेपाल में आई अचानक बाढ़ मुख्य रूप से किस प्राकृतिक घटना से उत्पन्न हुई थी?`,
+    opts: ["Earthquake", "Volcanic Eruption", "Glacier Collapse", "Cyclone"],
+    kp_en: ["26 Aug 2026 • Near Langtang Lirung Peak", "Districts: Rasuwa, Nuwakot, Dhading"],
+    kp_hi: ["26 अगस्त 2026 • लांगटांग लिरुंग पीक के पास", "जिले: रसुवा, नुवाकोट, धाडिंग"],
+    facts_en: ["Path: Bhotekoshi → Trishuli → Narayani (Gandak in Bihar)"],
+    facts_hi: ["मार्ग: भोटेकोशी → त्रिशूली → नारायणी (बिहार में गंडक)"],
+    specialSvg: "GLACIER_FLOW"
+  },
+  {
+    id: 11, chapter: "B1A", tag: "Report • P.15", ans: 1,
+    q_en: `How Much Degraded And Deforested Land Did India Bring Under Restoration During 2011-2020?`,
+    q_hi: `2011-2020 के दौरान भारत ने कितनी क्षरित और वनों की कटाई वाली भूमि को पुनर्स्थापना के अंतर्गत लाया?`,
+    opts: ["18.76 Million Hectares", "21.76 Million Hectares", "26 Million Hectares", "31.76 Million Hectares"],
+    kp_en: ["2nd Progress Report: Bonn Challenge (MoEFCC & IUCN)", "India 2030 Target: 26 M Hectares"],
+    kp_hi: ["बॉन चैलेंज 2री प्रगति रिपोर्ट (MoEFCC व IUCN)", "भारत का 2030 लक्ष्य: 26 मिलियन हेक्टेयर"],
+    facts_en: ["#1 State: Telangana (4.18 M ha) → MP", "Bonn Challenge (Germany, 2011): 350 M ha by 2030"],
+    facts_hi: ["#1 राज्य: तेलंगाना (4.18 M ha) → MP", "बॉन चैलेंज (2011): वैश्विक लक्ष्य 350 M ha"],
+    specialSvg: "BONN_BAR"
+  },
+  {
+    id: 12, chapter: "B1A", tag: "Survey • P.16", ans: 2,
+    q_en: `Who Prepared India's First Comprehensive Catalogue Of Lepidoptera?`,
+    q_hi: `लेपिडोप्टेरा की भारत की पहली व्यापक सूची किसने तैयार की?`,
+    opts: ["Botanical Survey Of India", "ICAR", "Zoological Survey Of India", "Wildlife Institute Of India"],
+    kp_en: ["Prepared by: Zoological Survey of India (ZSI)", "Lepidoptera = Butterflies + Moths"],
+    kp_hi: ["तैयारकर्ता: भारतीय प्राणी सर्वेक्षण (ZSI)", "लेपिडोप्टेरा = तितलियाँ + पतंगे (Moths)"],
+    facts_en: ["Total: 13,703 Species (Butterflies: 1,417 | Moths: 12,286)"],
+    facts_hi: ["कुल: 13,703 प्रजातियाँ (तितलियाँ: 1,417 | पतंगे: 12,286)"],
+    specialSvg: "LEPIDOPTERA"
+  },
+  {
+    id: 13, chapter: "B1A", tag: "Ramsar • P.17", ans: 2,
+    q_en: `Glaw Lake, Recently Designated As A Ramsar Site, Is Located In Which State?`,
+    q_hi: `ग्लॉ झील, जिसे हाल ही में रामसर साइट नामित किया गया है, किस राज्य में स्थित है?`,
+    opts: ["Assam", "Sikkim", "Arunachal Pradesh", "Nagaland"],
+    kp_en: ["1st Ramsar Site of Arunachal Pradesh", "India's 101st Ramsar Site"],
+    kp_hi: ["अरुणाचल प्रदेश की पहली रामसर साइट", "भारत की 101वीं रामसर साइट"],
+    facts_en: ["Location: Kamlang Tiger Reserve & WLS, Lohit Dist., Eastern Himalayas"],
+    facts_hi: ["स्थान: कमलांग टाइगर रिजर्व व WLS, लोहित जिला, पूर्वी हिमालय"],
+    svg: { title: "Arunachal Pradesh", rows: ["Glaw Lake • 101st Ramsar Site", "Kamlang TR, Lohit District"], col: "#15803d" }
+  },
+  {
+    id: 14, chapter: "B1A", tag: "Days • P.18", ans: 0,
+    q_en: `When Is World Environment Day Observed Every year`,
+    q_hi: `विश्व पर्यावरण दिवस कब मनाया जाता है?`,
+    opts: ["5th June", "6th June", "4th June", "7th June"],
+    kp_en: ["Observed: 5th June (Est. by UNGA in 1972)", "2026 Host: Azerbaijan"],
+    kp_hi: ["तिथि: 5 जून (UNGA द्वारा 1972 में स्थापित)", "2026 मेजबान: अजरबैजान"],
+    facts_en: ['Theme 2026: "Inspired by Nature: For Climate. For Our Future."'],
+    facts_hi: ['थीम 2026: "Inspired by Nature: For Climate. For Our Future."'],
+    svg: { title: "5th June (Env. Day)", rows: ["Host 2026: Azerbaijan", "Est. by UNGA in 1972"], col: "#16a34a" }
+  },
+  {
+    id: 15, chapter: "B1A", tag: "First • P.19", ans: 1,
+    q_en: `India's First AI-Powered Bird Sanctuary Is Being Developed In Which State?`,
+    q_hi: `भारत का पहला एआई-संचालित पक्षी अभयारण्य किस राज्य में विकसित किया जा रहा है?`,
+    opts: ["Gujarat", "Maharashtra", "Karnataka", "Kerala"],
+    kp_en: ["Location: Thane Creek Flamingo Sanctuary (TCFS)", "Near Mumbai, Maharashtra"],
+    kp_hi: ["स्थान: ठाणे क्रीक फ्लेमिंगो अभयारण्य (TCFS)", "मुंबई के पास, महाराष्ट्र"],
+    facts_en: ["Project Cost: ₹45 Crore"],
+    facts_hi: ["परियोजना लागत: ₹45 करोड़"],
+    svg: { title: "Maharashtra (TCFS)", rows: ["1st AI-Powered Bird Sanctuary", "Thane Creek • Cost ₹45 Cr"], col: "#be185d" }
+  },
+  {
+    id: 16, chapter: "B1A", tag: "First • P.20", ans: 0,
+    q_en: `What Is The Name Of India's First Hydrogen-Powered Train?`,
+    q_hi: `भारत की पहली हाइड्रोजन से चलने वाली ट्रेन का नाम क्या है?`,
+    opts: ["NaMo Green Rail", "Vande Bharat Green", "Hydrogen Express", "Amrit Green Rail"],
+    kp_en: ["Name: NaMo Green Rail (Flagged off by PM Modi)", "Route: Jind–Sonipat (Haryana)"],
+    kp_hi: ["नाम: नमो ग्रीन रेल (पीएम मोदी द्वारा हरी झंडी)", "मार्ग: जींद–सोनीपत (हरियाणा)"],
+    facts_en: ["10 Coaches (2 Hydrogen Power Cars, 1200 kW)", "Byproduct: Water Vapour"],
+    facts_hi: ["10 कोच (2 हाइड्रोजन पावर कार, 1200 kW)", "उप-उत्पाद: जल वाष्प"],
+    svg: { title: "NaMo Green Rail", rows: ["Jind–Sonipat (Haryana)", "1200 kW • Water Vapour"], col: "#0284c7" }
+  },
+  {
+    id: 17, chapter: "B1A", tag: "BHS • P.21", ans: 1,
+    q_en: `Borjuli Biodiversity Heritage Site Is Located In Which State?`,
+    q_hi: `बोरजुली जैव विविधता विरासत स्थल किस राज्य में स्थित है?`,
+    opts: ["Arunachal Pradesh", "Assam", "Meghalaya", "West Bengal"],
+    kp_en: ["Location: Borjuli Village, Sonitpur Dist., Assam", "Declared by: National Biodiversity Authority (NBA)"],
+    kp_hi: ["स्थान: बोरजुली गाँव, सोनितपुर जिला, असम", "घोषणा: राष्ट्रीय जैव विविधता प्राधिकरण (NBA)"],
+    facts_en: ["Purpose: Conserving Wild Rice (Oryza rufipogon)"],
+    facts_hi: ["उद्देश्य: जंगली चावल (Oryza rufipogon) का संरक्षण"],
+    svg: { title: "Assam (Borjuli BHS)", rows: ["Sonitpur District • By NBA", "Conserving Wild Rice"], col: "#15803d" }
+  },
+  {
+    id: 18, chapter: "B1A", tag: "First • P.22", ans: 2,
+    q_en: `India's First Commercial-Scale Coal-to-Ammonium Nitrate Project Is Being Set Up In Which State?`,
+    q_hi: `भारत की पहली वाणिज्यिक स्तर की कोल-टू-अमोनियम नाइट्रेट परियोजना किस राज्य में स्थापित की जा रही है?`,
+    opts: ["Jharkhand", "Chhattisgarh", "Odisha", "Madhya Pradesh"],
+    kp_en: ["Location: Lakhanpur, Jharsuguda, Odisha", "By: Bharat Coal Gasification & Chemicals (CIL + BHEL)"],
+    kp_hi: ["स्थान: लखनपुर, झारसुगुड़ा, ओडिशा", "निर्माता: भारत कोल गैसीफिकेशन (कोल इंडिया + BHEL)"],
+    facts_en: ["Cost: ₹25,016 Cr | Capacity: 2,000 TPD", "NH₄NO₃: Fertilizers & Industrial Explosives"],
+    facts_hi: ["लागत: ₹25,016 करोड़ | क्षमता: 2,000 TPD", "NH₄NO₃: उर्वरक और औद्योगिक विस्फोटक"],
+    svg: { title: "Odisha (Jharsuguda)", rows: ["CIL + BHEL • ₹25,016 Cr", "2,000 TPD • NH4NO3"], col: "#3b28cc" }
+  },
+  {
+    id: 19, chapter: "B1A", tag: "Fuel • P.23", ans: 2,
+    q_en: `E85 Fuel Contains Approximately How Much Ethanol?`,
+    q_hi: `E85 ईंधन में लगभग कितना इथेनॉल होता है?`,
+    opts: ["20%", "50%", "80-85%", "100%"],
+    kp_en: ["E85 = 80–85% Ethanol (C₂H₅OH) + 14–19% Petrol", "Launched by: Hardeep Singh Puri (5 June)"],
+    kp_hi: ["E85 = 80–85% इथेनॉल + 14–19% पेट्रोल", "लॉन्च: हरदीप सिंह पुरी (5 जून)"],
+    facts_en: ["For Flex-Fuel Vehicles (FFVs) | Price: ₹20/Litre", "EBP Programme launched: 2003"],
+    facts_hi: ["फ्लेक्स-फ्यूल वाहनों (FFVs) हेतु | मूल्य: ₹20/लीटर", "EBP कार्यक्रम: 2003 में शुरू"],
+    svg: { title: "80–85% Ethanol (E85)", rows: ["Flex-Fuel Vehicles • ₹20/L", "EBP Programme: 2003"], col: "#16a34a" }
+  },
+  {
+    id: 20, chapter: "B1A", tag: "First • P.24", ans: 1,
+    q_en: `Which District Has Been Declared India's First Pearl Farming Cluster?`,
+    q_hi: `किस जिले को भारत का पहला मोती पालन क्लस्टर घोषित किया गया है?`,
+    opts: ["Patna", "Hazaribag", "Pilibhit", "Raipur"],
+    kp_en: ["Hazaribag (Jharkhand): 1st Pearl Farming Cluster", "Under: PM Matsya Sampada Yojana (PMMSY)"],
+    kp_hi: ["हजारीबाग (झारखंड): पहला मोती पालन क्लस्टर", "योजना: PM मत्स्य संपदा योजना (PMMSY)"],
+    facts_en: ["PMMSY Launched: 10 Sept 2020 (M/o Fisheries, Animal Husbandry & Dairying)"],
+    facts_hi: ["PMMSY लॉन्च: 10 सितंबर 2020 (मत्स्य पालन मंत्रालय)"],
+    svg: { title: "Hazaribag (Jharkhand)", rows: ["1st Pearl Farming Cluster", "Under PMMSY (10 Sept 2020)"], col: "#0284c7" }
+  },
+  {
+    id: 21, chapter: "B1A", tag: "First • P.25", ans: 1,
+    q_en: `India's First Satellite-Tagged Ganges Soft-Shell Turtle Was Released In Which National Park?`,
+    q_hi: `भारत का पहला सैटेलाइट-टैग किया गया गंगा सॉफ्ट-शेल कछुआ किस राष्ट्रीय उद्यान में छोड़ा गया?`,
+    opts: ["Jim Corbett National Park", "Kaziranga National Park", "Ranthambore National Park", "Bandipur National Park"],
+    kp_en: ["Released in: Kaziranga National Park (Assam)", "Species: Nilssonia gangetica"],
+    kp_hi: ["छोड़ा गया: काजीरंगा राष्ट्रीय उद्यान (असम)", "प्रजाति: निल्सोनिया गंगेटिका"],
+    facts_en: ["WPA 1972: Schedule I | IUCN Status: Endangered"],
+    facts_hi: ["WPA 1972: अनुसूची I | IUCN दर्जा: लुप्तप्राय (Endangered)"],
+    svg: { title: "Kaziranga NP (Assam)", rows: ["Nilssonia gangetica", "WPA Schedule I • Endangered"], col: "#15803d" }
+  },
+  {
+    id: 22, chapter: "B1A", tag: "100th Ramsar • P.26", ans: 2,
+    q_en: `Jai Prakash Narayan Bird Sanctuary Is Located In Which State?`,
+    q_hi: `जय प्रकाश नारायण पक्षी अभयारण्य किस राज्य में स्थित है?`,
+    opts: ["Tamil Nadu", "Bihar", "Uttar Pradesh", "Rajasthan"],
+    kp_en: ["Surha Tal (JPN Bird Sanctuary) = 100th Ramsar Site", "Location: Ballia District, Uttar Pradesh"],
+    kp_hi: ["सुरहा ताल (JPN पक्षी अभयारण्य) = 100वीं रामसर साइट", "स्थान: बलिया जिला, उत्तर प्रदेश"],
+    facts_en: ["Type: Natural Oxbow Lake on Ganga River Basin"],
+    facts_hi: ["प्रकार: गंगा नदी बेसिन पर प्राकृतिक गोखुर झील (Oxbow)"],
+    svg: { title: "Uttar Pradesh (Ballia)", rows: ["100th Ramsar • Surha Tal", "Natural Oxbow Lake (Ganga)"], col: "#3b28cc" }
+  },
+  {
+    id: 23, chapter: "B1A", tag: "99th Ramsar • P.27", ans: 3,
+    q_en: `Shekha Jheel Bird Sanctuary Is Located In Which State?`,
+    q_hi: `शेखा झील पक्षी अभयारण्य किस राज्य में स्थित है?`,
+    opts: ["Tamil Nadu", "Bihar", "Rajasthan", "Uttar Pradesh"],
+    kp_en: ["Shekha Jheel BS = India's 99th Ramsar Site", "Location: Aligarh, Uttar Pradesh"],
+    kp_hi: ["शेखा झील BS = भारत की 99वीं रामसर साइट", "स्थान: अलीगढ़, उत्तर प्रदेश"],
+    facts_en: ["100th: Surha Tal (Ballia, UP) | 101st: Glaw Lake (Arunachal)"],
+    facts_hi: ["100वीं: सुरहा ताल (बलिया, UP) | 101वीं: ग्लॉ झील (अरुणाचल)"],
+    svg: { title: "Uttar Pradesh (Aligarh)", rows: ["99th Ramsar Site of India", "Shekha Jheel Bird Sanctuary"], col: "#0284c7" }
+  },
+  {
+    id: 24, chapter: "B1A", tag: "Species • P.28", ans: 2,
+    q_en: `Osbeckia zubeengargiana, New Plant Species Has Been Discovered In Which National Park?`,
+    q_hi: `नई पौधे की प्रजाति ओस्बेकिया जुबेनगार्गियाना किस राष्ट्रीय उद्यान में खोजी गई है?`,
+    opts: ["Kaziranga National Park", "Jim Corbett National Park", "Manas National Park", "Sundarbans National Park"],
+    kp_en: ["Discovered in: Manas National Park (Assam)", "Named after: Assamese singer Zubeen Garg"],
+    kp_hi: ["खोज: मानस राष्ट्रीय उद्यान (असम)", "नामकरण: असमिया गायक जुबीन गर्ग के नाम पर"],
+    facts_en: ["Manas National Park (Assam) = UNESCO World Heritage Site"],
+    facts_hi: ["मानस राष्ट्रीय उद्यान (असम) = यूनेस्को विश्व धरोहर स्थल"],
+    svg: { title: "Manas NP (Assam)", rows: ["Osbeckia zubeengargiana", "Named after Zubeen Garg"], col: "#6d28d9" }
+  },
+  {
+    id: 25, chapter: "B1A", tag: "Hydro • P.29", ans: 3,
+    q_en: `Shongtong-Karchham Hydroelectric Project Is Located On Which River?`,
+    q_hi: `शोंगटोंग-करछम जलविद्युत परियोजना किस नदी पर स्थित है?`,
+    opts: ["Beas", "Chenab", "Ravi", "Sutlej"],
+    kp_en: ["River: Sutlej River", "Location: Kinnaur District, Himachal Pradesh"],
+    kp_hi: ["नदी: सतलुज नदी", "स्थान: किन्नौर जिला, हिमाचल प्रदेश"],
+    facts_en: ["Project Capacity: 450 MW"],
+    facts_hi: ["परियोजना क्षमता: 450 मेगावाट"],
+    svg: { title: "Sutlej River (HP)", rows: ["Shongtong-Karchham • 450 MW", "Kinnaur District, HP"], col: "#0284c7" }
+  },
+  {
+    id: 26, chapter: "B1A", tag: "River • P.30", ans: 3,
+    q_en: `Musi River Rejuvenation Project Is Launched In Which State?`,
+    q_hi: `मूसी नदी कायाकल्प परियोजना किस राज्य में शुरू की गई है?`,
+    opts: ["Karnataka", "Maharashtra", "Andhra Pradesh", "Telangana"],
+    kp_en: ["Flagship initiative of Telangana Government", "Aim: Clean & restore Musi River"],
+    kp_hi: ["तेलंगाना सरकार की प्रमुख पहल", "उद्देश्य: मूसी नदी की सफाई और पुनरुद्धार"],
+    facts_en: ["Musi River flows through Hyderabad"],
+    facts_hi: ["मूसी नदी हैदराबाद से होकर बहती है"],
+    svg: { title: "Telangana (Musi)", rows: ["Flows through Hyderabad", "River Rejuvenation Project"], col: "#0369a1" }
+  },
+  {
+    id: 27, chapter: "B1A", tag: "Wildlife • P.31", ans: 0,
+    q_en: `Which African Country Supplied 9 Cheetahs To India Under Project Cheetah On 28th Feb 2026?`,
+    q_hi: `28 फरवरी 2026 को प्रोजेक्ट चीता के तहत किस अफ्रीकी देश ने भारत को 9 चीते दिए?`,
+    opts: ["Botswana", "Uganda", "Mali", "Kenya"],
+    kp_en: ["9 Cheetahs from Botswana → Kuno NP (MP)", "World's 1st Cheetah Rehabilitation Project"],
+    kp_hi: ["बोत्सवाना से 9 चीते → कूनो राष्ट्रीय उद्यान (MP)", "विश्व का पहला चीता पुनर्वास प्रोजेक्ट"],
+    facts_en: ["Earlier: 12 Cheetahs from South Africa & 8 from Namibia → Kuno NP (MP)"],
+    facts_hi: ["पूर्व में: 12 दक्षिण अफ्रीका और 8 नामीबिया से → कूनो NP (MP)"],
+    svg: { title: "Botswana (9 Cheetahs)", rows: ["28 Feb 2026 → Kuno NP (MP)", "Earlier: 12 SA + 8 Namibia"], col: "#b45309" }
+  },
+  {
+    id: 28, chapter: "B1A", tag: "Ramsar • P.32", ans: 0,
+    q_en: `Patna Bird Sanctuary Is Located In Which State?`,
+    q_hi: `पटना पक्षी अभयारण्य किस राज्य में स्थित है?`,
+    opts: ["Uttar Pradesh", "Bihar", "Rajasthan", "Madhya Pradesh"],
+    kp_en: ["Patna Bird Sanctuary: Etah District, UP", "Added with Chhari-Dhand Wetland (Kutch, Gujarat)"],
+    kp_hi: ["पटना पक्षी अभयारण्य: एटा जिला, उत्तर प्रदेश", "छारी-धंड वेटलैंड (कच्छ, गुजरात) के साथ जोड़ा गया"],
+    facts_en: ["Gujarat (5 Ramsar): Chhari-Dhand, Khijadiya, Nalsarovar, Thol, Wadhvana"],
+    facts_hi: ["गुजरात (5 रामसर): छारी-धंड, खिजड़िया, नलसरोवर, थोल, वाधवाना"],
+    svg: { title: "Uttar Pradesh (Etah)", rows: ["Patna BS ≠ Bihar!", "With Chhari-Dhand (Gujarat)"], col: "#0369a1" }
+  },
+  {
+    id: 29, chapter: "B1A", tag: "Hydro • P.33", ans: 1,
+    q_en: `The Kalai-II Hydropower Project Is Planned On Which River?`,
+    q_hi: `कलाई-II जलविद्युत परियोजना किस नदी पर बनाई गई है?`,
+    opts: ["Ganga", "Lohit", "Yamuna", "Tapti"],
+    kp_en: ["River: Lohit River (Brahmaputra Tributary)", "Location: Anjaw Dist., Arunachal Pradesh | 1,200 MW"],
+    kp_hi: ["नदी: लोहित नदी (ब्रह्मपुत्र की सहायक)", "स्थान: अंजॉ जिला, अरुणाचल प्रदेश | 1,200 MW"],
+    facts_en: ["Bird Found: Critically Endangered White-bellied Heron"],
+    facts_hi: ["पक्षी: गंभीर रूप से संकटग्रस्त व्हाइट-बेलिड हेरॉन"],
+    svg: { title: "Lohit River (1200 MW)", rows: ["Anjaw, Arunachal Pradesh", "White-Bellied Heron Habitat"], col: "#0284c7" }
+  },
+  {
+    id: 30, chapter: "B1A", tag: "First • P.34", ans: 2,
+    q_en: `Which Wildlife Sanctuary Has Been Declared Kerala's First Butterfly Sanctuary?`,
+    q_hi: `किस वन्यजीव अभयारण्य को केरल का पहला तितली अभयारण्य घोषित किया गया है?`,
+    opts: ["Wayanad Wildlife Sanctuary", "Periyar Wildlife Sanctuary", "Aralam Wildlife Sanctuary", "Silent Valley National Park"],
+    kp_en: ["Renamed as: Aralam Butterfly Sanctuary", "Location: Kannur District, Kerala (Western Ghats)"],
+    kp_hi: ["नया नाम: अरालम तितली अभयारण्य", "स्थान: कन्नूर जिला, केरल (पश्चिमी घाट)"],
+    facts_en: ["India's & Kerala's 1st Butterfly Sanctuary"],
+    facts_hi: ["भारत और केरल का पहला तितली अभयारण्य"],
+    svg: { title: "Aralam WLS (Kerala)", rows: ["Aralam Butterfly Sanctuary", "Kannur • Western Ghats"], col: "#15803d" }
+  },
+  {
+    id: 31, chapter: "B1A", tag: "First • P.35", ans: 2,
+    q_en: `World's Largest Green Ammonia Project Is Being Developed In Which State?`,
+    q_hi: `दुनिया की सबसे बड़ी ग्रीन अमोनिया परियोजना किस राज्य में विकसित की जा रही है?`,
+    opts: ["Gujarat", "Maharashtra", "Andhra Pradesh", "Karnataka"],
+    kp_en: ["Location: Kakinada, Andhra Pradesh (1.5 MTPA)", "By: AM Green ($10 Billion investment)"],
+    kp_hi: ["स्थान: काकीनाडा, आंध्र प्रदेश (1.5 MTPA)", "निर्माता: AM ग्रीन ($10 बिलियन निवेश)"],
+    facts_en: ["Green Ammonia (NH₃): Produced via Solar/Wind renewable energy"],
+    facts_hi: ["ग्रीन अमोनिया (NH₃): सौर/पवन नवीकरणीय ऊर्जा से निर्मित"],
+    svg: { title: "Andhra Pradesh", rows: ["Kakinada • AM Green ($10B)", "1.5 MTPA Green Ammonia"], col: "#16a34a" }
+  },
+
+  /* ---------- BATCH 1B: Q32 - Q61 ---------- */
+  {
+    id: 32, chapter: "B1B", tag: "First • P.36", ans: 1,
+    q_en: `Keyi Panyor District, Became India's First Bio-Happy District, Is Located In Which State?`,
+    q_hi: `केई पन्योर जिला, जो भारत का पहला बायो-हैप्पी जिला बना, किस राज्य में स्थित है?`,
+    opts: ["Assam", "Arunachal Pradesh", "Meghalaya", "Nagaland"],
+    kp_en: ["Bio-Happy = Happy People + Healthy Nature", "State: Arunachal Pradesh"],
+    kp_hi: ["बायो-हैप्पी = खुशहाल लोग + स्वस्थ प्रकृति", "राज्य: अरुणाचल प्रदेश"],
+    facts_en: ['Term "Bio-Happiness" coined by: Dr. M.S. Swaminathan'],
+    facts_hi: ['"बायो-हैप्पीनेस" शब्द: डॉ. एम.एस. स्वामीनाथन द्वारा दिया गया'],
+    svg: { title: "Arunachal Pradesh", rows: ["Keyi Panyor • 1st Bio-Happy", "Term by M.S. Swaminathan"], col: "#15803d" }
+  },
+  {
+    id: 33, chapter: "B1B", tag: "ESZ • P.37", ans: 1,
+    q_en: `Kumbhalgarh Wildlife Sanctuary, Recently Declared An Eco-Sensitive Zone, Is Located In Which State?`,
+    q_hi: `कुंभलगढ़ वन्यजीव अभयारण्य, जिसे हाल ही में इको-सेंसिटिव ज़ोन घोषित किया गया है, किस राज्य में स्थित है?`,
+    opts: ["Gujarat", "Rajasthan", "Madhya Pradesh", "Uttar Pradesh"],
+    kp_en: ["Location: Aravalli Range, Rajasthan", "Declared by: MoEFCC"],
+    kp_hi: ["स्थान: अरावली पर्वतमाला, राजस्थान", "घोषणा: MoEFCC द्वारा"],
+    facts_en: ["ESZs declared under: Environment (Protection) Act, 1986"],
+    facts_hi: ["ESZ घोषणा: पर्यावरण (संरक्षण) अधिनियम, 1986 के तहत"],
+    svg: { title: "Rajasthan (Aravalli)", rows: ["Kumbhalgarh WLS → ESZ", "Under EPA 1986"], col: "#b45309" }
+  },
+  {
+    id: 34, chapter: "B1B", tag: "Energy • P.38", ans: 2,
+    q_en: `Which State Has The Highest Renewable Energy Capacity In India?`,
+    q_hi: `भारत में किस राज्य में सबसे अधिक नवीकरणीय ऊर्जा क्षमता है?`,
+    opts: ["Rajasthan", "Tamil Nadu", "Gujarat", "Maharashtra"],
+    kp_en: ["Gujarat: Top Renewable Energy State", "Total RE Capacity: 42.5 GW (16.5% share)"],
+    kp_hi: ["गुजरात: शीर्ष नवीकरणीय ऊर्जा राज्य", "कुल RE क्षमता: 42.5 GW (16.5% हिस्सेदारी)"],
+    facts_en: ["Khavda (Gujarat) also hosts the World's Largest RE Park (30 GW)"],
+    facts_hi: ["खावड़ा (गुजरात) में विश्व का सबसे बड़ा RE पार्क (30 GW) भी है"],
+    svg: { title: "Gujarat (42.5 GW)", rows: ["#1 Renewable Energy State", "16.5% National Share"], col: "#16a34a" }
+  },
+  {
+    id: 35, chapter: "B1B", tag: "Cyclone • P.39", ans: 1,
+    q_en: `Which Country Was Hit By Cyclone Gezani In 2026?`,
+    q_hi: `2026 में चक्रवात गेज़ानी की चपेट में कौन सा देश आया था?`,
+    opts: ["Mozambique", "Madagascar", "Indonesia", "Philippines"],
+    kp_en: ["Cyclone Gezani (2026) hit Madagascar", "Region: Southwest Indian Ocean"],
+    kp_hi: ["चक्रवात गेज़ानी (2026) ने मेडागास्कर को प्रभावित किया", "क्षेत्र: दक्षिण-पश्चिम हिंद महासागर"],
+    facts_en: ["Madagascar was also hit earlier by Tropical Cyclone Gamane"],
+    facts_hi: ["मेडागास्कर पहले उष्णकटिबंधीय चक्रवात गमाने से भी प्रभावित हुआ था"],
+    svg: { title: "Madagascar", rows: ["Hit by Cyclone Gezani (2026)", "SW Indian Ocean"], col: "#0284c7" }
+  },
+  {
+    id: 36, chapter: "B1B", tag: "Ramsar • P.40", ans: 0,
+    q_en: `Kopra Jalashay Is Located In Which State?`,
+    q_hi: `कोपरा जलाशय किस राज्य में स्थित है?`,
+    opts: ["Chhattisgarh", "Gujarat", "Uttarakhand", "Rajasthan"],
+    kp_en: ["1st Ramsar Site of Chhattisgarh (Bilaspur Dist.)", "Added with Siliserh Lake (Alwar, Rajasthan)"],
+    kp_hi: ["छत्तीसगढ़ की पहली रामसर साइट (बिलासपुर जिला)", "सिलीसेढ़ झील (अलवर, राजस्थान) के साथ जोड़ी गई"],
+    facts_en: ["Other Rajasthan Ramsar Sites: Keoladeo NP, Sambhar, Khichan, Menar"],
+    facts_hi: ["राजस्थान के अन्य रामसर स्थल: केवलादेव, सांभर, खिचन, मेनार"],
+    svg: { title: "Chhattisgarh (Bilaspur)", rows: ["1st Ramsar Site of CG", "With Siliserh Lake (RJ)"], col: "#15803d" }
+  },
+  {
+    id: 37, chapter: "B1B", tag: "Tiger • P.41", ans: 1,
+    q_en: `Ramgarh Vishdhari Tiger Reserve Is Located In Which State?`,
+    q_hi: `रामगढ़ विषधारी टाइगर रिजर्व किस राज्य में स्थित है?`,
+    opts: ["Madhya Pradesh", "Rajasthan", "Utrakhand", "Tamil Nadu"],
+    kp_en: ["IAF airlifted tigress PN-224: Pench TR (MP) → Ramgarh Vishdhari (RJ)", "India's 2nd inter-state tiger relocation"],
+    kp_hi: ["IAF ने बाघिन PN-224 को पेंच TR (MP) → रामगढ़ विषधारी (RJ) पहुँचाया", "भारत का दूसरा अंतर-राज्यीय बाघ स्थानांतरण"],
+    facts_en: ["1st Relocation (2018): Kanha TR (MP) → Satkosia TR (Odisha)"],
+    facts_hi: ["पहला स्थानांतरण (2018): कान्हा TR (MP) → सतकोसिया TR (ओडिशा)"],
+    svg: { title: "Rajasthan (RVTR)", rows: ["Tigress PN-224 from Pench", "2nd Inter-State Relocation"], col: "#b45309" }
+  },
+  {
+    id: 38, chapter: "B1B", tag: "Tiger • P.42", ans: 2,
+    q_en: `Which State Became A Tiger State After 33 Years As Declared By NTCA?`,
+    q_hi: `एनटीसीए द्वारा घोषित 33 वर्षों के बाद कौन सा राज्य बाघ राज्य बन गया?`,
+    opts: ["Madhya Pradesh", "Rajasthan", "Gujarat", "Maharashtra"],
+    kp_en: ["Gujarat declared Tiger State after 33 years by NTCA", "Tiger confirmed in Ratanmahal WLS (Dahod Dist.)"],
+    kp_hi: ["NTCA द्वारा 33 वर्ष बाद गुजरात बाघ राज्य घोषित", "रतनमहल WLS (दाहोद जिला) में बाघ की पुष्टि"],
+    facts_en: ["NTCA = National Tiger Conservation Authority"],
+    facts_hi: ["NTCA = राष्ट्रीय बाघ संरक्षण प्राधिकरण"],
+    svg: { title: "Gujarat (After 33 Yrs)", rows: ["Ratanmahal WLS, Dahod", "Declared by NTCA"], col: "#b45309" }
+  },
+  {
+    id: 39, chapter: "B1B", tag: "Award • P.43", ans: 3,
+    q_en: `Who Won The 2025 UNEP Champions Of The Earth Award?`,
+    q_hi: `2025 UNEP चैंपियंस ऑफ द अर्थ अवार्ड किसने जीता?`,
+    opts: ["Madhav Gadgil", "Vandana Shiva", "Sunita Narain", "Supriya Sahu"],
+    kp_en: ["Winner: Supriya Sahu (ACS, Tamil Nadu)", "Highest Environmental Honour by UNEP"],
+    kp_hi: ["विजेता: सुप्रिया साहू (अतिरिक्त मुख्य सचिव, तमिलनाडु)", "UNEP का सर्वोच्च पर्यावरण सम्मान"],
+    facts_en: ["UNEP = United Nations Environment Programme"],
+    facts_hi: ["UNEP = संयुक्त राष्ट्र पर्यावरण कार्यक्रम"],
+    svg: { title: "Supriya Sahu (TN)", rows: ["2025 Champions of the Earth", "Highest Honour by UNEP"], col: "#3b28cc" }
+  },
+  {
+    id: 40, chapter: "B1B", tag: "Cyclone • P.44", ans: 3,
+    q_en: `Which Country Named Cyclone Ditwah?`,
+    q_hi: `चक्रवात Ditwah का नाम किस देश ने रखा है?`,
+    opts: ["Oman", "Iran", "Saudi Arabia", "Yemen"],
+    kp_en: ["Named by: Yemen", "Affected: Sri Lanka & Southern India"],
+    kp_hi: ["नामकरण: यमन", "प्रभावित क्षेत्र: श्रीलंका और दक्षिणी भारत"],
+    facts_en: ["North Indian Ocean cyclone naming rotation"],
+    facts_hi: ["उत्तरी हिंद महासागर चक्रवात नामकरण सूची"],
+    svg: { title: "Yemen (Ditwah)", rows: ["Hit Sri Lanka & South India", "Cyclone Ditwah"], col: "#0284c7" }
+  },
+  {
+    id: 41, chapter: "B1B", tag: "Forest • P.45", ans: 3,
+    q_en: `Saranda Forest Is Located In Which State?`,
+    q_hi: `सारंडा वन किस राज्य में स्थित है?`,
+    opts: ["Tamil Nadu", "Tripura", "Gujarat", "Jharkhand"],
+    kp_en: ["Asia's Largest Sal Forest • Near Jamshedpur, Jharkhand", "SC ordered Jharkhand to declare it a Wildlife Sanctuary"],
+    kp_hi: ["एशिया का सबसे बड़ा साल वन • जमशेदपुर के पास, झारखंड", "SC ने इसे वन्यजीव अभयारण्य घोषित करने का आदेश दिया"],
+    facts_en: ["Known for dense Sal tree ecosystem"],
+    facts_hi: ["घने साल वृक्ष पारिस्थितिकी तंत्र के लिए प्रसिद्ध"],
+    svg: { title: "Jharkhand (Saranda)", rows: ["Asia's Largest Sal Forest", "SC Order → Wildlife Sanctuary"], col: "#15803d" }
+  },
+  {
+    id: 42, chapter: "B1B", tag: "Volcano • P.46", ans: 1,
+    q_en: `Which Volcano Recently Erupted After 12,000 Years?`,
+    q_hi: `हाल ही में 12,000 साल बाद कौन सा ज्वालामुखी फटा`,
+    opts: ["Popocatépetl", "Hayli Gubbi", "Kilauea", "Mount Etna"],
+    kp_en: ["Hayli Gubbi Volcano: Afar region, Ethiopia", "Erupted after 12,000 years"],
+    kp_hi: ["हेली गुब्बी ज्वालामुखी: अफार क्षेत्र, इथियोपिया", "12,000 वर्षों बाद विस्फोट"],
+    facts_en: ["Ash Plume entered India via Gujarat & Rajasthan, reaching Delhi"],
+    facts_hi: ["राख का गुबार गुजरात व राजस्थान होते हुए दिल्ली पहुँचा"],
+    svg: { title: "Hayli Gubbi (Ethiopia)", rows: ["Erupted After 12,000 Yrs", "Ash Reached GJ, RJ & Delhi"], col: "#dc2626" }
+  },
+  {
+    id: 43, chapter: "B1B", tag: "ESZ • P.47", ans: 3,
+    q_en: `Parvati-Arga Bird Sanctuary Of Which State Declared Eco-Sensitive Zone?`,
+    q_hi: `किस राज्य के पार्वती-अर्गा पक्षी अभयारण्य को इको-सेंसिटिव ज़ोन घोषित किया गया?`,
+    opts: ["Uttarakhand", "Bihar", "Gujarat", "Uttar Pradesh"],
+    kp_en: ["Location: Gonda District, Uttar Pradesh", "Declared Eco-Sensitive Zone (ESZ)"],
+    kp_hi: ["स्थान: गोंडा जिला, उत्तर प्रदेश", "इको-सेंसिटिव ज़ोन (ESZ) घोषित"],
+    facts_en: ["ESZs are declared under Environment (Protection) Act, 1986"],
+    facts_hi: ["ESZ की घोषणा पर्यावरण (संरक्षण) अधिनियम, 1986 के तहत"],
+    svg: { title: "Uttar Pradesh (Gonda)", rows: ["Parvati-Arga Bird Sanctuary", "Declared Eco-Sensitive Zone"], col: "#15803d" }
+  },
+  {
+    id: 44, chapter: "B1B", tag: "Ramsar • P.48", ans: 0,
+    q_en: `Gogabeel Lake Is Located In Which State?`,
+    q_hi: `गोगाबील झील किस राज्य में स्थित है? ?`,
+    opts: ["Bihar", "Gujarat", "Uttarakhand", "Rajasthan"],
+    kp_en: ["94th Ramsar Site of India • Oxbow Lake", "Manihari, Katihar (b/w Ganga & Mahananda)"],
+    kp_hi: ["भारत की 94वीं रामसर साइट • गोखुर झील", "मनिहारी, कटिहार (गंगा व महानंदा के बीच)"],
+    facts_en: ["Bihar (6 Ramsar): Gogabeel, Gokul (Buxar), Udaipur (W Champaran), Kanwar (Begusarai), Nagi & Nakti (Jamui)"],
+    facts_hi: ["बिहार (6 रामसर): गोगाबील, गोकुल, उदयपुर, कांवर, नागी व नकटी"],
+    svg: { title: "Bihar (Katihar)", rows: ["94th Ramsar • Oxbow Lake", "Bihar Total = 6 Ramsar Sites"], col: "#0369a1" }
+  },
+  {
+    id: 45, chapter: "B1B", tag: "IUCN • P.49", ans: 1,
+    q_en: `Which Country Became The 90th Member Of IUCN?`,
+    q_hi: `कौन सा देश आईयूसीएन का 90 वां सदस्य बना?`,
+    opts: ["Fiji", "Tuvalu", "Vanuatu", "Kiribati"],
+    kp_en: ["Tuvalu: 90th State Member of IUCN", "Capital: Vaiaku (Pacific Ocean)"],
+    kp_hi: ["तुवालु: IUCN का 90वां सदस्य देश", "राजधानी: वायाकु (प्रशांत महासागर)"],
+    facts_en: ["One of the world's most climate-vulnerable nations"],
+    facts_hi: ["विश्व के सबसे अधिक जलवायु-संवेदनशील देशों में से एक"],
+    svg: { title: "Tuvalu (90th IUCN)", rows: ["Capital: Vaiaku • Pacific", "Climate-Vulnerable Nation"], col: "#0284c7" }
+  },
+  {
+    id: 46, chapter: "B1B", tag: "First • P.50", ans: 3,
+    q_en: `In Which State Is India's First Dugong Conservation Reserve Located?`,
+    q_hi: `भारत का पहला डुगोंग संरक्षण रिजर्व किस राज्य में स्थित है?`,
+    opts: ["Gujarat", "Kerala", "Andhra Pradesh", "Tamil Nadu"],
+    kp_en: ["Location: Palk Bay, Tamil Nadu (IUCN Recognized)", "Dugong = Herbivorous Marine Mammal ('Sea Cow')"],
+    kp_hi: ["स्थान: पाक खाड़ी, तमिलनाडु (IUCN द्वारा मान्यता)", "डुगोंग = शाकाहारी समुद्री स्तनपायी ('समुद्री गाय')"],
+    facts_en: ["WPA 1972 Schedule I • Found: Gulf of Mannar, Palk Bay, Gulf of Kutch, A&N"],
+    facts_hi: ["WPA 1972 अनुसूची I • क्षेत्र: मन्नार की खाड़ी, पाक खाड़ी, कच्छ, A&N"],
+    svg: { title: "Tamil Nadu (Palk Bay)", rows: ["1st Dugong Reserve • IUCN", "Sea Cow • WPA Schedule I"], col: "#0369a1" }
+  },
+  {
+    id: 47, chapter: "B1B", tag: "First • P.51", ans: 1,
+    q_en: `In Which District Was Rajasthan's First Namo Biodiversity Park Inaugurated?`,
+    q_hi: `राजस्थान के पहले नमो जैव विविधता पार्क का उद्घाटन किस जिले में किया गया?`,
+    opts: ["Jaipur", "Alwar", "Jodhpur", "Udaipur"],
+    kp_en: ["Named: 'NAMO VAN' • Pratap Bandh, Alwar (RJ)", "Inaugurated by: Bhupender Yadav (MoEFCC)"],
+    kp_hi: ["नाम: 'नमो वन' • प्रताप बांध, अलवर (राजस्थान)", "उद्घाटन: भूपेंद्र यादव (MoEFCC)"],
+    facts_en: ["Rajasthan's 1st Namo Biodiversity Park"],
+    facts_hi: ["राजस्थान का पहला नमो जैव विविधता पार्क"],
+    svg: { title: "Alwar (NAMO VAN)", rows: ["Pratap Bandh, Rajasthan", "Inaugurated by Bhupender Yadav"], col: "#15803d" }
+  },
+  {
+    id: 48, chapter: "B1B", tag: "First • P.52", ans: 1,
+    q_en: `Which Country Launched Southeast Asia's 1st Coral Larvae Cryobank?`,
+    q_hi: `किस देश ने दक्षिण पूर्व एशिया का पहला कोरल लार्वा क्रायोबैंक लॉन्च किया?`,
+    opts: ["Indonesia", "Philippines", "Malaysia", "Thailand"],
+    kp_en: ["Launched by: Philippines", "SE Asia's 1st Coral Larvae Cryobank"],
+    kp_hi: ["लॉन्च: फिलीपींस द्वारा", "दक्षिण-पूर्व एशिया का पहला कोरल लार्वा क्रायोबैंक"],
+    facts_en: ["Freezes & stores baby coral larvae to restore damaged coral reefs"],
+    facts_hi: ["क्षतिग्रस्त प्रवाल भित्तियों को पुनर्स्थापित करने हेतु कोरल लार्वा का संरक्षण"],
+    svg: { title: "Philippines", rows: ["1st Coral Larvae Cryobank", "Restores Damaged Coral Reefs"], col: "#be185d" }
+  },
+  {
+    id: 49, chapter: "B1B", tag: "Index • P.53", ans: 1,
+    q_en: `India Ranks Which Position Globally In Total Forest Area?`,
+    q_hi: `भारत कुल वन क्षेत्र में विश्व स्तर पर किस स्थान पर है?`,
+    opts: ["7th", "9th", "11th", "13th"],
+    kp_en: ["GFRA 2025 (by FAO): #1 Russia (832.6M ha), #2 Brazil, #9 India (72.7M ha)"],
+    kp_hi: ["GFRA 2025 (FAO): #1 रूस (832.6M ha), #2 ब्राजील, #9 भारत (72.7M ha)"],
+    facts_en: ["India = 3rd in Net Annual Forest Area Gain", "World Forest: ~4.14 B ha (32% of Earth's land)"],
+    facts_hi: ["शुद्ध वार्षिक वन क्षेत्र वृद्धि में भारत 3रे स्थान पर", "विश्व वन क्षेत्र: ~4.14 अरब हेक्टेयर (32% भूमि)"],
+    specialSvg: "GFRA_RANK"
+  },
+  {
+    id: 50, chapter: "B1B", tag: "Blue Flag • P.54", ans: 2,
+    q_en: `Shrivardhan Beach Is Located In Which State ?`,
+    q_hi: `श्रीवर्धन समुद्र तट किस राज्य में स्थित है?`,
+    opts: ["Gujarat", "Odisha", "Maharashtra", "Kerala"],
+    kp_en: ["5 Maharashtra Beaches got Blue Flag: Shrivardhan & Nagaon (Raigad)", "Guhagar & Ladghar (Ratnagiri), Parnaka (Palghar)"],
+    kp_hi: ["महाराष्ट्र के 5 तटों को ब्लू फ्लैग: श्रीवर्धन व नागांव (रायगढ़)", "गुहागर व लाडघर (रत्नागिरी), परनाका (पालघर)"],
+    facts_en: ["India's Total Blue Flag Beaches: 18"],
+    facts_hi: ["भारत में कुल ब्लू फ्लैग समुद्र तट: 18"],
+    svg: { title: "Maharashtra (Raigad)", rows: ["5 MH Beaches Got Blue Flag", "India Total = 18 Blue Flag"], col: "#0284c7" }
+  },
+  {
+    id: 51, chapter: "B1B", tag: "UNESCO • P.55", ans: 1,
+    q_en: `Which State's Cold Desert Biosphere Reserve, Recently Added To UNESCO's World Network?`,
+    q_hi: `किस राज्य का कोल्ड डेजर्ट बायोस्फीयर रिजर्व हाल ही में यूनेस्को के विश्व नेटवर्क में जोड़ा गया?`,
+    opts: ["Uttarakhand", "Himachal Pradesh", "Sikkim", "Arunachal Pradesh"],
+    kp_en: ["Cold Desert Biosphere Reserve: Lahaul & Spiti, HP", "Added to UNESCO WNBR"],
+    kp_hi: ["कोल्ड डेजर्ट बायोस्फीयर रिजर्व: लाहौल और स्पीति, HP", "UNESCO WNBR में शामिल"],
+    facts_en: ["Integrates: Pin Valley NP, Kibber WLS, Chandratal Wetland", "Fauna: Snow Leopard, Himalayan Ibex, Wolf, Red Fox"],
+    facts_hi: ["शामिल: पिन वैली NP, किब्बर WLS, चंद्रताल वेटलैंड", "जीव: हिम तेंदुआ, हिमालयन आइबेक्स, भेड़िया"],
+    svg: { title: "Himachal Pradesh", rows: ["Cold Desert BR → UNESCO", "Lahaul-Spiti • Snow Leopard"], col: "#3b28cc" }
+  },
+  {
+    id: 52, chapter: "B1B", tag: "Days • P.56", ans: 1,
+    q_en: `When Is "World Ozone Day" Celebrated Every Year?`,
+    q_hi: `हर साल “विश्व ओजोन दिवस" कब मनाया जाता है?`,
+    opts: ["15 Sept", "16 Sept", "14 Sept", "12 Sept"],
+    kp_en: ['16 Sept • Theme 2025: "From Science to Global Action"', "Ozone Layer: Stratosphere (blocks UV)"],
+    kp_hi: ['16 सितंबर • थीम 2025: "From Science to Global Action"', "ओजोन परत: समताप मंडल (UV किरणों से रक्षा)"],
+    facts_en: ["Montreal Protocol (1987): Stops ODS — Aerosols, CFCs, Halons"],
+    facts_hi: ["मॉन्ट्रियल प्रोटोकॉल (1987): ODS (एरोसोल, CFCs, हैलन) पर रोक"],
+    svg: { title: "16 Sept (Ozone Day)", rows: ["Stratosphere • Blocks UV", "Montreal Protocol (1987)"], col: "#0284c7" }
+  },
+  {
+    id: 53, chapter: "B1B", tag: "Ocean • P.57", ans: 0,
+    q_en: `Which Region Has India Obtained Exclusive Rights To Explore For Polymetallic Sulphides?`,
+    q_hi: `भारत ने पॉलीमेटैलिक सल्फाइड के अन्वेषण के लिए किस क्षेत्र में विशेष अधिकार प्राप्त किए हैं?`,
+    opts: ["Carlsberg Ridge", "Mid-Atlantic Ridge", "Afar Triple Junction", "Mariana Trench"],
+    kp_en: ["Agreement: ISA & Ministry of Earth Sciences", "India = 1st country with 2 ISA PMS contracts"],
+    kp_hi: ["समझौता: ISA व पृथ्वी विज्ञान मंत्रालय", "भारत = 2 ISA PMS अनुबंध वाला पहला देश"],
+    facts_en: ["PMS = Ocean-floor rocks (Zn, Cu, Pb, Ag, Au + Sulfur)", "Carlsberg Ridge = Divergent boundary (African & Indo-Australian plates)"],
+    facts_hi: ["PMS = समुद्री चट्टानें (Zn, Cu, Pb, Ag, Au + सल्फर)", "कार्ल्सबर्ग रिज = अफ्रीकी व इंडो-ऑस्ट्रेलियाई प्लेट सीमा"],
+    svg: { title: "Carlsberg Ridge", rows: ["ISA + MoES • 2 Contracts", "African & Indo-Aus Boundary"], col: "#1d4ed8" }
+  },
+  {
+    id: 54, chapter: "B1B", tag: "Policy • P.59", ans: 2,
+    q_en: `Which Ministry Launched India's First National Policy On Geothermal Energy In 2025?`,
+    q_hi: `2025 में किस मंत्रालय ने भूतापीय ऊर्जा पर भारत की पहली राष्ट्रीय नीति शुरू की?`,
+    opts: ["Mo Env, Forest & Climate Change", "Mo Earth Sciences", "Mo New and Renewable Energy", "Ministry of Power"],
+    kp_en: ["Launched by: Ministry of New & Renewable Energy (MNRE)", "Accelerates Clean Energy Transition"],
+    kp_hi: ["लॉन्च: नवीन एवं नवीकरणीय ऊर्जा मंत्रालय (MNRE)", "स्वच्छ ऊर्जा संक्रमण को गति देने हेतु"],
+    facts_en: ["India's Net Zero Carbon Emission Target: 2070"],
+    facts_hi: ["भारत का नेट ज़ीरो कार्बन उत्सर्जन लक्ष्य: 2070"],
+    svg: { title: "MNRE (Geothermal)", rows: ["1st National Geothermal Policy", "India Net Zero Target: 2070"], col: "#16a34a" }
+  },
+  {
+    id: 55, chapter: "B1B", tag: "Wildlife • P.60", ans: 1,
+    q_en: `Who Became India's First India-Born Adult Cheetah At Kuno National Park?`,
+    q_hi: `कूनो राष्ट्रीय उद्यान में भारत में जन्मी पहली वयस्क चीता कौन बनी?`,
+    opts: ["Sundari", "Mukhi", "Spotty", "Sheru"],
+    kp_en: ["Mukhi: Female cub born to Namibian cheetah Jwala", "Born: 29 March 2023 @ Kuno NP (MP)"],
+    kp_hi: ["मुखी: नामीबियाई चीता ज्वाला से जन्मी मादा शावक", "जन्म: 29 मार्च 2023 • कूनो राष्ट्रीय उद्यान (MP)"],
+    facts_en: ["Project Cheetah: 12 from South Africa + 8 from Namibia → Kuno NP"],
+    facts_hi: ["प्रोजेक्ट चीता: 12 दक्षिण अफ्रीका + 8 नामीबिया से → कूनो NP"],
+    svg: { title: "Mukhi (Kuno NP)", rows: ["1st India-Born Adult Cheetah", "Born 29 Mar 2023 to Jwala"], col: "#b45309" }
+  },
+  {
+    id: 56, chapter: "B1B", tag: "First • P.61", ans: 0,
+    q_en: `Who Launched India's First National Biofoundry Network In 2025?`,
+    q_hi: `2025 में भारत का पहला राष्ट्रीय बायोफाउंड्री नेटवर्क किसने लॉन्च किया?`,
+    opts: ["Dr. Jitendra Singh", "Narendra Modi", "Amit Shah", "Nirmala Sitharaman"],
+    kp_en: ["Launched by: Dr. Jitendra Singh (MoS Science & Tech)", "Under: BioE3 Policy (Economy, Environment, Employment)"],
+    kp_hi: ["लॉन्च: डॉ. जितेंद्र सिंह (विज्ञान एवं प्रौद्योगिकी राज्य मंत्री)", "BioE3 नीति के तहत लॉन्च"],
+    facts_en: ["India's Bioeconomy Target by 2030: $300 Billion"],
+    facts_hi: ["2030 तक भारत की बायोइकोनॉमी का लक्ष्य: $300 बिलियन"],
+    svg: { title: "Dr. Jitendra Singh", rows: ["1st Biofoundry Network (BioE3)", "2030 Bioeconomy: $300 Bn"], col: "#3b28cc" }
+  },
+  {
+    id: 57, chapter: "B1B", tag: "Species • P.62", ans: 0,
+    q_en: `Where Was The Rare Blue Pinkgill Mushroom Recently Discovered?`,
+    q_hi: `दुर्लभ ब्लू पिंकगिल मशरूम हाल ही में कहाँ खोजा गया था?`,
+    opts: ["Telangana", "Kerala", "Assam", "Madhya Pradesh"],
+    kp_en: ["Discovered in: Kagaznagar Forest, Telangana", "Native to: New Zealand"],
+    kp_hi: ["खोज: कागजनगर वन, तेलंगाना", "मूल स्थान: न्यूजीलैंड"],
+    facts_en: ["Rare bright-blue mushroom species"],
+    facts_hi: ["दुर्लभ चमकीले नीले रंग की मशरूम प्रजाति"],
+    svg: { title: "Telangana (Kagaznagar)", rows: ["Rare Blue Pinkgill Mushroom", "Native to New Zealand"], col: "#0284c7" }
+  },
+  {
+    id: 58, chapter: "B1B", tag: "ISA • P.63", ans: 3,
+    q_en: `Which country became the 107th member of the ISA?`,
+    q_hi: `कौन सा देश आईएसए का 107वां सदस्य बना?`,
+    opts: ["Nepal", "Bhutan", "Bangladesh", "Moldova"],
+    kp_en: ["Moldova: 107th Member of International Solar Alliance (ISA)", "Founded: 2015 @ COP-21 Paris by PM Modi"],
+    kp_hi: ["मोल्दोवा: अंतर्राष्ट्रीय सौर गठबंधन (ISA) का 107वां सदस्य", "स्थापना: 2015 (COP-21 पेरिस, पीएम मोदी)"],
+    facts_en: ["HQ: Gurugram (Haryana) | DG: Ashish Khanna"],
+    facts_hi: ["मुख्यालय: गुरुग्राम (हरियाणा) | महानिदेशक: आशीष खन्ना"],
+    svg: { title: "Moldova (107th ISA)", rows: ["ISA HQ: Gurugram • Est. 2015", "DG: Ashish Khanna"], col: "#f59e0b" }
+  },
+  {
+    id: 59, chapter: "B1B", tag: "Tiger • P.64", ans: 1,
+    q_en: `Kaziranga Tiger Reserve Is Located In Which State?`,
+    q_hi: `काजीरंगा टाइगर रिजर्व किस राज्य में स्थित है?`,
+    opts: ["West Bengal", "Assam", "Madhya Pradesh", "Kerala"],
+    kp_en: ["Kaziranga TR (Assam): 3rd Highest Tiger Density Globally", "Density: 18.65 tigers / 100 sq km (148 tigers in 2024)"],
+    kp_hi: ["काजीरंगा TR (असम): विश्व में 3रा सर्वाधिक बाघ घनत्व", "घनत्व: 18.65 बाघ / 100 वर्ग किमी (148 बाघ, 2024)"],
+    facts_en: ["Top 2 Density: #1 Bandipur TR (Karnataka) • #2 Corbett NP (Uttarakhand)"],
+    facts_hi: ["शीर्ष 2 घनत्व: #1 बांदीपुर TR (कर्नाटक) • #2 कॉर्बेट NP (उत्तराखंड)"],
+    specialSvg: "TIGER_DENSITY"
+  },
+  {
+    id: 60, chapter: "B1B", tag: "First • P.65", ans: 3,
+    q_en: `India's 1st 'Make In India' Green Hydrogen Plant Was Set Up At Which Port?`,
+    q_hi: `भारत का पहला 'मेक इन इंडिया' ग्रीन हाइड्रोजन प्लांट किस बंदरगाह पर स्थापित किया?`,
+    opts: ["Mundra Port", "Paradip Port", "Visakhapatnam Port", "Kandla Port"],
+    kp_en: ["Location: Kandla (Deendayal) Port, Gujarat", "Capacity: 1 MW Plant"],
+    kp_hi: ["स्थान: कांडला (दीनदयाल) बंदरगाह, गुजरात", "क्षमता: 1 मेगावाट संयंत्र"],
+    facts_en: ["Output: 140 MT Green Hydrogen Per Year"],
+    facts_hi: ["उत्पादन: 140 मीट्रिक टन ग्रीन हाइड्रोजन प्रति वर्ष"],
+    svg: { title: "Kandla Port (Gujarat)", rows: ["1st Make-in-India H2 Plant", "1 MW • 140 MT/Year"], col: "#16a34a" }
+  },
+  {
+    id: 61, chapter: "B1B", tag: "Ranking • P.66", ans: 2,
+    q_en: `India Became the ___ Largest Biofuel User in the World in 2024?`,
+    q_hi: `भारत 2024 में दुनिया का ___ सबसे बड़ा जैव ईंधन उपयोगकर्ता बन गया?`,
+    opts: ["2nd", "6th", "4th", "5th"],
+    kp_en: ["Report: Statistical Review of World Energy 2025", "India overtook China → 4th Largest Biofuel Consumer"],
+    kp_hi: ["रिपोर्ट: स्टैटिस्टिकल रिव्यू ऑफ वर्ल्ड एनर्जी 2025", "चीन को पछाड़कर भारत 4था सबसे बड़ा जैव ईंधन उपभोक्ता"],
+    facts_en: ["Examples: Ethanol (sugarcane/corn), Biodiesel (vegetable oil/animal fat)"],
+    facts_hi: ["उदाहरण: इथेनॉल (गन्ना/मक्का), बायोडीजल (वनस्पति तेल/पशु वसा)"],
+    svg: { title: "4th Largest (India)", rows: ["Overtook China in 2024", "Ethanol & Biodiesel"], col: "#15803d" }
+  }
+];
+
+/* ============================================================================
+   4. APP STATE & DRIFT-FREE SINGLE-TICKER 30-SECOND ENGINE
+   ============================================================================ */
+let activePart = "ALL"; // "ALL" | "B1A" | "B1B"
+let questions = [];
+let qState = [];
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let isAdvancing = false;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2500);
+}
+
+/* ============================================================================
+   5. LOCALSTORAGE TRACKER DATA MODEL
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1/3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function getPartLabel(code) {
+  if (code === "ALL") return "Env CA Part 1 — All (Q1–Q61)";
+  if (code === "B1A") return "Env CA Part 1 — Batch 1A (Q1–Q31)";
+  return "Env CA Part 1 — Batch 1B (Q32–Q61)";
+}
+function getBatchName(code) {
+  return code === "B1A" ? "Batch 1A" : "Batch 1B";
+}
+
+/* ============================================================================
+   6. INITIALIZATION & SECTION SWITCHING
+   ============================================================================ */
+function renderChapterTabs() {
+  const c1 = ALL_QUESTIONS.filter(q => q.chapter === "B1A").length;
+  const c2 = ALL_QUESTIONS.filter(q => q.chapter === "B1B").length;
+  const tabs = [
+    { code: "ALL", label: `All Part 1 (${ALL_QUESTIONS.length})` },
+    { code: "B1A", label: `Batch 1A: Q1–Q31 (${c1})` },
+    { code: "B1B", label: `Batch 1B: Q32–Q61 (${c2})` }
+  ];
+  document.getElementById("chapterTabs").innerHTML = tabs.map(t =>
+    `<button class="chap-pill ${activePart === t.code ? 'active' : ''}" onclick="requestPartSwitch('${t.code}')">${t.label}</button>`
+  ).join("");
+}
+
+function requestPartSwitch(code) {
+  if (code === activePart) return;
+  const hasProgress = qState.some(s => s.selected !== null || s.qSpent > 3);
+  if (hasProgress && !isSubmitted) {
+    openModal(
+      "Switch Test Section?",
+      `<p style="line-height:1.6;color:#334155;">Switching to <strong>${getPartLabel(code)}</strong> will restart the current attempt timer without submitting your current answers. Continue?</p>`,
+      `<button class="hdr-btn" onclick="closeModal()">Stay Here</button>
+       <button class="btn-primary" onclick="closeModal(); initTest('${code}')">Switch Section</button>`
+    );
+  } else {
+    initTest(code);
+  }
+}
+
+function initTest(partCode = activePart) {
+  stopTicker();
+  activePart = partCode;
+  questions = partCode === "ALL"
+    ? ALL_QUESTIONS.slice()
+    : ALL_QUESTIONS.filter(q => q.chapter === partCode);
+
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qRemaining: TEST_META.secPerQuestion,
+    qSpent: 0,
+    locked: false,
+    timedOut: false
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  isPaused = false;
+  isSubmitted = false;
+  isAdvancing = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(getPartLabel(activePart)) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent =
+    activePart === "ALL" ? TEST_META.examTitle : `RRB NTPC 2026 — ${getPartLabel(activePart)}`;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderChapterTabs();
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+/* ============================================================================
+   7. DRIFT-FREE SINGLE MASTER TICKER (1000ms, 30s PER QUESTION)
+   ============================================================================ */
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted || isAdvancing) return;
+    const st = qState[currentIdx];
+    if (!st) return;
+
+    if (st.locked) {
+      advanceAfterTimeout();
+      return;
+    }
+
+    if (st.qRemaining > 0) {
+      st.qRemaining -= 1;
+      st.qSpent += 1;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+    }
+
+    if (st.qRemaining <= 0) {
+      isAdvancing = true;
+      st.qRemaining = 0;
+      st.locked = true;
+      st.timedOut = true;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+      renderPaletteAndCounts();
+      playChime();
+      showToast(`⏰ Time up for Q${currentIdx + 1} (30s) — Auto-advancing...`, "warn");
+
+      setTimeout(() => {
+        advanceAfterTimeout();
+        isAdvancing = false;
+      }, 450);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) { clearInterval(masterTicker); masterTicker = null; }
+}
+
+function advanceAfterTimeout() {
+  if (isSubmitted) return;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < questions.length; i++) {
+    if (!qState[i].locked) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!qState[i].locked) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx !== -1) {
+    goToQuestion(nextIdx);
+  } else {
+    showToast("⏰ All questions completed — Auto-submitting test!", "success");
+    submitTest(true);
+  }
+}
+
+function formatMMSS(sec) {
+  return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+}
+
+function updateQuestionTimerUI() {
+  const st = qState[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const txt = document.getElementById("qTimerText");
+  const bar = document.getElementById("qProgressFill");
+  txt.textContent = formatMMSS(st.qRemaining);
+
+  const pct = (st.qRemaining / TEST_META.secPerQuestion) * 100;
+  bar.style.width = pct + "%";
+
+  pill.classList.remove("warn", "danger");
+  bar.classList.remove("warn", "danger");
+  if (st.qRemaining <= 5) {
+    pill.classList.add("danger");
+    bar.classList.add("danger");
+  } else if (st.qRemaining <= 10) {
+    pill.classList.add("warn");
+    bar.classList.add("warn");
+  }
+}
+
+function updateTotalTimerDisplay() {
+  const totalRem = qState.reduce((acc, s) => acc + s.qRemaining, 0);
+  document.getElementById("totHrs").textContent = String(Math.floor(totalRem / 3600)).padStart(2, "0");
+  document.getElementById("totMin").textContent = String(Math.floor((totalRem % 3600) / 60)).padStart(2, "0");
+  document.getElementById("totSec").textContent = String(totalRem % 60).padStart(2, "0");
+}
+
+/* ============================================================================
+   8. RENDERING ACTIVE QUESTION & PALETTE
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `${getBatchName(q.chapter)} • Q${q.id}`;
+  document.getElementById("qLockedBadge").classList.toggle("hidden", !st.locked);
+  document.getElementById("bookmarkBtn").classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${qText} <span class="q-source-tag">(${q.tag})</span>`;
+
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = q.opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''} ${st.locked ? 'locked' : ''}"
+         onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("clearRespBtn").disabled = st.locked;
+  document.getElementById("markReviewBtn").disabled = st.locked;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  const st = qState[currentIdx];
+  if (st.locked) {
+    showToast("🔒 Time expired for this question — response is locked.", "warn");
+    return;
+  }
+  st.selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  const st = qState[currentIdx];
+  if (st.locked) return;
+  st.selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked) st.marked = true;
+  renderPaletteAndCounts();
+  moveToNextManual();
+}
+
+function saveAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked && st.selected !== null) st.marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) openSubmitModal();
+  else moveToNextManual();
+}
+
+function moveToNextManual() {
+  if (currentIdx < questions.length - 1) goToQuestion(currentIdx + 1);
+  else goToQuestion(0);
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">
+      ${idx + 1}
+      ${st.locked ? '<span class="pal-lock">🔒</span>' : ''}
+    </button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your per-question 30-second timer and total timer are safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Time Left on Q: <strong>${formatMMSS(qState[currentIdx].qRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   9. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0, locked = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++; else unattempted++;
+    if (st.marked) marked++;
+    if (st.locked) locked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${getPartLabel(activePart)}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Timed Out 🔒</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${locked}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0, totalTime = 0;
+  const wrongQIds = [];
+  const partMap = {};
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    totalTime += st.qSpent;
+    const key = getBatchName(q.chapter);
+    if (!partMap[key]) partMap[key] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+    partMap[key].total++;
+
+    if (st.selected === null) {
+      skipped++;
+      partMap[key].skipped++;
+    } else if (st.selected === q.ans) {
+      right++;
+      partMap[key].right++;
+    } else {
+      wrong++;
+      partMap[key].wrong++;
+      wrongQIds.push("Q" + q.id);
+    }
+  });
+
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = getPartLabel(activePart);
+  const attemptNum = db.records.filter(r => r.chapter === chapLabel).length + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${uniqueDates.size} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right, wrong, attempted, unattempted: skipped,
+    score: rawScore, totalMarks, accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false, date: today, timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.slice(0, 8).join(", ")}${wrongQIds.length > 8 ? "…" : ""}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal(partMap);
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal(partMapArg = null) {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const partMap = partMapArg || {};
+  if (!partMapArg) {
+    questions.forEach((q, idx) => {
+      const st = qState[idx];
+      const key = getBatchName(q.chapter);
+      if (!partMap[key]) partMap[key] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+      partMap[key].total++;
+      if (st.selected === null) partMap[key].skipped++;
+      else if (st.selected === q.ans) partMap[key].right++;
+      else partMap[key].wrong++;
+    });
+  }
+
+  const chapRows = Object.entries(partMap).map(([ch, d]) => {
+    const att = d.right + d.wrong;
+    const sc = (d.right - d.wrong * TEST_META.negMark).toFixed(2);
+    const acc = att > 0 ? ((d.right / att) * 100).toFixed(1) + "%" : "-";
+    return `<tr><td><strong>${ch}</strong></td><td>${d.right}</td><td>${d.wrong}</td><td>${d.skipped}</td><td><strong>${sc}/${d.total}</strong></td><td>${acc}</td></tr>`;
+  }).join("");
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Section Breakdown</h4>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table class="trk-tbl">
+        <thead><tr><th>Section</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${chapRows}</tbody>
+      </table>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   10. SOLUTION REVIEW ENGINE (10-SECOND GRAPHIC CARDS)
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solBreadcrumbTitle").textContent = getPartLabel(activePart);
+  document.getElementById("solHeaderTitle").textContent = `${getPartLabel(activePart)} — Solutions`;
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("solPartHeading").textContent = getPartLabel(activePart);
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `${getBatchName(q.chapter)} • Q${q.id}`;
+  document.getElementById("solAutoNextBadge").classList.toggle("hidden", !st.timedOut);
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${qText} <span class="q-source-tag">(${q.tag})</span>`;
+
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = q.opts.map((opt, idx) => {
+    let cls = "";
+    let rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) {
+        cls = "correct-opt";
+        rightIcon = `<span class="sol-mark-icon ok">✓</span>`;
+      } else if (idx === activeSelection && idx !== q.ans) {
+        cls = "wrong-opt";
+        rightIcon = `<span class="sol-mark-icon bad">✕</span>`;
+      }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${opt}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the 10-second graphic card.</div>`;
+  } else {
+    const svgCard = q.specialSvg
+      ? makeSpecialSVG(q.specialSvg)
+      : makeEnvCardSVG(q.svg.title, `Q${q.id} • ${q.tag}`, q.svg.rows[0], q.svg.rows[1], q.svg.col);
+    const kps = currentLang === "hi" ? q.kp_hi : q.kp_en;
+    const facts = currentLang === "hi" ? q.facts_hi : q.facts_en;
+    const styles = ["green", "teal", "amber"];
+    const chipsHtml = kps.map((k, i) => `<span class="kw-chip ${styles[i % styles.length]}">${escXml(k)}</span>`).join("");
+    const factsHtml = facts.map(f => `<span class="fact-pill">★ ${escXml(f)}</span>`).join("");
+
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>🔑 10-Second Graphic Key (Q${q.id} — ${getBatchName(q.chapter)})</span>
+        <span style="color:#15803d;">✅ Answer: (${letters[q.ans]}) ${q.opts[q.ans]}</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-steps">
+          <div class="kw-chips">${chipsHtml}</div>
+          <div class="sol-trick">
+            <span>⚡ ${currentLang === "hi" ? "संबंधित तथ्य (PDF):" : "Related Facts (PDF):"}</span>
+            ${factsHtml}
+          </div>
+        </div>
+        <div class="sol-svg-box">${svgCard}</div>
+      </div>
+    `;
+  }
+}
+
+function retakeTest() { initTest(activePart); }
+
+/* ============================================================================
+   11. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) { rec.analysed = !rec.analysed; saveTrackerDB(db); renderTrackerTab1(); }
+}
+
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) { rec.notes = val; saveTrackerDB(db); }
+}
+
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) { db.settings[field] = num; saveTrackerDB(db); renderTrackerTab2(); }
+}
+
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i] + "T00:00:00");
+    const d2 = new Date(dates[i + 1] + "T00:00:00");
+    if (Math.round((d1 - d2) / 86400000) === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function renderTrackerTab1() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Finish and submit any mock test (Attempt 1, Attempt 2, Day 3...) and your score will automatically appear here — or log an external mock.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td>
+      <td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td>
+      <td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;">
+        <button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button>
+      </td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr>
+              <th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th>
+              <th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th>
+              <th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th>
+              <th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td>
+              <td>${avgAcc}%</td>
+              <td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.data.forEach((v, i) => {
+        paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+    }
+  });
+
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => {
+    if (i % step === 0 || i === n - 1) {
+      xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+    }
+  });
+
+  const legend = seriesList.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`
+  ).join("");
+
+  return `<div>${legend}</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">${grid}${paths}${xLbls}</svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH;
+    const hW = (r.wrong / total) * plotH;
+    const hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;">
+      <span><span class="dot g"></span> Right</span>
+      <span><span class="dot r"></span> Wrong</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt);
+  const R = 54, C = 2 * Math.PI * R;
+  const pR = (right / total) * C, pW = (wrong / total) * C, pU = (unatt / total) * C;
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div>
+  </div>`;
+}
+
+function renderTrackerTab2() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0);
+  const totW = recs.reduce((a, r) => a + r.wrong, 0);
+  const totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs);
+  const analysed = recs.filter(r => r.analysed).length;
+
+  const labels = recs.map((_, i) => `#${i + 1}`);
+  const scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => {
+    const slice = scores.slice(Math.max(0, i - 2), i + 1);
+    return Number((slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(1));
+  });
+  const targetArr = scores.map(() => target);
+  const accArr = recs.map(r => r.accuracy);
+
+  const byChap = {};
+  recs.forEach(r => { if (!byChap[r.chapter]) byChap[r.chapter] = []; byChap[r.chapter].push(r.scorePct); });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+        <span>${ch} (${arr.length} att.)</span><span>${avg}%</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %:
+          <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)">
+        </label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Actual %", data: scores, color: "#3b28cc" },
+          { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true },
+          { name: "Target", data: targetArr, color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>2. Accuracy % Trend</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Accuracy %", data: accArr, color: "#0284c7" },
+          { name: "80% Goal", data: accArr.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>
+        ${buildStackedBarSVG(recs)}
+      </div>
+      <div class="chart-box">
+        <h4>4. Overall Question Mix (All Attempts)</h4>
+        ${buildDonutSVG(totR, totW, totU)}
+      </div>
+      <div class="chart-box" style="grid-column: 1 / -1;">
+        <h4>5. Chapter / Test Average Score %</h4>
+        ${chapBarHtml}
+      </div>
+    </div>`;
+}
+
+function renderTrackerTab3() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    const high = Math.max(...arr.map(r => r.scorePct));
+    const low = Math.min(...arr.map(r => r.scorePct));
+    const avgAcc = arr.reduce((a, r) => a + r.accuracy, 0) / n;
+    const avgR = arr.reduce((a, r) => a + r.right, 0) / n;
+    const avgW = arr.reduce((a, r) => a + r.wrong, 0) / n;
+    return { n, avgScore, high, low, avgAcc, avgR, avgW, gap: avgScore - target };
+  };
+
+  const stAll = calcStats(recs);
+  const st5 = calcStats(recs.slice(-5));
+  const st3 = calcStats(recs.slice(-3));
+
+  const chapTotals = {};
+  recs.forEach(r => { if (!chapTotals[r.chapter]) chapTotals[r.chapter] = []; chapTotals[r.chapter].push(r.scorePct); });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => {
+    const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+    if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; }
+  });
+
+  const insights = [{
+    cls: stAll.gap >= 0 ? "good" : "warn",
+    text: stAll.gap >= 0
+      ? `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% cut-off target. Keep the consistency!`
+      : `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target. Revise the 10-second graphic cards daily.`
+  }];
+
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({
+      cls: diff > 1 ? "good" : diff < -1 ? "bad" : "",
+      text: diff > 1
+        ? `<strong>Recent Momentum (Last 3):</strong> Improving! Your last ${st3.n} attempts average <strong>+${diff.toFixed(1)}% higher</strong> than your overall average.`
+        : diff < -1
+          ? `<strong>Recent Momentum (Last 3):</strong> Dip detected — your last ${st3.n} attempts average <strong>${Math.abs(diff).toFixed(1)}% lower</strong> than your overall average.`
+          : `<strong>Recent Momentum (Last 3):</strong> Steady form — recent scores closely match your overall average.`
+    });
+  }
+
+  insights.push({
+    cls: stAll.avgAcc < 80 ? "bad" : "good",
+    text: stAll.avgAcc < 80
+      ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Avoid blind guesses — every wrong answer deducts 1/3 mark.`
+      : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — now lock in speed inside the 30-second timer!`
+  });
+
+  if (weakestChap) {
+    insights.push({
+      cls: "warn",
+      text: `<strong>Focus Area:</strong> Lowest average is in <strong>${weakestChap}</strong> (${weakestAvg.toFixed(1)}%). Re-attempt daily for 21 days for 100% recall.`
+    });
+  }
+
+  const last5Rows = recs.slice(-5).map(r => `
+    <tr>
+      <td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+            <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+            <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+            <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+            <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+            <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS — WHAT YOUR NUMBERS SAY</div>
+      <div class="insight-list">${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}</div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead>
+          <tbody>${last5Rows}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+/* ---- EXTERNAL MOCK ENTRY + CSV/JSON EXPORT & MERGE ---- */
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="Testbook"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 17"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="65"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="10"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. Environment, Ramsar"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong;
+  const unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({
+    id: "ext_" + Date.now(), attemptNo: db.records.length + 1, chapterAttempt: chapAtt,
+    dayLabel: platform, platform, chapter, right, wrong, attempted, unattempted,
+    score, totalMarks, accuracy, scorePct, analysed: false, date, timeSec: 0, notes
+  });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    lines.push([
+      i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`,
+      r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct,
+      r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`
+    ].join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  downloadBlob(JSON.stringify(loadTrackerDB(), null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid file");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => { if (!existingIds.has(r.id)) { db.records.push(r); added++; } });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) {
+      showToast("Invalid tracker JSON file.", "warn");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   12. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${getBatchName(q.chapter)} • PDF Q${q.id})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>
+  `).join("");
+  openModal("📄 Full Question Paper", list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam & 30-Second Timer Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Strict 30-Second Auto-Advance:</strong> Every Environment CA question has strictly <strong>30 seconds (00:30)</strong>. At <code>00:00</code>, the question locks (🔒), chimes, and automatically advances to the next question.</li>
+      <li><strong>Speed-Drill Mode:</strong> Practice <em>All Part 1 (61)</em>, <em>Batch 1A: Q1–Q31 (31)</em>, or <em>Batch 1B: Q32–Q61 (30)</em> from the top section bar.</li>
+      <li><strong>Fact Cards (4):</strong> Click <strong>📚 Fact Cards (4)</strong> anytime to view all 4 supplementary PDF reference/map slides (Pages 4, 7, 14 &amp; 58).</li>
+      <li><strong>10-Second Graphic Solutions &amp; Tracker:</strong> Submit to view visual SVG cards, keyword chips, and auto-sync Attempt 1, Attempt 2, ..., Attempt 21+ into <strong>📊 My Tracker</strong>.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+// Start App
+initTest("ALL");
+</script>
+</body>
+</html>
