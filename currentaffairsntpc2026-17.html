@@ -1,0 +1,3751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB NTPC 2026 — Ramsar Sites of India (Complete 58 Qs)</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.fact-btn {
+    background: #fefce8;
+    border-color: #fde047;
+    color: #854d0e;
+  }
+  .hdr-btn.fact-btn:hover { background: #fef08a; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 6px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-locked-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.warn { background: #fef3c7; color: #b45309; }
+  .q-timer-pill.danger {
+    background: #fee2e2;
+    color: #dc2626;
+    animation: pulseDanger 0.8s infinite;
+  }
+  @keyframes pulseDanger {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* 30s Progress Strip */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger { background: var(--red); }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover:not(.locked) {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-item.locked { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .pal-lock {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    font-size: 10px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 0 2px;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .auto-next-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #b45309;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt { background: #dcfce7; border-color: #86efac; }
+  .sol-opt.wrong-opt { background: #fee2e2; border-color: #fca5a5; }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  /* 10-SECOND GRAPHIC EXPLANATION CARD */
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    max-width: 840px;
+  }
+  .sol-box-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .sol-steps { flex: 1; min-width: 250px; }
+  .kw-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .kw-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #ffffff;
+    border: 1.5px solid #c7d2fe;
+    color: #1e293b;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .kw-chip.teal { border-color: #99f6e4; background: #f0fdfa; color: #115e59; }
+  .kw-chip.amber { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+  .kw-chip.green { border-color: #bbf7d0; background: #f0fdf4; color: #166534; }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+  .sol-trick {
+    margin-top: 8px;
+    padding: 9px 12px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    font-size: 12.8px;
+    color: #854d0e;
+    font-weight: 700;
+    line-height: 1.55;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .fact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fef9c3;
+    border: 1px solid #facc15;
+    padding: 3px 8px;
+    border-radius: 6px;
+    color: #713f12;
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch { position: relative; display: inline-block; width: 42px; height: 24px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1; transition: 0.2s; border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute; content: "";
+    height: 18px; width: 18px; left: 3px; bottom: 3px;
+    background: #fff; transition: 0.2s; border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .f-pill {
+    border: none; background: #f1f5f9; color: #475569;
+    padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px; border: none; border-radius: 999px;
+    color: #fff; font-weight: 800; font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none; background: transparent;
+    padding: 12px 16px; font-size: 13.5px; font-weight: 800;
+    color: #64748b; border-bottom: 3px solid transparent; white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body { flex: 1; overflow-y: auto; padding: 18px 20px 30px; }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px; font-weight: 800; color: #0f172a; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.trk-tbl th {
+    background: #1e293b; color: #fff; padding: 9px 10px;
+    text-align: left; font-weight: 700; white-space: nowrap;
+  }
+  table.trk-tbl td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff; font-weight: 800; color: #1e1b4b; border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px 7px;
+    font-size: 12px; min-width: 150px; background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px; border-radius: 8px; background: #f8fafc;
+    border-left: 4px solid var(--primary); font-size: 13.5px; line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* Fact Cards Modal Tabs & Search */
+  .fc-search {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin-bottom: 12px;
+    outline: none;
+  }
+  .fc-search:focus { border-color: var(--primary); }
+  .fc-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .fc-tab {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .fc-tab.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .fc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .fc-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #0284c7;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .fc-item strong { color: #0f172a; display: block; margin-bottom: 2px; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 5000; padding: 16px;
+  }
+  .modal-card {
+    background: #fff; border-radius: 14px; max-width: 780px; width: 100%;
+    max-height: 88vh; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none; background: #f1f5f9; width: 30px; height: 30px;
+    border-radius: 8px; font-size: 16px; font-weight: 800; color: #475569; flex-shrink: 0;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px; border-top: 1px solid var(--border);
+    display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB NTPC 2026 — Ramsar Sites of India (Complete 58 Qs)</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn fact-btn" onclick="openFactCardsModal(1)">📚 Fact Cards (8)</button>
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle 30s chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs"></div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">PDF MCQs • Q1</span>
+          <span class="q-locked-badge hidden" id="qLockedBadge">🔒 Time Up (Locked)</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill">⏱ <span id="qTimerText">00:30</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">29</span>:
+              <span class="time-seg" id="totSec">00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">58</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="openFactCardsModal(1)" title="Fact Cards (8)">📚</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">RRB NTPC 2026 — Ramsar Sites of India (Complete 58 Qs)</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button class="hdr-btn fact-btn" onclick="openFactCardsModal(1)">📚 Fact Cards (8)</button>
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">Ramsar Sites of India (Complete 58 Qs) — Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 58</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">PDF MCQs • Q1</span>
+            <span class="auto-next-tag hidden" id="solAutoNextBadge">⏱ Auto-Next (30s)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 58</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">All Questions (58)</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. TEST METADATA & OFFLINE SVG GRAPHIC GENERATORS (10-SECOND CARDS)
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB NTPC 2026 — Ramsar Sites of India (Complete 58 Qs)",
+  posMark: 1,
+  negMark: 1/3,
+  negDisplay: "-0.33",
+  secPerQuestion: 30,
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+function escXml(str) {
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function makeSiteBadgeSVG(title, badge, r1, r2, col = "#0369a1") {
+  const tClip = title.length > 22 ? title.slice(0, 21) + "…" : title;
+  const l1 = r1.length > 31 ? r1.slice(0, 30) + "…" : r1;
+  const l2 = r2.length > 31 ? r2.slice(0, 30) + "…" : r2;
+  return `
+  <svg width="242" height="146" viewBox="0 0 242 146" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="242" height="146" rx="10" fill="#f0f9ff" stroke="${col}" stroke-opacity="0.4" stroke-width="1.6"/>
+    <rect x="8" y="8" width="166" height="22" rx="6" fill="${col}"/>
+    <text x="16" y="22.5" font-size="8.6" font-weight="900" fill="#ffffff">${escXml(badge.slice(0,22).toUpperCase())}</text>
+    <circle cx="208" cy="24" r="15" fill="${col}" fill-opacity="0.14"/>
+    <text x="208" y="29" text-anchor="middle" font-size="14" font-weight="900" fill="${col}">🌿</text>
+    <line x1="10" y1="44" x2="232" y2="44" stroke="${col}" stroke-opacity="0.2" stroke-width="1"/>
+    <text x="12" y="68" font-size="13" font-weight="900" fill="#0f172a">${escXml(tClip)}</text>
+    <text x="12" y="90" font-size="9.4" font-weight="700" fill="#334155">• ${escXml(l1)}</text>
+    <text x="12" y="108" font-size="9.4" font-weight="700" fill="#475569">• ${escXml(l2)}</text>
+    <path d="M12,130 Q32,122 52,130 T92,130 T132,130 T172,130 T212,130 T230,130" fill="none" stroke="${col}" stroke-width="2.2" stroke-opacity="0.45"/>
+  </svg>`;
+}
+
+function makeSpecialSVG(type) {
+  if (type === "MILESTONE_103") {
+    return `
+    <svg width="242" height="146" viewBox="0 0 242 146" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="242" height="146" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-opacity="0.45" stroke-width="1.6"/>
+      <rect x="8" y="8" width="226" height="20" rx="6" fill="#15803d"/>
+      <text x="121" y="21.5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#ffffff">🇮🇳 INDIA RAMSAR MILESTONES (100–103)</text>
+      <text x="14" y="45" font-size="8.5" font-weight="900" fill="#0f172a">100th → <tspan fill="#3b28cc">Surha Tal / JPN BS (Ballia, UP)</tspan></text>
+      <text x="14" y="65" font-size="8.5" font-weight="900" fill="#0f172a">101st → <tspan fill="#0369a1">Glaw Lake (Arunachal Pradesh)</tspan></text>
+      <text x="14" y="85" font-size="8.5" font-weight="900" fill="#0f172a">102nd → <tspan fill="#15803d">Sauj Jheel (Mainpuri, UP)</tspan></text>
+      <text x="14" y="105" font-size="8.5" font-weight="900" fill="#0f172a">103rd → <tspan fill="#b45309">Sukhna Wetland (Chandigarh)</tspan></text>
+      <rect x="10" y="117" width="222" height="20" rx="5" fill="#dcfce7" stroke="#86efac"/>
+      <text x="121" y="130" text-anchor="middle" font-size="8.2" font-weight="900" fill="#14532d">Total: 103 Sites (Oct 2026) • #1 in Asia</text>
+    </svg>`;
+  }
+  if (type === "GLOBAL_TOP3") {
+    return `
+    <svg width="242" height="146" viewBox="0 0 242 146" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="242" height="146" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-opacity="0.4" stroke-width="1.6"/>
+      <rect x="8" y="8" width="226" height="20" rx="6" fill="#1d4ed8"/>
+      <text x="121" y="21.5" text-anchor="middle" font-size="8.3" font-weight="800" fill="#ffffff">🌍 GLOBAL TOP 3 RAMSAR NATIONS</text>
+      <text x="12" y="50" font-size="9" font-weight="900" fill="#0f172a">1. UK</text>
+      <rect x="76" y="40" width="152" height="14" rx="5" fill="#1d4ed8"/>
+      <text x="222" y="50" text-anchor="end" font-size="8.5" font-weight="900" fill="#fff">175</text>
+      <text x="12" y="76" font-size="9" font-weight="800" fill="#0f172a">2. Mexico</text>
+      <rect x="76" y="66" width="125" height="14" rx="5" fill="#0284c7"/>
+      <text x="195" y="76" text-anchor="end" font-size="8.5" font-weight="900" fill="#fff">142–144</text>
+      <text x="12" y="102" font-size="9" font-weight="900" fill="#15803d">3. India ★</text>
+      <rect x="76" y="92" width="90" height="14" rx="5" fill="#16a34a"/>
+      <text x="160" y="102" text-anchor="end" font-size="8.5" font-weight="900" fill="#fff">103</text>
+      <text x="121" y="130" text-anchor="middle" font-size="8.2" font-weight="800" fill="#15803d">India: #1 in Asia • #3 in World (Oct 2026)</text>
+    </svg>`;
+  }
+  if (type === "LARGEST_SMALLEST") {
+    return `
+    <svg width="242" height="146" viewBox="0 0 242 146" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="242" height="146" rx="10" fill="#f8fafc" stroke="#15803d" stroke-opacity="0.4" stroke-width="1.6"/>
+      <rect x="8" y="8" width="226" height="20" rx="6" fill="#15803d"/>
+      <text x="121" y="21.5" text-anchor="middle" font-size="8.3" font-weight="800" fill="#ffffff">📏 LARGEST vs SMALLEST IN INDIA</text>
+      <rect x="12" y="38" width="118" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="71" y="54" text-anchor="middle" font-size="8.2" font-weight="900" fill="#15803d">LARGEST ★</text>
+      <text x="71" y="73" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f172a">Sundarbans</text>
+      <text x="71" y="88" text-anchor="middle" font-size="8.2" font-weight="800" fill="#334155">West Bengal</text>
+      <text x="71" y="101" text-anchor="middle" font-size="7.5" font-weight="700" fill="#166534">Mangroves &amp; Tigers</text>
+      <rect x="140" y="56" width="90" height="54" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+      <text x="185" y="72" text-anchor="middle" font-size="8" font-weight="900" fill="#0369a1">SMALLEST ★</text>
+      <text x="185" y="87" text-anchor="middle" font-size="9.8" font-weight="900" fill="#0f172a">Renuka</text>
+      <text x="185" y="100" text-anchor="middle" font-size="7.8" font-weight="800" fill="#334155">Himachal Pr.</text>
+      <text x="121" y="131" text-anchor="middle" font-size="8" font-weight="800" fill="#475569">Chilika: Largest Lagoon • Sambhar: Inland Salt</text>
+    </svg>`;
+  }
+  if (type === "TREATY_MATRIX") {
+    return `
+    <svg width="242" height="146" viewBox="0 0 242 146" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="242" height="146" rx="10" fill="#f8fafc" stroke="#3b28cc" stroke-opacity="0.4" stroke-width="1.6"/>
+      <rect x="8" y="8" width="226" height="20" rx="6" fill="#3b28cc"/>
+      <text x="121" y="21.5" text-anchor="middle" font-size="8.3" font-weight="800" fill="#ffffff">🌐 GLOBAL ENVIRONMENT TREATIES</text>
+      <rect x="12" y="36" width="218" height="28" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="20" y="53" font-size="9.2" font-weight="900" fill="#14532d">★ Ramsar (1971, Iran) → Wetlands</text>
+      <rect x="12" y="70" width="218" height="26" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+      <text x="20" y="86" font-size="9" font-weight="800" fill="#0c4a6e">• Montreal Protocol → Ozone Layer</text>
+      <rect x="12" y="102" width="218" height="28" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="20" y="119" font-size="9" font-weight="800" fill="#78350f">• Kyoto &amp; Paris → Climate Change</text>
+    </svg>`;
+  }
+  if (type === "CALENDAR_DAYS") {
+    return `
+    <svg width="242" height="146" viewBox="0 0 242 146" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="242" height="146" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-opacity="0.4" stroke-width="1.6"/>
+      <rect x="8" y="8" width="226" height="20" rx="6" fill="#15803d"/>
+      <text x="121" y="21.5" text-anchor="middle" font-size="8.3" font-weight="800" fill="#ffffff">📅 KEY ENVIRONMENT DAYS</text>
+      <rect x="12" y="38" width="104" height="42" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+      <text x="64" y="55" text-anchor="middle" font-size="11" font-weight="900" fill="#14532d">2 FEB ★</text>
+      <text x="64" y="70" text-anchor="middle" font-size="8.2" font-weight="800" fill="#15803d">Wetlands Day</text>
+      <rect x="126" y="38" width="104" height="42" rx="7" fill="#e0f2fe" stroke="#0284c7"/>
+      <text x="178" y="55" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0369a1">22 MAR</text>
+      <text x="178" y="70" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0c4a6e">Water Day</text>
+      <rect x="12" y="90" width="104" height="42" rx="7" fill="#fef3c7" stroke="#f59e0b"/>
+      <text x="64" y="107" text-anchor="middle" font-size="10.5" font-weight="900" fill="#b45309">22 APR</text>
+      <text x="64" y="122" text-anchor="middle" font-size="8.2" font-weight="800" fill="#78350f">Earth Day</text>
+      <rect x="126" y="90" width="104" height="42" rx="7" fill="#f3e8ff" stroke="#7e22ce"/>
+      <text x="178" y="107" text-anchor="middle" font-size="10.5" font-weight="900" fill="#6b21a8">5 JUNE</text>
+      <text x="178" y="122" text-anchor="middle" font-size="8.2" font-weight="800" fill="#581c87">Environment Day</text>
+    </svg>`;
+  }
+  if (type === "PHUMDIS") {
+    return `
+    <svg width="242" height="146" viewBox="0 0 242 146" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="242" height="146" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-opacity="0.45" stroke-width="1.6"/>
+      <rect x="8" y="8" width="226" height="20" rx="6" fill="#0284c7"/>
+      <text x="121" y="21.5" text-anchor="middle" font-size="8.3" font-weight="800" fill="#ffffff">🌿 LOKTAK LAKE • PHUMDIS (MANIPUR)</text>
+      <rect x="12" y="72" width="218" height="42" rx="6" fill="#38bdf8" fill-opacity="0.45"/>
+      <ellipse cx="74" cy="74" rx="44" ry="13" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
+      <text x="74" y="77" text-anchor="middle" font-size="8.2" font-weight="900" fill="#fff">Phumdis</text>
+      <ellipse cx="174" cy="82" rx="40" ry="12" fill="#15803d" stroke="#14532d" stroke-width="1.5"/>
+      <text x="174" y="85" text-anchor="middle" font-size="7.6" font-weight="900" fill="#fff">Keibul Lamjao</text>
+      <text x="121" y="48" text-anchor="middle" font-size="8.6" font-weight="900" fill="#0f172a">World's Only Floating National Park</text>
+      <text x="121" y="131" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0369a1">Largest Freshwater Lake in NE India</text>
+    </svg>`;
+  }
+  if (type === "WETLAND_FUNCS") {
+    return `
+    <svg width="242" height="146" viewBox="0 0 242 146" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="242" height="146" rx="10" fill="#f8fafc" stroke="#0e7490" stroke-opacity="0.4" stroke-width="1.6"/>
+      <rect x="8" y="8" width="226" height="20" rx="6" fill="#0e7490"/>
+      <text x="121" y="21.5" text-anchor="middle" font-size="8.3" font-weight="800" fill="#ffffff">💧 FUNCTIONS OF WETLANDS</text>
+      <rect x="12" y="36" width="104" height="32" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="64" y="55" text-anchor="middle" font-size="8.4" font-weight="900" fill="#14532d">✓ Flood Control</text>
+      <rect x="126" y="36" width="104" height="32" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="178" y="55" text-anchor="middle" font-size="8.1" font-weight="900" fill="#14532d">✓ Groundwater</text>
+      <rect x="12" y="76" width="104" height="32" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+      <text x="64" y="95" text-anchor="middle" font-size="8.1" font-weight="900" fill="#14532d">✓ Carbon Storage</text>
+      <rect x="126" y="76" width="104" height="32" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+      <text x="178" y="95" text-anchor="middle" font-size="8.1" font-weight="900" fill="#991b1b">✕ Ozone Depletion</text>
+      <text x="121" y="130" text-anchor="middle" font-size="8" font-weight="800" fill="#475569">Wetlands = Kidneys of the Landscape</text>
+    </svg>`;
+  }
+  return "";
+}
+
+/* ============================================================================
+   2. 8 PDF THEORY / REFERENCE SLIDES MODAL ("📚 Fact Cards (8)")
+   ============================================================================ */
+const IMPORTANT_16_SITES = [
+  { site: "Chilka Lake", state: "Odisha" },
+  { site: "Loktak Lake", state: "Manipur" },
+  { site: "Wular Lake", state: "Jammu and Kashmir" },
+  { site: "Bhindawas Wildlife Sanctuary", state: "Haryana" },
+  { site: "Sultanpur National Park", state: "Haryana" },
+  { site: "Khijadiya Bird Sanctuary", state: "Gujarat" },
+  { site: "Nalsarovar Bird Sanctuary", state: "Gujarat" },
+  { site: "Rudrasagar Lake", state: "Tripura" },
+  { site: "Bhitarkanika Mangroves", state: "Odisha" },
+  { site: "Kolleru Lake", state: "Andhra Pradesh" },
+  { site: "Sambhar Lake", state: "Rajasthan" },
+  { site: "Renuka Wetland", state: "Himachal Pradesh" },
+  { site: "Sundarbans Wetland", state: "West Bengal" },
+  { site: "Vembanad-Kol Wetland", state: "Kerala" },
+  { site: "Ashtamudi Wetland", state: "Kerala" },
+  { site: "Keoladeo National Park", state: "Rajasthan" }
+];
+
+let activeFactTab = 1;
+let fcPausedByModal = false;
+
+function openFactCardsModal(tabNo = 1) {
+  if (!isSubmitted && !document.getElementById("testView").classList.contains("hidden") && !isPaused) {
+    isPaused = true;
+    fcPausedByModal = true;
+  } else {
+    fcPausedByModal = false;
+  }
+  activeFactTab = tabNo;
+  renderFactCardsModal();
+}
+
+function renderFactCardsModal() {
+  const tabs = [
+    { id: 1, label: "1. Basics (P.2)" },
+    { id: 2, label: "2. 100–103 (P.3)" },
+    { id: 3, label: "3. Superlatives (P.4)" },
+    { id: 4, label: "4. NE & Birds (P.5)" },
+    { id: 5, label: "5. Ecology (P.6)" },
+    { id: 6, label: "6–8. 16 Sites (P.39–41)" }
+  ];
+
+  let content = "";
+  if (activeFactTab === 1) {
+    content = `<div class="fc-grid">
+      <div class="fc-item"><strong>Ramsar Convention</strong>1971, Ramsar, Iran</div>
+      <div class="fc-item"><strong>World Wetlands Day</strong>2 February</div>
+      <div class="fc-item"><strong>India Joined</strong>1 February 1982</div>
+      <div class="fc-item"><strong>First Indian Ramsar Sites</strong>Chilika Lake &amp; Keoladeo National Park</div>
+      <div class="fc-item"><strong>Montreux Record</strong>Ramsar sites facing or threatened by adverse ecological change</div>
+      <div class="fc-item"><strong>India's Ramsar Sites</strong>103 as of October 2026</div>
+    </div>`;
+  } else if (activeFactTab === 2) {
+    content = `
+      <div class="table-wrap"><table class="trk-tbl">
+        <thead><tr><th>Milestone</th><th>Ramsar Site</th><th>State / UT</th></tr></thead>
+        <tbody>
+          <tr><td><strong>100th</strong></td><td>Jai Prakash Narayan Bird Sanctuary (Surha Tal)</td><td>Ballia, Uttar Pradesh (5 June 2026)</td></tr>
+          <tr><td><strong>101st</strong></td><td>Glaw Lake</td><td>Arunachal Pradesh (3 Aug 2026)</td></tr>
+          <tr><td><strong>102nd</strong></td><td>Sauj Jheel</td><td>Mainpuri, Uttar Pradesh (Oct 2026)</td></tr>
+          <tr class="sum-row"><td><strong>103rd ★</strong></td><td>Sukhna Wetland</td><td>Chandigarh UT (Oct 2026)</td></tr>
+        </tbody>
+      </table></div>`;
+  } else if (activeFactTab === 3) {
+    content = `<div class="fc-grid">
+      <div class="fc-item"><strong>Largest Ramsar Site in India</strong>Sundarbans Wetland (West Bengal)</div>
+      <div class="fc-item"><strong>Smallest Ramsar Site in India</strong>Renuka Wetland (Himachal Pradesh)</div>
+      <div class="fc-item"><strong>Largest Coastal Lagoon</strong>Chilika Lake (Odisha)</div>
+      <div class="fc-item"><strong>Largest Inland Salt Lake</strong>Sambhar Lake (Rajasthan)</div>
+    </div>`;
+  } else if (activeFactTab === 4) {
+    content = `<div class="fc-grid">
+      <div class="fc-item"><strong>Phumdis (Floating Islands)</strong>Loktak Lake (Manipur)</div>
+      <div class="fc-item"><strong>World's Only Floating National Park</strong>Keibul Lamjao National Park (Loktak Lake)</div>
+      <div class="fc-item"><strong>Largest Freshwater Lake in NE India</strong>Loktak Lake (Manipur)</div>
+      <div class="fc-item"><strong>Important Bird Sanctuary Ramsar Site</strong>Keoladeo National Park (Rajasthan)</div>
+    </div>`;
+  } else if (activeFactTab === 5) {
+    content = `<div class="fc-grid">
+      <div class="fc-item"><strong>Olive Ridley Turtle Habitat</strong>Bhitarkanika Mangroves (Odisha)</div>
+      <div class="fc-item"><strong>One of Asia's Largest Freshwater Lakes</strong>Wular Lake (Jammu &amp; Kashmir)</div>
+    </div>`;
+  } else {
+    content = `
+      <input type="text" class="fc-search" id="fcSiteSearch" placeholder="🔍 Search 16 important Ramsar sites or states (e.g. Kerala, Haryana, Odisha)..." oninput="filterImportantSites()">
+      <div class="table-wrap" style="max-height:46vh;"><table class="trk-tbl">
+        <thead><tr><th>#</th><th>Ramsar Site</th><th>State / UT</th></tr></thead>
+        <tbody id="fcSitesTbody"></tbody>
+      </table></div>`;
+  }
+
+  const bodyHtml = `
+    <div class="fc-tabs">
+      ${tabs.map(t => `<button class="fc-tab ${activeFactTab === t.id ? 'active' : ''}" onclick="activeFactTab=${t.id}; renderFactCardsModal()">${t.label}</button>`).join("")}
+    </div>
+    ${content}
+  `;
+
+  openModal(
+    "📚 PDF Theory & Reference Fact Cards (8 Slides)",
+    bodyHtml,
+    `<button class="btn-primary" onclick="closeFactCardsModal()">Close</button>`,
+    false
+  );
+  if (activeFactTab === 6) filterImportantSites();
+}
+
+function filterImportantSites() {
+  const inp = document.getElementById("fcSiteSearch");
+  const term = (inp ? inp.value : "").trim().toLowerCase();
+  const rows = IMPORTANT_16_SITES.filter(s => !term || `${s.site} ${s.state}`.toLowerCase().includes(term))
+    .map((s, i) => `<tr><td><strong>${i+1}</strong></td><td style="color:#0369a1;font-weight:800;">${escXml(s.site)}</td><td style="font-weight:700;">${escXml(s.state)}</td></tr>`).join("");
+  const tb = document.getElementById("fcSitesTbody");
+  if (tb) tb.innerHTML = rows || `<tr><td colspan="3" style="text-align:center;color:#64748b;padding:14px;">No matching sites.</td></tr>`;
+}
+
+function closeFactCardsModal() {
+  closeModal();
+  if (fcPausedByModal) {
+    isPaused = false;
+    fcPausedByModal = false;
+  }
+}
+
+/* ============================================================================
+   3. ALL 58 QUESTIONS — 32 VERBATIM PDF MCQs + 26 ONE-LINER MCQs (PDF ONLY)
+   ============================================================================ */
+const ALL_QUESTIONS = [
+  /* ---------- CHAPTER 1: "PDF MCQs" (Q1 - Q32, Pages 7-38) ---------- */
+  {
+    id: 1, chapter: "PDF MCQs", tag: "Oct 2026 Latest", ans: 1,
+    q_en: `Which two wetlands were the latest additions to India's Ramsar list in October 2026?`,
+    q_hi: `अक्टूबर 2026 में भारत की रामसर सूची में किन दो आर्द्रभूमियों को नवीनतम रूप से जोड़ा गया?`,
+    opts_en: ["Patna Bird Sanctuary and Chhari-Dhand", "Sukhna Wetland and Sauj Jheel", "Siliserh Lake and Kopra Jalashay", "Udaipur Jheel and Gokul Jalashay"],
+    opts_hi: ["पटना पक्षी अभयारण्य और छारी-धंड", "सुखना वेटलैंड और सौज झील", "सिलीसेढ़ झील और कोपरा जलाशय", "उदयपुर झील और गोकुल जलाशय"],
+    kp_en: ["Sukhna Wetland → Chandigarh (UT)", "Sauj Jheel → Mainpuri, Uttar Pradesh", "Total Ramsar sites → 103 (as of 15 Oct 2026)"],
+    kp_hi: ["सुखना वेटलैंड → चंडीगढ़ (UT)", "सौज झील → मैनपुरी, उत्तर प्रदेश", "कुल रामसर स्थल → 103 (15 अक्टूबर 2026 तक)"],
+    facts_en: ["100th: Surha Tal (UP)", "101st: Glaw Lake (Arunachal Pradesh)"],
+    facts_hi: ["100वां: सुरहा ताल (UP)", "101वां: ग्लाव झील (अरुणाचल प्रदेश)"],
+    specialSvg: "MILESTONE_103"
+  },
+  {
+    id: 2, chapter: "PDF MCQs", tag: "Jan 2026", ans: 0,
+    q_en: `Patna Bird Sanctuary, added to the Ramsar List in January 2026, is located in which district?`,
+    q_hi: `जनवरी 2026 में रामसर सूची में जोड़ा गया पटना पक्षी अभयारण्य किस जिले में स्थित है?`,
+    opts_en: ["Etah, Uttar Pradesh", "Patna, Bihar", "Etawah, Uttar Pradesh", "Jaipur, Rajasthan"],
+    opts_hi: ["एटा, उत्तर प्रदेश", "पटना, बिहार", "इटावा, उत्तर प्रदेश", "जयपुर, राजस्थान"],
+    kp_en: ["Location → Jalesar tehsil, Etah district, UP", "Designation → January 2026", "Type → Freshwater wetland; migratory birds"],
+    kp_hi: ["स्थान → जलेसर तहसील, एटा जिला, उत्तर प्रदेश", "घोषणा → जनवरी 2026", "प्रकार → मीठे पानी की आर्द्रभूमि; प्रवासी पक्षी"],
+    facts_en: ["Trap Alert: Name is 'Patna' but district is Etah (UP), NOT Bihar!", "Chhari-Dhand (Gujarat) was also added in Jan 2026"],
+    facts_hi: ["ध्यान दें: नाम 'पटना' है पर जिला एटा (UP) है, बिहार नहीं!", "छारी-धंड (गुजरात) भी जनवरी 2026 में जुड़ा"],
+    svg: { title: "Etah, Uttar Pradesh", rows: ["Jalesar Tehsil • Jan 2026", "Freshwater • Migratory Birds"], col: "#0369a1" }
+  },
+  {
+    id: 3, chapter: "PDF MCQs", tag: "Tally 2026", ans: 3,
+    q_en: `What is the total number of Ramsar Sites in India as of October 2026?`,
+    q_hi: `अक्टूबर 2026 तक भारत में रामसर स्थलों की कुल संख्या कितनी है?`,
+    opts_en: ["98", "100", "101", "103"],
+    opts_hi: ["98", "100", "101", "103"],
+    kp_en: ["Total Ramsar Sites → 103 (October 2026)", "Latest → Sukhna Wetland (Chandigarh) & Sauj Jheel (UP)", "100th Site → Surha Tal, UP"],
+    kp_hi: ["कुल रामसर स्थल → 103 (अक्टूबर 2026)", "नवीनतम → सुखना वेटलैंड (चंडीगढ़) और सौज झील (UP)", "100वां स्थल → सुरहा ताल, UP"],
+    facts_en: ["101st: Glaw Lake (Arunachal)", "Highest in Asia & 3rd globally"],
+    facts_hi: ["101वां: ग्लाव झील (अरुणाचल)", "एशिया में सर्वाधिक और विश्व में 3रा स्थान"],
+    specialSvg: "MILESTONE_103"
+  },
+  {
+    id: 4, chapter: "PDF MCQs", tag: "Jan 2026", ans: 1,
+    q_en: `Chhari-Dhand, added to India's Ramsar network in January 2026, is located in:`,
+    q_hi: `जनवरी 2026 में भारत के रामसर नेटवर्क में जोड़ा गया छारी-धंड कहाँ स्थित है?`,
+    opts_en: ["Rajasthan", "Gujarat", "Maharashtra", "Haryana"],
+    opts_hi: ["राजस्थान", "गुजरात", "महाराष्ट्र", "हरियाणा"],
+    kp_en: ["Location → Kutch district, Gujarat", "Region → Banni grasslands, Kutch", "Significance → Habitat for migratory birds"],
+    kp_hi: ["स्थान → कच्छ जिला, गुजरात", "क्षेत्र → बन्नी घास के मैदान, कच्छ", "महत्व → प्रवासी पक्षियों का आवास"],
+    facts_en: ["Other Gujarat Ramsar Sites: Nalsarovar Bird Sanctuary & Khijadiya Bird Sanctuary"],
+    facts_hi: ["अन्य गुजरात रामसर स्थल: नलसरोवर पक्षी अभयारण्य और खिजड़िया पक्षी अभयारण्य"],
+    svg: { title: "Gujarat (Kutch)", rows: ["Banni Grasslands • Jan 2026", "Migratory Birds Habitat"], col: "#15803d" }
+  },
+  {
+    id: 5, chapter: "PDF MCQs", tag: "Convention", ans: 0,
+    q_en: `Which Article of the Ramsar Convention defines wetlands?`,
+    q_hi: `रामसर कन्वेंशन का कौन सा अनुच्छेद आर्द्रभूमियों (वेटलैंड्स) को परिभाषित करता है?`,
+    opts_en: ["Article 1", "Article 2", "Article 3", "Article 6"],
+    opts_hi: ["अनुच्छेद 1", "अनुच्छेद 2", "अनुच्छेद 3", "अनुच्छेद 6"],
+    kp_en: ["Article 1 → Defines natural & artificial wetlands", "Includes → Marshes, peatlands, rivers, lakes, coasts", "Depth limit → Marine waters up to 6 m"],
+    kp_hi: ["अनुच्छेद 1 → प्राकृतिक और कृत्रिम आर्द्रभूमि की परिभाषा", "शामिल → दलदल, पीटलैंड, नदियाँ, झीलें, तटीय क्षेत्र", "गहराई सीमा → 6 मीटर तक समुद्री जल"],
+    facts_en: ["Adopted: 2 Feb 1971 (Ramsar, Iran)", "Montreux Record tracks ecologically threatened sites"],
+    facts_hi: ["अपनाया गया: 2 फरवरी 1971 (रामसर, ईरान)", "मॉन्ट्रेक्स रिकॉर्ड संकटग्रस्त स्थलों को ट्रैक करता है"],
+    svg: { title: "Article 1 (Definition)", rows: ["Natural & Artificial Wetlands", "Marine Waters up to 6m Depth"], col: "#3b28cc" }
+  },
+  {
+    id: 6, chapter: "PDF MCQs", tag: "Convention", ans: 2,
+    q_en: `The Ramsar Convention is related to the conservation of:`,
+    q_hi: `रामसर कन्वेंशन किसके संरक्षण से संबंधित है?`,
+    opts_en: ["Forests", "Grasslands", "Wetlands", "Coral Reefs"],
+    opts_hi: ["वन", "घास के मैदान", "आर्द्रभूमि (वेटलैंड्स)", "प्रवाल भित्तियाँ"],
+    kp_en: ["Focus → Conservation & wise use of wetlands", "Adopted → 1971 at Ramsar, Iran", "Unique → Only global treaty exclusively for wetlands"],
+    kp_hi: ["उद्देश्य → आर्द्रभूमियों का संरक्षण और बुद्धिमत्तापूर्ण उपयोग", "अपनाया गया → 1971, रामसर (ईरान)", "विशेष → केवल आर्द्रभूमि हेतु एकमात्र वैश्विक संधि"],
+    facts_en: ["World Wetlands Day: 2 February", "India joined: 1 February 1982"],
+    facts_hi: ["विश्व आर्द्रभूमि दिवस: 2 फरवरी", "भारत शामिल हुआ: 1 फरवरी 1982"],
+    specialSvg: "TREATY_MATRIX"
+  },
+  {
+    id: 7, chapter: "PDF MCQs", tag: "India History", ans: 2,
+    q_en: `India became a contracting party to the Ramsar Convention in:`,
+    q_hi: `भारत किस वर्ष रामसर कन्वेंशन का अनुबंध पक्षकार बना?`,
+    opts_en: ["1971", "1975", "1982", "1991"],
+    opts_hi: ["1971", "1975", "1982", "1991"],
+    kp_en: ["India joined → 1 February 1982", "Status → Largest network in Asia (103 sites as of Oct 2026)"],
+    kp_hi: ["भारत शामिल हुआ → 1 फरवरी 1982", "स्थिति → एशिया में सबसे बड़ा नेटवर्क (103 स्थल)"],
+    facts_en: ["First Indian Ramsar Sites: Chilika Lake (Odisha) & Keoladeo National Park (Rajasthan)"],
+    facts_hi: ["भारत के पहले रामसर स्थल: चिल्का झील (ओडिशा) और केवलादेव राष्ट्रीय उद्यान (राजस्थान)"],
+    svg: { title: "1 February 1982", rows: ["India Joined Ramsar Treaty", "1st Sites: Chilika & Keoladeo"], col: "#3b28cc" }
+  },
+  {
+    id: 8, chapter: "PDF MCQs", tag: "First Sites", ans: 2,
+    q_en: `Which of the following was among the first Ramsar Sites in India?`,
+    q_hi: `निम्नलिखित में से कौन भारत के पहले रामसर स्थलों में से एक था?`,
+    opts_en: ["Wular Lake", "Loktak Lake", "Chilika Lake", "Bhoj Wetland"],
+    opts_hi: ["वुलर झील", "लोकटक झील", "चिल्का झील", "भोज वेटलैंड"],
+    kp_en: ["First Ramsar Site → Chilika Lake (with Keoladeo NP)", "State → Odisha", "Record → India's largest coastal lagoon"],
+    kp_hi: ["पहला रामसर स्थल → चिल्का झील (केवलादेव के साथ)", "राज्य → ओडिशा", "रिकॉर्ड → भारत का सबसे बड़ा तटीय लैगून"],
+    facts_en: ["Odisha also hosts Bhitarkanika Mangroves (Olive Ridley turtle habitat)"],
+    facts_hi: ["ओडिशा में भितरकनिका मैंग्रोव (ओलिव रिडले कछुआ आवास) भी स्थित है"],
+    svg: { title: "Chilika Lake (Odisha)", rows: ["1st Ramsar Site of India", "Largest Coastal Lagoon"], col: "#0284c7" }
+  },
+  {
+    id: 9, chapter: "PDF MCQs", tag: "Superlative", ans: 1,
+    q_en: `The largest Ramsar Site in India is:`,
+    q_hi: `भारत का सबसे बड़ा रामसर स्थल कौन सा है?`,
+    opts_en: ["Wular Lake", "Sundarbans Wetland", "Chilika Lake", "Loktak Lake"],
+    opts_hi: ["वुलर झील", "सुंदरबन वेटलैंड", "चिल्का झील", "लोकटक झील"],
+    kp_en: ["Largest Site → Sundarbans Wetland", "State → West Bengal", "Famous for → Mangrove forests & Royal Bengal Tigers"],
+    kp_hi: ["सबसे बड़ा स्थल → सुंदरबन वेटलैंड", "राज्य → पश्चिम बंगाल", "प्रसिद्ध → मैंग्रोव वन और रॉयल बंगाल टाइगर"],
+    facts_en: ["Smallest Ramsar Site: Renuka Wetland (Himachal Pradesh)", "East Kolkata Wetlands is also in West Bengal"],
+    facts_hi: ["सबसे छोटा रामसर स्थल: रेणुका वेटलैंड (हिमाचल प्रदेश)", "ईस्ट कोलकाता वेटलैंड्स भी पश्चिम बंगाल में है"],
+    specialSvg: "LARGEST_SMALLEST"
+  },
+  {
+    id: 10, chapter: "PDF MCQs", tag: "Superlative", ans: 0,
+    q_en: `The smallest Ramsar Site in India is:`,
+    q_hi: `भारत का सबसे छोटा रामसर स्थल कौन सा है?`,
+    opts_en: ["Renuka Wetland", "Bhoj Wetland", "Deepor Beel", "Surinsar-Mansar Lakes"],
+    opts_hi: ["रेणुका वेटलैंड", "भोज वेटलैंड", "दीपोर बील", "सुरिंसर-मानसर झीलें"],
+    kp_en: ["Smallest Site → Renuka Wetland", "State → Himachal Pradesh (Sirmour, Altitude 672 m)", "Associated with → Renuka Lake"],
+    kp_hi: ["सबसे छोटा स्थल → रेणुका वेटलैंड", "राज्य → हिमाचल प्रदेश (सिरमौर, ऊँचाई 672 मी.)", "संबंधित → रेणुका झील"],
+    facts_en: ["Largest Ramsar Site: Sundarbans Wetland (WB)", "Chandertal (HP) is a glacial wetland"],
+    facts_hi: ["सबसे बड़ा स्थल: सुंदरबन वेटलैंड (प. बंगाल)", "चंद्रताल (HP) एक हिमनद आर्द्रभूमि है"],
+    specialSvg: "LARGEST_SMALLEST"
+  },
+  {
+    id: 11, chapter: "PDF MCQs", tag: "Northeast", ans: 2,
+    q_en: `Loktak Lake, a Ramsar Site, is situated in:`,
+    q_hi: `रामसर स्थल 'लोकटक झील' किस राज्य में स्थित है?`,
+    opts_en: ["Assam", "Tripura", "Manipur", "Meghalaya"],
+    opts_hi: ["असम", "त्रिपुरा", "मणिपुर", "मेघालय"],
+    kp_en: ["State → Manipur", "Record → Largest freshwater lake in Northeast India", "Feature → Floating islands (Phumdis) & Keibul Lamjao NP"],
+    kp_hi: ["राज्य → मणिपुर", "रिकॉर्ड → पूर्वोत्तर भारत की सबसे बड़ी मीठे पानी की झील", "विशेषता → तैरते द्वीप (फुमदी) व केबुल लामजाओ NP"],
+    facts_en: ["Keibul Lamjao National Park is the world's only floating national park"],
+    facts_hi: ["केबुल लामजाओ राष्ट्रीय उद्यान विश्व का एकमात्र तैरता हुआ राष्ट्रीय उद्यान है"],
+    specialSvg: "PHUMDIS"
+  },
+  {
+    id: 12, chapter: "PDF MCQs", tag: "Lakes", ans: 2,
+    q_en: `The Wular Lake is located in:`,
+    q_hi: `वुलर झील कहाँ स्थित है?`,
+    opts_en: ["Himachal Pradesh", "Uttarakhand", "Jammu & Kashmir", "Punjab"],
+    opts_hi: ["हिमाचल प्रदेश", "उत्तराखंड", "जम्मू और कश्मीर", "पंजाब"],
+    kp_en: ["Location → Kashmir Valley, Jammu & Kashmir", "Record → One of Asia's largest freshwater lakes", "Role → Flood control & fisheries"],
+    kp_hi: ["स्थान → कश्मीर घाटी, जम्मू और कश्मीर", "रिकॉर्ड → एशिया की सबसे बड़ी मीठे पानी की झीलों में से एक", "भूमिका → बाढ़ नियंत्रण और मत्स्य पालन"],
+    facts_en: ["Nilnag is another freshwater lake in Kashmir"],
+    facts_hi: ["नीलनाग कश्मीर की एक अन्य मीठे पानी की झील है"],
+    svg: { title: "Jammu & Kashmir", rows: ["Wular Lake • Kashmir Valley", "Asia's Largest Freshwater"], col: "#0284c7" }
+  },
+  {
+    id: 13, chapter: "PDF MCQs", tag: "Ecology", ans: 1,
+    q_en: `Which Ramsar Site is famous for floating islands called "Phumdis"?`,
+    q_hi: `कौन सा रामसर स्थल 'फुमदी' (Phumdis) नामक तैरते हुए द्वीपों के लिए प्रसिद्ध है?`,
+    opts_en: ["Chilika Lake", "Loktak Lake", "Kolleru Lake", "Sambhar Lake"],
+    opts_hi: ["चिल्का झील", "लोकटक झील", "कोलेरू झील", "सांभर झील"],
+    kp_en: ["Phumdis → Floating masses of vegetation & organic matter", "Site → Loktak Lake (Manipur)", "Supports → Floating Keibul Lamjao National Park"],
+    kp_hi: ["फुमदी → वनस्पति व कार्बनिक पदार्थों के तैरते हुए द्वीप", "स्थल → लोकटक झील (मणिपुर)", "आधार → तैरता हुआ केबुल लामजाओ राष्ट्रीय उद्यान"],
+    facts_en: ["Largest freshwater lake in NE India: Loktak Lake", "Sambhar (Rajasthan): Largest inland salt lake"],
+    facts_hi: ["पूर्वोत्तर की सबसे बड़ी मीठे पानी की झील: लोकटक", "सांभर (राजस्थान): सबसे बड़ी अंतर्देशीय खारी झील"],
+    specialSvg: "PHUMDIS"
+  },
+  {
+    id: 14, chapter: "PDF MCQs", tag: "Urban Wetland", ans: 1,
+    q_en: `East Kolkata Wetlands is located in:`,
+    q_hi: `ईस्ट कोलकाता वेटलैंड्स कहाँ स्थित है?`,
+    opts_en: ["Odisha", "West Bengal", "Bihar", "Assam"],
+    opts_hi: ["ओडिशा", "पश्चिम बंगाल", "बिहार", "असम"],
+    kp_en: ["Location → Eastern outskirts of Kolkata, West Bengal", "Known for → Wastewater-fed fisheries", "Model → Sustainable urban wetland management"],
+    kp_hi: ["स्थान → कोलकाता का पूर्वी बाहरी इलाका, पश्चिम बंगाल", "प्रसिद्ध → अपशिष्ट जल आधारित मत्स्य पालन", "मॉडल → सतत शहरी आर्द्रभूमि प्रबंधन"],
+    facts_en: ["West Bengal also has Sundarbans Wetland (India's largest Ramsar Site)"],
+    facts_hi: ["पश्चिम बंगाल में सुंदरबन वेटलैंड (भारत का सबसे बड़ा रामसर स्थल) भी है"],
+    svg: { title: "West Bengal", rows: ["East Kolkata Wetlands", "Wastewater-Fed Fisheries"], col: "#15803d" }
+  },
+  {
+    id: 15, chapter: "PDF MCQs", tag: "Bird Sanctuary", ans: 1,
+    q_en: `Which Ramsar Site is famous for migratory birds and is located in Rajasthan?`,
+    q_hi: `कौन सा रामसर स्थल प्रवासी पक्षियों के लिए प्रसिद्ध है और राजस्थान में स्थित है?`,
+    opts_en: ["Sambhar Lake", "Keoladeo National Park", "Harike Wetland", "Bhoj Wetland"],
+    opts_hi: ["सांभर झील", "केवलादेव राष्ट्रीय उद्यान", "हरिके वेटलैंड", "भोज वेटलैंड"],
+    kp_en: ["Location → Bharatpur, Rajasthan", "Old Name → Bharatpur Bird Sanctuary", "Status → UNESCO World Heritage Site & 1st Indian Ramsar site"],
+    kp_hi: ["स्थान → भरतपुर, राजस्थान", "पुराना नाम → भरतपुर पक्षी अभयारण्य", "दर्जा → यूनेस्को विश्व धरोहर व भारत का पहला रामसर स्थल"],
+    facts_en: ["Sambhar Lake (Rajasthan) is India's largest inland salt lake"],
+    facts_hi: ["सांभर झील (राजस्थान) भारत की सबसे बड़ी अंतर्देशीय खारी झील है"],
+    svg: { title: "Keoladeo NP (RJ)", rows: ["Bharatpur Bird Sanctuary", "UNESCO World Heritage Site"], col: "#b45309" }
+  },
+  {
+    id: 16, chapter: "PDF MCQs", tag: "Functions", ans: 3,
+    q_en: `Which of the following is NOT a function of wetlands?`,
+    q_hi: `निम्नलिखित में से कौन आर्द्रभूमियों (वेटलैंड्स) का कार्य नहीं है?`,
+    opts_en: ["Flood control", "Groundwater recharge", "Carbon sequestration", "Ozone depletion"],
+    opts_hi: ["बाढ़ नियंत्रण", "भूजल पुनर्भरण", "कार्बन पृथक्करण", "ओजोन क्षरण"],
+    kp_en: ["Wetland Functions → Flood control + Groundwater recharge + Carbon sequestration", "NOT a function → Ozone depletion"],
+    kp_hi: ["आर्द्रभूमि के कार्य → बाढ़ नियंत्रण + भूजल पुनर्भरण + कार्बन पृथक्करण", "कार्य नहीं है → ओजोन क्षरण"],
+    facts_en: ["Ozone layer treaty = Montreal Protocol", "Wetlands treaty = Ramsar Convention"],
+    facts_hi: ["ओजोन परत संधि = मॉन्ट्रियल प्रोटोकॉल", "आर्द्रभूमि संधि = रामसर कन्वेंशन"],
+    specialSvg: "WETLAND_FUNCS"
+  },
+  {
+    id: 17, chapter: "PDF MCQs", tag: "100th Site", ans: 1,
+    q_en: `Which wetland became India's 10oth Ramsar Site in June 2026?`,
+    q_hi: `जून 2026 में कौन सी आर्द्रभूमि भारत का 100वां रामसर स्थल बनी?`,
+    opts_en: ["Siliserh Lake", "Jai Prakash Narayan Bird Sanctuary (Surha Tal)", "Patna Bird Sanctuary", "Kopra Jalashay"],
+    opts_hi: ["सिलीसेढ़ झील", "जय प्रकाश नारायण पक्षी अभयारण्य (सुरहा ताल)", "पटना पक्षी अभयारण्य", "कोपरा जलाशय"],
+    kp_en: ["100th Site → Surha Tal (Jai Prakash Narayan Bird Sanctuary)", "Location → Ballia, Uttar Pradesh", "Date → 5 June 2026"],
+    kp_hi: ["100वां स्थल → सुरहा ताल (जय प्रकाश नारायण पक्षी अभयारण्य)", "स्थान → बलिया, उत्तर प्रदेश", "तिथि → 5 जून 2026"],
+    facts_en: ["101st: Glaw Lake (Arunachal)", "102nd: Sauj Jheel (UP) • 103rd: Sukhna Wetland (Chandigarh)"],
+    facts_hi: ["101वां: ग्लाव झील (अरुणाचल)", "102वां: सौज झील (UP) • 103वां: सुखना वेटलैंड (चंडीगढ़)"],
+    specialSvg: "MILESTONE_103"
+  },
+  {
+    id: 18, chapter: "PDF MCQs", tag: "States", ans: 0,
+    q_en: `Which Ramsar Site is located in Uttarakhand?`,
+    q_hi: `कौन सा रामसर स्थल उत्तराखंड में स्थित है?`,
+    opts_en: ["Asan Conservation Reserve", "Nalsarovar", "Bhoj Wetland", "Kanwar Lake"],
+    opts_hi: ["आसन कंजर्वेशन रिजर्व", "नलसरोवर", "भोज वेटलैंड", "कांवर झील"],
+    kp_en: ["Location → Dehradun district, Uttarakhand", "Designation → 2020 (Uttarakhand's 1st Ramsar Site)", "Rivers → Confluence of Asan & Yamuna rivers"],
+    kp_hi: ["स्थान → देहरादून जिला, उत्तराखंड", "घोषणा → 2020 (उत्तराखंड का पहला रामसर स्थल)", "नदियाँ → आसन और यमुना नदी का संगम"],
+    facts_en: ["Nalsarovar = Gujarat", "Bhoj Wetland = Madhya Pradesh"],
+    facts_hi: ["नलसरोवर = गुजरात", "भोज वेटलैंड = मध्य प्रदेश"],
+    svg: { title: "Asan Conservation Res.", rows: ["Dehradun, Uttarakhand (1st)", "Asan & Yamuna Confluence"], col: "#15803d" }
+  },
+  {
+    id: 19, chapter: "PDF MCQs", tag: "101st Site", ans: 1,
+    q_en: `Which was India's 101st Ramsar Site?`,
+    q_hi: `भारत का 101वां रामसर स्थल कौन सा था?`,
+    opts_en: ["Shekha Jheel Bird Sanctuary", "Glaw Lake", "Sukhna Wetland", "Chhari-Dhand"],
+    opts_hi: ["शेखा झील पक्षी अभयारण्य", "ग्लाव झील (Glaw Lake)", "सुखना वेटलैंड", "छारी-धंड"],
+    kp_en: ["101st Site → Glaw Lake", "State → Arunachal Pradesh (State's 1st Ramsar Site)", "Date → 3 August 2026 • Inside Kamlang Tiger Reserve"],
+    kp_hi: ["101वां स्थल → ग्लाव झील", "राज्य → अरुणाचल प्रदेश (राज्य का पहला रामसर स्थल)", "तिथि → 3 अगस्त 2026 • कमलांग टाइगर रिजर्व में स्थित"],
+    facts_en: ["100th: Surha Tal (UP)", "102nd: Sauj Jheel (UP) • 103rd: Sukhna Wetland (Chandigarh)"],
+    facts_hi: ["100वां: सुरहा ताल (UP)", "102वां: सौज झील (UP) • 103वां: सुखना वेटलैंड (चंडीगढ़)"],
+    specialSvg: "MILESTONE_103"
+  },
+  {
+    id: 20, chapter: "PDF MCQs", tag: "State Tally", ans: 2,
+    q_en: `Which Indian state has the highest number of Ramsar Sites as of October 2026?`,
+    q_hi: `अक्टूबर 2026 तक किस भारतीय राज्य में रामसर स्थलों की संख्या सबसे अधिक है?`,
+    opts_en: ["Uttar Pradesh", "Odisha", "Tamil Nadu", "Rajasthan"],
+    opts_hi: ["उत्तर प्रदेश", "ओडिशा", "तमिलनाडु", "राजस्थान"],
+    kp_en: ["Highest State → Tamil Nadu", "Count → 20 Ramsar Sites (as of October 2026)", "Treaty → Ramsar Convention (1971, Ramsar, Iran)"],
+    kp_hi: ["सर्वाधिक स्थल वाला राज्य → तमिलनाडु", "संख्या → 20 रामसर स्थल (अक्टूबर 2026 तक)", "संधि → रामसर कन्वेंशन (1971, रामसर, ईरान)"],
+    facts_en: ["Key Tamil Nadu sites: Point Calimere & Pallikaranai Marsh", "India total: 103 sites"],
+    facts_hi: ["प्रमुख तमिलनाडु स्थल: पॉइंट कैलिमेरे व पल्लीकरनई मार्श", "भारत कुल: 103 स्थल"],
+    svg: { title: "Tamil Nadu (20 Sites)", rows: ["#1 Indian State (Oct 2026)", "Point Calimere & Pallikaranai"], col: "#3b28cc" }
+  },
+  {
+    id: 21, chapter: "PDF MCQs", tag: "States", ans: 0,
+    q_en: `Which of the following Ramsar Sites is located in Gujarat?`,
+    q_hi: `निम्नलिखित में से कौन सा रामसर स्थल गुजरात में स्थित है?`,
+    opts_en: ["Nalsarovar", "Loktak Lake", "Vembanad-Kol Wetland", "Deepor Beel"],
+    opts_hi: ["नलसरोवर", "लोकटक झील", "वेम्बनाड-कोल वेटलैंड", "दीपोर बील"],
+    kp_en: ["Site → Nalsarovar Bird Sanctuary (near Ahmedabad, Gujarat)", "Designation → 2012", "Type → Natural freshwater lake; migratory birds"],
+    kp_hi: ["स्थल → नलसरोवर पक्षी अभयारण्य (अहमदाबाद के पास, गुजरात)", "घोषणा → 2012", "प्रकार → प्राकृतिक मीठे पानी की झील; प्रवासी पक्षी"],
+    facts_en: ["Other Gujarat sites: Khijadiya Bird Sanctuary & Chhari-Dhand (Jan 2026)", "Vembanad-Kol = Kerala"],
+    facts_hi: ["अन्य गुजरात स्थल: खिजड़िया पक्षी अभयारण्य व छारी-धंड (जन. 2026)", "वेम्बनाड-कोल = केरल"],
+    svg: { title: "Nalsarovar (Gujarat)", rows: ["Near Ahmedabad • Est. 2012", "Khijadiya & Chhari-Dhand (GJ)"], col: "#0284c7" }
+  },
+  {
+    id: 22, chapter: "PDF MCQs", tag: "Concept", ans: 0,
+    q_en: `Assertion (A): Ramsar Sites are recognized for their international importance.<br>Reason (R): They support biodiversity and ecological balance.`,
+    q_hi: `अभिकथन (A): रामसर स्थलों को उनके अंतर्राष्ट्रीय महत्व के लिए मान्यता दी जाती है।<br>कारण (R): वे जैव विविधता और पारिस्थितिक संतुलन का समर्थन करते हैं।`,
+    opts_en: ["Both A and R are true and R is the correct explanation of A.", "Both A and R are true but R is not the correct explanation of A.", "A is true but R is false.", "A is false but R is true."],
+    opts_hi: ["A और R दोनों सत्य हैं और R, A की सही व्याख्या है।", "A और R दोनों सत्य हैं लेकिन R, A की सही व्याख्या नहीं है।", "A सत्य है लेकिन R असत्य है।", "A असत्य है लेकिन R सत्य है।"],
+    kp_en: ["A = True & R = True (R explains A)", "Role → Protect migratory birds & endangered species", "Criteria → Biodiversity value & ecosystem services"],
+    kp_hi: ["A और R दोनों सत्य हैं और R सही व्याख्या है", "भूमिका → प्रवासी पक्षियों व लुप्तप्राय प्रजातियों की रक्षा", "मानदंड → जैव विविधता व पारिस्थितिक तंत्र सेवाएं"],
+    facts_en: ["Montreux Record lists Ramsar sites facing adverse ecological change"],
+    facts_hi: ["मॉन्ट्रेक्स रिकॉर्ड प्रतिकूल पारिस्थितिक परिवर्तन वाले स्थलों को सूचीबद्ध करता है"],
+    svg: { title: "Both A & R True (Expl.)", rows: ["Biodiversity & Eco-Balance", "Key Ramsar Designation Rule"], col: "#15803d" }
+  },
+  {
+    id: 23, chapter: "PDF MCQs", tag: "Treaties", ans: 1,
+    q_en: `Which international treaty focuses on the conservation and sustainable use of wetlands?`,
+    q_hi: `कौन सी अंतर्राष्ट्रीय संधि आर्द्रभूमियों के संरक्षण और सतत उपयोग पर केंद्रित है?`,
+    opts_en: ["Kyoto Protocol", "Ramsar Convention", "Paris Agreement", "Montreal Protocol"],
+    opts_hi: ["क्योटो प्रोटोकॉल", "रामसर कन्वेंशन", "पेरिस समझौता", "मॉन्ट्रियल प्रोटोकॉल"],
+    kp_en: ["Ramsar Convention (1971, Iran) → Wetlands", "Montreal Protocol → Ozone Layer", "Kyoto Protocol & Paris Agreement → Climate Change"],
+    kp_hi: ["रामसर कन्वेंशन (1971, ईरान) → आर्द्रभूमि", "मॉन्ट्रियल प्रोटोकॉल → ओजोन परत", "क्योटो व पेरिस समझौता → जलवायु परिवर्तन"],
+    facts_en: ["Article 1 of Ramsar Convention defines wetlands (natural, artificial, marine up to 6m)"],
+    facts_hi: ["रामसर कन्वेंशन का अनुच्छेद 1 आर्द्रभूमि (6 मीटर तक समुद्री जल सहित) को परिभाषित करता है"],
+    specialSvg: "TREATY_MATRIX"
+  },
+  {
+    id: 24, chapter: "PDF MCQs", tag: "Important Days", ans: 3,
+    q_en: `When is World Wetlands Day celebrated annually?`,
+    q_hi: `विश्व आर्द्रभूमि दिवस (World Wetlands Day) प्रतिवर्ष कब मनाया जाता है?`,
+    opts_en: ["1 February", "4 February", "3 February", "2 February"],
+    opts_hi: ["1 फरवरी", "4 फरवरी", "3 फरवरी", "2 फरवरी"],
+    kp_en: ["Date → 2 February (marks adoption of Ramsar Convention in 1971)"],
+    kp_hi: ["तिथि → 2 फरवरी (1971 में रामसर कन्वेंशन को अपनाने का प्रतीक)"],
+    facts_en: ["22 March: World Water Day • 22 April: Earth Day", "5 June: World Environment Day"],
+    facts_hi: ["22 मार्च: विश्व जल दिवस • 22 अप्रैल: पृथ्वी दिवस", "5 जून: विश्व पर्यावरण दिवस"],
+    specialSvg: "CALENDAR_DAYS"
+  },
+  {
+    id: 25, chapter: "PDF MCQs", tag: "Global Rank", ans: 0,
+    q_en: `Which country has the highest number of Ramsar Sites in the world?`,
+    q_hi: `विश्व में किस देश में रामसर स्थलों की संख्या सबसे अधिक है?`,
+    opts_en: ["United Kingdom", "United States", "Bolivia", "Australia"],
+    opts_hi: ["यूनाइटेड किंगडम", "संयुक्त राज्य अमेरिका", "बोलीविया", "ऑस्ट्रेलिया"],
+    kp_en: ["1st → United Kingdom (175 sites)", "2nd → Mexico (142–144 sites)", "3rd → India (103 sites as of Oct 2026)"],
+    kp_hi: ["1ला → यूनाइटेड किंगडम (175 स्थल)", "2रा → मेक्सिको (142–144 स्थल)", "3रा → भारत (103 स्थल, अक्टूबर 2026)"],
+    facts_en: ["India ranks 1st in Asia and 3rd in the World with 103 Ramsar sites"],
+    facts_hi: ["भारत 103 रामसर स्थलों के साथ एशिया में 1ले और विश्व में 3रे स्थान पर है"],
+    specialSvg: "GLOBAL_TOP3"
+  },
+  {
+    id: 26, chapter: "PDF MCQs", tag: "States", ans: 2,
+    q_en: `Deepor Beel is located in:`,
+    q_hi: `दीपोर बील कहाँ स्थित है?`,
+    opts_en: ["West Bengal", "Odisha", "Assam", "Chhattisgarh"],
+    opts_hi: ["पश्चिम बंगाल", "ओडिशा", "असम", "छत्तीसगढ़"],
+    kp_en: ["Deepor Beel → Guwahati, Assam", "Type → Freshwater lake & bird habitat"],
+    kp_hi: ["दीपोर बील → गुवाहाटी, असम", "प्रकार → मीठे पानी की झील और पक्षी आवास"],
+    facts_en: ["West Bengal: East Kolkata Wetlands & Sundarbans", "Odisha: Chilika Lake & Bhitarkanika"],
+    facts_hi: ["पश्चिम बंगाल: ईस्ट कोलकाता व सुंदरबन", "ओडिशा: चिल्का झील व भितरकनिका"],
+    svg: { title: "Deepor Beel (Assam)", rows: ["Near Guwahati, Assam", "Freshwater Lake & Bird Habitat"], col: "#15803d" }
+  },
+  {
+    id: 27, chapter: "PDF MCQs", tag: "Wetland Types", ans: 1,
+    q_en: `Which among the following is a Glacial Wetland?`,
+    q_hi: `निम्नलिखित में से कौन एक हिमनद आर्द्रभूमि (Glacial Wetland) है?`,
+    opts_en: ["Nilnag (Kashmir)", "Chandertal (Himachal Pradesh)", "Rudrasagar (Tripura)", "Loktak (Manipur)"],
+    opts_hi: ["नीलनाग (कश्मीर)", "चंद्रताल (हिमाचल प्रदेश)", "रुद्रसागर (त्रिपुरा)", "लोकटक (मणिपुर)"],
+    kp_en: ["Chandertal → High-altitude glacial lake in HP ('Moon Lake')", "Nilnag → Freshwater (Kashmir) | Rudrasagar → Floodplain (Tripura)"],
+    kp_hi: ["चंद्रताल → हिमाचल प्रदेश की उच्च-ऊँचाई वाली हिमनद झील ('मून लेक')", "नीलनाग → कश्मीर | रुद्रसागर → त्रिपुरा (बाढ़ का मैदान)"],
+    facts_en: ["Renuka Wetland (smallest Ramsar site) is also in Himachal Pradesh"],
+    facts_hi: ["रेणुका वेटलैंड (सबसे छोटा रामसर स्थल) भी हिमाचल प्रदेश में स्थित है"],
+    svg: { title: "Chandertal (HP)", rows: ["High-Altitude Glacial Lake", "Known as 'Moon Lake'"], col: "#0284c7" }
+  },
+  {
+    id: 28, chapter: "PDF MCQs", tag: "States", ans: 0,
+    q_en: `The wetland of Ashtamudi is located in:`,
+    q_hi: `अष्टमुडी आर्द्रभूमि किस राज्य में स्थित है?`,
+    opts_en: ["Kerala", "Karnataka", "Tamil Nadu", "Assam"],
+    opts_hi: ["केरल", "कर्नाटक", "तमिलनाडु", "असम"],
+    kp_en: ["Ashtamudi Wetland → Kerala", "Known for → Backwaters & estuarine ecosystem"],
+    kp_hi: ["अष्टमुडी वेटलैंड → केरल", "प्रसिद्ध → बैकवाटर और मुहाना पारिस्थितिकी तंत्र"],
+    facts_en: ["Kerala also has Vembanad-Kol Wetland", "Karnataka: Ranganathittu BS • TN: Point Calimere & Pallikaranai Marsh"],
+    facts_hi: ["केरल में वेम्बनाड-कोल वेटलैंड भी है", "कर्नाटक: रंगनाथिट्टू BS • तमिलनाडु: पॉइंट कैलिमेरे व पल्लीकरनई"],
+    svg: { title: "Ashtamudi (Kerala)", rows: ["Backwaters & Estuarine", "Also in KL: Vembanad-Kol"], col: "#0369a1" }
+  },
+  {
+    id: 29, chapter: "PDF MCQs", tag: "Man-Made", ans: 1,
+    q_en: `Which Ramsar Site is a man-made wetland famous for birdwatching?`,
+    q_hi: `कौन सा रामसर स्थल पक्षी अवलोकन के लिए प्रसिद्ध एक मानव निर्मित आर्द्रभूमि है?`,
+    opts_en: ["Sundarbans Wetland", "Keoladeo National Park", "Wular Lake", "Bhitarkanika"],
+    opts_hi: ["सुंदरबन वेटलैंड", "केवलादेव राष्ट्रीय उद्यान", "वुलर झील", "भितरकनिका"],
+    kp_en: ["Site → Keoladeo National Park (Bharatpur, Rajasthan)", "Feature → Developed via human-made water management; migratory birds"],
+    kp_hi: ["स्थल → केवलादेव राष्ट्रीय उद्यान (भरतपुर, राजस्थान)", "विशेषता → मानव निर्मित जल प्रबंधन; प्रवासी पक्षियों हेतु प्रसिद्ध"],
+    facts_en: ["UNESCO World Heritage Site & one of India's first two Ramsar Sites"],
+    facts_hi: ["यूनेस्को विश्व धरोहर स्थल और भारत के पहले दो रामसर स्थलों में से एक"],
+    svg: { title: "Keoladeo NP (RJ)", rows: ["Man-Made Water Management", "Famous for Birdwatching"], col: "#b45309" }
+  },
+  {
+    id: 30, chapter: "PDF MCQs", tag: "States", ans: 3,
+    q_en: `Which Ramsar Site in India is located in Punjab?`,
+    q_hi: `भारत में कौन सा रामसर स्थल पंजाब में स्थित है?`,
+    opts_en: ["Ashtamudi Wetland", "Deepor Beel", "Bhoj Wetland", "Harike Wetland"],
+    opts_hi: ["अष्टमुडी वेटलैंड", "दीपोर बील", "भोज वेटलैंड", "हरिके वेटलैंड"],
+    kp_en: ["Harike Wetland → Punjab", "Location → Confluence of Beas & Sutlej rivers"],
+    kp_hi: ["हरिके वेटलैंड → पंजाब", "स्थान → ब्यास और सतलुज नदियों का संगम"],
+    facts_en: ["Deepor Beel = Assam • Bhoj Wetland = Madhya Pradesh • Ashtamudi = Kerala"],
+    facts_hi: ["दीपोर बील = असम • भोज वेटलैंड = मध्य प्रदेश • अष्टमुडी = केरल"],
+    svg: { title: "Harike Wetland (PB)", rows: ["Punjab • Beas & Sutlej", "River Confluence Wetland"], col: "#0284c7" }
+  },
+  {
+    id: 31, chapter: "PDF MCQs", tag: "Coastal Lagoon", ans: 0,
+    q_en: `Which Ramsar Site in India is the largest coastal lagoon?`,
+    q_hi: `भारत में कौन सा रामसर स्थल सबसे बड़ा तटीय लैगून है?`,
+    opts_en: ["Chilika Lake", "Vembanad-Kol Wetland", "Ashtamudi Wetland", "Sambhar Lake"],
+    opts_hi: ["चिल्का झील", "वेम्बनाड-कोल वेटलैंड", "अष्टमुडी वेटलैंड", "सांभर झील"],
+    kp_en: ["Chilika Lake (Odisha) → Largest coastal lagoon in India", "Sambhar (Rajasthan) → Largest inland salt lake"],
+    kp_hi: ["चिल्का झील (ओडिशा) → भारत का सबसे बड़ा तटीय लैगून", "सांभर (राजस्थान) → सबसे बड़ी अंतर्देशीय खारी झील"],
+    facts_en: ["Vembanad = Largest lake in Kerala", "Ashtamudi = Estuarine wetland in Kerala"],
+    facts_hi: ["वेम्बनाड = केरल की सबसे बड़ी झील", "अष्टमुडी = केरल में मुहाना आर्द्रभूमि"],
+    svg: { title: "Chilika Lake (Odisha)", rows: ["Largest Coastal Lagoon", "Sambhar = Inland Salt Lake"], col: "#0369a1" }
+  },
+  {
+    id: 32, chapter: "PDF MCQs", tag: "Wildlife", ans: 3,
+    q_en: `Which Ramsar Site is known for hosting Olive Ridley Sea Turtles?`,
+    q_hi: `कौन सा रामसर स्थल ओलिव रिडले समुद्री कछुओं के निवास के लिए जाना जाता है?`,
+    opts_en: ["Loktak Lake", "Sundarbans Wetland", "Harike Wetland", "Bhitarkanika Mangroves"],
+    opts_hi: ["लोकटक झील", "सुंदरबन वेटलैंड", "हरिके वेटलैंड", "भितरकनिका मैंग्रोव"],
+    kp_en: ["Bhitarkanika Mangroves & Gahirmatha coast (Odisha) → Olive Ridley sea turtle nesting"],
+    kp_hi: ["भितरकनिका मैंग्रोव और गहिरमाथा तट (ओडिशा) → ओलिव रिडले समुद्री कछुओं का प्रजनन स्थल"],
+    facts_en: ["Sundarbans = Bengal Tigers & mangroves", "Harike = migratory birds • Loktak = phumdis"],
+    facts_hi: ["सुंदरबन = बंगाल टाइगर व मैंग्रोव", "हरिके = प्रवासी पक्षी • लोकटक = फुमदी"],
+    svg: { title: "Bhitarkanika (Odisha)", rows: ["Olive Ridley Sea Turtles", "Near Gahirmatha Coast"], col: "#15803d" }
+  },
+
+  /* ---------- CHAPTER 2: "Opening One-Liners" (Q33 - Q42, Pages 2-6) ---------- */
+  {
+    id: 33, chapter: "Opening One-Liners", tag: "PDF Page 2", ans: 0,
+    q_en: `When and where was the Ramsar Convention adopted?`,
+    q_hi: `रामसर कन्वेंशन कब और कहाँ अपनाया गया था?`,
+    opts_en: ["1971, Ramsar, Iran", "1982, Ramsar, Iran", "1975, Ramsar, Iran", "1971, Tehran, Iran"],
+    opts_hi: ["1971, रामसर, ईरान", "1982, रामसर, ईरान", "1975, रामसर, ईरान", "1971, तेहरान, ईरान"],
+    kp_en: ["Ramsar Convention → 1971, Ramsar, Iran", "World Wetlands Day → 2 February"],
+    kp_hi: ["रामसर कन्वेंशन → 1971, रामसर, ईरान", "विश्व आर्द्रभूमि दिवस → 2 फरवरी"],
+    facts_en: ["India joined: 1 February 1982", "India's Ramsar Sites: 103 (Oct 2026)"],
+    facts_hi: ["भारत शामिल हुआ: 1 फरवरी 1982", "भारत के रामसर स्थल: 103 (अक्टूबर 2026)"],
+    specialSvg: "TREATY_MATRIX"
+  },
+  {
+    id: 34, chapter: "Opening One-Liners", tag: "PDF Page 2", ans: 1,
+    q_en: `On which exact date did India join the Ramsar Convention?`,
+    q_hi: `भारत किस सटीक तिथि को रामसर कन्वेंशन में शामिल हुआ था?`,
+    opts_en: ["2 February 1971", "1 February 1982", "5 June 1982", "15 October 1982"],
+    opts_hi: ["2 फरवरी 1971", "1 फरवरी 1982", "5 जून 1982", "15 अक्टूबर 1982"],
+    kp_en: ["India joined → 1 February 1982", "Total Sites → 103 as of October 2026"],
+    kp_hi: ["भारत शामिल हुआ → 1 फरवरी 1982", "कुल स्थल → 103 (अक्टूबर 2026 तक)"],
+    facts_en: ["First Indian Ramsar sites: Chilika Lake & Keoladeo National Park"],
+    facts_hi: ["भारत के पहले रामसर स्थल: चिल्का झील और केवलादेव राष्ट्रीय उद्यान"],
+    svg: { title: "1 February 1982", rows: ["India Joined Ramsar", "103 Sites as of Oct 2026"], col: "#3b28cc" }
+  },
+  {
+    id: 35, chapter: "Opening One-Liners", tag: "PDF Page 2", ans: 2,
+    q_en: `Which two wetlands were the first Indian Ramsar sites?`,
+    q_hi: `कौन सी दो आर्द्रभूमियाँ भारत के पहले रामसर स्थल थीं?`,
+    opts_en: ["Wular Lake and Loktak Lake", "Sundarbans Wetland and Renuka Wetland", "Chilika Lake and Keoladeo National Park", "Sambhar Lake and Bhitarkanika Mangroves"],
+    opts_hi: ["वुलर झील और लोकटक झील", "सुंदरबन वेटलैंड और रेणुका वेटलैंड", "चिल्का झील और केवलादेव राष्ट्रीय उद्यान", "सांभर झील और भितरकनिका मैंग्रोव"],
+    kp_en: ["First Indian Ramsar Sites → Chilika Lake (Odisha) & Keoladeo National Park (Rajasthan)"],
+    kp_hi: ["भारत के पहले रामसर स्थल → चिल्का झील (ओडिशा) और केवलादेव राष्ट्रीय उद्यान (राजस्थान)"],
+    facts_en: ["Chilika = Largest Coastal Lagoon", "Keoladeo = UNESCO World Heritage Bird Sanctuary"],
+    facts_hi: ["चिल्का = सबसे बड़ा तटीय लैगून", "केवलादेव = यूनेस्को विश्व धरोहर पक्षी अभयारण्य"],
+    svg: { title: "Chilika & Keoladeo", rows: ["1st Indian Ramsar Sites", "Odisha & Rajasthan"], col: "#0284c7" }
+  },
+  {
+    id: 36, chapter: "Opening One-Liners", tag: "PDF Page 2", ans: 1,
+    q_en: `What does the 'Montreux Record' under the Ramsar Convention list?`,
+    q_hi: `रामसर कन्वेंशन के तहत 'मॉन्ट्रेक्स रिकॉर्ड' (Montreux Record) क्या सूचीबद्ध करता है?`,
+    opts_en: ["World's largest coastal lagoons", "Ramsar sites facing or threatened by adverse ecological change", "Newly added Ramsar sites in Asia", "High-altitude glacial wetlands"],
+    opts_hi: ["विश्व के सबसे बड़े तटीय लैगून", "प्रतिकूल पारिस्थितिक परिवर्तन का सामना करने वाले या संकटग्रस्त रामसर स्थल", "एशिया में नए जोड़े गए रामसर स्थल", "उच्च ऊँचाई वाली हिमनद आर्द्रभूमियाँ"],
+    kp_en: ["Montreux Record → Ramsar sites facing or threatened by adverse ecological change"],
+    kp_hi: ["मॉन्ट्रेक्स रिकॉर्ड → प्रतिकूल पारिस्थितिक परिवर्तन से संकटग्रस्त रामसर स्थल"],
+    facts_en: ["Maintained under Ramsar Convention (1971, Ramsar, Iran)"],
+    facts_hi: ["रामसर कन्वेंशन (1971, रामसर, ईरान) के तहत बनाए रखा जाता है"],
+    svg: { title: "Montreux Record", rows: ["Ecological Change Register", "Threatened Ramsar Sites"], col: "#dc2626" }
+  },
+  {
+    id: 37, chapter: "Opening One-Liners", tag: "PDF Page 3", ans: 2,
+    q_en: `Which wetland was designated as India's 102nd Ramsar Site?`,
+    q_hi: `किस आर्द्रभूमि को भारत के 102वें रामसर स्थल के रूप में नामित किया गया?`,
+    opts_en: ["Glaw Lake (Arunachal Pradesh)", "Sukhna Wetland (Chandigarh)", "Sauj Jheel (Uttar Pradesh)", "Jai Prakash Narayan Bird Sanctuary (Surha Tal)"],
+    opts_hi: ["ग्लाव झील (अरुणाचल प्रदेश)", "सुखना वेटलैंड (चंडीगढ़)", "सौज झील (उत्तर प्रदेश)", "जय प्रकाश नारायण पक्षी अभयारण्य (सुरहा ताल)"],
+    kp_en: ["102nd Site → Sauj Jheel (Mainpuri, Uttar Pradesh)", "Added → October 2026"],
+    kp_hi: ["102वां स्थल → सौज झील (मैनपुरी, उत्तर प्रदेश)", "जोड़ा गया → अक्टूबर 2026"],
+    facts_en: ["Sequence: 100th Surha Tal → 101st Glaw Lake → 102nd Sauj Jheel → 103rd Sukhna Wetland"],
+    facts_hi: ["क्रम: 100वां सुरहा ताल → 101वां ग्लाव झील → 102वां सौज झील → 103वां सुखना वेटलैंड"],
+    specialSvg: "MILESTONE_103"
+  },
+  {
+    id: 38, chapter: "Opening One-Liners", tag: "PDF Page 3", ans: 0,
+    q_en: `Which wetland was designated as India's 103rd Ramsar Site?`,
+    q_hi: `किस आर्द्रभूमि को भारत के 103वें रामसर स्थल के रूप में नामित किया गया?`,
+    opts_en: ["Sukhna Wetland (Chandigarh)", "Sauj Jheel (Uttar Pradesh)", "Glaw Lake (Arunachal Pradesh)", "Patna Bird Sanctuary (Uttar Pradesh)"],
+    opts_hi: ["सुखना वेटलैंड (चंडीगढ़)", "सौज झील (उत्तर प्रदेश)", "ग्लाव झील (अरुणाचल प्रदेश)", "पटना पक्षी अभयारण्य (उत्तर प्रदेश)"],
+    kp_en: ["103rd Site → Sukhna Wetland (Chandigarh UT)", "Added → October 2026 (with 102nd Sauj Jheel)"],
+    kp_hi: ["103वां स्थल → सुखना वेटलैंड (चंडीगढ़ UT)", "जोड़ा गया → अक्टूबर 2026 (102वीं सौज झील के साथ)"],
+    facts_en: ["Total Ramsar Sites in India = 103 as of October 2026"],
+    facts_hi: ["अक्टूबर 2026 तक भारत में कुल रामसर स्थल = 103"],
+    specialSvg: "MILESTONE_103"
+  },
+  {
+    id: 39, chapter: "Opening One-Liners", tag: "PDF Page 4", ans: 1,
+    q_en: `Which Ramsar Site is India's largest inland salt lake?`,
+    q_hi: `कौन सा रामसर स्थल भारत की सबसे बड़ी अंतर्देशीय खारे पानी की झील है?`,
+    opts_en: ["Chilika Lake (Odisha)", "Sambhar Lake (Rajasthan)", "Wular Lake (Jammu & Kashmir)", "Renuka Wetland (Himachal Pradesh)"],
+    opts_hi: ["चिल्का झील (ओडिशा)", "सांभर झील (राजस्थान)", "वुलर झील (जम्मू और कश्मीर)", "रेणुका वेटलैंड (हिमाचल प्रदेश)"],
+    kp_en: ["Largest Inland Salt Lake → Sambhar Lake (Rajasthan)", "Largest Coastal Lagoon → Chilika Lake (Odisha)"],
+    kp_hi: ["सबसे बड़ी अंतर्देशीय खारी झील → सांभर झील (राजस्थान)", "सबसे बड़ा तटीय लैगून → चिल्का झील (ओडिशा)"],
+    facts_en: ["Largest Ramsar Site: Sundarbans (WB) • Smallest: Renuka (HP)"],
+    facts_hi: ["सबसे बड़ा रामसर स्थल: सुंदरबन (WB) • सबसे छोटा: रेणुका (HP)"],
+    svg: { title: "Sambhar Lake (RJ)", rows: ["Largest Inland Salt Lake", "Chilika = Largest Lagoon"], col: "#b45309" }
+  },
+  {
+    id: 40, chapter: "Opening One-Liners", tag: "PDF Page 5", ans: 2,
+    q_en: `Which is the world's only floating national park, situated on Loktak Lake?`,
+    q_hi: `लोकटक झील पर स्थित विश्व का एकमात्र तैरता हुआ राष्ट्रीय उद्यान कौन सा है?`,
+    opts_en: ["Keoladeo National Park", "Sultanpur National Park", "Keibul Lamjao National Park", "Sundarbans National Park"],
+    opts_hi: ["केवलादेव राष्ट्रीय उद्यान", "सुल्तानपुर राष्ट्रीय उद्यान", "केबुल लामजाओ राष्ट्रीय उद्यान", "सुंदरबन राष्ट्रीय उद्यान"],
+    kp_en: ["World's Only Floating NP → Keibul Lamjao National Park", "Lake → Loktak Lake (Manipur)"],
+    kp_hi: ["विश्व का एकमात्र तैरता राष्ट्रीय उद्यान → केबुल लामजाओ राष्ट्रीय उद्यान", "झील → लोकटक झील (मणिपुर)"],
+    facts_en: ["Supported by floating islands called Phumdis"],
+    facts_hi: ["फुमदी (Phumdis) नामक तैरते द्वीपों पर स्थित"],
+    specialSvg: "PHUMDIS"
+  },
+  {
+    id: 41, chapter: "Opening One-Liners", tag: "PDF Page 5", ans: 3,
+    q_en: `Which Ramsar Site is the largest freshwater lake in Northeast India?`,
+    q_hi: `कौन सा रामसर स्थल पूर्वोत्तर भारत की सबसे बड़ी मीठे पानी की झील है?`,
+    opts_en: ["Deepor Beel (Assam)", "Rudrasagar Lake (Tripura)", "Glaw Lake (Arunachal Pradesh)", "Loktak Lake (Manipur)"],
+    opts_hi: ["दीपोर बील (असम)", "रुद्रसागर झील (त्रिपुरा)", "ग्लाव झील (अरुणाचल प्रदेश)", "लोकटक झील (मणिपुर)"],
+    kp_en: ["Largest Freshwater Lake in NE India → Loktak Lake (Manipur)"],
+    kp_hi: ["पूर्वोत्तर भारत की सबसे बड़ी मीठे पानी की झील → लोकटक झील (मणिपुर)"],
+    facts_en: ["Famous for Phumdis & Keibul Lamjao National Park"],
+    facts_hi: ["फुमदी और केबुल लामजाओ राष्ट्रीय उद्यान के लिए प्रसिद्ध"],
+    specialSvg: "PHUMDIS"
+  },
+  {
+    id: 42, chapter: "Opening One-Liners", tag: "PDF Page 6", ans: 0,
+    q_en: `Which Ramsar Site is known as one of Asia's largest freshwater lakes?`,
+    q_hi: `कौन सा रामसर स्थल एशिया की सबसे बड़ी मीठे पानी की झीलों में से एक के रूप में जाना जाता है?`,
+    opts_en: ["Wular Lake (Jammu & Kashmir)", "Chilika Lake (Odisha)", "Kolleru Lake (Andhra Pradesh)", "Vembanad-Kol Wetland (Kerala)"],
+    opts_hi: ["वुलर झील (जम्मू और कश्मीर)", "चिल्का झील (ओडिशा)", "कोलेरू झील (आंध्र प्रदेश)", "वेम्बनाड-कोल वेटलैंड (केरल)"],
+    kp_en: ["One of Asia's Largest Freshwater Lakes → Wular Lake (Jammu & Kashmir)"],
+    kp_hi: ["एशिया की सबसे बड़ी मीठे पानी की झीलों में से एक → वुलर झील (जम्मू और कश्मीर)"],
+    facts_en: ["Located in Kashmir Valley; important for flood control & fisheries"],
+    facts_hi: ["कश्मीर घाटी में स्थित; बाढ़ नियंत्रण और मत्स्य पालन के लिए महत्वपूर्ण"],
+    svg: { title: "Wular Lake (J&K)", rows: ["Asia's Largest Freshwater", "Kashmir Valley"], col: "#0284c7" }
+  },
+
+  /* ---------- CHAPTER 3: "Closing State List" (Q43 - Q58, Pages 39-41) ---------- */
+  {
+    id: 43, chapter: "Closing State List", tag: "PDF Page 39", ans: 1,
+    q_en: `Chilka Lake (Important Ramsar Site) is located in which state?`,
+    q_hi: `चिल्का झील (प्रमुख रामसर स्थल) किस राज्य में स्थित है?`,
+    opts_en: ["West Bengal", "Odisha", "Andhra Pradesh", "Kerala"],
+    opts_hi: ["पश्चिम बंगाल", "ओडिशा", "आंध्र प्रदेश", "केरल"],
+    kp_en: ["Chilka Lake → Odisha"],
+    kp_hi: ["चिल्का झील → ओडिशा"],
+    facts_en: ["India's largest coastal lagoon & among 1st Ramsar sites"],
+    facts_hi: ["भारत का सबसे बड़ा तटीय लैगून और पहले रामसर स्थलों में से एक"],
+    svg: { title: "Odisha (Chilka Lake)", rows: ["Largest Coastal Lagoon", "1st Indian Ramsar Site"], col: "#0369a1" }
+  },
+  {
+    id: 44, chapter: "Closing State List", tag: "PDF Page 39", ans: 2,
+    q_en: `Loktak Lake (Important Ramsar Site) is located in which state?`,
+    q_hi: `लोकटक झील (प्रमुख रामसर स्थल) किस राज्य में स्थित है?`,
+    opts_en: ["Tripura", "Assam", "Manipur", "Arunachal Pradesh"],
+    opts_hi: ["त्रिपुरा", "असम", "मणिपुर", "अरुणाचल प्रदेश"],
+    kp_en: ["Loktak Lake → Manipur"],
+    kp_hi: ["लोकटक झील → मणिपुर"],
+    facts_en: ["Famous for Phumdis & Keibul Lamjao National Park"],
+    facts_hi: ["फुमदी और केबुल लामजाओ राष्ट्रीय उद्यान के लिए प्रसिद्ध"],
+    specialSvg: "PHUMDIS"
+  },
+  {
+    id: 45, chapter: "Closing State List", tag: "PDF Page 39", ans: 1,
+    q_en: `Wular Lake (Important Ramsar Site) is located in which state/UT?`,
+    q_hi: `वुलर झील (प्रमुख रामसर स्थल) किस राज्य/केंद्र शासित प्रदेश में स्थित है?`,
+    opts_en: ["Himachal Pradesh", "Jammu and Kashmir", "Uttarakhand", "Haryana"],
+    opts_hi: ["हिमाचल प्रदेश", "जम्मू और कश्मीर", "उत्तराखंड", "हरियाणा"],
+    kp_en: ["Wular Lake → Jammu and Kashmir"],
+    kp_hi: ["वुलर झील → जम्मू और कश्मीर"],
+    facts_en: ["One of Asia's largest freshwater lakes (Kashmir Valley)"],
+    facts_hi: ["एशिया की सबसे बड़ी मीठे पानी की झीलों में से एक (कश्मीर घाटी)"],
+    svg: { title: "Jammu and Kashmir", rows: ["Wular Lake", "Asia's Largest Freshwater"], col: "#0284c7" }
+  },
+  {
+    id: 46, chapter: "Closing State List", tag: "PDF Page 39", ans: 0,
+    q_en: `Bhindawas Wildlife Sanctuary (Important Ramsar Site) is located in which state?`,
+    q_hi: `भिंडावास वन्यजीव अभयारण्य (प्रमुख रामसर स्थल) किस राज्य में स्थित है?`,
+    opts_en: ["Haryana", "Rajasthan", "Gujarat", "Uttar Pradesh"],
+    opts_hi: ["हरियाणा", "राजस्थान", "गुजरात", "उत्तर प्रदेश"],
+    kp_en: ["Bhindawas Wildlife Sanctuary → Haryana"],
+    kp_hi: ["भिंडावास वन्यजीव अभयारण्य → हरियाणा"],
+    facts_en: ["Other Haryana Ramsar site in PDF: Sultanpur National Park"],
+    facts_hi: ["पीडीएफ में हरियाणा का अन्य रामसर स्थल: सुल्तानपुर राष्ट्रीय उद्यान"],
+    svg: { title: "Haryana (Bhindawas)", rows: ["Bhindawas WLS", "Also in HR: Sultanpur NP"], col: "#15803d" }
+  },
+  {
+    id: 47, chapter: "Closing State List", tag: "PDF Page 40", ans: 2,
+    q_en: `Sultanpur National Park (Important Ramsar Site) is located in which state?`,
+    q_hi: `सुल्तानपुर राष्ट्रीय उद्यान (प्रमुख रामसर स्थल) किस राज्य में स्थित है?`,
+    opts_en: ["Rajasthan", "Gujarat", "Haryana", "Odisha"],
+    opts_hi: ["राजस्थान", "गुजरात", "हरियाणा", "ओडिशा"],
+    kp_en: ["Sultanpur National Park → Haryana"],
+    kp_hi: ["सुल्तानपुर राष्ट्रीय उद्यान → हरियाणा"],
+    facts_en: ["Paired with Bhindawas Wildlife Sanctuary in Haryana"],
+    facts_hi: ["हरियाणा में भिंडावास वन्यजीव अभयारण्य के साथ"],
+    svg: { title: "Haryana (Sultanpur)", rows: ["Sultanpur National Park", "Also in HR: Bhindawas WLS"], col: "#15803d" }
+  },
+  {
+    id: 48, chapter: "Closing State List", tag: "PDF Page 40", ans: 1,
+    q_en: `Khijadiya Bird Sanctuary (Important Ramsar Site) is located in which state?`,
+    q_hi: `खिजड़िया पक्षी अभयारण्य (प्रमुख रामसर स्थल) किस राज्य में स्थित है?`,
+    opts_en: ["Rajasthan", "Gujarat", "Haryana", "Kerala"],
+    opts_hi: ["राजस्थान", "गुजरात", "हरियाणा", "केरल"],
+    kp_en: ["Khijadiya Bird Sanctuary → Gujarat"],
+    kp_hi: ["खिजड़िया पक्षी अभयारण्य → गुजरात"],
+    facts_en: ["Other Gujarat sites in PDF: Nalsarovar BS & Chhari-Dhand (Jan 2026)"],
+    facts_hi: ["पीडीएफ में गुजरात के अन्य स्थल: नलसरोवर BS और छारी-धंड (जन. 2026)"],
+    svg: { title: "Gujarat (Khijadiya)", rows: ["Khijadiya Bird Sanctuary", "Also in GJ: Nalsarovar"], col: "#0284c7" }
+  },
+  {
+    id: 49, chapter: "Closing State List", tag: "PDF Page 40", ans: 0,
+    q_en: `Nalsarovar Bird Sanctuary (Important Ramsar Site) is located in which state?`,
+    q_hi: `नलसरोवर पक्षी अभयारण्य (प्रमुख रामसर स्थल) किस राज्य में स्थित है?`,
+    opts_en: ["Gujarat", "Maharashtra", "Madhya Pradesh", "Rajasthan"],
+    opts_hi: ["गुजरात", "महाराष्ट्र", "मध्य प्रदेश", "राजस्थान"],
+    kp_en: ["Nalsarovar Bird Sanctuary → Gujarat (near Ahmedabad, 2012)"],
+    kp_hi: ["नलसरोवर पक्षी अभयारण्य → गुजरात (अहमदाबाद के पास, 2012)"],
+    facts_en: ["Paired with Khijadiya Bird Sanctuary & Chhari-Dhand in Gujarat"],
+    facts_hi: ["गुजरात में खिजड़िया पक्षी अभयारण्य व छारी-धंड के साथ"],
+    svg: { title: "Gujarat (Nalsarovar)", rows: ["Near Ahmedabad • 2012", "Migratory Birds Habitat"], col: "#0284c7" }
+  },
+  {
+    id: 50, chapter: "Closing State List", tag: "PDF Page 40", ans: 3,
+    q_en: `Rudrasagar Lake (Important Ramsar Site) is located in which state?`,
+    q_hi: `रुद्रसागर झील (प्रमुख रामसर स्थल) किस राज्य में स्थित है?`,
+    opts_en: ["Manipur", "Assam", "Odisha", "Tripura"],
+    opts_hi: ["मणिपुर", "असम", "ओडिशा", "त्रिपुरा"],
+    kp_en: ["Rudrasagar Lake → Tripura"],
+    kp_hi: ["रुद्रसागर झील → त्रिपुरा"],
+    facts_en: ["Floodplain lake wetland in Tripura"],
+    facts_hi: ["त्रिपुरा में बाढ़ के मैदान की झील आर्द्रभूमि"],
+    svg: { title: "Tripura (Rudrasagar)", rows: ["Rudrasagar Lake", "Floodplain Lake Wetland"], col: "#15803d" }
+  },
+  {
+    id: 51, chapter: "Closing State List", tag: "PDF Page 40", ans: 1,
+    q_en: `Bhitarkanika Mangroves (Important Ramsar Site) is located in which state?`,
+    q_hi: `भितरकनिका मैंग्रोव (प्रमुख रामसर स्थल) किस राज्य में स्थित है?`,
+    opts_en: ["West Bengal", "Odisha", "Andhra Pradesh", "Gujarat"],
+    opts_hi: ["पश्चिम बंगाल", "ओडिशा", "आंध्र प्रदेश", "गुजरात"],
+    kp_en: ["Bhitarkanika Mangroves → Odisha"],
+    kp_hi: ["भितरकनिका मैंग्रोव → ओडिशा"],
+    facts_en: ["Olive Ridley turtle habitat; paired with Chilka Lake in Odisha"],
+    facts_hi: ["ओलिव रिडले कछुआ आवास; ओडिशा में चिल्का झील के साथ"],
+    svg: { title: "Odisha (Bhitarkanika)", rows: ["Olive Ridley Sea Turtles", "Also in OD: Chilka Lake"], col: "#15803d" }
+  },
+  {
+    id: 52, chapter: "Closing State List", tag: "PDF Page 40", ans: 2,
+    q_en: `Kolleru Lake (Important Ramsar Site) is located in which state?`,
+    q_hi: `कोलेरू झील (प्रमुख रामसर स्थल) किस राज्य में स्थित है?`,
+    opts_en: ["Kerala", "Tamil Nadu", "Andhra Pradesh", "Odisha"],
+    opts_hi: ["केरल", "तमिलनाडु", "आंध्र प्रदेश", "ओडिशा"],
+    kp_en: ["Kolleru Lake → Andhra Pradesh"],
+    kp_hi: ["कोलेरू झील → आंध्र प्रदेश"],
+    facts_en: ["Important Ramsar Site in Andhra Pradesh (PDF Page 40)"],
+    facts_hi: ["आंध्र प्रदेश का प्रमुख रामसर स्थल (पीडीएफ पृष्ठ 40)"],
+    svg: { title: "Andhra Pradesh", rows: ["Kolleru Lake", "Important Ramsar Site"], col: "#0369a1" }
+  },
+  {
+    id: 53, chapter: "Closing State List", tag: "PDF Page 41", ans: 2,
+    q_en: `Sambhar Lake (Important Ramsar Site) is located in which state?`,
+    q_hi: `सांभर झील (प्रमुख रामसर स्थल) किस राज्य में स्थित है?`,
+    opts_en: ["Gujarat", "Haryana", "Rajasthan", "Himachal Pradesh"],
+    opts_hi: ["गुजरात", "हरियाणा", "राजस्थान", "हिमाचल प्रदेश"],
+    kp_en: ["Sambhar Lake → Rajasthan"],
+    kp_hi: ["सांभर झील → राजस्थान"],
+    facts_en: ["India's largest inland salt lake; paired with Keoladeo NP in Rajasthan"],
+    facts_hi: ["भारत की सबसे बड़ी अंतर्देशीय खारी झील; राजस्थान में केवलादेव NP के साथ"],
+    svg: { title: "Rajasthan (Sambhar)", rows: ["Largest Inland Salt Lake", "Also in RJ: Keoladeo NP"], col: "#b45309" }
+  },
+  {
+    id: 54, chapter: "Closing State List", tag: "PDF Page 41", ans: 0,
+    q_en: `Renuka Wetland (Important Ramsar Site) is located in which state?`,
+    q_hi: `रेणुका वेटलैंड (प्रमुख रामसर स्थल) किस राज्य में स्थित है?`,
+    opts_en: ["Himachal Pradesh", "Uttarakhand", "Jammu and Kashmir", "Punjab"],
+    opts_hi: ["हिमाचल प्रदेश", "उत्तराखंड", "जम्मू और कश्मीर", "पंजाब"],
+    kp_en: ["Renuka Wetland → Himachal Pradesh"],
+    kp_hi: ["रेणुका वेटलैंड → हिमाचल प्रदेश"],
+    facts_en: ["Smallest Ramsar site in India (Sirmour, Altitude 672 m)"],
+    facts_hi: ["भारत का सबसे छोटा रामसर स्थल (सिरमौर, ऊँचाई 672 मी.)"],
+    specialSvg: "LARGEST_SMALLEST"
+  },
+  {
+    id: 55, chapter: "Closing State List", tag: "PDF Page 41", ans: 1,
+    q_en: `Sundarbans Wetland (Important Ramsar Site) is located in which state?`,
+    q_hi: `सुंदरबन वेटलैंड (प्रमुख रामसर स्थल) किस राज्य में स्थित है?`,
+    opts_en: ["Odisha", "West Bengal", "Tripura", "Andhra Pradesh"],
+    opts_hi: ["ओडिशा", "पश्चिम बंगाल", "त्रिपुरा", "आंध्र प्रदेश"],
+    kp_en: ["Sundarbans Wetland → West Bengal"],
+    kp_hi: ["सुंदरबन वेटलैंड → पश्चिम बंगाल"],
+    facts_en: ["Largest Ramsar site in India; paired with East Kolkata Wetlands in WB"],
+    facts_hi: ["भारत का सबसे बड़ा रामसर स्थल; प. बंगाल में ईस्ट कोलकाता वेटलैंड्स के साथ"],
+    specialSvg: "LARGEST_SMALLEST"
+  },
+  {
+    id: 56, chapter: "Closing State List", tag: "PDF Page 41", ans: 3,
+    q_en: `Vembanad-Kol Wetland (Important Ramsar Site) is located in which state?`,
+    q_hi: `वेम्बनाड-कोल वेटलैंड (प्रमुख रामसर स्थल) किस राज्य में स्थित है?`,
+    opts_en: ["Tamil Nadu", "Andhra Pradesh", "Gujarat", "Kerala"],
+    opts_hi: ["तमिलनाडु", "आंध्र प्रदेश", "गुजरात", "केरल"],
+    kp_en: ["Vembanad-Kol Wetland → Kerala"],
+    kp_hi: ["वेम्बनाड-कोल वेटलैंड → केरल"],
+    facts_en: ["Largest lake in Kerala; paired with Ashtamudi Wetland in Kerala"],
+    facts_hi: ["केरल की सबसे बड़ी झील; केरल में अष्टमुडी वेटलैंड के साथ"],
+    svg: { title: "Kerala (Vembanad-Kol)", rows: ["Largest Lake in Kerala", "Also in KL: Ashtamudi"], col: "#0369a1" }
+  },
+  {
+    id: 57, chapter: "Closing State List", tag: "PDF Page 41", ans: 0,
+    q_en: `Ashtamudi Wetland (Important Ramsar Site) is located in which state?`,
+    q_hi: `अष्टमुडी वेटलैंड (प्रमुख रामसर स्थल) किस राज्य में स्थित है?`,
+    opts_en: ["Kerala", "Karnataka", "Tamil Nadu", "Odisha"],
+    opts_hi: ["केरल", "कर्नाटक", "तमिलनाडु", "ओडिशा"],
+    kp_en: ["Ashtamudi Wetland → Kerala"],
+    kp_hi: ["अष्टमुडी वेटलैंड → केरल"],
+    facts_en: ["Backwaters & estuarine ecosystem; paired with Vembanad-Kol in Kerala"],
+    facts_hi: ["बैकवाटर व मुहाना पारिस्थितिकी तंत्र; केरल में वेम्बनाड-कोल के साथ"],
+    svg: { title: "Kerala (Ashtamudi)", rows: ["Backwaters & Estuarine", "Also in KL: Vembanad-Kol"], col: "#0369a1" }
+  },
+  {
+    id: 58, chapter: "Closing State List", tag: "PDF Page 41", ans: 2,
+    q_en: `Keoladeo National Park (Important Ramsar Site) is located in which state?`,
+    q_hi: `केवलादेव राष्ट्रीय उद्यान (प्रमुख रामसर स्थल) किस राज्य में स्थित है?`,
+    opts_en: ["Haryana", "Gujarat", "Rajasthan", "Uttar Pradesh"],
+    opts_hi: ["हरियाणा", "गुजरात", "राजस्थान", "उत्तर प्रदेश"],
+    kp_en: ["Keoladeo National Park → Rajasthan (Bharatpur)"],
+    kp_hi: ["केवलादेव राष्ट्रीय उद्यान → राजस्थान (भरतपुर)"],
+    facts_en: ["Among 1st Indian Ramsar sites & UNESCO World Heritage Site"],
+    facts_hi: ["भारत के पहले रामसर स्थलों में से एक और यूनेस्को विश्व धरोहर स्थल"],
+    svg: { title: "Rajasthan (Keoladeo)", rows: ["Bharatpur Bird Sanctuary", "UNESCO World Heritage"], col: "#b45309" }
+  }
+];
+
+/* ============================================================================
+   4. APP STATE & DRIFT-FREE SINGLE-TICKER 30-SECOND ENGINE
+   ============================================================================ */
+let activePart = "ALL"; // "ALL" | "Part 1" | "Part 2"
+let questions = [];
+let qState = [];
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let isAdvancing = false;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2500);
+}
+
+/* ============================================================================
+   5. LOCALSTORAGE TRACKER DATA MODEL
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1/3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function getPartLabel(code) {
+  if (code === "ALL") return "Ramsar Sites 2026 — All 58 Qs";
+  if (code === "PDF MCQs") return "Ramsar Sites — PDF MCQs (Q1–Q32)";
+  if (code === "Opening One-Liners") return "Ramsar Sites — Opening One-Liners (Q33–Q42)";
+  return "Ramsar Sites — Closing State List (Q43–Q58)";
+}
+
+/* ============================================================================
+   6. INITIALIZATION & SECTION SWITCHING
+   ============================================================================ */
+function renderChapterTabs() {
+  const c1 = ALL_QUESTIONS.filter(q => q.chapter === "PDF MCQs").length;
+  const c2 = ALL_QUESTIONS.filter(q => q.chapter === "Opening One-Liners").length;
+  const c3 = ALL_QUESTIONS.filter(q => q.chapter === "Closing State List").length;
+  const tabs = [
+    { code: "ALL", label: `All Questions (${ALL_QUESTIONS.length})` },
+    { code: "PDF MCQs", label: `PDF MCQs (${c1})` },
+    { code: "Opening One-Liners", label: `Opening One-Liners (${c2})` },
+    { code: "Closing State List", label: `Closing State List (${c3})` }
+  ];
+  document.getElementById("chapterTabs").innerHTML = tabs.map(t =>
+    `<button class="chap-pill ${activePart === t.code ? 'active' : ''}" onclick="requestPartSwitch('${t.code}')">${t.label}</button>`
+  ).join("");
+}
+
+function requestPartSwitch(code) {
+  if (code === activePart) return;
+  const hasProgress = qState.some(s => s.selected !== null || s.qSpent > 3);
+  if (hasProgress && !isSubmitted) {
+    openModal(
+      "Switch Test Section?",
+      `<p style="line-height:1.6;color:#334155;">Switching to <strong>${getPartLabel(code)}</strong> will restart the current attempt timer without submitting your current answers. Continue?</p>`,
+      `<button class="hdr-btn" onclick="closeModal()">Stay Here</button>
+       <button class="btn-primary" onclick="closeModal(); initTest('${code}')">Switch Section</button>`
+    );
+  } else {
+    initTest(code);
+  }
+}
+
+function initTest(partCode = activePart) {
+  stopTicker();
+  activePart = partCode;
+  questions = partCode === "ALL"
+    ? ALL_QUESTIONS.slice()
+    : ALL_QUESTIONS.filter(q => q.chapter === partCode);
+
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qRemaining: TEST_META.secPerQuestion,
+    qSpent: 0,
+    locked: false,
+    timedOut: false
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  isPaused = false;
+  isSubmitted = false;
+  isAdvancing = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(getPartLabel(activePart)) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent =
+    activePart === "ALL" ? TEST_META.examTitle : `RRB NTPC 2026 — ${getPartLabel(activePart)}`;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderChapterTabs();
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+/* ============================================================================
+   7. DRIFT-FREE SINGLE MASTER TICKER (1000ms, 30s PER QUESTION)
+   ============================================================================ */
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted || isAdvancing) return;
+    const st = qState[currentIdx];
+    if (!st) return;
+
+    if (st.locked) {
+      advanceAfterTimeout();
+      return;
+    }
+
+    if (st.qRemaining > 0) {
+      st.qRemaining -= 1;
+      st.qSpent += 1;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+    }
+
+    if (st.qRemaining <= 0) {
+      isAdvancing = true;
+      st.qRemaining = 0;
+      st.locked = true;
+      st.timedOut = true;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+      renderPaletteAndCounts();
+      playChime();
+      showToast(`⏰ Time up for Q${currentIdx + 1} (30s) — Auto-advancing...`, "warn");
+
+      setTimeout(() => {
+        advanceAfterTimeout();
+        isAdvancing = false;
+      }, 450);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) { clearInterval(masterTicker); masterTicker = null; }
+}
+
+function advanceAfterTimeout() {
+  if (isSubmitted) return;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < questions.length; i++) {
+    if (!qState[i].locked) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!qState[i].locked) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx !== -1) {
+    goToQuestion(nextIdx);
+  } else {
+    showToast("⏰ All questions completed — Auto-submitting test!", "success");
+    submitTest(true);
+  }
+}
+
+function formatMMSS(sec) {
+  return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+}
+
+function updateQuestionTimerUI() {
+  const st = qState[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const txt = document.getElementById("qTimerText");
+  const bar = document.getElementById("qProgressFill");
+  txt.textContent = formatMMSS(st.qRemaining);
+
+  const pct = (st.qRemaining / TEST_META.secPerQuestion) * 100;
+  bar.style.width = pct + "%";
+
+  pill.classList.remove("warn", "danger");
+  bar.classList.remove("warn", "danger");
+  if (st.qRemaining <= 5) {
+    pill.classList.add("danger");
+    bar.classList.add("danger");
+  } else if (st.qRemaining <= 10) {
+    pill.classList.add("warn");
+    bar.classList.add("warn");
+  }
+}
+
+function updateTotalTimerDisplay() {
+  const totalRem = qState.reduce((acc, s) => acc + s.qRemaining, 0);
+  document.getElementById("totHrs").textContent = String(Math.floor(totalRem / 3600)).padStart(2, "0");
+  document.getElementById("totMin").textContent = String(Math.floor((totalRem % 3600) / 60)).padStart(2, "0");
+  document.getElementById("totSec").textContent = String(totalRem % 60).padStart(2, "0");
+}
+
+/* ============================================================================
+   8. RENDERING ACTIVE QUESTION & PALETTE
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("qLockedBadge").classList.toggle("hidden", !st.locked);
+  document.getElementById("bookmarkBtn").classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${qText} <span class="q-source-tag">(${q.tag})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''} ${st.locked ? 'locked' : ''}"
+         onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("clearRespBtn").disabled = st.locked;
+  document.getElementById("markReviewBtn").disabled = st.locked;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  const st = qState[currentIdx];
+  if (st.locked) {
+    showToast("🔒 Time expired for this question — response is locked.", "warn");
+    return;
+  }
+  st.selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  const st = qState[currentIdx];
+  if (st.locked) return;
+  st.selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked) st.marked = true;
+  renderPaletteAndCounts();
+  moveToNextManual();
+}
+
+function saveAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked && st.selected !== null) st.marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) openSubmitModal();
+  else moveToNextManual();
+}
+
+function moveToNextManual() {
+  if (currentIdx < questions.length - 1) goToQuestion(currentIdx + 1);
+  else goToQuestion(0);
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">
+      ${idx + 1}
+      ${st.locked ? '<span class="pal-lock">🔒</span>' : ''}
+    </button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your per-question 30-second timer and total timer are safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Time Left on Q: <strong>${formatMMSS(qState[currentIdx].qRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   9. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0, locked = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++; else unattempted++;
+    if (st.marked) marked++;
+    if (st.locked) locked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${getPartLabel(activePart)}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Timed Out 🔒</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${locked}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0, totalTime = 0;
+  const wrongQIds = [];
+  const partMap = {};
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    totalTime += st.qSpent;
+    const key = q.chapter;
+    if (!partMap[key]) partMap[key] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+    partMap[key].total++;
+
+    if (st.selected === null) {
+      skipped++;
+      partMap[key].skipped++;
+    } else if (st.selected === q.ans) {
+      right++;
+      partMap[key].right++;
+    } else {
+      wrong++;
+      partMap[key].wrong++;
+      wrongQIds.push("Q" + q.id);
+    }
+  });
+
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = getPartLabel(activePart);
+  const attemptNum = db.records.filter(r => r.chapter === chapLabel).length + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${uniqueDates.size} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right, wrong, attempted, unattempted: skipped,
+    score: rawScore, totalMarks, accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false, date: today, timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.slice(0, 8).join(", ")}${wrongQIds.length > 8 ? "…" : ""}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal(partMap);
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal(partMapArg = null) {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const partMap = partMapArg || {};
+  if (!partMapArg) {
+    questions.forEach((q, idx) => {
+      const st = qState[idx];
+      const key = q.chapter;
+      if (!partMap[key]) partMap[key] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+      partMap[key].total++;
+      if (st.selected === null) partMap[key].skipped++;
+      else if (st.selected === q.ans) partMap[key].right++;
+      else partMap[key].wrong++;
+    });
+  }
+
+  const chapRows = Object.entries(partMap).map(([ch, d]) => {
+    const att = d.right + d.wrong;
+    const sc = (d.right - d.wrong * TEST_META.negMark).toFixed(2);
+    const acc = att > 0 ? ((d.right / att) * 100).toFixed(1) + "%" : "-";
+    return `<tr><td><strong>${ch}</strong></td><td>${d.right}</td><td>${d.wrong}</td><td>${d.skipped}</td><td><strong>${sc}/${d.total}</strong></td><td>${acc}</td></tr>`;
+  }).join("");
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Section Breakdown</h4>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table class="trk-tbl">
+        <thead><tr><th>Section</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${chapRows}</tbody>
+      </table>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   10. SOLUTION REVIEW ENGINE (10-SECOND GRAPHIC CARDS)
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solBreadcrumbTitle").textContent = getPartLabel(activePart);
+  document.getElementById("solHeaderTitle").textContent = `${getPartLabel(activePart)} — Solutions`;
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("solPartHeading").textContent = getPartLabel(activePart);
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("solAutoNextBadge").classList.toggle("hidden", !st.timedOut);
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${qText} <span class="q-source-tag">(${q.tag})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = opts.map((opt, idx) => {
+    let cls = "";
+    let rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) {
+        cls = "correct-opt";
+        rightIcon = `<span class="sol-mark-icon ok">✓</span>`;
+      } else if (idx === activeSelection && idx !== q.ans) {
+        cls = "wrong-opt";
+        rightIcon = `<span class="sol-mark-icon bad">✕</span>`;
+      }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${opt}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the 10-second graphic card.</div>`;
+  } else {
+    const svgCard = q.specialSvg
+      ? makeSpecialSVG(q.specialSvg)
+      : makeSiteBadgeSVG(q.svg.title, `Q${q.id} • ${q.tag}`, q.svg.rows[0], q.svg.rows[1], q.svg.col);
+    const kps = currentLang === "hi" ? q.kp_hi : q.kp_en;
+    const facts = currentLang === "hi" ? q.facts_hi : q.facts_en;
+    const styles = ["green", "teal", "amber"];
+    const chipsHtml = kps.map((k, i) => `<span class="kw-chip ${styles[i % styles.length]}">${escXml(k)}</span>`).join("");
+    const factsHtml = facts.map(f => `<span class="fact-pill">★ ${escXml(f)}</span>`).join("");
+
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>🔑 10-Second Graphic Key (Q${q.id} — ${q.chapter})</span>
+        <span style="color:#15803d;">✅ Answer: (${letters[q.ans]}) ${opts[q.ans]}</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-steps">
+          <div class="kw-chips">${chipsHtml}</div>
+          <div class="sol-trick">
+            <span>⚡ ${currentLang === "hi" ? "संबंधित तथ्य (PDF):" : "Related Facts (PDF):"}</span>
+            ${factsHtml}
+          </div>
+        </div>
+        <div class="sol-svg-box">${svgCard}</div>
+      </div>
+    `;
+  }
+}
+
+function retakeTest() { initTest(activePart); }
+
+/* ============================================================================
+   11. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) { rec.analysed = !rec.analysed; saveTrackerDB(db); renderTrackerTab1(); }
+}
+
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) { rec.notes = val; saveTrackerDB(db); }
+}
+
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) { db.settings[field] = num; saveTrackerDB(db); renderTrackerTab2(); }
+}
+
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i] + "T00:00:00");
+    const d2 = new Date(dates[i + 1] + "T00:00:00");
+    if (Math.round((d1 - d2) / 86400000) === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function renderTrackerTab1() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Finish and submit any mock test (Attempt 1, Attempt 2, Day 3...) and your score will automatically appear here — or log an external mock.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td>
+      <td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td>
+      <td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;">
+        <button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button>
+      </td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr>
+              <th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th>
+              <th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th>
+              <th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th>
+              <th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td>
+              <td>${avgAcc}%</td>
+              <td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.data.forEach((v, i) => {
+        paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+    }
+  });
+
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => {
+    if (i % step === 0 || i === n - 1) {
+      xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+    }
+  });
+
+  const legend = seriesList.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`
+  ).join("");
+
+  return `<div>${legend}</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">${grid}${paths}${xLbls}</svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH;
+    const hW = (r.wrong / total) * plotH;
+    const hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;">
+      <span><span class="dot g"></span> Right</span>
+      <span><span class="dot r"></span> Wrong</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt);
+  const R = 54, C = 2 * Math.PI * R;
+  const pR = (right / total) * C, pW = (wrong / total) * C, pU = (unatt / total) * C;
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div>
+  </div>`;
+}
+
+function renderTrackerTab2() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0);
+  const totW = recs.reduce((a, r) => a + r.wrong, 0);
+  const totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs);
+  const analysed = recs.filter(r => r.analysed).length;
+
+  const labels = recs.map((_, i) => `#${i + 1}`);
+  const scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => {
+    const slice = scores.slice(Math.max(0, i - 2), i + 1);
+    return Number((slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(1));
+  });
+  const targetArr = scores.map(() => target);
+  const accArr = recs.map(r => r.accuracy);
+
+  const byChap = {};
+  recs.forEach(r => { if (!byChap[r.chapter]) byChap[r.chapter] = []; byChap[r.chapter].push(r.scorePct); });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+        <span>${ch} (${arr.length} att.)</span><span>${avg}%</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %:
+          <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)">
+        </label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Actual %", data: scores, color: "#3b28cc" },
+          { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true },
+          { name: "Target", data: targetArr, color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>2. Accuracy % Trend</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Accuracy %", data: accArr, color: "#0284c7" },
+          { name: "80% Goal", data: accArr.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>
+        ${buildStackedBarSVG(recs)}
+      </div>
+      <div class="chart-box">
+        <h4>4. Overall Question Mix (All Attempts)</h4>
+        ${buildDonutSVG(totR, totW, totU)}
+      </div>
+      <div class="chart-box" style="grid-column: 1 / -1;">
+        <h4>5. Chapter / Test Average Score %</h4>
+        ${chapBarHtml}
+      </div>
+    </div>`;
+}
+
+function renderTrackerTab3() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    const high = Math.max(...arr.map(r => r.scorePct));
+    const low = Math.min(...arr.map(r => r.scorePct));
+    const avgAcc = arr.reduce((a, r) => a + r.accuracy, 0) / n;
+    const avgR = arr.reduce((a, r) => a + r.right, 0) / n;
+    const avgW = arr.reduce((a, r) => a + r.wrong, 0) / n;
+    return { n, avgScore, high, low, avgAcc, avgR, avgW, gap: avgScore - target };
+  };
+
+  const stAll = calcStats(recs);
+  const st5 = calcStats(recs.slice(-5));
+  const st3 = calcStats(recs.slice(-3));
+
+  const chapTotals = {};
+  recs.forEach(r => { if (!chapTotals[r.chapter]) chapTotals[r.chapter] = []; chapTotals[r.chapter].push(r.scorePct); });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => {
+    const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+    if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; }
+  });
+
+  const insights = [{
+    cls: stAll.gap >= 0 ? "good" : "warn",
+    text: stAll.gap >= 0
+      ? `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% cut-off target. Keep the consistency!`
+      : `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target. Revise the 10-second graphic cards daily.`
+  }];
+
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({
+      cls: diff > 1 ? "good" : diff < -1 ? "bad" : "",
+      text: diff > 1
+        ? `<strong>Recent Momentum (Last 3):</strong> Improving! Your last ${st3.n} attempts average <strong>+${diff.toFixed(1)}% higher</strong> than your overall average.`
+        : diff < -1
+          ? `<strong>Recent Momentum (Last 3):</strong> Dip detected — your last ${st3.n} attempts average <strong>${Math.abs(diff).toFixed(1)}% lower</strong> than your overall average.`
+          : `<strong>Recent Momentum (Last 3):</strong> Steady form — recent scores closely match your overall average.`
+    });
+  }
+
+  insights.push({
+    cls: stAll.avgAcc < 80 ? "bad" : "good",
+    text: stAll.avgAcc < 80
+      ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Avoid blind guesses — every wrong answer deducts 1/3 mark.`
+      : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — now lock in speed inside the 30-second timer!`
+  });
+
+  if (weakestChap) {
+    insights.push({
+      cls: "warn",
+      text: `<strong>Focus Area:</strong> Lowest average is in <strong>${weakestChap}</strong> (${weakestAvg.toFixed(1)}%). Re-attempt daily for 21 days for 100% recall.`
+    });
+  }
+
+  const last5Rows = recs.slice(-5).map(r => `
+    <tr>
+      <td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+            <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+            <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+            <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+            <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+            <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS — WHAT YOUR NUMBERS SAY</div>
+      <div class="insight-list">${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}</div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead>
+          <tbody>${last5Rows}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+/* ---- EXTERNAL MOCK ENTRY + CSV/JSON EXPORT & MERGE ---- */
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="Testbook"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 16"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="65"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="10"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. Ramsar Sites, Ecology"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong;
+  const unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({
+    id: "ext_" + Date.now(), attemptNo: db.records.length + 1, chapterAttempt: chapAtt,
+    dayLabel: platform, platform, chapter, right, wrong, attempted, unattempted,
+    score, totalMarks, accuracy, scorePct, analysed: false, date, timeSec: 0, notes
+  });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    lines.push([
+      i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`,
+      r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct,
+      r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`
+    ].join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  downloadBlob(JSON.stringify(loadTrackerDB(), null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid file");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => { if (!existingIds.has(r.id)) { db.records.push(r); added++; } });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) {
+      showToast("Invalid tracker JSON file.", "warn");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   12. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${q.chapter} • PDF Q${q.id})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>
+  `).join("");
+  openModal("📄 Full Question Paper", list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam & 30-Second Timer Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Strict 30-Second Auto-Advance:</strong> Every Ramsar Sites question has strictly <strong>30 seconds (00:30)</strong>. At <code>00:00</code>, the question locks (🔒), chimes, and automatically advances to the next question.</li>
+      <li><strong>Speed-Drill Mode:</strong> Practice <em>All Questions (58)</em>, <em>PDF MCQs (32)</em>, <em>Opening One-Liners (10)</em>, or <em>Closing State List (16)</em> from the top section bar.</li>
+      <li><strong>Fact Cards (8):</strong> Click <strong>📚 Fact Cards (8)</strong> anytime to revise all 8 theory/reference slides (including 100th–103rd sites and the 16-site searchable table).</li>
+      <li><strong>10-Second Graphic Solutions &amp; Tracker:</strong> Submit to view visual SVG cards, keyword chips, and auto-sync Attempt 1, Attempt 2, ..., Attempt 21+ into <strong>📊 My Tracker</strong>.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+// Start App
+initTest("ALL");
+</script>
+</body>
+</html>
