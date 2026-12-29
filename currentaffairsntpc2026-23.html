@@ -1,0 +1,3736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB NTPC 2026 — Summits CA (2026 &amp; 2025)</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.fact-btn {
+    background: #fefce8;
+    border-color: #fde047;
+    color: #854d0e;
+  }
+  .hdr-btn.fact-btn:hover { background: #fef08a; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 6px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-locked-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.warn { background: #fef3c7; color: #b45309; }
+  .q-timer-pill.danger {
+    background: #fee2e2;
+    color: #dc2626;
+    animation: pulseDanger 0.8s infinite;
+  }
+  @keyframes pulseDanger {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* 30s Progress Strip */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger { background: var(--red); }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover:not(.locked) {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-item.locked { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .pal-lock {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    font-size: 10px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 0 2px;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .auto-next-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #b45309;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt { background: #dcfce7; border-color: #86efac; }
+  .sol-opt.wrong-opt { background: #fee2e2; border-color: #fca5a5; }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  /* 10-SECOND GRAPHIC EXPLANATION CARD */
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    max-width: 840px;
+  }
+  .sol-box-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .sol-steps { flex: 1; min-width: 250px; }
+  .kw-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .kw-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #ffffff;
+    border: 1.5px solid #c7d2fe;
+    color: #1e293b;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .kw-chip.green { border-color: #bbf7d0; background: #f0fdf4; color: #166534; }
+  .kw-chip.teal { border-color: #99f6e4; background: #f0fdfa; color: #115e59; }
+  .kw-chip.amber { border-color: #fde68a; background: #fffbeb; color: #92400e; }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  }
+  .sol-trick {
+    margin-top: 8px;
+    padding: 9px 12px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 8px;
+    font-size: 12.8px;
+    color: #854d0e;
+    font-weight: 700;
+    line-height: 1.55;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .fact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fef9c3;
+    border: 1px solid #facc15;
+    padding: 3px 8px;
+    border-radius: 6px;
+    color: #713f12;
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch { position: relative; display: inline-block; width: 42px; height: 24px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1; transition: 0.2s; border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute; content: "";
+    height: 18px; width: 18px; left: 3px; bottom: 3px;
+    background: #fff; transition: 0.2s; border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .f-pill {
+    border: none; background: #f1f5f9; color: #475569;
+    padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px; border: none; border-radius: 999px;
+    color: #fff; font-weight: 800; font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none; background: transparent;
+    padding: 12px 16px; font-size: 13.5px; font-weight: 800;
+    color: #64748b; border-bottom: 3px solid transparent; white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body { flex: 1; overflow-y: auto; padding: 18px 20px 30px; }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px; font-weight: 800; color: #0f172a; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.trk-tbl th {
+    background: #1e293b; color: #fff; padding: 9px 10px;
+    text-align: left; font-weight: 700; white-space: nowrap;
+  }
+  table.trk-tbl td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff; font-weight: 800; color: #1e1b4b; border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px 7px;
+    font-size: 12px; min-width: 150px; background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px; border-radius: 8px; background: #f8fafc;
+    border-left: 4px solid var(--primary); font-size: 13.5px; line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* Fact Cards Searchable Modal */
+  .fc-search {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    margin-bottom: 12px;
+    outline: none;
+  }
+  .fc-search:focus { border-color: var(--primary); }
+  .fc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 56vh;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .fc-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 9px;
+    padding: 11px 14px;
+  }
+  .fc-card-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 5px;
+  }
+  .fc-card-body {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #1e293b;
+  }
+  .fc-trick-badge {
+    display: inline-block;
+    margin-top: 6px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    color: #854d0e;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 12.2px;
+    font-weight: 800;
+  }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 5000; padding: 16px;
+  }
+  .modal-card {
+    background: #fff; border-radius: 14px; max-width: 780px; width: 100%;
+    max-height: 88vh; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none; background: #f1f5f9; width: 30px; height: 30px;
+    border-radius: 8px; font-size: 16px; font-weight: 800; color: #475569; flex-shrink: 0;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px; border-top: 1px solid var(--border);
+    display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB NTPC 2026 — Summits CA (2026 &amp; 2025)</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn fact-btn" onclick="openFactCardsModal()">📚 Fact Cards (11)</button>
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle 30s chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs"></div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">2026 Summits • Q1</span>
+          <span class="q-locked-badge hidden" id="qLockedBadge">🔒 Time Up (Locked)</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill">⏱ <span id="qTimerText">00:30</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">37</span>:
+              <span class="time-seg" id="totSec">00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">74</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="openFactCardsModal()" title="Fact Cards (11)">📚</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">RRB NTPC 2026 — Summits CA (2026 &amp; 2025)</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button class="hdr-btn fact-btn" onclick="openFactCardsModal()">📚 Fact Cards (11)</button>
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">Summits CA (2026 &amp; 2025) — Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 74</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">2026 Summits • Q1</span>
+            <span class="auto-next-tag hidden" id="solAutoNextBadge">⏱ Auto-Next (30s)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 74</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">All Questions (74)</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. TEST METADATA & OFFLINE SUMMIT SVG CARD GENERATOR (10-SECOND CARDS)
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB NTPC 2026 — Summits CA (2026 & 2025)",
+  posMark: 1,
+  negMark: 1/3,
+  negDisplay: "-0.33",
+  secPerQuestion: 30,
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+function escXml(str) {
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function makeSummitCardSVG(q) {
+  const colors = ["#3b28cc", "#0369a1", "#15803d", "#b45309", "#be185d", "#6d28d9"];
+  const col = colors[(q.id - 1) % colors.length];
+  const ansText = q.opts[q.ans];
+  const badgeClip = q.svg.badge.length > 22 ? q.svg.badge.slice(0, 21) + "…" : q.svg.badge;
+  const ansClip = ansText.length > 24 ? ansText.slice(0, 23) + "…" : ansText;
+  const subClip = q.svg.sub.length > 34 ? q.svg.sub.slice(0, 33) + "…" : q.svg.sub;
+  const relClip = q.svg.rel.length > 34 ? q.svg.rel.slice(0, 33) + "…" : q.svg.rel;
+
+  return `
+  <svg width="248" height="154" viewBox="0 0 248 154" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="248" height="154" rx="12" fill="#f8fafc" stroke="${col}" stroke-opacity="0.45" stroke-width="1.8"/>
+    <!-- Top Banner -->
+    <path d="M 0,12 Q 0,0 12,0 L 236,0 Q 248,0 248,12 L 248,32 L 0,32 Z" fill="${col}"/>
+    <circle cx="20" cy="16" r="9.5" fill="#ffffff"/>
+    <text x="20" y="19.5" text-anchor="middle" font-size="10.5">🌐</text>
+    <text x="36" y="19.5" font-size="9" font-weight="900" fill="#ffffff">${escXml(badgeClip.toUpperCase())}</text>
+    <text x="238" y="19.5" text-anchor="end" font-size="8.2" font-weight="800" fill="#fef08a">Q${q.id}</text>
+
+    <!-- Answer Highlight Box -->
+    <rect x="10" y="40" width="228" height="34" rx="8" fill="#ffffff" stroke="${col}" stroke-opacity="0.35" stroke-width="1.3"/>
+    <text x="124" y="61" text-anchor="middle" font-size="12.8" font-weight="900" fill="#0f172a">✅ ${escXml(ansClip)}</text>
+
+    <!-- Venue / Theme Pill -->
+    <rect x="10" y="81" width="228" height="24" rx="6" fill="${col}" fill-opacity="0.11"/>
+    <text x="124" y="96.5" text-anchor="middle" font-size="8.7" font-weight="800" fill="${col}">${escXml(subClip)}</text>
+
+    <!-- Related Highlight -->
+    <rect x="10" y="113" width="228" height="29" rx="7" fill="#fefce8" stroke="#fde047"/>
+    <text x="124" y="131" text-anchor="middle" font-size="8.3" font-weight="800" fill="#854d0e">★ ${escXml(relClip)}</text>
+  </svg>`;
+}
+
+/* ============================================================================
+   2. ALL 11 SUPPLEMENTARY PDF REFERENCE & TRICK SLIDES ("📚 Fact Cards (11)")
+   ============================================================================ */
+const FACT_CARDS_11 = [
+  {
+    id: 1, page: "Page 3", title: "SCO — Shanghai Cooperation Organization",
+    body: "HQ: Beijing (China) • 10 Members: China, India, Kazakhstan, Kyrgyzstan, Pakistan, Russia, Tajikistan, Uzbekistan, Iran, Belarus (10th Member) • Formation: 1996 (Shanghai Five) → 2001 (Uzbekistan joined, named SCO) → 2017 (India & Pakistan) • Global Share: 42% World Population, 23% GDP, 24% World Area.",
+    trick: "10th Member: Belarus | India & Pak joined: 2017"
+  },
+  {
+    id: 2, page: "Page 7", title: "About BRICS (11 Members)",
+    body: "Founded: 2009 • No Permanent HQ • NDB HQ: Shanghai (China) • Original 5: Brazil, Russia, India, China, South Africa (also G20 members) • 6 New Members: Iran, UAE, Egypt, Ethiopia, Saudi Arabia, Indonesia • Partner Countries: Belarus, Bolivia, Cuba, Kazakhstan, Malaysia, Nigeria, Thailand, Uganda, Uzbekistan, Vietnam • Share: 49.5% Global Pop, 40% GDP, 26% Trade.",
+    trick: "11 Full Members | NDB HQ: Shanghai"
+  },
+  {
+    id: 3, page: "Page 20", title: "About G7 (Group of Seven)",
+    body: "Founded: 1975 • First Summit: Hosted by France (1975) • Members: 7 Countries + European Union: Japan, USA, Italy, Canada, England (UK), Germany, France.",
+    trick: "TRICK: JUICE with GF (GrandFather) → Japan, USA, Italy, Canada, England (UK), Germany, France"
+  },
+  {
+    id: 4, page: "Page 21", title: "G7 Map Overview",
+    body: "North America: Canada, USA • Europe: England (UK), France, Germany, Italy • Asia: Japan.",
+    trick: "2 North America + 4 Europe + 1 Asia (Japan)"
+  },
+  {
+    id: 5, page: "Page 22", title: "G7 → G8 → G20 (+ African Union)",
+    body: "G7 (7) + Russia = G8 (Russia suspended after annexing Crimea in 2014) • G20 adds: Argentina, Australia, Brazil, China, European Union, India, Indonesia, Mexico, Saudi Arabia, South Africa, South Korea, Turkey + African Union (New in G20).",
+    trick: "Russia suspended from G8 (2014 Crimea) | + African Union in G20"
+  },
+  {
+    id: 6, page: "Page 33", title: "Seven Chakras — India AI Impact Summit 2026",
+    body: "The 7 Working Groups (Chakras) for Global Cooperation: 1. Human Capital • 2. AI for Economic Development & Social Good • 3. Safe & Trusted AI • 4. Inclusion for Social Empowerment • 5. Resilience, Innovation and Efficiency • 6. Democratizing AI Resources • 7. Science.",
+    trick: "7 Chakras (Working Groups) + 3 Sutras (People, Planet, Progress)"
+  },
+  {
+    id: 7, page: "Page 50", title: "G20 2025 Key Highlights (Johannesburg)",
+    body: "1. Adopted 122-point G20 Johannesburg Leaders Declaration (sustainable development, multilateral reforms, equity, climate action) • 2. Mission 300: Electricity access to 300M Sub-Saharan Africans by 2030 (led by World Bank & African Development Bank) • 3. Critical Minerals Framework introduced.",
+    trick: "122-point Declaration • Mission 300 (WB + AfDB)"
+  },
+  {
+    id: 8, page: "Page 51", title: "About G20 (Now G21)",
+    body: "Founded: 1999 (India member since 1999) • Members: 19 Countries + European Union + African Union • Host Countries: 2024 Brazil (19th), 2025 South Africa (20th), 2026 United States (21st) • Share (without EU & AU): 85% Global GDP, 75% Global Trade, 56% World Population.",
+    trick: "2024 Brazil (19th) → 2025 S. Africa (20th) → 2026 USA (21st)"
+  },
+  {
+    id: 9, page: "Page 52", title: "G20 (G21) Member Countries Trick",
+    body: "1. Germany, 2. USA, 3. Russia, 4. UK, 5. Japan, 6. India, 7. Saudi Arabia, 8. Indonesia, 9. Turkey, 10. Australia, 11. Argentina, 12. Brazil, 13. South Korea, 14. South Africa, 15. Canada, 16. France, 17. China, 18. Italy, 19. Mexico, 20. European Union, 21. African Union.",
+    trick: "TRICK: GURU JI SITA AB SSC FCI ME kaam karti hai (+ African Union)"
+  },
+  {
+    id: 10, page: "Page 57", title: "Important Outcomes of COP30 (Belém, Brazil)",
+    body: "1. Belém Package adopted (29 decisions on Paris Agreement) • 2. Big Finance Commitment: $1.3 Trillion/year by 2035 • 3. Global Implementation Accelerator & Belém Mission to 1.5°C • 4. Belém Health Action Plan • 5. Tropical Forests Forever Facility (Indigenous communities get 20% of funds).",
+    trick: "Belém Package (29 decisions) • $1.3T/yr by 2035 • 20% to Indigenous"
+  },
+  {
+    id: 11, page: "Page 60", title: "ASEAN (Association of Southeast Asian Nations)",
+    body: "Founded: 1967 • HQ: Jakarta (Indonesia) • 11 Members: Malaysia, Brunei, Burma (Myanmar), Singapore, Indonesia, Philippines, Vietnam, Thailand, Cambodia, East Timor (Capital: Dili, New), Laos.",
+    trick: "TRICK: I did MBBS In PVT CELL → 11th Member: East Timor (Dili)"
+  }
+];
+
+let fcPausedByModal = false;
+function openFactCardsModal() {
+  if (!isSubmitted && !document.getElementById("testView").classList.contains("hidden") && !isPaused) {
+    isPaused = true;
+    fcPausedByModal = true;
+  } else {
+    fcPausedByModal = false;
+  }
+  const bodyHtml = `
+    <input type="text" class="fc-search" id="fcSearchInput" placeholder="🔍 Search any Summit, Trick, Member, or Outcome (e.g. SCO, BRICS, JUICE, GURU JI, MBBS, COP30, Chakras)..." oninput="renderFactCardsList()">
+    <div class="fc-list" id="fcListContainer"></div>
+  `;
+  openModal(
+    "📚 PDF Reference Fact Cards & Tricks (11 Slides)",
+    bodyHtml,
+    `<button class="btn-primary" onclick="closeFactCardsModal()">Close</button>`,
+    false
+  );
+  renderFactCardsList();
+}
+
+function renderFactCardsList() {
+  const inp = document.getElementById("fcSearchInput");
+  const term = (inp ? inp.value : "").trim().toLowerCase();
+  const filtered = FACT_CARDS_11.filter(c => !term || `${c.page} ${c.title} ${c.body} ${c.trick}`.toLowerCase().includes(term));
+  const container = document.getElementById("fcListContainer");
+  if (!container) return;
+  container.innerHTML = filtered.length ? filtered.map(c => `
+    <div class="fc-card">
+      <div class="fc-card-hdr">
+        <span>#${c.id} • ${escXml(c.title)}</span>
+        <span class="q-chap-tag">${escXml(c.page)}</span>
+      </div>
+      <div class="fc-card-body">${escXml(c.body)}</div>
+      <div class="fc-trick-badge">💡 ${escXml(c.trick)}</div>
+    </div>
+  `).join("") : `<div style="text-align:center;color:#64748b;padding:24px;font-size:13.5px;">No matching reference cards found.</div>`;
+}
+
+function closeFactCardsModal() {
+  closeModal();
+  if (fcPausedByModal) { isPaused = false; fcPausedByModal = false; }
+}
+
+/* ============================================================================
+   3. ALL 74 VERBATIM QUESTIONS — SUMMITS CA (2026 & 2025)
+   ============================================================================ */
+const ALL_QUESTIONS = [
+  /* ---------- PART 1: 2026 SUMMITS (Q1 - Q37) ---------- */
+  {
+    id: 1, chapter: "2026 Summits", source: "PDF P.2", ans: 3,
+    q_en: `Which Country Hosted 26th SCO Summit 2026?`,
+    q_hi: `2026 SCO शिखर सम्मेलन की मेजबानी किस देश ने की?`,
+    opts: ["China", "Belarus", "India", "Kyrgyzstan"],
+    kp_en: ["Host City: Bishkek, Kyrgyzstan (31 Aug–1 Sept)", "Chair: Sadyr Japarov • India: PM Narendra Modi", "Theme: \"25 Years of the SCO: Together for Sustainable Peace, Development and Prosperity\""],
+    kp_hi: ["मेजबान शहर: बिश्केक, किर्गिस्तान (31 अग.–1 सित.)", "अध्यक्ष: सादिर जापारोव • भारत: पीएम नरेंद्र मोदी", "थीम: \"25 Years of the SCO: Together for Sustainable Peace, Development and Prosperity\""],
+    rel_en: ["Bishkek Declaration: 28 Documents approved", "2026–27 SCO Presidency → Pakistan"],
+    rel_hi: ["बिश्केक घोषणापत्र: 28 दस्तावेज़ स्वीकृत", "2026–27 SCO अध्यक्षता → पाकिस्तान"],
+    svg: { badge: "26th SCO Summit", sub: "Bishkek, Kyrgyzstan • Chair: Sadyr Japarov", rel: "2026–27 Presidency → Pakistan" }
+  },
+  {
+    id: 2, chapter: "2026 Summits", source: "PDF P.4", ans: 2,
+    q_en: `Which City Has Been Named The SCO Tourism And Cultural Capital For 2026-27?`,
+    q_hi: `2026-27 के लिए किस शहर को एससीओ पर्यटन और सांस्कृतिक राजधानी नामित किया गया है?`,
+    opts: ["Almaty", "Cholpon-Ata", "Lahore", "Qingdao"],
+    kp_en: ["SCO Tourism & Cultural Capital 2026–27: Lahore (Pakistan)", "Announced at: 26th SCO Summit, Bishkek"],
+    kp_hi: ["SCO पर्यटन व सांस्कृतिक राजधानी 2026–27: लाहौर (पाकिस्तान)", "घोषणा: 26वां SCO शिखर सम्मेलन, बिश्केक"],
+    rel_en: ["1st SCO Tourism & Cultural Capital: Varanasi, India (2022–23)"],
+    rel_hi: ["पहली SCO पर्यटन व सांस्कृतिक राजधानी: वाराणसी, भारत (2022–23)"],
+    svg: { badge: "SCO Cultural Capital", sub: "Lahore (Pakistan) • 2026–27", rel: "1st Ever: Varanasi, India (2022–23)" }
+  },
+  {
+    id: 3, chapter: "2026 Summits", source: "PDF P.5", ans: 0,
+    q_en: `Where Was The International Space Summit 2026 Held?`,
+    q_hi: `अंतर्राष्ट्रीय अंतरिक्ष शिखर सम्मेलन 2026 कहाँ आयोजित किया गया?`,
+    opts: ["Paris", "London", "Tokyo", "Dubai"],
+    kp_en: ["Venue: Paris, France (9–10 Sept 2026)", "India Participation: ISRO Chairman Dr V. Narayanan"],
+    kp_hi: ["स्थल: पेरिस, फ्रांस (9–10 सित. 2026)", "भारत प्रतिनिधित्व: ISRO अध्यक्ष डॉ. वी. नारायणन"],
+    rel_en: ["TRISHNA: Joint Earth Observation Mission (ISRO + CNES France)"],
+    rel_hi: ["तृष्णा (TRISHNA): संयुक्त पृथ्वी अवलोकन मिशन (ISRO + CNES फ्रांस)"],
+    svg: { badge: "Space Summit 2026", sub: "Paris, France • Dr V. Narayanan (ISRO)", rel: "TRISHNA: ISRO + CNES Joint Mission" }
+  },
+  {
+    id: 4, chapter: "2026 Summits", source: "PDF P.6", ans: 0,
+    q_en: `Which Country Hosted 18th BRICS summit 2026 ?`,
+    q_hi: `किस देश ने 18वें ब्रिक्स शिखर सम्मेलन 2026 की मेजबानी की?`,
+    opts: ["India", "Brazil", "Russia", "China"],
+    kp_en: ["Venue: Bharat Mandapam, New Delhi • India's 4th Time (2012, 2016, 2021, 2026)", "Theme: \"Building Resilience, Innovation, Cooperation And Sustainability\""],
+    kp_hi: ["स्थल: भारत मंडपम, नई दिल्ली • भारत की 4थी मेजबानी (2012, 2016, 2021, 2026)", "थीम: \"Building Resilience, Innovation, Cooperation And Sustainability\""],
+    rel_en: ["New Delhi Declaration • BRICS Risk Lab @ GIFT City Gujarat", "BRICS MSME Portal • BRICS CONNECT for Gig Workers"],
+    rel_hi: ["नई दिल्ली घोषणापत्र • BRICS Risk Lab (GIFT सिटी, गुजरात)", "BRICS MSME पोर्टल • गिग वर्कर्स हेतु BRICS CONNECT"],
+    svg: { badge: "18th BRICS 2026", sub: "Bharat Mandapam, New Delhi (4th Time)", rel: "BRICS Risk Lab @ GIFT City • MSME Portal" }
+  },
+  {
+    id: 5, chapter: "2026 Summits", source: "PDF P.8", ans: 2,
+    q_en: `India Hosted The Meeting Of Heads Of National Statistical Offices Of BRICS Countries In Which City?`,
+    q_hi: `भारत ने किस शहर में ब्रिक्स देशों के राष्ट्रीय सांख्यिकी कार्यालयों के प्रमुखों की बैठक की मेजबानी की?`,
+    opts: ["New Delhi", "Mumbai", "Lucknow", "Bengaluru"],
+    kp_en: ["BRICS Statistical Offices Heads Meeting → Lucknow"],
+    kp_hi: ["BRICS राष्ट्रीय सांख्यिकी कार्यालय प्रमुख बैठक → लखनऊ"],
+    rel_en: ["11th BRICS Energy Ministers' Meeting → Gurugram", "BRICS Agriculture Ministers' Meeting → Indore"],
+    rel_hi: ["11वीं BRICS ऊर्जा मंत्री बैठक → गुरुग्राम", "BRICS कृषि मंत्री बैठक → इंदौर"],
+    svg: { badge: "BRICS Statistics 2026", sub: "Host City: Lucknow", rel: "Energy: Gurugram • Agriculture: Indore" }
+  },
+  {
+    id: 6, chapter: "2026 Summits", source: "PDF P.9", ans: 2,
+    q_en: `Which Country Hosted 17th Session Of The Conference Of The Parties (COP17) To UNCCD?`,
+    q_hi: `किस देश ने UNCCD के पक्षकारों के सम्मेलन (COP17) के 17वें सत्र की मेजबानी की?`,
+    opts: ["India", "Japan", "Mongolia", "China"],
+    kp_en: ["Host City: Ulaanbaatar, Mongolia", "Theme: \"Restoring Land. Restoring Hope.\""],
+    kp_hi: ["मेजबान शहर: उलानबटार, मंगोलिया", "थीम: \"Restoring Land. Restoring Hope.\""],
+    rel_en: ["Focus: Land restoration, drought resilience, water, rangelands", "UNCCD: Established 1994 • 197 Parties"],
+    rel_hi: ["फोकस: भूमि पुनर्स्थापना, सूखा प्रतिरोध, जल, चरागाह", "UNCCD: स्थापना 1994 • 197 सदस्य"],
+    svg: { badge: "UNCCD COP17", sub: "Ulaanbaatar, Mongolia", rel: "UNCCD Est: 1994 • 197 Parties" }
+  },
+  {
+    id: 7, chapter: "2026 Summits", source: "PDF P.10", ans: 3,
+    q_en: `Which City Hosted 2nd Bharat Green Hydrogen Summit 2026?`,
+    q_hi: `किस शहर ने दूसरे भारत ग्रीन हाइड्रोजन शिखर सम्मेलन 2026 की मेजबानी की?`,
+    opts: ["Surat", "Pune", "Hyderabad", "New Delhi"],
+    kp_en: ["Date & Venue: July 23, 2026 @ New Delhi", "Organised By: FICCI"],
+    kp_hi: ["तिथि व स्थल: 23 जुलाई 2026 • नई दिल्ली", "आयोजक: FICCI"],
+    rel_en: ["Theme: \"Positioning India As A Global Hydrogen Hub\""],
+    rel_hi: ["थीम: \"Positioning India As A Global Hydrogen Hub\""],
+    svg: { badge: "Green Hydrogen 2026", sub: "2nd Edition • New Delhi • FICCI", rel: "Positioning India As Global H2 Hub" }
+  },
+  {
+    id: 8, chapter: "2026 Summits", source: "PDF P.11", ans: 0,
+    q_en: `Which Country Chaired The 9th Session Of UNCTAD's Intergovernmental Group Of Experts (IGE) On Consumer Protection 2026?`,
+    q_hi: `किस देश ने उपभोक्ता संरक्षण पर UNCTAD के अंतर-सरकारी विशेषज्ञ समूह (IGE) के 9वें सत्र 2026 की अध्यक्षता की?`,
+    opts: ["India", "Switzerland", "South Africa", "Brazil"],
+    kp_en: ["Chaired By: India (Nidhi Khare, Secretary, Dept of Consumer Affairs)", "Venue: Geneva, Switzerland"],
+    kp_hi: ["अध्यक्षता: भारत (निधि खरे, सचिव, उपभोक्ता मामले विभाग)", "स्थल: जिनेवा, स्विट्जरलैंड"],
+    rel_en: ["UNCTAD: Founded 1964 • HQ: Geneva, Switzerland"],
+    rel_hi: ["UNCTAD: स्थापना 1964 • मुख्यालय: जिनेवा, स्विट्जरलैंड"],
+    svg: { badge: "UNCTAD IGE 2026", sub: "Chaired: India (Nidhi Khare) @ Geneva", rel: "UNCTAD Founded: 1964 • HQ Geneva" }
+  },
+  {
+    id: 9, chapter: "2026 Summits", source: "PDF P.12", ans: 2,
+    q_en: `The 48th Session Of The UNESCO World Heritage Committee Was Held In Which City?`,
+    q_hi: `यूनेस्को विश्व धरोहर समिति का 48वाँ सत्र किस शहर में आयोजित किया गया था?`,
+    opts: ["Paris", "New Delhi", "Busan", "Tokyo"],
+    kp_en: ["Host City: Busan, South Korea", "Note: PDF slide text confirms Busan (printed Ans: B was a typo → corrected to C)"],
+    kp_hi: ["मेजबान शहर: बुसान, दक्षिण कोरिया", "नोट: PDF स्लाइड नोट में बुसान लिखा है (प्रिंटेड Ans: B टाइपिंग त्रुटि → सही उत्तर C)"],
+    rel_en: ["48th Session of UNESCO World Heritage Committee"],
+    rel_hi: ["यूनेस्को विश्व धरोहर समिति का 48वां सत्र"],
+    svg: { badge: "UNESCO WHC 48th", sub: "Busan, South Korea", rel: "Corrected from PDF typo B → C" }
+  },
+  {
+    id: 10, chapter: "2026 Summits", source: "PDF P.13", ans: 3,
+    q_en: `International Type 1 Diabetes Summit 2026 Was Held In Which City?`,
+    q_hi: `अंतर्राष्ट्रीय टाइप 1 मधुमेह शिखर सम्मेलन 2026 किस शहर में आयोजित किया गया?`,
+    opts: ["Jaipur", "Udaipur", "Bikaner", "Jodhpur"],
+    kp_en: ["Held In: Jodhpur, Rajasthan"],
+    kp_hi: ["आयोजन स्थल: जोधपुर, राजस्थान"],
+    rel_en: ["International Type-1 Diabetes Summit 2026"],
+    rel_hi: ["अंतर्राष्ट्रीय टाइप-1 मधुमेह शिखर सम्मेलन 2026"],
+    svg: { badge: "Diabetes Summit 2026", sub: "Jodhpur, Rajasthan", rel: "International Type-1 Diabetes Summit" }
+  },
+  {
+    id: 11, chapter: "2026 Summits", source: "PDF P.14", ans: 2,
+    q_en: `What Is The Theme Of India Mobile Congress (IMC) 2026?`,
+    q_hi: `इंडिया मोबाइल कांग्रेस (IMC) 2026 का विषय क्या है?`,
+    opts: ["Connect India", "Digital India", "Scale Without Boundaries", "Technology For All"],
+    kp_en: ["10th IMC 2026 • Theme: \"Scale Without Boundaries\"", "7–10 Oct 2026 @ Yashobhoomi, New Delhi"],
+    kp_hi: ["10वां IMC 2026 • थीम: \"Scale Without Boundaries\"", "7–10 अक्टू. 2026 • यशोभूमि, नई दिल्ली"],
+    rel_en: ["Organised By: Dept of Telecommunications (DoT)", "Theme Unveiled By: Jyotiraditya M. Scindia"],
+    rel_hi: ["आयोजक: दूरसंचार विभाग (DoT)", "थीम अनावरण: ज्योतिरादित्य एम. सिंधिया"],
+    svg: { badge: "10th IMC 2026", sub: "Yashobhoomi, New Delhi (7–10 Oct)", rel: "DoT • Unveiled by J.M. Scindia" }
+  },
+  {
+    id: 12, chapter: "2026 Summits", source: "PDF P.15", ans: 3,
+    q_en: `Which City Hosted The 29th National Conference On e-Governance (NCeG) 2026?`,
+    q_hi: `किस शहर ने ई-गवर्नेंस (NCeG) 2026 पर 29वें राष्ट्रीय सम्मेलन की मेजबानी की?`,
+    opts: ["Bhopal", "New Delhi", "Ahmedabad", "Jaipur"],
+    kp_en: ["Held In: Jaipur, Rajasthan (July 1–2, 2026)", "Organised By: MeitY"],
+    kp_hi: ["आयोजन स्थल: जयपुर, राजस्थान (1–2 जुलाई 2026)", "आयोजक: MeitY"],
+    rel_en: ["Theme: \"Viksit Bharat 2047: AI-Enabled, Data-Driven and Secure Digital Governance\""],
+    rel_hi: ["थीम: \"Viksit Bharat 2047: AI-Enabled, Data-Driven and Secure Digital Governance\""],
+    svg: { badge: "29th NCeG 2026", sub: "Jaipur, Rajasthan • By MeitY", rel: "AI-Enabled, Data-Driven & Secure Gov." }
+  },
+  {
+    id: 13, chapter: "2026 Summits", source: "PDF P.16", ans: 0,
+    q_en: `Who Chaired The 11th Governing Council Meeting Of NITI Aayog?`,
+    q_hi: `नीति आयोग की 11वीं गवर्निंग काउंसिल की बैठक की अध्यक्षता किसने की?`,
+    opts: ["Narendra Modi", "Amit Shah", "Nirmala Sitharaman", "Rajnath Singh"],
+    kp_en: ["Chaired By: PM Narendra Modi (11 June 2026)", "Theme: \"Inclusive Human Development For Viksit Bharat @2047\""],
+    kp_hi: ["अध्यक्षता: पीएम नरेंद्र मोदी (11 जून 2026)", "थीम: \"Inclusive Human Development For Viksit Bharat @2047\""],
+    rel_en: ["NITI Aayog: Est. 1 Jan 2015 (replaced Planning Commission) • HQ New Delhi", "CEO: Anurag Jain • Vice Chairman: Ashok Kumar Lahiri"],
+    rel_hi: ["नीति आयोग: स्थापना 1 जन. 2015 (योजना आयोग के स्थान पर) • नई दिल्ली", "CEO: अनुराग जैन • उपाध्यक्ष: अशोक कुमार लाहिड़ी"],
+    svg: { badge: "NITI Aayog 11th GC", sub: "11 June 2026 • Est. 1 Jan 2015", rel: "CEO: Anurag Jain • VC: Ashok K. Lahiri" }
+  },
+  {
+    id: 14, chapter: "2026 Summits", source: "PDF P.17", ans: 3,
+    q_en: `The 114th International Labour Conference 2026 Was Held In Which City?`,
+    q_hi: `114वां अंतर्राष्ट्रीय श्रम सम्मेलन 2026 किस शहर में आयोजित किया गया था?`,
+    opts: ["Paris", "Vienna", "Rome", "Geneva"],
+    kp_en: ["Venue: Geneva, Switzerland", "India's Delegation Led By: Shobha Karandlaje"],
+    kp_hi: ["स्थल: जिनेवा, स्विट्जरलैंड", "भारतीय प्रतिनिधिमंडल नेतृत्व: शोभा करंदलाजे"],
+    rel_en: ["ILO HQ: Geneva, Switzerland"],
+    rel_hi: ["ILO मुख्यालय: जिनेवा, स्विट्जरलैंड"],
+    svg: { badge: "114th ILC 2026", sub: "Geneva, Switzerland • ILO HQ", rel: "India Delegation: Shobha Karandlaje" }
+  },
+  {
+    id: 15, chapter: "2026 Summits", source: "PDF P.18", ans: 3,
+    q_en: `Where Did India Host The 11th BRICS Energy Ministers' Meeting In 2026?`,
+    q_hi: `भारत ने 2026 में 11वीं ब्रिक्स ऊर्जा मंत्रियों की बैठक की मेजबानी कहाँ की?`,
+    opts: ["New Delhi", "Mumbai", "Hyderabad", "Gurugram"],
+    kp_en: ["Host City: Gurugram", "Energy Track Theme: \"सर्वेषां ऊर्जम्\" (Energy for All)"],
+    kp_hi: ["मेजबान शहर: गुरुग्राम", "ऊर्जा ट्रैक थीम: \"सर्वेषां ऊर्जम्\" (Energy for All)"],
+    rel_en: ["18th BRICS Summit 2026 hosted by India @ New Delhi"],
+    rel_hi: ["18वां BRICS शिखर सम्मेलन 2026 भारत में नई दिल्ली में आयोजित"],
+    svg: { badge: "11th BRICS Energy", sub: "Host City: Gurugram", rel: "Theme: सर्वेषां ऊर्जम् (Energy for All)" }
+  },
+  {
+    id: 16, chapter: "2026 Summits", source: "PDF P.19", ans: 0,
+    q_en: `Which Country Hosted 52nd G7 Summit 2026?`,
+    q_hi: `52nd G7 शिखर सम्मेलन 2026 की मेजबानी किस देश ने की?`,
+    opts: ["France", "Italy", "Canada", "Brazil"],
+    kp_en: ["Venue: Évian, France • Chair: Emmanuel Macron", "Theme: \"Forging New Partnerships And Rebuilding International Solidarity\""],
+    kp_hi: ["स्थल: एवियान, फ्रांस • अध्यक्ष: इमैनुएल मैक्रों", "थीम: \"Forging New Partnerships And Rebuilding International Solidarity\""],
+    rel_en: ["Outcomes: Critical Minerals Supply Chains Declaration • Safer Digital Space for Children", "2027 (53rd G7) Host: USA"],
+    rel_hi: ["परिणाम: क्रिटिकल मिनरल्स सप्लाई चेन घोषणा • बच्चों हेतु सुरक्षित डिजिटल स्पेस", "2027 (53वां G7) मेजबान: USA"],
+    svg: { badge: "52nd G7 Summit 2026", sub: "Évian, France • Emmanuel Macron", rel: "2027 (53rd) Host: USA • Trick: JUICE GF" }
+  },
+  {
+    id: 17, chapter: "2026 Summits", source: "PDF P.23", ans: 2,
+    q_en: `Who Is the Chief guest in G7 Summit 2026 From India?`,
+    q_hi: `G7 शिखर सम्मेलन 2026 में भारत से मुख्य अतिथि कौन है?`,
+    opts: ["S Jaishankar", "Rajnath Singh", "Narendra Modi", "Amit Shah"],
+    kp_en: ["Chief Guest from India: PM Narendra Modi"],
+    kp_hi: ["भारत से मुख्य अतिथि: पीएम नरेंद्र मोदी"],
+    rel_en: ["Invited Countries: Brazil, Egypt, India, Kenya, South Korea, Qatar, Ukraine, UAE"],
+    rel_hi: ["आमंत्रित देश: ब्राजील, मिस्र, भारत, केन्या, द. कोरिया, कतर, यूक्रेन, UAE"],
+    svg: { badge: "G7 2026 Chief Guest", sub: "PM Narendra Modi (India)", rel: "Invited: Brazil, Egypt, Kenya, UAE..." }
+  },
+  {
+    id: 18, chapter: "2026 Summits", source: "PDF P.24", ans: 2,
+    q_en: `India's First And Largest National AI & Digital Water Summit 2026 Was Held In Which City?`,
+    q_hi: `भारत का पहला और सबसे बड़ा राष्ट्रीय AI और डिजिटल जल शिखर सम्मेलन 2026 किस शहर में आयोजित किया गया?`,
+    opts: ["Hyderabad", "Chennai", "Bengaluru", "Pune"],
+    kp_en: ["Held In: Bengaluru, Karnataka"],
+    kp_hi: ["आयोजन स्थल: बेंगलुरु, कर्नाटक"],
+    rel_en: ["Focus: Artificial Intelligence & Digital Technologies in Water Management"],
+    rel_hi: ["फोकस: जल प्रबंधन में कृत्रिम बुद्धिमत्ता (AI) और डिजिटल तकनीक"],
+    svg: { badge: "AI & Digital Water", sub: "Bengaluru, Karnataka", rel: "1st & Largest National Water AI Summit" }
+  },
+  {
+    id: 19, chapter: "2026 Summits", source: "PDF P.25", ans: 0,
+    q_en: `11th Edition of Raisina Dialogue 2026 Held In Which City?`,
+    q_hi: `रायसीना डायलॉग 2026 का 11वां संस्करण किस शहर में आयोजित किया ?`,
+    opts: ["New Delhi", "Surat", "Noida", "Mumbai"],
+    kp_en: ["Inaugurated By: PM Modi @ New Delhi • Organised By: MEA & ORF", "Chief Guest: Alexander Stubb (Finland President)"],
+    kp_hi: ["उद्घाटन: पीएम मोदी (नई दिल्ली) • आयोजक: MEA व ORF", "मुख्य अतिथि: अलेक्जेंडर स्टब (फिनलैंड के राष्ट्रपति)"],
+    rel_en: ["Theme 2026: \"Saṁskāra – Assertion, Accommodation, Advancement\"", "Annual conference on Geopolitics & Geoeconomics"],
+    rel_hi: ["थीम 2026: \"Saṁskāra – Assertion, Accommodation, Advancement\"", "भू-राजनीति व भू-अर्थशास्त्र पर वार्षिक सम्मेलन"],
+    svg: { badge: "11th Raisina Dialogue", sub: "New Delhi • Chief Guest: Finland Pres.", rel: "Theme: Saṁskāra • By MEA & ORF" }
+  },
+  {
+    id: 20, chapter: "2026 Summits", source: "PDF P.26", ans: 1,
+    q_en: `9th Indian Ocean Conference 2026 Was Held In Which Country?`,
+    q_hi: `हिंद महासागर सम्मेलन 2026 किस देश में आयोजित किया गया था?`,
+    opts: ["Sri Lanka", "Mauritius", "Maldives", "Indonesia"],
+    kp_en: ["Venue: Port Louis, Mauritius", "India Participation: EAM Dr. S. Jaishankar"],
+    kp_hi: ["स्थल: पोर्ट लुइस, मॉरीशस", "भारत प्रतिनिधित्व: विदेश मंत्री डॉ. एस. जयशंकर"],
+    rel_en: ["Theme: \"Collective Stewardship for Indian Ocean Governance\""],
+    rel_hi: ["थीम: \"Collective Stewardship for Indian Ocean Governance\""],
+    svg: { badge: "9th Indian Ocean Conf.", sub: "Port Louis, Mauritius", rel: "India: EAM Dr. S. Jaishankar" }
+  },
+  {
+    id: 21, chapter: "2026 Summits", source: "PDF P.27", ans: 0,
+    q_en: `Which Country Will Host The First IBCA Summit In 2026?`,
+    q_hi: `कौन सा देश 2026 में पहले IBCA शिखर सम्मेलन की मेजबानी करेगा?`,
+    opts: ["India", "Brazil", "South Africa", "Kenya"],
+    kp_en: ["1st International Big Cat Alliance (IBCA) Summit → India", "HQ: New Delhi • Theme: \"Save Big Cats, Save Humanity, Save Ecosystem\""],
+    kp_hi: ["पहला अंतर्राष्ट्रीय बिग कैट एलायंस (IBCA) शिखर सम्मेलन → भारत", "मुख्यालय: नई दिल्ली • थीम: \"Save Big Cats, Save Humanity, Save Ecosystem\""],
+    rel_en: ["7 Big Cats: Tiger, Lion, Leopard, Snow Leopard, Cheetah, Jaguar, Puma"],
+    rel_hi: ["7 बड़ी बिल्लियाँ: बाघ, शेर, तेंदुआ, हिम तेंदुआ, चीता, जगुआर, प्यूमा"],
+    svg: { badge: "1st IBCA Summit 2026", sub: "Host: India • HQ: New Delhi", rel: "7 Big Cats Conservation" }
+  },
+  {
+    id: 22, chapter: "2026 Summits", source: "PDF P.28", ans: 3,
+    q_en: `India's First International Ophthalmology Research Conference Was Held In Which City?`,
+    q_hi: `भारत का पहला अंतर्राष्ट्रीय नेत्र विज्ञान अनुसंधान सम्मेलन किस शहर में आयोजित किया गया था?`,
+    opts: ["Mumbai", "Chennai", "Hyderabad", "New Delhi"],
+    kp_en: ["Venue: New Delhi"],
+    kp_hi: ["स्थल: नई दिल्ली"],
+    rel_en: ["Ophthalmology = Study & Treatment of Eye Diseases"],
+    rel_hi: ["नेत्र विज्ञान (Ophthalmology) = नेत्र रोगों का अध्ययन व उपचार"],
+    svg: { badge: "Ophthalmology Conf.", sub: "1st in India • New Delhi", rel: "Study & Treatment of Eye Diseases" }
+  },
+  {
+    id: 23, chapter: "2026 Summits", source: "PDF P.29", ans: 1,
+    q_en: `Which Indian City Will Host The BRICS Agriculture Ministers' Meeting?`,
+    q_hi: `कौन सा भारतीय शहर ब्रिक्स कृषि मंत्रियों की बैठक की मेजबानी करेगा?`,
+    opts: ["Jaipur", "Indore", "Lucknow", "Ahmedabad"],
+    kp_en: ["Host City: Indore", "Agriculture Minister: Shivraj Singh Chouhan"],
+    kp_hi: ["मेजबान शहर: इंदौर", "कृषि मंत्री: शिवराज सिंह चौहान"],
+    rel_en: ["BRICS Nations Hold: 42% Global Agri Land, 68% Small Farmers, 45% Grain Production"],
+    rel_hi: ["BRICS हिस्सेदारी: 42% कृषि भूमि, 68% छोटे किसान, 45% अनाज उत्पादन"],
+    svg: { badge: "BRICS Agriculture", sub: "Host: Indore • Shivraj S. Chouhan", rel: "42% Agri Land • 45% Grain Production" }
+  },
+  {
+    id: 24, chapter: "2026 Summits", source: "PDF P.30", ans: 2,
+    q_en: `One Health Summit 2026 Was Held In Which City?`,
+    q_hi: `वन हेल्थ समिट 2026 किस शहर में आयोजित किया गया?`,
+    opts: ["Paris", "Geneva", "Lyon", "Brussels"],
+    kp_en: ["Venue: Lyon, France (6–7 April 2026)"],
+    kp_hi: ["स्थल: ल्यों, फ्रांस (6–7 अप्रैल 2026)"],
+    rel_en: ["Associated with G7 France 2026"],
+    rel_hi: ["G7 फ्रांस 2026 से संबद्ध"],
+    svg: { badge: "One Health 2026", sub: "Lyon, France (6–7 April 2026)", rel: "Under G7 France Presidency" }
+  },
+  {
+    id: 25, chapter: "2026 Summits", source: "PDF P.31", ans: 0,
+    q_en: `Where Was The 2026 SCO Defence Ministers' Meeting Held?`,
+    q_hi: `2026 SCO रक्षा मंत्रियों की बैठक कहाँ आयोजित की गई थी?`,
+    opts: ["Bishkek", "Astana", "Tashkent", "Moscow"],
+    kp_en: ["Held In: Bishkek, Kyrgyzstan", "India Participation: Defence Minister Rajnath Singh"],
+    kp_hi: ["आयोजन स्थल: बिश्केक, किर्गिस्तान", "भारत प्रतिनिधित्व: रक्षा मंत्री राजनाथ सिंह"],
+    rel_en: ["26th SCO Summit 2026 was also held in Bishkek"],
+    rel_hi: ["26वां SCO शिखर सम्मेलन 2026 भी बिश्केक में आयोजित हुआ"],
+    svg: { badge: "SCO Defence 2026", sub: "Bishkek, Kyrgyzstan", rel: "India: Defence Min. Rajnath Singh" }
+  },
+  {
+    id: 26, chapter: "2026 Summits", source: "PDF P.32", ans: 0,
+    q_en: `Which Country Hosted 'AI Impact Summit 2026'?`,
+    q_hi: `किस देश ने 'एआई इम्पैक्ट समिट 2026' की मेजबानी की?`,
+    opts: ["India", "Switzerland", "France", "USA"],
+    kp_en: ["1st Global AI Summit in Global South • Bharat Mandapam, New Delhi", "Inaugurated By: PM Modi (IndiaAI Mission, MeitY)", "Theme: \"सर्वजन हिताय, सर्वजन सुखाय\" (Welfare For All, Happiness For All)"],
+    kp_hi: ["ग्लोबल साउथ में पहला वैश्विक AI सम्मेलन • भारत मंडपम, नई दिल्ली", "उद्घाटन: पीएम मोदी (IndiaAI मिशन, MeitY)", "थीम: \"सर्वजन हिताय, सर्वजन सुखाय\""],
+    rel_en: ["3 Sutras: People, Planet, Progress • 7 Chakras (Fact Card #6)", "2027 Summit Host: Geneva, Switzerland"],
+    rel_hi: ["3 सूत्र: पीपल, प्लैनेट, प्रोग्रेस • 7 चक्र (Fact Card #6)", "2027 मेजबान: जिनेवा, स्विट्जरलैंड"],
+    svg: { badge: "AI Impact Summit 2026", sub: "Bharat Mandapam, New Delhi", rel: "3 Sutras • 2027 Host: Geneva" }
+  },
+  {
+    id: 27, chapter: "2026 Summits", source: "PDF P.34", ans: 3,
+    q_en: `World Sustainable Development Summit (WSDS) 2026 Was Held In Which City?`,
+    q_hi: `विश्व सतत विकास शिखर सम्मेलन (WSDS) 2026 किस शहर में आयोजित किया गया था?`,
+    opts: ["Mumbai", "Hyderabad", "Bengaluru", "New Delhi"],
+    kp_en: ["25–27 Feb 2026 @ Taj Palace, New Delhi", "Organised By: TERI (The Energy and Resources Institute)"],
+    kp_hi: ["25–27 फर. 2026 • ताज पैलेस, नई दिल्ली", "आयोजक: TERI"],
+    rel_en: ["Theme: \"परिवर्तन | Transformations: Vision, Voices, and Values for Sustainable Development\""],
+    rel_hi: ["थीम: \"परिवर्तन | Transformations: Vision, Voices, and Values for Sustainable Development\""],
+    svg: { badge: "WSDS 2026 (TERI)", sub: "Taj Palace, New Delhi (Feb 25–27)", rel: "Theme: परिवर्तन (Transformations)" }
+  },
+  {
+    id: 28, chapter: "2026 Summits", source: "PDF P.35", ans: 2,
+    q_en: `Which City Hosted World Government Summit (WGS) 2026 ?`,
+    q_hi: `विश्व सरकार शिखर सम्मेलन (WGS) 2026 की मेजबानी कौन सा शहर किया?`,
+    opts: ["Riyadh", "Doha", "Dubai", "Abu Dhabi"],
+    kp_en: ["Held In: Dubai, UAE", "Theme: \"Shaping Future Governments\""],
+    kp_hi: ["आयोजन स्थल: दुबई, UAE", "थीम: \"Shaping Future Governments\""],
+    rel_en: ["Annual global governance summit in Dubai"],
+    rel_hi: ["दुबई में आयोजित वार्षिक वैश्विक शासन शिखर सम्मेलन"],
+    svg: { badge: "WGS 2026", sub: "Dubai, UAE", rel: "Theme: Shaping Future Governments" }
+  },
+  {
+    id: 29, chapter: "2026 Summits", source: "PDF P.36", ans: 2,
+    q_en: `What Is The Official Theme Of PLASTINDIA 2026?`,
+    q_hi: `प्लास्टइंडिया 2026 का आधिकारिक विषय क्या है?`,
+    opts: ["Bharat First", "Make In India", "Bharat Next", "Plastic Future"],
+    kp_en: ["Theme: \"Bharat Next\"", "Held @ Bharat Mandapam, New Delhi"],
+    kp_hi: ["थीम: \"Bharat Next\"", "आयोजन स्थल: भारत मंडपम, नई दिल्ली"],
+    rel_en: ["One of the world's largest & most influential plastics exhibitions"],
+    rel_hi: ["विश्व की सबसे बड़ी प्लास्टिक प्रदर्शनियों में से एक"],
+    svg: { badge: "PLASTINDIA 2026", sub: "Bharat Mandapam, New Delhi", rel: "World's Largest Plastics Exhibition" }
+  },
+  {
+    id: 30, chapter: "2026 Summits", source: "PDF P.37", ans: 0,
+    q_en: `Where Was The 56th World Economic Forum (WEF) Annual Meeting Held?`,
+    q_hi: `56th विश्व आर्थिक मंच (WEF) की वार्षिक बैठक कहाँ आयोजित की गई?`,
+    opts: ["Davos", "Geneva", "New York", "Paris"],
+    kp_en: ["Held @ Davos, Switzerland", "Theme: \"A Spirit of Dialogue\""],
+    kp_hi: ["आयोजन स्थल: दावोस, स्विट्जरलैंड", "थीम: \"A Spirit of Dialogue\""],
+    rel_en: ["WEF: Founded 1971 • HQ: Cologny, Switzerland • Founder: Klaus Schwab"],
+    rel_hi: ["WEF: स्थापना 1971 • मुख्यालय: कोलोग्नी, स्विट्जरलैंड • संस्थापक: क्लॉस श्वाब"],
+    svg: { badge: "56th WEF 2026", sub: "Davos, Switzerland • Spirit of Dialogue", rel: "Est: 1971 • HQ Cologny • Klaus Schwab" }
+  },
+  {
+    id: 31, chapter: "2026 Summits", source: "PDF P.38", ans: 0,
+    q_en: `Which City Hosted 1st Edition Of India International Conference on Democracy and Election Management (IICDEM-2026)?`,
+    q_hi: `किस शहर ने लोकतंत्र और चुनाव प्रबंधन पर भारत अंतर्राष्ट्रीय सम्मेलन (IICDEM-2026) के पहले संस्करण की मेजबानी की?`,
+    opts: ["New Delhi", "Pune", "Surat", "Hyderabad"],
+    kp_en: ["Held In: Bharat Mandapam, New Delhi", "Hosted By: Election Commission of India"],
+    kp_hi: ["आयोजन स्थल: भारत मंडपम, नई दिल्ली", "मेजबान: भारतीय निर्वाचन आयोग (ECI)"],
+    rel_en: ["Theme: \"Democracy for an inclusive, peaceful, resilient and sustainable world\""],
+    rel_hi: ["थीम: \"Democracy for an inclusive, peaceful, resilient and sustainable world\""],
+    svg: { badge: "1st IICDEM-2026", sub: "Bharat Mandapam, New Delhi", rel: "Hosted By: Election Commission of India" }
+  },
+  {
+    id: 32, chapter: "2026 Summits", source: "PDF P.39", ans: 2,
+    q_en: `Which State Hosted The National Textiles Ministers Conference 2026?`,
+    q_hi: `किस राज्य ने राष्ट्रीय वस्त्र मंत्रियों के सम्मेलन 2026 की मेजबानी की?`,
+    opts: ["Kerala", "Gujarat", "Assam", "West Bengal"],
+    kp_en: ["Held In: Guwahati, Assam", "Union Textiles Minister: Giriraj Singh"],
+    kp_hi: ["आयोजन स्थल: गुवाहाटी, असम", "केंद्रीय वस्त्र मंत्री: गिरिराज सिंह"],
+    rel_en: ["Theme: \"India's Textiles: Weaving Growth, Heritage & Innovation\""],
+    rel_hi: ["थीम: \"India's Textiles: Weaving Growth, Heritage & Innovation\""],
+    svg: { badge: "Textiles Conf. 2026", sub: "Guwahati, Assam • Giriraj Singh", rel: "Weaving Growth, Heritage & Innovation" }
+  },
+  {
+    id: 33, chapter: "2026 Summits", source: "PDF P.40", ans: 0,
+    q_en: `Which City Hosted Bharat Electricity Summit 2026?`,
+    q_hi: `भारत विद्युत शिखर सम्मेलन 2026 की मेजबानी कौन सा शहर ?`,
+    opts: ["New Delhi", "Pune", "Surat", "Hyderabad"],
+    kp_en: ["Venue: Yashobhoomi, Dwarka, New Delhi (19–22 March 2026)", "Under: Ministry of Power"],
+    kp_hi: ["स्थल: यशोभूमि, द्वारका, नई दिल्ली (19–22 मार्च 2026)", "मंत्रालय: विद्युत मंत्रालय"],
+    rel_en: ["Theme: \"Electrifying Growth. Empowering Sustainability. Connecting Globally\""],
+    rel_hi: ["थीम: \"Electrifying Growth. Empowering Sustainability. Connecting Globally\""],
+    svg: { badge: "Electricity Summit", sub: "Yashobhoomi, New Delhi (Mar 19–22)", rel: "Ministry of Power • Clean Future" }
+  },
+  {
+    id: 34, chapter: "2026 Summits", source: "PDF P.41", ans: 2,
+    q_en: `Gulfood 2026 Was Held In Which City?`,
+    q_hi: `गल्फूड 2026 किस शहर में आयोजित किया गया था?`,
+    opts: ["Abu Dhabi", "Doha", "Dubai", "Riyadh"],
+    kp_en: ["26–30 Jan 2026 @ Dubai • World's largest F&B trade exhibition", "India: Official Partner Country"],
+    kp_hi: ["26–30 जन. 2026 • दुबई • विश्व की सबसे बड़ी खाद्य व पेय प्रदर्शनी", "भारत: आधिकारिक भागीदार देश"],
+    rel_en: ["8 Indian Startups showcased Agri-Food Innovation under APEDA's BHARATI Initiative"],
+    rel_hi: ["APEDA की BHARATI पहल के तहत 8 भारतीय स्टार्टअप्स का प्रदर्शन"],
+    svg: { badge: "Gulfood 2026", sub: "Dubai (26–30 Jan) • India Partner", rel: "8 Startups under APEDA's BHARATI" }
+  },
+  {
+    id: 35, chapter: "2026 Summits", source: "PDF P.42", ans: 0,
+    q_en: `Which Country Was Named "Country Of The Year" At BIOFACH 2026?`,
+    q_hi: `BIOFACH 2026 में किस देश को "कंट्री ऑफ द ईयर" नामित किया गया था?`,
+    opts: ["India", "Brazil", "Germany", "Australia"],
+    kp_en: ["Country of the Year: India (Participation led by APEDA)", "Held In: Nuremberg, Germany"],
+    kp_hi: ["कंट्री ऑफ द ईयर: भारत (नेतृत्व: APEDA)", "आयोजन स्थल: नूर्नबर्ग, जर्मनी"],
+    rel_en: ["BIOFACH = World's largest trade fair for organic food & agriculture"],
+    rel_hi: ["BIOFACH = जैविक खाद्य व कृषि का विश्व का सबसे बड़ा व्यापार मेला"],
+    svg: { badge: "BIOFACH 2026", sub: "Nuremberg, Germany • Led by APEDA", rel: "Organic Food & Agriculture Trade Fair" }
+  },
+  {
+    id: 36, chapter: "2026 Summits", source: "PDF P.43", ans: 3,
+    q_en: `Which City Hosted The 28th Conference Of Speakers And Presiding Officers Of The Commonwealth (CSPOC-2026)?`,
+    q_hi: `किस शहर ने राष्ट्रमंडल के अध्यक्षों और पीठासीन अधिकारियों के 28वें सम्मेलन (CSPOC-2026) की मेजबानी की?`,
+    opts: ["Mumbai", "Chennai", "Kolkata", "New Delhi"],
+    kp_en: ["14–16 Jan 2026 @ Parliament of India, New Delhi", "Chairman: Om Birla (Lok Sabha Speaker)"],
+    kp_hi: ["14–16 जन. 2026 • भारतीय संसद, नई दिल्ली", "अध्यक्ष: ओम बिरला (लोकसभा अध्यक्ष)"],
+    rel_en: ["Focus: AI, social media, security, public engagement", "CSPOC Established: 1969"],
+    rel_hi: ["फोकस: AI, सोशल मीडिया, सुरक्षा, जन सहभागिता", "CSPOC स्थापना: 1969"],
+    svg: { badge: "28th CSPOC 2026", sub: "Parliament of India, New Delhi", rel: "Chair: Om Birla • CSPOC Est. 1969" }
+  },
+  {
+    id: 37, chapter: "2026 Summits", source: "PDF P.44", ans: 1,
+    q_en: `Which State Won The “Best State For Promotion Of Aviation And Ecosystem" Award At Wings India 2026?`,
+    q_hi: `विंग्स इंडिया 2026 में किस राज्य ने “विमानन और पारिस्थितिकी तंत्र के संवर्धन के लिए सर्वश्रेष्ठ राज्य" का पुरस्कार जीता?`,
+    opts: ["Himachal Pradesh", "Uttarakhand", "Sikkim", "Arunachal Pradesh"],
+    kp_en: ["Winner State: Uttarakhand", "Wings India 2026 @ Begumpet Airport, Hyderabad"],
+    kp_hi: ["विजेता राज्य: उत्तराखंड", "विंग्स इंडिया 2026 • बेगमपेट एयरपोर्ट, हैदराबाद"],
+    rel_en: ["Asia's largest civil aviation event", "Theme: \"Indian Aviation: Paving the Future...\""],
+    rel_hi: ["एशिया का सबसे बड़ा नागरिक उड्डयन आयोजन", "थीम: \"Indian Aviation: Paving the Future...\""],
+    svg: { badge: "Wings India 2026", sub: "Begumpet Airport, Hyderabad", rel: "Best Aviation State: Uttarakhand" }
+  },
+
+  /* ---------- PART 2: 2025 & REVISION SUMMITS (Q38 - Q74) ---------- */
+  {
+    id: 38, chapter: "2025 & Revision", source: "PDF P.45", ans: 2,
+    q_en: `Where Was The 11th India International Science Festival (IISF) 2025 Held?`,
+    q_hi: `11वां भारत अंतर्राष्ट्रीय विज्ञान महोत्सव (IISF) 2025 कहाँ आयोजित किया गया था?`,
+    opts: ["Mumbai, Maharashtra", "Bengaluru, Karnataka", "Panchkula, Haryana", "Kolkata, West Bengal"],
+    kp_en: ["6–9 Dec 2025 @ Panchkula, Haryana"],
+    kp_hi: ["6–9 दिस. 2025 • पंचकूला, हरियाणा"],
+    rel_en: ["Theme: \"Vigyan Se Samruddhi: For Aatmanirbhar Bharat\""],
+    rel_hi: ["थीम: \"Vigyan Se Samruddhi: For Aatmanirbhar Bharat\""],
+    svg: { badge: "11th IISF 2025", sub: "Panchkula, Haryana (6–9 Dec 2025)", rel: "Vigyan Se Samruddhi: Aatmanirbhar Bharat" }
+  },
+  {
+    id: 39, chapter: "2025 & Revision", source: "PDF P.46", ans: 0,
+    q_en: `Where Was The 60th All India Conference Of Directors General And Inspectors General Of Police (DGP/IGP) Held?`,
+    q_hi: `पुलिस महानिदेशकों और महानिरीक्षकों (DGP/IGP) का 60वाँ अखिल भारतीय सम्मेलन कहाँ आयोजित किया गया?`,
+    opts: ["Raipur", "Bhopal", "Nagpur", "Ranchi"],
+    kp_en: ["Location: Nawa Raipur, Chhattisgarh • Chaired By: PM Narendra Modi"],
+    kp_hi: ["स्थान: नवा रायपुर, छत्तीसगढ़ • अध्यक्षता: पीएम नरेंद्र मोदी"],
+    rel_en: ["Theme: \"Viksit Bharat: Security Dimensions\""],
+    rel_hi: ["थीम: \"Viksit Bharat: Security Dimensions\""],
+    svg: { badge: "60th DGP/IGP Conf.", sub: "Nawa Raipur, Chhattisgarh • PM Modi", rel: "Theme: Viksit Bharat: Security Dimensions" }
+  },
+  {
+    id: 40, chapter: "2025 & Revision", source: "PDF P.47", ans: 0,
+    q_en: `Which City Hosted WHO ‘Traditional Medicine Global Summit 2025?`,
+    q_hi: `कौन सा शहर 2 डब्ल्यूएचओ 'ट्रेडिशनल मेडिसिन ग्लोबल समिट की मेजबानी करेगा?`,
+    opts: ["New Delhi", "Pune", "Surat", "Chennai"],
+    kp_en: ["2nd WHO Traditional Medicine Global Summit 2025 @ New Delhi", "Organised By: WHO & Ministry of Ayush"],
+    kp_hi: ["2रा WHO पारंपरिक चिकित्सा वैश्विक शिखर सम्मेलन 2025 • नई दिल्ली", "आयोजक: WHO व आयुष मंत्रालय"],
+    rel_en: ["1st WHO Global Centre for Traditional Medicine → Jamnagar, Gujarat", "WHO: Founded 1948 • HQ: Geneva, Switzerland"],
+    rel_hi: ["पहला WHO पारंपरिक चिकित्सा केंद्र → जामनगर, गुजरात", "WHO: स्थापना 1948 • मुख्यालय: जिनेवा"],
+    svg: { badge: "2nd WHO Trad. Med.", sub: "New Delhi • WHO + Ayush", rel: "1st Global Centre: Jamnagar, Gujarat" }
+  },
+  {
+    id: 41, chapter: "2025 & Revision", source: "PDF P.48", ans: 3,
+    q_en: `Which City Hosted The Inaugural Earth Summit 2025-26?`,
+    q_hi: `किस शहर ने उद्घाटन पृथ्वी शिखर सम्मेलन 2025-26 की मेजबानी की?`,
+    opts: ["Mumbai", "Delhi", "Chennai", "Hyderabad"],
+    kp_en: ["1st Edition @ Hyderabad (20–21 Nov) • Organised By: NABARD & IAMAI", "Theme: \"Empowering rural Innovation for Global Change\""],
+    kp_hi: ["प्रथम संस्करण • हैदराबाद (20–21 नव.) • आयोजक: NABARD व IAMAI", "थीम: \"Empowering rural Innovation for Global Change\""],
+    rel_en: ["2nd Edition: Gandhinagar • 3rd Edition: New Delhi"],
+    rel_hi: ["दूसरा संस्करण: गांधीनगर • तीसरा संस्करण: नई दिल्ली"],
+    svg: { badge: "Earth Summit 2025-26", sub: "1st: Hyderabad • NABARD + IAMAI", rel: "2nd: Gandhinagar • 3rd: New Delhi" }
+  },
+  {
+    id: 42, chapter: "2025 & Revision", source: "PDF P.49", ans: 1,
+    q_en: `Which Country Hosted The G20 Summit 2025?`,
+    q_hi: `किस देश ने G20 शिखर सम्मेलन 2025 की मेजबानी की?`,
+    opts: ["Italy", "South Africa", "Australia", "Brazill"],
+    kp_en: ["20th G20 Summit @ Johannesburg, South Africa (1st in Africa)", "Chair: President Cyril Ramaphosa"],
+    kp_hi: ["20वां G20 शिखर सम्मेलन • जोहान्सबर्ग, द. अफ्रीका (अफ्रीका में पहला)", "अध्यक्ष: राष्ट्रपति सिरिल रामाफोसा"],
+    rel_en: ["Theme: \"Solidarity, Equality, Sustainability\"", "2024: Brazil (19th) • 2026: USA (21st)"],
+    rel_hi: ["थीम: \"Solidarity, Equality, Sustainability\"", "2024: ब्राजील (19वां) • 2026: USA (21वां)"],
+    svg: { badge: "20th G20 Summit 2025", sub: "Johannesburg, South Africa (1st Africa)", rel: "Solidarity, Equality, Sustainability" }
+  },
+  {
+    id: 43, chapter: "2025 & Revision", source: "PDF P.53", ans: 0,
+    q_en: `At Which Summit Did PM Modi Unveil Six Global Initiatives?`,
+    q_hi: `किस शिखर सम्मेलन में पीएम मोदी ने छह वैश्विक पहलों का अनावरण किया?`,
+    opts: ["G20 Johannesburg Summit", "BRICS Summit", "UN General Assembly", "ASEAN Summit"],
+    kp_en: ["Unveiled at: G20 Johannesburg Summit (2025)"],
+    kp_hi: ["अनावरण स्थल: G20 जोहान्सबर्ग शिखर सम्मेलन (2025)"],
+    rel_en: ["1. Global Traditional Knowledge Repository • 2. Africa Skills Multiplier • 3. Global Healthcare Response Team", "4. Countering Drug-Terror Nexus • 5. Open Satellite Data Partnership • 6. Critical Minerals Circularity"],
+    rel_hi: ["1. ग्लोबल ट्रेडिशनल नॉलेज रिपॉजिटरी • 2. अफ्रीका स्किल्स मल्टीप्लायर • 3. ग्लोबल हेल्थकेयर रिस्पॉन्स टीम", "4. ड्रग-टेरर नेक्सस • 5. ओपन सैटेलाइट डेटा • 6. क्रिटिकल मिनरल्स सर्कुलैरिटी"],
+    svg: { badge: "6 Global Initiatives", sub: "PM Modi @ G20 Johannesburg", rel: "Knowledge • Africa Skills • Health • Satellites" }
+  },
+  {
+    id: 44, chapter: "2025 & Revision", source: "PDF P.54", ans: 1,
+    q_en: `Where Was The 30th CII (Confederation of Indian Industry) Partnership Summit 2025 Held?`,
+    q_hi: `30वां CII (भारतीय उद्योग परिसंघ) पार्टनरशिप समिट 2025 कहाँ आयोजित किया गया था?`,
+    opts: ["New Delhi", "Visakhapatnam", "Mumbai", "Chennai"],
+    kp_en: ["Venue: Visakhapatnam • Inaugurated By: VP C.P. Radhakrishnan"],
+    kp_hi: ["स्थल: विशाखापत्तनम • उद्घाटन: उपराष्ट्रपति सी.पी. राधाकृष्णन"],
+    rel_en: ["Theme: \"Technology, Trust & Trade: Navigating the New Geoeconomic Order\""],
+    rel_hi: ["थीम: \"Technology, Trust & Trade: Navigating the New Geoeconomic Order\""],
+    svg: { badge: "30th CII Summit 2025", sub: "Visakhapatnam • VP C.P. Radhakrishnan", rel: "Theme: Technology, Trust & Trade" }
+  },
+  {
+    id: 45, chapter: "2025 & Revision", source: "PDF P.55", ans: 0,
+    q_en: `Which Country Will Host The COP31 Climate Summit 2026?`,
+    q_hi: `कौन सा देश COP31 जलवायु शिखर सम्मेलन 2026 की मेजबानी करेगा?`,
+    opts: ["Turkey", "India", "Brazil", "Japan"],
+    kp_en: ["COP31 Climate Summit 2026 Host: Turkey"],
+    kp_hi: ["COP31 जलवायु शिखर सम्मेलन 2026 मेजबान: तुर्की"],
+    rel_en: ["COP30 (2025) was hosted by Brazil (Belém)"],
+    rel_hi: ["COP30 (2025) की मेजबानी ब्राजील (बेलेम) ने की थी"],
+    svg: { badge: "COP31 Climate 2026", sub: "Host Country: Turkey", rel: "Previous COP30 (2025): Belém, Brazil" }
+  },
+  {
+    id: 46, chapter: "2025 & Revision", source: "PDF P.56", ans: 0,
+    q_en: `Which Country Hosted COP 30 International Climate Conference?`,
+    q_hi: `किस देश ने COP 30 अंतर्राष्ट्रीय जलवायु सम्मेलन की मेजबानी की?`,
+    opts: ["Brazil", "Germany", "Japan", "France"],
+    kp_en: ["Location: Belém, Brazil (10–21 Nov 2025) • President: André Corrêa do Lago"],
+    kp_hi: ["स्थान: बेलेम, ब्राजील (10–21 नव. 2025) • अध्यक्ष: आंद्रे कोरिया डो लागो"],
+    rel_en: ["Belém Package (29 decisions) • $1.3T/yr by 2035", "Tropical Forests Forever Facility (20% to Indigenous)"],
+    rel_hi: ["बेलेम पैकेज (29 निर्णय) • 2035 तक $1.3 ट्रिलियन/वर्ष", "ट्रॉपिकल फॉरेस्ट्स फॉरएवर फैसिलिटी (20% स्वदेशी समुदायों को)"],
+    svg: { badge: "COP30 • 2025", sub: "Belém, Brazil • UNFCCC", rel: "Belém Package • $1.3T/yr by 2035" }
+  },
+  {
+    id: 47, chapter: "2025 & Revision", source: "PDF P.58", ans: 1,
+    q_en: `Which Country Hosted 46th and 47th ASEAN Summits 2025'?`,
+    q_hi: `किस देश ने '46th और 47th आसियान शिखर सम्मेलन 2025' की मेजबानी की?`,
+    opts: ["India", "Malaysia", "Vietnam", "Malaysia"],
+    kp_en: ["Held @ Kuala Lumpur, Malaysia • Chair: PM Anwar Ibrahim", "Theme: \"Inclusivity and Sustainability\""],
+    kp_hi: ["आयोजन स्थल: कुआलालंपुर, मलेशिया • अध्यक्ष: पीएम अनवर इब्राहिम", "थीम: \"Inclusivity and Sustainability\""],
+    rel_en: ["22nd ASEAN-India Summit 2025 @ Kuala Lumpur", "2026 Declared: ASEAN-India Year of Maritime Cooperation"],
+    rel_hi: ["22वां आसियान-भारत शिखर सम्मेलन 2025: कुआलालंपुर", "2026 घोषित: आसियान-भारत समुद्री सहयोग वर्ष"],
+    svg: { badge: "46th & 47th ASEAN", sub: "Kuala Lumpur, Malaysia • Anwar Ibrahim", rel: "2026: ASEAN-India Maritime Coop. Year" }
+  },
+  {
+    id: 48, chapter: "2025 & Revision", source: "PDF P.59", ans: 3,
+    q_en: `Which Country Became The 11th Member Of ASEAN?`,
+    q_hi: `कौन सा देश आसियान का 11वां सदस्य बना?`,
+    opts: ["Sri Lanka", "India", "Australia", "East Timor"],
+    kp_en: ["11th Member of ASEAN: East Timor (Capital: Dili)"],
+    kp_hi: ["आसियान का 11वां सदस्य: ईस्ट तिमोर (राजधानी: दिली)"],
+    rel_en: ["ASEAN: Founded 1967 • HQ: Jakarta, Indonesia", "Trick: I did MBBS In PVT CELL"],
+    rel_hi: ["आसियान: स्थापना 1967 • मुख्यालय: जकार्ता, इंडोनेशिया", "ट्रिक: I did MBBS In PVT CELL"],
+    svg: { badge: "11th ASEAN Member", sub: "East Timor • Capital: Dili", rel: "ASEAN Est: 1967 • HQ: Jakarta" }
+  },
+  {
+    id: 49, chapter: "2025 & Revision", source: "PDF P.61", ans: 3,
+    q_en: `Which City Hosted The 22nd All India TDS (Tax Deducted at Source) Conference?`,
+    q_hi: `किस शहर ने 22वें अखिल भारतीय टीडीएस (स्रोत पर कर कटौती) सम्मेलन की मेजबानी की?`,
+    opts: ["Jaipur", "Lucknow", "Indore", "Bhopal"],
+    kp_en: ["Venue: Bhopal (13–14 Nov 2025)", "Organised By: CBDT (Ministry of Finance)"],
+    kp_hi: ["स्थल: भोपाल (13–14 नव. 2025)", "आयोजक: CBDT (वित्त मंत्रालय)"],
+    rel_en: ["Held alongside Pr. Chief Commissioners of Income Tax Conclave"],
+    rel_hi: ["आयकर प्रधान मुख्य आयुक्त सम्मेलन के साथ आयोजित"],
+    svg: { badge: "22nd All India TDS", sub: "Bhopal (13–14 Nov 2025)", rel: "Organised By: CBDT (Min. of Finance)" }
+  },
+  {
+    id: 50, chapter: "2025 & Revision", source: "PDF P.62", ans: 0,
+    q_en: `Where Was The India Mobile Congress (IMC) 2025 Held?`,
+    q_hi: `इंडिया मोबाइल कांग्रेस (IMC) 2025 कहाँ आयोजित किया गया था?`,
+    opts: ["New Delhi", "Mumbai", "Hyderabad", "Bengaluru"],
+    kp_en: ["Location: Yashobhoomi, New Delhi • Inaugurated By: PM Modi"],
+    kp_hi: ["स्थान: यशोभूमि, नई दिल्ली • उद्घाटन: पीएम मोदी"],
+    rel_en: ["Theme 2025: \"Innovate to Transform\""],
+    rel_hi: ["थीम 2025: \"Innovate to Transform\""],
+    svg: { badge: "IMC 2025", sub: "Yashobhoomi, New Delhi • PM Modi", rel: "Theme: Innovate to Transform" }
+  },
+  {
+    id: 51, chapter: "2025 & Revision", source: "PDF P.63", ans: 0,
+    q_en: `Which Country Hosted The 8th International Solar Alliance (ISA) Assembly In 2025?`,
+    q_hi: `किस देश ने 2025 में 8वीं अंतर्राष्ट्रीय सौर गठबंधन (ISA) सभा की मेजबानी की?`,
+    opts: ["India", "France", "UAE", "Brazil"],
+    kp_en: ["Venue: Bharat Mandapam, New Delhi (27–30 Oct 2025)", "Addressed By: President Draupadi Murmu • Theme: \"One Sun, One World, One Grid\""],
+    kp_hi: ["स्थल: भारत मंडपम, नई दिल्ली (27–30 अक्टू. 2025)", "संबोधन: राष्ट्रपति द्रौपदी मुर्मू • थीम: \"One Sun, One World, One Grid\""],
+    rel_en: ["ISA Founded: 2015 @ COP-21 Paris • HQ: Gurugram • DG: Ashish Khanna"],
+    rel_hi: ["ISA स्थापना: 2015 (COP-21 पेरिस) • मुख्यालय: गुरुग्राम • महानिदेशक: आशीष खन्ना"],
+    svg: { badge: "8th ISA Assembly", sub: "Bharat Mandapam, New Delhi", rel: "ISA HQ: Gurugram • DG: Ashish Khanna" }
+  },
+  {
+    id: 52, chapter: "2025 & Revision", source: "PDF P.64", ans: 2,
+    q_en: `Where Was The 11th World Green Economy Summit (WGES 2025) Held?`,
+    q_hi: `11वां विश्व हरित अर्थव्यवस्था शिखर सम्मेलन (WGES 2025) कहाँ आयोजित किया?`,
+    opts: ["New Delhi", "Paris", "Dubai", "London"],
+    kp_en: ["Held In: Dubai"],
+    kp_hi: ["आयोजन स्थल: दुबई"],
+    rel_en: ["Theme: \"Innovating for Impact: Accelerating the Future of the Green Economy\""],
+    rel_hi: ["थीम: \"Innovating for Impact: Accelerating the Future of the Green Economy\""],
+    svg: { badge: "11th WGES 2025", sub: "Host City: Dubai", rel: "Innovating for Impact: Green Economy" }
+  },
+  {
+    id: 53, chapter: "2025 & Revision", source: "PDF P.65", ans: 0,
+    q_en: `Where was the 16th Armed Forces Conference held?`,
+    q_hi: `16 वां सशस्त्र बल सम्मेलन कहाँ आयोजित किया गया था?`,
+    opts: ["Kolkata", "Pune", "New Delhi", "Hyderabad"],
+    kp_en: ["Held In: Kolkata • Inaugurated By: PM Narendra Modi"],
+    kp_hi: ["आयोजन स्थल: कोलकाता • उद्घाटन: पीएम नरेंद्र मोदी"],
+    rel_en: ["Theme: \"Year of Reforms – Transformation for the Future\""],
+    rel_hi: ["थीम: \"Year of Reforms – Transformation for the Future\""],
+    svg: { badge: "16th Armed Forces", sub: "Kolkata • Inaugurated by PM Modi", rel: "Year of Reforms – Transformation" }
+  },
+  {
+    id: 54, chapter: "2025 & Revision", source: "PDF P.66", ans: 1,
+    q_en: `Where Was The 11th World Green Economy Summit (WGES) Held?`,
+    q_hi: `11 वां विश्व हरित अर्थव्यवस्था शिखर सम्मेलन कहाँ आयोजित किया गया?`,
+    opts: ["Riyadh", "Dubai", "Doha", "Abu Dhabi"],
+    kp_en: ["Held In: Dubai"],
+    kp_hi: ["आयोजन स्थल: दुबई"],
+    rel_en: ["Theme: \"Innovating for Impact: Accelerating the Future of the Green Economy\""],
+    rel_hi: ["थीम: \"Innovating for Impact: Accelerating the Future of the Green Economy\""],
+    svg: { badge: "11th WGES (Repeat)", sub: "Host City: Dubai", rel: "Accelerating Future of Green Economy" }
+  },
+  {
+    id: 55, chapter: "2025 & Revision", source: "PDF P.67", ans: 3,
+    q_en: `Which City Hosted 68th Commonwealth Parliamentary Conference 2025?`,
+    q_hi: `किस शहर ने 68वें राष्ट्रमंडल संसदीय सम्मेलन 2025 की मेजबानी की?`,
+    opts: ["London, United Kingdom", "New Delhi, India", "Ottawa, Canada", "Bridgetown, Barbados"],
+    kp_en: ["5–12 Oct 2025 @ Bridgetown, Barbados", "India Delegation Led By: Lok Sabha Speaker Om Birla"],
+    kp_hi: ["5–12 अक्टू. 2025 • ब्रिजटाउन, बारबाडोस", "भारतीय प्रतिनिधिमंडल नेतृत्व: लोकसभा अध्यक्ष ओम बिरला"],
+    rel_en: ["Theme: \"The Commonwealth: A Global Partner\""],
+    rel_hi: ["थीम: \"The Commonwealth: A Global Partner\""],
+    svg: { badge: "68th CPC 2025", sub: "Bridgetown, Barbados (5–12 Oct)", rel: "India: Om Birla • Global Partner" }
+  },
+  {
+    id: 56, chapter: "2025 & Revision", source: "PDF P.68", ans: 3,
+    q_en: `In which city will India host the 5th Coast Guard Global Summit 2027?`,
+    q_hi: `भारत किस शहर में 5वें तटरक्षक वैश्विक शिखर सम्मेलन 2027 की मेजबानी करेगा?`,
+    opts: ["Mumbai", "Kolkata", "Delhi", "Chennai"],
+    kp_en: ["5th Coast Guard Global Summit 2027 → Chennai, India"],
+    kp_hi: ["5वां तटरक्षक वैश्विक शिखर सम्मेलन 2027 → चेन्नई, भारत"],
+    rel_en: ["India will host the 5th edition in 2027"],
+    rel_hi: ["भारत 2027 में 5वें संस्करण की मेजबानी करेगा"],
+    svg: { badge: "5th Coast Guard 2027", sub: "Host City: Chennai, India", rel: "Coast Guard Global Summit 2027" }
+  },
+  {
+    id: 57, chapter: "2025 & Revision", source: "PDF P.69", ans: 0,
+    q_en: `Which City Hosted The Global Spiritual Tourism Conclave 2025?`,
+    q_hi: `किस शहर ने ग्लोबल स्पिरिचुअल टूरिज्म कॉन्क्लेव 2025 की मेजबानी की?`,
+    opts: ["Ujjain", "Varanasi", "Haridwar", "Ayodhya"],
+    kp_en: ["Host City: Ujjain (Madhya Pradesh)"],
+    kp_hi: ["मेजबान शहर: उज्जैन (मध्य प्रदेश)"],
+    rel_en: ["Global Spiritual Tourism Conclave 2025"],
+    rel_hi: ["ग्लोबल स्पिरिचुअल टूरिज्म कॉन्क्लेव 2025"],
+    svg: { badge: "Spiritual Tourism 2025", sub: "Host City: Ujjain", rel: "Global Spiritual Tourism Conclave" }
+  },
+  {
+    id: 58, chapter: "2025 & Revision", source: "PDF P.70", ans: 2,
+    q_en: `Which country Hosted '2025 NATO Summit'?`,
+    q_hi: `किस देश ने '2025 नाटो शिखर सम्मेलन' की मेजबानी की?`,
+    opts: ["Turkey", "USA", "Netherland", "France"],
+    kp_en: ["Held In: The Hague, Netherlands (24–25 June 2025)"],
+    kp_hi: ["आयोजन स्थल: द हेग, नीदरलैंड (24–25 जून 2025)"],
+    rel_en: ["NATO: Formed 1949 • HQ: Brussels, Belgium • 32 Members", "Latest Members: Sweden (32nd) & Finland (31st)"],
+    rel_hi: ["NATO: स्थापना 1949 • मुख्यालय: ब्रसेल्स, बेल्जियम • 32 सदस्य", "नवीनतम सदस्य: स्वीडन (32वां) व फिनलैंड (31वां)"],
+    svg: { badge: "NATO Summit 2025", sub: "The Hague, Netherlands • 32 Members", rel: "Est. 1949 • HQ Brussels • 32nd Sweden" }
+  },
+  {
+    id: 59, chapter: "2025 & Revision", source: "PDF P.71", ans: 0,
+    q_en: `Where Was The Youth Spiritual Summit 2025 Held?`,
+    q_hi: `युवा आध्यात्मिक शिखर सम्मेलन 2025 कहाँ आयोजित किया गया था?`,
+    opts: ["Varanasi", "Haridwar", "Rishikesh", "Kolkata"],
+    kp_en: ["18–20 July 2025 @ Rudraksh Convention Centre, Varanasi", "By: Ministry of Youth Affairs & Sports"],
+    kp_hi: ["18–20 जुलाई 2025 • रुद्राक्ष कन्वेंशन सेंटर, वाराणसी", "मंत्रालय: युवा मामले और खेल मंत्रालय"],
+    rel_en: ["Theme: \"Nasha Mukt Yuva for Viksit Bharat\""],
+    rel_hi: ["थीम: \"Nasha Mukt Yuva for Viksit Bharat\""],
+    svg: { badge: "Youth Spiritual 2025", sub: "Rudraksh Centre, Varanasi", rel: "Theme: Nasha Mukt Yuva for Viksit Bharat" }
+  },
+  {
+    id: 60, chapter: "2025 & Revision", source: "PDF P.72", ans: 2,
+    q_en: `Which Country Hosted 17th BRICS summit 2025 ?`,
+    q_hi: `किस देश ने '17वें ब्रिक्स शिखर सम्मेलन 2025' की मेजबानी की?`,
+    opts: ["India", "South Africa", "Brazil", "China"],
+    kp_en: ["Host City: Rio de Janeiro, Brazil • Chair: President Luiz Inácio Lula da Silva", "India: PM Narendra Modi"],
+    kp_hi: ["मेजबान शहर: रियो डी जनेरियो, ब्राजील • अध्यक्ष: लूला दा सिल्वा", "भारत: पीएम नरेंद्र मोदी"],
+    rel_en: ["Theme: \"Strengthening Global South Cooperation and Promoting a More Inclusive and Sustainable Global Governance\""],
+    rel_hi: ["थीम: \"Strengthening Global South Cooperation and Promoting a More Inclusive and Sustainable Global Governance\""],
+    svg: { badge: "17th BRICS 2025", sub: "Rio de Janeiro, Brazil • Lula da Silva", rel: "18th BRICS (2026) → New Delhi, India" }
+  },
+  {
+    id: 61, chapter: "2025 & Revision", source: "PDF P.73", ans: 1,
+    q_en: `Which City Hosted India's First National Conference Of Urban Local Body Chairpersons?`,
+    q_hi: `किस शहर ने शहरी स्थानीय निकाय अध्यक्षों के भारत के पहले राष्ट्रीय सम्मेलन की मेजबानी की?`,
+    opts: ["Hyderabad", "Gurugram", "Lucknow", "Ahmedabad"],
+    kp_en: ["Host City: Gurugram • Inaugurated By: Lok Sabha Speaker Om Birla"],
+    kp_hi: ["मेजबान शहर: गुरुग्राम • उद्घाटन: लोकसभा अध्यक्ष ओम बिरला"],
+    rel_en: ["Theme: \"Role of Urban Local Bodies in Strengthening Constitutional Democracy and Nation Building\""],
+    rel_hi: ["थीम: \"Role of Urban Local Bodies in Strengthening Constitutional Democracy and Nation Building\""],
+    svg: { badge: "1st ULB Conf.", sub: "Gurugram • Inaugurated by Om Birla", rel: "Urban Local Bodies & Democracy" }
+  },
+  {
+    id: 62, chapter: "2025 & Revision", source: "PDF P.74", ans: 2,
+    q_en: `What Is The Theme Of The 4th Edition Of World Food India 2025?`,
+    q_hi: `वर्ल्ड फूड इंडिया 2025 के चौथे संस्करण की थीम क्या है?`,
+    opts: ["Food For All", "Eat Right India", "Processing for Prosperity", "Sustainable Agriculture"],
+    kp_en: ["Theme: \"Processing for Prosperity\"", "25–28 Sept 2025 @ Bharat Mandapam, New Delhi"],
+    kp_hi: ["थीम: \"Processing for Prosperity\"", "25–28 सित. 2025 • भारत मंडपम, नई दिल्ली"],
+    rel_en: ["Hosted By: Ministry of Food Processing Industries"],
+    rel_hi: ["मेजबान: खाद्य प्रसंस्करण उद्योग मंत्रालय"],
+    svg: { badge: "4th World Food India", sub: "Bharat Mandapam, New Delhi", rel: "Min. of Food Processing Industries" }
+  },
+  {
+    id: 63, chapter: "2025 & Revision", source: "PDF P.75", ans: 0,
+    q_en: `Where Was The 20th Session Of The United Nations Forum On Forests (UNFF20) Held?`,
+    q_hi: `संयुक्त राष्ट्र वन फोरम (UNFF20) का 20वां सत्र कहाँ आयोजित किया गया था?`,
+    opts: ["New York", "Geneva", "Rome", "Nairobi"],
+    kp_en: ["Held In: New York • India Participated"],
+    kp_hi: ["आयोजन स्थल: न्यूयॉर्क • भारत ने भाग लिया"],
+    rel_en: ["Focus: Forest Conservation, Sustainable Forest Management, Big Cat Conservation"],
+    rel_hi: ["फोकस: वन संरक्षण, सतत वन प्रबंधन, बिग कैट संरक्षण"],
+    svg: { badge: "UNFF20 • UN Forests", sub: "Host City: New York", rel: "Forest & Big Cat Conservation" }
+  },
+  {
+    id: 64, chapter: "2025 & Revision", source: "PDF P.76", ans: 0,
+    q_en: `Global Technology Summit (GTS) 2025 Was Hosted By Which Country?`,
+    q_hi: `वैश्विक प्रौद्योगिकी शिखर सम्मेलन (GTS) 2025 किस देश द्वारा आयोजित किया गया?`,
+    opts: ["India", "USA", "Germany", "Japan"],
+    kp_en: ["9th Edition @ New Delhi, India • Hosted By: MEA"],
+    kp_hi: ["9वां संस्करण • नई दिल्ली, भारत • मेजबान: विदेश मंत्रालय (MEA)"],
+    rel_en: ["Theme: \"Sambhavna\" (Possibilities)"],
+    rel_hi: ["थीम: \"Sambhavna\" (संभावना)"],
+    svg: { badge: "9th GTS 2025", sub: "New Delhi, India • By MEA", rel: "Theme: Sambhavna (Possibilities)" }
+  },
+  {
+    id: 65, chapter: "2025 & Revision", source: "PDF P.77", ans: 3,
+    q_en: `Which Country Hosted 6th BIMSTEC Summit 2025?`,
+    q_hi: `किस देश ने छठे बिम्सटेक शिखर सम्मेलन 2025 की मेजबानी की?`,
+    opts: ["India", "Turkey", "Laos", "Thailand"],
+    kp_en: ["Held @ Bangkok, Thailand • India: PM Narendra Modi", "Theme: \"BIMSTEC: Prosperous, Resilient, and Open\""],
+    kp_hi: ["आयोजन स्थल: बैंकॉक, थाईलैंड • भारत: पीएम नरेंद्र मोदी", "थीम: \"BIMSTEC: Prosperous, Resilient, and Open\""],
+    rel_en: ["India introduced BODHI Program", "Adopted: Bangkok Vision 2030"],
+    rel_hi: ["भारत ने BODHI कार्यक्रम पेश किया", "अपनाया गया: बैंकॉक विजन 2030"],
+    svg: { badge: "6th BIMSTEC 2025", sub: "Bangkok, Thailand • PM Modi", rel: "BODHI Program • Bangkok Vision 2030" }
+  },
+  {
+    id: 66, chapter: "2025 & Revision", source: "PDF P.78", ans: 3,
+    q_en: `Who Inaugurated The National Conference On 'Environment - 2025'?`,
+    q_hi: `'पर्यावरण – 2025' पर राष्ट्रीय सम्मेलन का उद्घाटन किसने किया?`,
+    opts: ["Narendra Modi", "Bhupender Yadav", "Amit Shah", "Droupadi Murmu"],
+    kp_en: ["Inaugurated By: President Droupadi Murmu @ New Delhi", "Organised By: National Green Tribunal (NGT)"],
+    kp_hi: ["उद्घाटन: राष्ट्रपति द्रौपदी मुर्मू (नई दिल्ली)", "आयोजक: राष्ट्रीय हरित अधिकरण (NGT)"],
+    rel_en: ["India's Vision: Developed nation by 2047 with clean air, water & greenery"],
+    rel_hi: ["भारत का लक्ष्य: 2047 तक स्वच्छ वायु, जल व हरियाली वाला विकसित राष्ट्र"],
+    svg: { badge: "Environment - 2025", sub: "New Delhi • Organised by NGT", rel: "Vision: Developed Nation by 2047" }
+  },
+  {
+    id: 67, chapter: "2025 & Revision", source: "PDF P.79", ans: 0,
+    q_en: `Where Was the 11th BRICS Labour & Employment Ministers' Meeting Held in 2025?`,
+    q_hi: `2025 में 11वीं ब्रिक्स श्रम और रोजगार मंत्रियों की बैठक कहाँ आयोजित की गई थी?`,
+    opts: ["Brasília, Brazil", "New Delhi, India", "Beijing, China", "Moscow, Russia"],
+    kp_en: ["Held In: Brasília, Brazil • India: MoS Shobha Karandlaje"],
+    kp_hi: ["आयोजन स्थल: ब्रासीलिया, ब्राजील • भारत: राज्य मंत्री शोभा करंदलाजे"],
+    rel_en: ["BRICS adopted Declaration on AI, Climate Change & Employment"],
+    rel_hi: ["BRICS ने AI, जलवायु परिवर्तन व रोजगार पर घोषणापत्र अपनाया"],
+    svg: { badge: "11th BRICS Labour", sub: "Brasília, Brazil • Shobha Karandlaje", rel: "Declaration: AI, Climate & Employment" }
+  },
+  {
+    id: 68, chapter: "2025 & Revision", source: "PDF P.80", ans: 0,
+    q_en: `Where Was the World Sustainable Development Summit (WSDS) 2025 Held?`,
+    q_hi: `विश्व सतत विकास शिखर सम्मेलन (WSDS) 2025 कहाँ आयोजित किया गया था?`,
+    opts: ["Delhi", "Mumbai", "Bengaluru", "Kolkata"],
+    kp_en: ["5–7 March 2025 @ India Habitat Centre, New Delhi • Organised By: TERI"],
+    kp_hi: ["5–7 मार्च 2025 • इंडिया हैबिटैट सेंटर, नई दिल्ली • आयोजक: TERI"],
+    rel_en: ["Theme: \"Partnerships for Accelerating Sustainable Development and Climate Solutions\"", "India's Net-Zero Carbon Emissions Target: 2070"],
+    rel_hi: ["थीम: \"Partnerships for Accelerating Sustainable Development and Climate Solutions\"", "भारत का नेट-ज़ीरो कार्बन लक्ष्य: 2070"],
+    svg: { badge: "WSDS 2025 (TERI)", sub: "India Habitat Centre, New Delhi", rel: "India Net-Zero Target: 2070" }
+  },
+  {
+    id: 69, chapter: "2025 & Revision", source: "PDF P.81", ans: 2,
+    q_en: `Which City Country Hosted 'AI Action Summit 2025"?`,
+    q_hi: `किस शहर देश ने 'एआई एक्शन समिट 2025' की मेजबानी की?`,
+    opts: ["India", "Japan", "France", "USA"],
+    kp_en: ["Host City: Paris, France • Hosted By: Emmanuel Macron • Co-Chaired By: PM Modi"],
+    kp_hi: ["मेजबान शहर: पेरिस, फ्रांस • मेजबान: इमैनुएल मैक्रों • सह-अध्यक्ष: पीएम मोदी"],
+    rel_en: ["ChatGPT (USA) → Developed by OpenAI", "DeepSeek (China) → Founder: Liang Wenfeng"],
+    rel_hi: ["ChatGPT (USA) → OpenAI द्वारा विकसित", "DeepSeek (चीन) → संस्थापक: लियांग वेनफेंग"],
+    svg: { badge: "AI Action Summit 2025", sub: "Paris, France • Co-Chair: PM Modi", rel: "OpenAI (USA) • DeepSeek: Liang Wenfeng" }
+  },
+  {
+    id: 70, chapter: "2025 & Revision", source: "PDF P.82", ans: 1,
+    q_en: `Which country Hosted the first-ever Asian Buddhist Summit (ABS)?`,
+    q_hi: `किस देश ने पहली बार एशियाई बौद्ध शिखर सम्मेलन (एबीएस) की मेजबानी की?`,
+    opts: ["UK", "India", "China", "Laos"],
+    kp_en: ["5–6 Nov 2024 @ The Ashok Hotel, New Delhi", "Organised By: Ministry of Culture & IBC"],
+    kp_hi: ["5–6 नव. 2024 • द अशोक होटल, नई दिल्ली", "आयोजक: संस्कृति मंत्रालय व IBC"],
+    rel_en: ["Theme: \"Role of Buddha Dhamma in Strengthening Asia\""],
+    rel_hi: ["थीम: \"Role of Buddha Dhamma in Strengthening Asia\""],
+    svg: { badge: "1st Asian Buddhist", sub: "New Delhi • Min. of Culture & IBC", rel: "Role of Buddha Dhamma in Asia" }
+  },
+  {
+    id: 71, chapter: "2025 & Revision", source: "PDF P.83", ans: 1,
+    q_en: `Which country Hosted 46th Antarctic Treaty Consultative Meeting?`,
+    q_hi: `46वीं अंटार्कटिक संधि परामर्शदात्री बैठक की मेजबानी किस देश ने की?`,
+    opts: ["Japan", "India", "UEA", "Srilanka"],
+    kp_en: ["Held In: Kochi, Kerala (India)", "Antarctic Treaty Signed: Washington, 1 Dec 1959"],
+    kp_hi: ["आयोजन स्थल: कोच्चि, केरल (भारत)", "अंटार्कटिक संधि हस्ताक्षर: वाशिंगटन, 1 दिस. 1959"],
+    rel_en: ["India's Research Stations @ Antarctica: 1. Maitri (1989) • 2. Bharati (2012)"],
+    rel_hi: ["अंटार्कटिका में भारत के शोध केंद्र: 1. मैत्री (1989) • 2. भारती (2012)"],
+    svg: { badge: "46th ATCM", sub: "Kochi, Kerala • Treaty: 1 Dec 1959", rel: "Stations: Maitri (1989) • Bharati (2012)" }
+  },
+  {
+    id: 72, chapter: "2025 & Revision", source: "PDF P.84", ans: 1,
+    q_en: `Which Country To Host 23rd IORA Council Of Ministers Meeting?`,
+    q_hi: `IORA मंत्रिपरिषद की बैठक की मेजबानी कौन सा देश करेगा?`,
+    opts: ["Bangladesh", "Srilanka", "India", "Philippines"],
+    kp_en: ["Host Country: Sri Lanka (For 2023–25)", "IORA = Indian Ocean Rim Association (23 Members)"],
+    kp_hi: ["मेजबान देश: श्रीलंका (2023–25 के लिए)", "IORA = हिंद महासागर रिम एसोसिएशन (23 सदस्य)"],
+    rel_en: ["HQ: Ebene, Mauritius • Secretary General: Salman Al Farisi"],
+    rel_hi: ["मुख्यालय: एबेन, मॉरीशस • महासचिव: सलमान अल फारिसी"],
+    svg: { badge: "23rd IORA Meeting", sub: "Host: Sri Lanka • 23 Members", rel: "HQ: Ebene, Mauritius • Salman Al Farisi" }
+  },
+  {
+    id: 73, chapter: "2025 & Revision", source: "PDF P.85", ans: 2,
+    q_en: `Which Country Hosted First I2U2 Vice-Ministerial Meeting to Discuss Investment Opportunities`,
+    q_hi: `निवेश के अवसरों पर चर्चा करने के लिए किस देश ने पहली I2U2 उप-मंत्रिस्तरीय बैठक की मेजबानी की?`,
+    opts: ["India", "Israel", "UAE", "USA"],
+    kp_en: ["Host Country: UAE", "I2U2 Members: India, Israel, UAE & USA"],
+    kp_hi: ["मेजबान देश: UAE", "I2U2 सदस्य: भारत, इज़राइल, UAE और USA"],
+    rel_en: ["Also referred to as 'West Asian Quad'"],
+    rel_hi: ["इसे 'वेस्ट एशियन क्वाड' (West Asian Quad) भी कहा जाता है"],
+    svg: { badge: "1st I2U2 Meeting", sub: "Host: UAE • IND, ISR, UAE, USA", rel: "Also Known As: West Asian Quad" }
+  },
+  {
+    id: 74, chapter: "2025 & Revision", source: "PDF P.86 — Question For You", ans: 3,
+    q_en: `Which country Hosted "19th G20 Summit 2025"`,
+    q_hi: `किस देश ने “19th G20 शिखर सम्मेलन 2025" की मेजबानी की **`,
+    opts: ["Indonesia", "India", "Japan", "Brazil"],
+    kp_en: ["19th G20 Summit (2024) → Brazil (Confirmed on PDF Page 51)", "Question For You closing slide"],
+    kp_hi: ["19वां G20 शिखर सम्मेलन (2024) → ब्राजील (PDF पृष्ठ 51 से सत्यापित)", "Question For You अंतिम स्लाइड"],
+    rel_en: ["20th G20 (2025): South Africa • 21st G20 (2026): United States"],
+    rel_hi: ["20वां G20 (2025): दक्षिण अफ्रीका • 21वां G20 (2026): अमेरिका"],
+    svg: { badge: "19th G20 (Q. For You)", sub: "Brazil (19th, 2024)", rel: "20th: South Africa • 21st: USA" }
+  }
+];
+
+/* ============================================================================
+   4. APP STATE & DRIFT-FREE SINGLE-TICKER 30-SECOND ENGINE
+   ============================================================================ */
+let activeChapter = "ALL"; // "ALL" | "2026 Summits" | "2025 & Revision"
+let questions = [];
+let qState = [];
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let isAdvancing = false;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2500);
+}
+
+/* ============================================================================
+   5. LOCALSTORAGE TRACKER DATA MODEL
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1/3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function getChapterLabel(code) {
+  if (code === "ALL") return "Summits CA — All (74)";
+  if (code === "2026 Summits") return "Summits CA — 2026 Summits (37)";
+  return "Summits CA — 2025 & Revision (37)";
+}
+
+/* ============================================================================
+   6. INITIALIZATION & SECTION SWITCHING
+   ============================================================================ */
+function renderChapterTabs() {
+  const c1 = ALL_QUESTIONS.filter(q => q.chapter === "2026 Summits").length;
+  const c2 = ALL_QUESTIONS.filter(q => q.chapter === "2025 & Revision").length;
+  const tabs = [
+    { code: "ALL", label: `All Questions (${ALL_QUESTIONS.length})` },
+    { code: "2026 Summits", label: `2026 Summits (${c1})` },
+    { code: "2025 & Revision", label: `2025 & Revision (${c2})` }
+  ];
+  document.getElementById("chapterTabs").innerHTML = tabs.map(t =>
+    `<button class="chap-pill ${activeChapter === t.code ? 'active' : ''}" onclick="requestChapterSwitch('${t.code}')">${t.label}</button>`
+  ).join("");
+}
+
+function requestChapterSwitch(code) {
+  if (code === activeChapter) return;
+  const hasProgress = qState.some(s => s.selected !== null || s.qSpent > 3);
+  if (hasProgress && !isSubmitted) {
+    openModal(
+      "Switch Test Section?",
+      `<p style="line-height:1.6;color:#334155;">Switching to <strong>${getChapterLabel(code)}</strong> will restart the current attempt timer without submitting your current answers. Continue?</p>`,
+      `<button class="hdr-btn" onclick="closeModal()">Stay Here</button>
+       <button class="btn-primary" onclick="closeModal(); initTest('${code}')">Switch Section</button>`
+    );
+  } else {
+    initTest(code);
+  }
+}
+
+function initTest(chapCode = activeChapter) {
+  stopTicker();
+  activeChapter = chapCode;
+  questions = chapCode === "ALL"
+    ? ALL_QUESTIONS.slice()
+    : ALL_QUESTIONS.filter(q => q.chapter === chapCode);
+
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qRemaining: TEST_META.secPerQuestion,
+    qSpent: 0,
+    locked: false,
+    timedOut: false
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  isPaused = false;
+  isSubmitted = false;
+  isAdvancing = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(getChapterLabel(activeChapter)) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent =
+    activeChapter === "ALL" ? TEST_META.examTitle : `RRB NTPC 2026 — ${getChapterLabel(activeChapter)}`;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderChapterTabs();
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+/* ============================================================================
+   7. DRIFT-FREE SINGLE MASTER TICKER (1000ms, 30s PER QUESTION)
+   ============================================================================ */
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted || isAdvancing) return;
+    const st = qState[currentIdx];
+    if (!st) return;
+
+    if (st.locked) {
+      advanceAfterTimeout();
+      return;
+    }
+
+    if (st.qRemaining > 0) {
+      st.qRemaining -= 1;
+      st.qSpent += 1;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+    }
+
+    if (st.qRemaining <= 0) {
+      isAdvancing = true;
+      st.qRemaining = 0;
+      st.locked = true;
+      st.timedOut = true;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+      renderPaletteAndCounts();
+      playChime();
+      showToast(`⏰ Time up for Q${currentIdx + 1} (30s) — Auto-advancing...`, "warn");
+
+      setTimeout(() => {
+        advanceAfterTimeout();
+        isAdvancing = false;
+      }, 450);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) { clearInterval(masterTicker); masterTicker = null; }
+}
+
+function advanceAfterTimeout() {
+  if (isSubmitted) return;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < questions.length; i++) {
+    if (!qState[i].locked) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!qState[i].locked) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx !== -1) {
+    goToQuestion(nextIdx);
+  } else {
+    showToast("⏰ All questions completed — Auto-submitting test!", "success");
+    submitTest(true);
+  }
+}
+
+function formatMMSS(sec) {
+  return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+}
+
+function updateQuestionTimerUI() {
+  const st = qState[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const txt = document.getElementById("qTimerText");
+  const bar = document.getElementById("qProgressFill");
+  txt.textContent = formatMMSS(st.qRemaining);
+
+  const pct = (st.qRemaining / TEST_META.secPerQuestion) * 100;
+  bar.style.width = pct + "%";
+
+  pill.classList.remove("warn", "danger");
+  bar.classList.remove("warn", "danger");
+  if (st.qRemaining <= 5) {
+    pill.classList.add("danger");
+    bar.classList.add("danger");
+  } else if (st.qRemaining <= 10) {
+    pill.classList.add("warn");
+    bar.classList.add("warn");
+  }
+}
+
+function updateTotalTimerDisplay() {
+  const totalRem = qState.reduce((acc, s) => acc + s.qRemaining, 0);
+  document.getElementById("totHrs").textContent = String(Math.floor(totalRem / 3600)).padStart(2, "0");
+  document.getElementById("totMin").textContent = String(Math.floor((totalRem % 3600) / 60)).padStart(2, "0");
+  document.getElementById("totSec").textContent = String(totalRem % 60).padStart(2, "0");
+}
+
+/* ============================================================================
+   8. RENDERING ACTIVE QUESTION & PALETTE
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("qLockedBadge").classList.toggle("hidden", !st.locked);
+  document.getElementById("bookmarkBtn").classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${escXml(qText)} <span class="q-source-tag">(${escXml(q.source)})</span>`;
+
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = q.opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''} ${st.locked ? 'locked' : ''}"
+         onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${escXml(opt)}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("clearRespBtn").disabled = st.locked;
+  document.getElementById("markReviewBtn").disabled = st.locked;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  const st = qState[currentIdx];
+  if (st.locked) {
+    showToast("🔒 Time expired for this question — response is locked.", "warn");
+    return;
+  }
+  st.selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  const st = qState[currentIdx];
+  if (st.locked) return;
+  st.selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked) st.marked = true;
+  renderPaletteAndCounts();
+  moveToNextManual();
+}
+
+function saveAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked && st.selected !== null) st.marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) openSubmitModal();
+  else moveToNextManual();
+}
+
+function moveToNextManual() {
+  if (currentIdx < questions.length - 1) goToQuestion(currentIdx + 1);
+  else goToQuestion(0);
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">
+      ${idx + 1}
+      ${st.locked ? '<span class="pal-lock">🔒</span>' : ''}
+    </button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your per-question 30-second timer and total timer are safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Time Left on Q: <strong>${formatMMSS(qState[currentIdx].qRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   9. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0, locked = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++; else unattempted++;
+    if (st.marked) marked++;
+    if (st.locked) locked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${getChapterLabel(activeChapter)}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Timed Out 🔒</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${locked}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0, totalTime = 0;
+  const wrongQIds = [];
+  const chapMap = {};
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    totalTime += st.qSpent;
+    const key = q.chapter;
+    if (!chapMap[key]) chapMap[key] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+    chapMap[key].total++;
+
+    if (st.selected === null) {
+      skipped++;
+      chapMap[key].skipped++;
+    } else if (st.selected === q.ans) {
+      right++;
+      chapMap[key].right++;
+    } else {
+      wrong++;
+      chapMap[key].wrong++;
+      wrongQIds.push("Q" + q.id);
+    }
+  });
+
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = getChapterLabel(activeChapter);
+  const attemptNum = db.records.filter(r => r.chapter === chapLabel).length + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${uniqueDates.size} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right, wrong, attempted, unattempted: skipped,
+    score: rawScore, totalMarks, accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false, date: today, timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.slice(0, 8).join(", ")}${wrongQIds.length > 8 ? "…" : ""}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal(chapMap);
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal(chapMapArg = null) {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const chapMap = chapMapArg || {};
+  if (!chapMapArg) {
+    questions.forEach((q, idx) => {
+      const st = qState[idx];
+      const key = q.chapter;
+      if (!chapMap[key]) chapMap[key] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+      chapMap[key].total++;
+      if (st.selected === null) chapMap[key].skipped++;
+      else if (st.selected === q.ans) chapMap[key].right++;
+      else chapMap[key].wrong++;
+    });
+  }
+
+  const chapRows = Object.entries(chapMap).map(([ch, d]) => {
+    const att = d.right + d.wrong;
+    const sc = (d.right - d.wrong * TEST_META.negMark).toFixed(2);
+    const acc = att > 0 ? ((d.right / att) * 100).toFixed(1) + "%" : "-";
+    return `<tr><td><strong>${ch}</strong></td><td>${d.right}</td><td>${d.wrong}</td><td>${d.skipped}</td><td><strong>${sc}/${d.total}</strong></td><td>${acc}</td></tr>`;
+  }).join("");
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Section Breakdown</h4>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table class="trk-tbl">
+        <thead><tr><th>Section</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${chapRows}</tbody>
+      </table>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   10. SOLUTION REVIEW ENGINE (10-SECOND SUMMIT SVG GRAPHIC CARDS)
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solBreadcrumbTitle").textContent = getChapterLabel(activeChapter);
+  document.getElementById("solHeaderTitle").textContent = `${getChapterLabel(activeChapter)} — Solutions`;
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("solPartHeading").textContent = getChapterLabel(activeChapter);
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("solAutoNextBadge").classList.toggle("hidden", !st.timedOut);
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${escXml(qText)} <span class="q-source-tag">(${escXml(q.source)})</span>`;
+
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = q.opts.map((opt, idx) => {
+    let cls = "";
+    let rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) {
+        cls = "correct-opt";
+        rightIcon = `<span class="sol-mark-icon ok">✓</span>`;
+      } else if (idx === activeSelection && idx !== q.ans) {
+        cls = "wrong-opt";
+        rightIcon = `<span class="sol-mark-icon bad">✕</span>`;
+      }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${escXml(opt)}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the 10-second Summit graphic card.</div>`;
+  } else {
+    const svgCard = makeSummitCardSVG(q);
+    const kps = currentLang === "hi" ? q.kp_hi : q.kp_en;
+    const rels = currentLang === "hi" ? q.rel_hi : q.rel_en;
+    const styles = ["green", "teal", "amber"];
+    const chipsHtml = kps.map((k, i) => `<span class="kw-chip ${styles[i % styles.length]}">${escXml(k)}</span>`).join("");
+    const factsHtml = rels.map(f => `<span class="fact-pill">★ ${escXml(f)}</span>`).join("");
+
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>🔑 10-Second Summit Graphic Key (Q${q.id} — ${escXml(q.chapter)})</span>
+        <span style="color:#15803d;">✅ Answer: (${letters[q.ans]}) ${escXml(q.opts[q.ans])}</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-steps">
+          <div class="kw-chips">${chipsHtml}</div>
+          <div class="sol-trick">
+            <span>⚡ ${currentLang === "hi" ? "संबंधित तथ्य (PDF):" : "Related Facts (PDF):"}</span>
+            ${factsHtml}
+          </div>
+        </div>
+        <div class="sol-svg-box">${svgCard}</div>
+      </div>
+    `;
+  }
+}
+
+function retakeTest() { initTest(activeChapter); }
+
+/* ============================================================================
+   11. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) { rec.analysed = !rec.analysed; saveTrackerDB(db); renderTrackerTab1(); }
+}
+
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) { rec.notes = val; saveTrackerDB(db); }
+}
+
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) { db.settings[field] = num; saveTrackerDB(db); renderTrackerTab2(); }
+}
+
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i] + "T00:00:00");
+    const d2 = new Date(dates[i + 1] + "T00:00:00");
+    if (Math.round((d1 - d2) / 86400000) === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function renderTrackerTab1() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Finish and submit any mock test (Attempt 1, Attempt 2, Day 3...) and your score will automatically appear here — or log an external mock.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td>
+      <td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td>
+      <td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;">
+        <button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button>
+      </td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr>
+              <th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th>
+              <th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th>
+              <th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th>
+              <th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td>
+              <td>${avgAcc}%</td>
+              <td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.data.forEach((v, i) => {
+        paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+    }
+  });
+
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => {
+    if (i % step === 0 || i === n - 1) {
+      xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+    }
+  });
+
+  const legend = seriesList.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`
+  ).join("");
+
+  return `<div>${legend}</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">${grid}${paths}${xLbls}</svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH;
+    const hW = (r.wrong / total) * plotH;
+    const hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;">
+      <span><span class="dot g"></span> Right</span>
+      <span><span class="dot r"></span> Wrong</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt);
+  const R = 54, C = 2 * Math.PI * R;
+  const pR = (right / total) * C, pW = (wrong / total) * C, pU = (unatt / total) * C;
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div>
+  </div>`;
+}
+
+function renderTrackerTab2() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0);
+  const totW = recs.reduce((a, r) => a + r.wrong, 0);
+  const totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs);
+  const analysed = recs.filter(r => r.analysed).length;
+
+  const labels = recs.map((_, i) => `#${i + 1}`);
+  const scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => {
+    const slice = scores.slice(Math.max(0, i - 2), i + 1);
+    return Number((slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(1));
+  });
+  const targetArr = scores.map(() => target);
+  const accArr = recs.map(r => r.accuracy);
+
+  const byChap = {};
+  recs.forEach(r => { if (!byChap[r.chapter]) byChap[r.chapter] = []; byChap[r.chapter].push(r.scorePct); });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+        <span>${ch} (${arr.length} att.)</span><span>${avg}%</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %:
+          <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)">
+        </label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Actual %", data: scores, color: "#3b28cc" },
+          { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true },
+          { name: "Target", data: targetArr, color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>2. Accuracy % Trend</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Accuracy %", data: accArr, color: "#0284c7" },
+          { name: "80% Goal", data: accArr.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>
+        ${buildStackedBarSVG(recs)}
+      </div>
+      <div class="chart-box">
+        <h4>4. Overall Question Mix (All Attempts)</h4>
+        ${buildDonutSVG(totR, totW, totU)}
+      </div>
+      <div class="chart-box" style="grid-column: 1 / -1;">
+        <h4>5. Chapter / Test Average Score %</h4>
+        ${chapBarHtml}
+      </div>
+    </div>`;
+}
+
+function renderTrackerTab3() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    const high = Math.max(...arr.map(r => r.scorePct));
+    const low = Math.min(...arr.map(r => r.scorePct));
+    const avgAcc = arr.reduce((a, r) => a + r.accuracy, 0) / n;
+    const avgR = arr.reduce((a, r) => a + r.right, 0) / n;
+    const avgW = arr.reduce((a, r) => a + r.wrong, 0) / n;
+    return { n, avgScore, high, low, avgAcc, avgR, avgW, gap: avgScore - target };
+  };
+
+  const stAll = calcStats(recs);
+  const st5 = calcStats(recs.slice(-5));
+  const st3 = calcStats(recs.slice(-3));
+
+  const chapTotals = {};
+  recs.forEach(r => { if (!chapTotals[r.chapter]) chapTotals[r.chapter] = []; chapTotals[r.chapter].push(r.scorePct); });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => {
+    const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+    if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; }
+  });
+
+  const insights = [{
+    cls: stAll.gap >= 0 ? "good" : "warn",
+    text: stAll.gap >= 0
+      ? `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% cut-off target. Keep the consistency!`
+      : `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target. Revise the 10-second Summit graphic cards daily.`
+  }];
+
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({
+      cls: diff > 1 ? "good" : diff < -1 ? "bad" : "",
+      text: diff > 1
+        ? `<strong>Recent Momentum (Last 3):</strong> Improving! Your last ${st3.n} attempts average <strong>+${diff.toFixed(1)}% higher</strong> than your overall average.`
+        : diff < -1
+          ? `<strong>Recent Momentum (Last 3):</strong> Dip detected — your last ${st3.n} attempts average <strong>${Math.abs(diff).toFixed(1)}% lower</strong> than your overall average.`
+          : `<strong>Recent Momentum (Last 3):</strong> Steady form — recent scores closely match your overall average.`
+    });
+  }
+
+  insights.push({
+    cls: stAll.avgAcc < 80 ? "bad" : "good",
+    text: stAll.avgAcc < 80
+      ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Avoid blind guesses — every wrong answer deducts 1/3 mark.`
+      : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — now lock in speed inside the 30-second timer!`
+  });
+
+  if (weakestChap) {
+    insights.push({
+      cls: "warn",
+      text: `<strong>Focus Area:</strong> Lowest average is in <strong>${weakestChap}</strong> (${weakestAvg.toFixed(1)}%). Re-attempt daily for 21 days for 100% recall.`
+    });
+  }
+
+  const last5Rows = recs.slice(-5).map(r => `
+    <tr>
+      <td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+            <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+            <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+            <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+            <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+            <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS — WHAT YOUR NUMBERS SAY</div>
+      <div class="insight-list">${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}</div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead>
+          <tbody>${last5Rows}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+/* ---- EXTERNAL MOCK ENTRY + CSV/JSON EXPORT & MERGE ---- */
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="Testbook"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 22"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="65"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="10"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. Summits 2026"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong;
+  const unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({
+    id: "ext_" + Date.now(), attemptNo: db.records.length + 1, chapterAttempt: chapAtt,
+    dayLabel: platform, platform, chapter, right, wrong, attempted, unattempted,
+    score, totalMarks, accuracy, scorePct, analysed: false, date, timeSec: 0, notes
+  });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    lines.push([
+      i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`,
+      r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct,
+      r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`
+    ].join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  downloadBlob(JSON.stringify(loadTrackerDB(), null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid file");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => { if (!existingIds.has(r.id)) { db.records.push(r); added++; } });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) {
+      showToast("Invalid tracker JSON file.", "warn");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   12. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${escXml(q.chapter)} • ${escXml(q.source)})</div>
+      <div style="font-size:14px;line-height:1.5;">${escXml(currentLang === "hi" ? q.q_hi : q.q_en)}</div>
+    </div>
+  `).join("");
+  openModal("📄 Full Question Paper", list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam & 30-Second Timer Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Strict 30-Second Auto-Advance:</strong> Every Summit question has strictly <strong>30 seconds (00:30)</strong>. At <code>00:00</code>, the question locks (🔒), chimes, and automatically advances to the next question.</li>
+      <li><strong>Speed-Drill Mode:</strong> Practice <em>All Questions (74)</em>, <em>2026 Summits (37)</em>, or <em>2025 &amp; Revision (37)</em> from the top section bar.</li>
+      <li><strong>Fact Cards (11):</strong> Click <strong>📚 Fact Cards (11)</strong> anytime to search all 11 PDF reference/trick slides (SCO, BRICS, G7, G20/G21, Seven Chakras, COP30, ASEAN).</li>
+      <li><strong>10-Second Graphic Solutions &amp; Tracker:</strong> Submit to view Summit SVG cards, keyword chips, PDF related facts, and auto-sync Attempt 1, Attempt 2, ..., Attempt 21+ into <strong>📊 My Tracker</strong>.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+// Start App immediately with All Questions (74)
+initTest("ALL");
+</script>
+</body>
+</html>
