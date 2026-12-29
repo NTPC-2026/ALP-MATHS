@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CBT Test &amp; Auto Cloud Sync</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#f8fafc;overflow:hidden}
+  .app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:#1e1b4b;border-bottom:1px solid #312e81;flex-wrap:wrap;z-index:10}
+  .left,.right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#0f172a;border:1px solid #475569;color:#e2e8f0}
+  .pill.ok{background:#064e3b;border-color:#10b981;color:#6ee7b7}
+  .pill.err{background:#450a0a;border-color:#ef4444;color:#fca5a5}
+  .pill.mb{background:#312e81;border-color:#818cf8;color:#e0e7ff}
+  .btn{background:#312e81;color:#fff;border:1px solid #4f46e5;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+  .btn:hover{background:#4338ca}
+  .btn-p{background:#7c3aed;border-color:#7c3aed}
+  .stage{flex:1;min-height:0;background:#fff}
+  iframe{width:100%;height:100%;border:0;display:block}
+  .empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0f172a;padding:20px;text-align:center}
+  .links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px}
+  .links a{color:#fff;text-decoration:none;background:#1e293b;border:1px solid #334155;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600}
+  .ov{position:fixed;inset:0;background:rgba(2,6,23,.78);display:none;align-items:center;justify-content:center;padding:12px;z-index:50}
+  .ov.open{display:flex}
+  .mod{width:100%;max-width:460px;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:16px}
+  .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .x{background:none;border:0;color:#94a3b8;font-size:22px;cursor:pointer}
+  .f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+  .f label{font-size:11px;color:#94a3b8;font-weight:700}
+  .f input{width:100%;background:#0f172a;color:#fff;border:1px solid #334155;border-radius:7px;padding:8px 10px;font-size:13px}
+  .msg{font-size:12px;margin-top:8px;min-height:16px}
+  .msg.ok{color:#6ee7b7}.msg.err{color:#fca5a5}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="left">
+      <span class="pill" id="statusPill">☁️ Connecting Cloud...</span>
+      <span class="pill mb" id="trackerPill" style="display:none">🧠 Mistake Bank Active</span>
+    </div>
+    <div class="right">
+      <button class="btn" id="syncNowBtn">🔄 Sync Now</button>
+      <button class="btn btn-p" id="cloudBtn">☁️ Cloud Settings</button>
+      <button class="btn" id="fsBtn" title="Fullscreen">⛶</button>
+    </div>
+  </header>
+  <main class="stage" id="stage"></main>
+</div>
+
+<div class="ov" id="cloudMod">
+  <div class="mod">
+    <div class="mh"><h3>☁️ Connect Google Sheets Tracker</h3><button class="x" id="closeMod">&times;</button></div>
+    <div class="f"><label>Apps Script Web App URL</label><input type="url" id="cUrl" /></div>
+    <div class="f"><label>Secret PIN</label><input type="password" id="cPin" inputmode="numeric" placeholder="2026" /></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" id="cancelMod">Cancel</button>
+      <button class="btn btn-p" id="saveSyncBtn">Save &amp; Sync</button>
+    </div>
+    <div class="msg" id="cMsg"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var STORAGE_KEY = "sk_attarul_cbt_master_tracker_v1";
+  var SYNCED_IDS_KEY = "cbt_tracker_synced_ids_v1";
+  var DEFAULT_URL = "https://script.google.com/macros/s/AKfycbySLe6f8SOc4Zt5wbbSr9H_6dqx9xgF5e2D3wDfSE6ANHJHt8xC7bxnoHpuGEqzJMXy/exec";
+  var DEFAULT_PIN = "2026";
+  var K_URL = "cbt_cloud_url", K_PIN = "cbt_cloud_pin";
+  var $ = function (id) { return document.getElementById(id); };
+
+  var getUrl = function () { try { return localStorage.getItem(K_URL) || DEFAULT_URL; } catch (e) { return DEFAULT_URL; } };
+  var getPin = function () { try { return localStorage.getItem(K_PIN) || DEFAULT_PIN; } catch (e) { return DEFAULT_PIN; } };
+
+  // Supports BOTH Master Template ({ settings, records: [...] }) AND Computer Template ([...]) safely
+  function loadDB() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.records)) return parsed;
+        if (Array.isArray(parsed)) return { settings: { targetPct: 60, negMark: 1 / 3 }, records: parsed };
+      }
+    } catch (e) {}
+    return { settings: { targetPct: 60, negMark: 1 / 3 }, records: [] };
+  }
+
+  function getTrackerSyncedSet() {
+    var map = {};
+    try {
+      var list = JSON.parse(localStorage.getItem(SYNCED_IDS_KEY) || "[]");
+      if (Array.isArray(list)) list.forEach(function (id) { map[String(id)] = true; });
+    } catch (e) {}
+    return map;
+  }
+
+  function toMap(recs) {
+    var m = {};
+    (recs || []).forEach(function (r) { if (r && r.id) m[String(r.id)] = JSON.stringify(r); });
+    return m;
+  }
+
+  var lastRaw = "";
+  var lastMap = {};
+  var syncing = false;
+  var testFrame = null;
+  var trackerInjected = false;
+  var trackerHandledIds = {};
+
+  function initSnapshot() {
+    try { lastRaw = localStorage.getItem(STORAGE_KEY) || ""; } catch (e) { lastRaw = ""; }
+    lastMap = toMap(loadDB().records);
+  }
+
+  function saveDB(db) {
+    var raw = JSON.stringify(db);
+    try { localStorage.setItem(STORAGE_KEY, raw); } catch (e) {}
+    lastRaw = raw;
+    lastMap = toMap(db.records);
+    try {
+      var fw = testFrame && testFrame.contentWindow;
+      if (fw && fw.document) {
+        var tv = fw.document.getElementById("trackerView");
+        if (tv && !tv.classList.contains("hidden") && typeof fw.switchTrackerTab === "function") {
+          fw.switchTrackerTab(fw.activeTrackerTab || 1);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function setStatus(text, cls) {
+    var p = $("statusPill");
+    if (!p) return;
+    p.textContent = text;
+    p.className = "pill" + (cls ? " " + cls : "");
+  }
+
+  // Auto-inject shared tracker.js into EVERY test opened through play.html (same-origin)
+  function injectTrackerIntoFrame() {
+    try {
+      var fw = testFrame && testFrame.contentWindow;
+      var fd = testFrame && testFrame.contentDocument;
+      if (!fw || !fd || !fd.body) return;
+      fw.__CBT_HOST_CONFIG = { url: getUrl(), pin: getPin(), hostedInPlay: true };
+      if (fw.__CBT_TRACKER_LOADED__) {
+        trackerInjected = true;
+        var tp0 = $("trackerPill"); if (tp0) tp0.style.display = "inline-block";
+        return;
+      }
+      var sc = fd.createElement("script");
+      sc.src = new URL("tracker.js", window.location.href).href + "?v=1.2";
+      sc.onload = function () {
+        trackerInjected = true;
+        var tp = $("trackerPill"); if (tp) tp.style.display = "inline-block";
+      };
+      fd.body.appendChild(sc);
+    } catch (e) {}
+  }
+
+  // Load requested test inside full-height iframe (allows safe subfolders too, blocks '..')
+  var params = new URLSearchParams(window.location.search);
+  var rawTest = (params.get("test") || "").trim();
+  var safeTest = (/^[a-zA-Z0-9._\/-]+\.html$/i.test(rawTest) && rawTest.indexOf("..") === -1 && rawTest.charAt(0) !== "/") ? rawTest : "";
+  var stage = $("stage");
+  if (safeTest) {
+    testFrame = document.createElement("iframe");
+    testFrame.src = safeTest;
+    testFrame.allowFullscreen = true;
+    testFrame.addEventListener("load", injectTrackerIntoFrame);
+    stage.appendChild(testFrame);
+  } else {
+    var h = '<div class="empty"><h3>Select a CBT Test</h3><div class="links"><a href="?test=index.html">Maths (index)</a>';
+    for (var i = 1; i <= 8; i++) h += '<a href="?test=polity-' + i + '.html">Polity ' + i + '</a>';
+    stage.innerHTML = h + '</div></div>';
+  }
+
+  // Coordinate with tracker.js inside the iframe (prevents duplicate Mock_Tracker rows & notifies Blogger)
+  window.addEventListener("message", function (ev) {
+    try {
+      var d = ev && ev.data;
+      if (!d || d.type !== "cbt_test_submitted") return;
+      if (d.id) trackerHandledIds[String(d.id)] = true;
+      // Refresh local snapshot so checkLocalChanges() does not re-post the same record
+      initSnapshot();
+      var mTxt = d.mistakesCount ? (" • +" + d.mistakesCount + " Mistake Bank") : "";
+      setStatus("✔ Auto-Synced" + mTxt, "ok");
+      // Forward event up to parent Blogger page (Theme V34 fireworks & live refresh)
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(d, "*");
+      }
+    } catch (e) {}
+  });
+
+  async function postCloud(url, payload) {
+    var r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    var d = await r.json();
+    if (!d.ok) throw new Error(d.error || "Cloud save failed");
+    return d;
+  }
+
+  // Full 2-way sync between Google Sheets and sk_attarul_cbt_master_tracker_v1
+  async function syncAll(url, pin) {
+    if (syncing) return;
+    syncing = true;
+    setStatus("⏳ Syncing with Google Sheets...", "");
+    try {
+      var res = await fetch(url + "?pin=" + encodeURIComponent(pin) + "&_t=" + Date.now());
+      var data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Sync failed");
+
+      var remote = Array.isArray(data.records) ? data.records : [];
+      var remoteIds = {};
+      remote.forEach(function (r) { if (r && r.id) remoteIds[String(r.id)] = true; });
+      var syncedByTracker = getTrackerSyncedSet();
+
+      var db = loadDB();
+      var unsynced = db.records.filter(function (r) {
+        if (!r || !r.id) return false;
+        var rid = String(r.id);
+        return !remoteIds[rid] && !trackerHandledIds[rid] && !syncedByTracker[rid];
+      });
+      if (unsynced.length > 0) {
+        await postCloud(url, { pin: pin, records: unsynced });
+      }
+
+      var mergedMap = {};
+      remote.forEach(function (r) { if (r && r.id) mergedMap[String(r.id)] = r; });
+      unsynced.forEach(function (r) { if (r && r.id) mergedMap[String(r.id)] = r; });
+      db.records.forEach(function (r) {
+        if (r && r.id && !mergedMap[String(r.id)] && (trackerHandledIds[String(r.id)] || syncedByTracker[String(r.id)])) {
+          mergedMap[String(r.id)] = r;
+        }
+      });
+
+      db.records = Object.keys(mergedMap).map(function (k) { return mergedMap[k]; }).sort(function (a, b) {
+        return (a.date || "").localeCompare(b.date || "") || ((a.attemptNo || 0) - (b.attemptNo || 0));
+      });
+      saveDB(db);
+      setStatus("✔ Auto-Synced (" + db.records.length + " attempts)", "ok");
+      return db.records.length;
+    } catch (err) {
+      setStatus("⚠ Sync Error: " + err.message, "err");
+      throw err;
+    } finally {
+      syncing = false;
+    }
+  }
+
+  // Fallback detector for note edits, Analysed toggles, or external mocks (skips records already synced by tracker.js)
+  async function checkLocalChanges() {
+    if (syncing) return;
+    var raw = "";
+    try { raw = localStorage.getItem(STORAGE_KEY) || ""; } catch (e) { return; }
+    if (raw === lastRaw) return;
+
+    var db = loadDB();
+    var currMap = toMap(db.records);
+    var syncedByTracker = getTrackerSyncedSet();
+    var changed = [];
+    db.records.forEach(function (r) {
+      if (!r || !r.id) return;
+      var rid = String(r.id);
+      if (lastMap[rid] !== currMap[rid]) {
+        var isBrandNew = !lastMap[rid];
+        // If tracker.js is active inside the iframe, let tracker.js handle brand-new test submissions (so Mistakes sync too without duplicates!)
+        if (isBrandNew && (trackerHandledIds[rid] || syncedByTracker[rid] || (trackerInjected && /^(?:att|rec)_/i.test(rid)))) {
+          return;
+        }
+        changed.push(r);
+      }
+    });
+
+    lastRaw = raw;
+    lastMap = currMap;
+
+    var pin = getPin(), url = getUrl();
+    if (!pin || !changed.length) return;
+
+    syncing = true;
+    setStatus("⏳ Saving to Google Sheets...", "");
+    try {
+      await postCloud(url, { pin: pin, records: changed });
+      setStatus("✔ Auto-Synced (" + db.records.length + " attempts)", "ok");
+    } catch (err) {
+      setStatus("⚠ Auto-Sync Error: " + err.message, "err");
+    } finally {
+      syncing = false;
+    }
+  }
+
+  // Controls
+  function closeM() { $("cloudMod").classList.remove("open"); }
+  $("cloudBtn").onclick = function () {
+    $("cUrl").value = getUrl();
+    $("cPin").value = getPin();
+    $("cMsg").textContent = "";
+    $("cloudMod").classList.add("open");
+  };
+  $("closeMod").onclick = closeM;
+  $("cancelMod").onclick = closeM;
+  $("fsBtn").onclick = function () {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    else if (document.exitFullscreen) document.exitFullscreen();
+  };
+
+  $("saveSyncBtn").onclick = async function () {
+    var u = $("cUrl").value.trim(), p = $("cPin").value.trim(), m = $("cMsg");
+    if (!u || !p) { m.className = "msg err"; m.textContent = "Enter both Web App URL and PIN."; return; }
+    m.className = "msg"; m.textContent = "Connecting...";
+    try {
+      var n = await syncAll(u, p);
+      localStorage.setItem(K_URL, u);
+      localStorage.setItem(K_PIN, p);
+      m.className = "msg ok"; m.textContent = "Connected! " + n + " attempt(s) synced to Google Sheets.";
+      setTimeout(closeM, 800);
+    } catch (e) { m.className = "msg err"; m.textContent = "Error: " + e.message; }
+  };
+
+  $("syncNowBtn").onclick = function () {
+    syncAll(getUrl(), getPin()).catch(function () {});
+  };
+
+  initSnapshot();
+  window.addEventListener("storage", function (e) { if (e.key === STORAGE_KEY) checkLocalChanges(); });
+  setInterval(checkLocalChanges, 1800);
+
+  syncAll(getUrl(), getPin()).catch(function () {});
+})();
+</script>
+</body>
+</html>
