@@ -1,0 +1,3839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB NTPC 2025–26 CBT-1 — Geography (Part 2)</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 6px 13px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-locked-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.warn { background: #fef3c7; color: #b45309; }
+  .q-timer-pill.danger {
+    background: #fee2e2;
+    color: #dc2626;
+    animation: pulseDanger 0.8s infinite;
+  }
+  @keyframes pulseDanger {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* 30s Progress Strip */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger { background: var(--red); }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover:not(.locked) {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-item.locked { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .pal-lock {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    font-size: 10px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 0 2px;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .auto-next-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #b45309;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt {
+    background: #dcfce7;
+    border-color: #86efac;
+  }
+  .sol-opt.wrong-opt {
+    background: #fee2e2;
+    border-color: #fca5a5;
+  }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  /* 10-Second Graphic Revision Card */
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    max-width: 780px;
+  }
+  .sol-box-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .sol-visual-left {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .kw-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .kw-chip {
+    background: #eef2ff;
+    color: #1e1b4b;
+    border: 1px solid #c7d2fe;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .kw-chip.ans-chip {
+    background: #dcfce7;
+    color: #14532d;
+    border-color: #86efac;
+  }
+  .kw-arrow {
+    color: var(--primary);
+    font-weight: 900;
+    font-size: 14px;
+  }
+  .facts-box {
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 9px;
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .facts-hdr {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #854d0e;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .fact-pill {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #713f12;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.4;
+  }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background: #fff;
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .f-pill {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 30px;
+  }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.trk-tbl th {
+    background: #1e293b;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  table.trk-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff;
+    font-weight: 800;
+    color: #1e1b4b;
+    border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 12px;
+    min-width: 150px;
+    background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 16px;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #475569;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 14.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB NTPC 2025–26 CBT-1 — Geography (Part 2)</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle 30s chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs"></div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">Physical &amp; World Geo • Q41</span>
+          <span class="q-locked-badge hidden" id="qLockedBadge">🔒 Time Up (Locked)</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill">⏱ <span id="qTimerText">00:30</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">18</span>:
+              <span class="time-seg" id="totSec">30</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">37</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">RRB NTPC 2025–26 CBT-1 — Geography (Part 2)</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">RRB NTPC 2025–26 CBT-1 — Geography (Part 2) Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 37</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">Physical &amp; World Geo</span>
+            <span class="auto-next-tag hidden" id="solAutoNextBadge">⏱ Auto-Next (30s)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 37</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">Geography — Part 2 (37 Qs)</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. TEST METADATA & 37 TAILORED INLINE SVG INFOGRAPHICS (225x150 — OFFLINE)
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB NTPC 2025–26 CBT-1 — Geography (Part 2)",
+  posMark: 1,
+  negMark: 1/3,
+  negDisplay: "-0.33",
+  secPerQuestion: 30,
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+const SVG = {
+  // Reusable crisp infographic card (used for clean structured cards)
+  card: (icon, title, l1, l2, accent="#3b28cc", bg="#eef2ff") => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="${bg}" stroke="${accent}" stroke-width="1.6"/>
+    <rect width="225" height="30" rx="9" fill="${accent}"/>
+    <text x="112" y="20" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">${icon} ${title}</text>
+    <rect x="12" y="42" width="201" height="42" rx="7" fill="#fff" stroke="#cbd5e1"/>
+    <text x="112" y="67" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f172a">${l1}</text>
+    <rect x="12" y="94" width="201" height="42" rx="7" fill="#dcfce7" stroke="#86efac"/>
+    <text x="112" y="119" text-anchor="middle" font-size="10" font-weight="800" fill="#15803d">${l2}</text>
+  </svg>`,
+
+  // Q41: Amazon Rainforest Canopy + River Basin
+  amazon: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+    <circle cx="48" cy="48" r="24" fill="#22c55e"/><circle cx="82" cy="42" r="26" fill="#16a34a"/>
+    <circle cx="122" cy="46" r="25" fill="#15803d"/><circle cx="164" cy="44" r="24" fill="#22c55e"/>
+    <path d="M12,92 Q68,72 118,92 T213,86" fill="none" stroke="#0284c7" stroke-width="10" stroke-linecap="round"/>
+    <rect x="16" y="108" width="193" height="30" rx="7" fill="#15803d"/>
+    <text x="112" y="127" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">Amazon Basin: &gt;10% Biodiversity ✓</text>
+    <text x="112" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#14532d">Lungs of Planet • 9 Countries (60% Brazil)</text>
+  </svg>`,
+
+  // Q42: 4-Bar Population Density Comparison
+  popDensity: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#fff"/>
+    <text x="112" y="18" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">Population Density by Region</text>
+    <line x1="14" y1="114" x2="210" y2="114" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="22" y="34" width="38" height="80" rx="4" fill="#16a34a"/>
+    <text x="41" y="29" text-anchor="middle" font-size="8.5" font-weight="900" fill="#15803d">HIGH ✓</text>
+    <text x="41" y="129" text-anchor="middle" font-size="8.5" font-weight="900" fill="#15803d">Ganga</text>
+    <rect x="72" y="92" width="36" height="22" rx="4" fill="#38bdf8"/>
+    <text x="90" y="129" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">Amazon</text>
+    <rect x="120" y="100" width="36" height="14" rx="4" fill="#f59e0b"/>
+    <text x="138" y="129" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">Sahara</text>
+    <rect x="168" y="104" width="36" height="10" rx="4" fill="#94a3b8"/>
+    <text x="186" y="129" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">Tundra</text>
+  </svg>`,
+
+  // Q43: Sundarbans Mangrove Delta
+  sundarbans: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#e0f2fe"/>
+    <rect x="0" y="94" width="225" height="56" fill="#0284c7" opacity="0.22"/>
+    <circle cx="62" cy="48" r="24" fill="#16a34a"/><circle cx="112" cy="42" r="28" fill="#15803d"/><circle cx="162" cy="48" r="24" fill="#16a34a"/>
+    <path d="M56,70 L46,102 M62,70 L62,104 M68,70 L78,102 M106,68 L94,104 M112,68 L112,106 M118,68 L130,104 M156,70 L146,102 M162,70 L162,104 M168,70 L178,102" stroke="#78350f" stroke-width="2.2"/>
+    <rect x="14" y="112" width="197" height="28" rx="6" fill="#15803d"/>
+    <text x="112" y="130" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">Sundarbans • UNESCO 1987 • WB ✓</text>
+  </svg>`,
+
+  // Q44: NW-1 Route Diagram
+  nw1Route: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#fff"/>
+    <rect x="10" y="10" width="205" height="24" rx="6" fill="#0284c7"/>
+    <text x="112" y="26" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">NW-1: Ganga-Bhagirathi-Hooghly (1620 km)</text>
+    <line x1="22" y1="74" x2="202" y2="74" stroke="#0284c7" stroke-width="4"/>
+    <circle cx="26" cy="74" r="6" fill="#3b28cc"/><text x="26" y="60" text-anchor="middle" font-size="7.5" font-weight="800" fill="#334155">Prayagraj</text>
+    <circle cx="76" cy="74" r="5" fill="#64748b"/><text x="76" y="92" text-anchor="middle" font-size="7.5" font-weight="700" fill="#475569">Patna</text>
+    <circle cx="142" cy="74" r="9" fill="#16a34a" stroke="#dcfce7" stroke-width="3"/>
+    <text x="142" y="55" text-anchor="middle" font-size="9" font-weight="900" fill="#15803d">Farakka ★</text>
+    <circle cx="198" cy="74" r="6" fill="#3b28cc"/><text x="198" y="92" text-anchor="middle" font-size="7.5" font-weight="800" fill="#334155">Haldia</text>
+    <rect x="16" y="108" width="193" height="28" rx="6" fill="#dcfce7" stroke="#86efac"/>
+    <text x="112" y="126" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">Floating Terminal: Farakka (WB) ✓</text>
+  </svg>`,
+
+  // Q45: Alluvial vs Deccan Black Soil
+  alluvialVsBlack: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#fff"/>
+    <rect x="10" y="14" width="98" height="122" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="59" y="34" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">ALLUVIAL ✔</text>
+    <text x="59" y="56" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">Northern Plains</text>
+    <text x="59" y="76" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">Sand+Silt+Clay</text>
+    <text x="59" y="96" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">Rich in Potash</text>
+    <text x="59" y="118" text-anchor="middle" font-size="8" font-weight="800" fill="#15803d">Khadar &amp; Bhangar</text>
+    <rect x="117" y="14" width="98" height="122" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="166" y="34" text-anchor="middle" font-size="9.5" font-weight="900" fill="#b91c1c">DECCAN ✘</text>
+    <text x="166" y="60" text-anchor="middle" font-size="9" font-weight="900" fill="#7f1d1d">Black (Regur)</text>
+    <text x="166" y="80" text-anchor="middle" font-size="8.5" font-weight="700" fill="#991b1b">Basalt Lava</text>
+    <text x="166" y="108" text-anchor="middle" font-size="8.5" font-weight="900" fill="#dc2626">NOT Alluvial ✓</text>
+  </svg>`,
+
+  // Q46: N-to-S Nuclear Power Stations
+  nuclearNS: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#f8fafc"/>
+    <line x1="44" y1="20" x2="44" y2="128" stroke="#94a3b8" stroke-width="2.5"/>
+    <circle cx="44" cy="26" r="6" fill="#64748b"/><text x="60" y="30" font-size="9" font-weight="800" fill="#334155">Narora (UP • North)</text>
+    <circle cx="44" cy="56" r="6" fill="#64748b"/><text x="60" y="60" font-size="9" font-weight="800" fill="#334155">Kakrapar (Gujarat)</text>
+    <circle cx="44" cy="86" r="6" fill="#0284c7"/><text x="60" y="90" font-size="9" font-weight="800" fill="#0369a1">Madras / Kalpakkam (TN)</text>
+    <circle cx="44" cy="122" r="9" fill="#16a34a" stroke="#dcfce7" stroke-width="3"/>
+    <text x="60" y="126" font-size="10" font-weight="900" fill="#15803d">Kudankulam (South Tip ★)</text>
+  </svg>`,
+
+  // Q47: North-Eastern Plateau Mineral Belt
+  nePlateau: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+    <rect width="225" height="28" rx="9" fill="#b45309"/>
+    <text x="112" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">⛏️ MINERAL HEARTLAND OF INDIA</text>
+    <rect x="14" y="38" width="197" height="44" rx="7" fill="#fff" stroke="#f59e0b"/>
+    <text x="112" y="56" text-anchor="middle" font-size="10.5" font-weight="900" fill="#92400e">North-Eastern Plateau ✓</text>
+    <text x="112" y="72" text-anchor="middle" font-size="8.5" font-weight="700" fill="#78350f">Chota Nagpur • Odisha • WB • CG</text>
+    <rect x="14" y="92" width="94" height="42" rx="7" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="61" y="111" text-anchor="middle" font-size="9.5" font-weight="900" fill="#b91c1c">Iron Ore</text>
+    <text x="61" y="125" text-anchor="middle" font-size="8" font-weight="700" fill="#7f1d1d">Singhbhum</text>
+    <rect x="117" y="92" width="94" height="42" rx="7" fill="#e2e8f0" stroke="#334155"/>
+    <text x="164" y="111" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f172a">Coal</text>
+    <text x="164" y="125" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">Jharia • Raniganj</text>
+  </svg>`,
+
+  // Q48: Andaman & Nicobar 8,249 sq km
+  andamanArea: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#e0f2fe"/>
+    <ellipse cx="52" cy="40" rx="10" ry="22" fill="#16a34a"/>
+    <line x1="16" y1="74" x2="88" y2="74" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <text x="52" y="86" text-anchor="middle" font-size="8" font-weight="900" fill="#dc2626">10° Channel</text>
+    <ellipse cx="52" cy="112" rx="9" ry="18" fill="#15803d"/>
+    <rect x="100" y="20" width="114" height="50" rx="8" fill="#fff" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="157" y="42" text-anchor="middle" font-size="13" font-weight="900" fill="#15803d">8,249 km² ✓</text>
+    <text x="157" y="59" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0369a1">572 Islands</text>
+    <rect x="100" y="80" width="114" height="50" rx="8" fill="#eef2ff" stroke="#3b28cc"/>
+    <text x="157" y="100" text-anchor="middle" font-size="8.5" font-weight="900" fill="#3b28cc">Saddle Peak 732m</text>
+    <text x="157" y="116" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">Lakshadweep: 32 km²</text>
+  </svg>`,
+
+  // Q49: Weather vs Climate (30-Yr)
+  climateAvg: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#fff"/>
+    <rect x="10" y="14" width="96" height="122" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="58" y="36" text-anchor="middle" font-size="10" font-weight="900" fill="#475569">WEATHER</text>
+    <text x="58" y="66" text-anchor="middle" font-size="20">🌤️</text>
+    <text x="58" y="92" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">Short-Term</text>
+    <text x="58" y="110" text-anchor="middle" font-size="8" font-weight="700" fill="#64748b">Hours / Days</text>
+    <rect x="118" y="14" width="97" height="122" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="166" y="36" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">CLIMATE ✓</text>
+    <text x="166" y="66" text-anchor="middle" font-size="20">📅</text>
+    <text x="166" y="92" text-anchor="middle" font-size="8.5" font-weight="900" fill="#14532d">30-Yr Average</text>
+    <text x="166" y="110" text-anchor="middle" font-size="8" font-weight="800" fill="#15803d">Seasonal Pattern</text>
+  </svg>`,
+
+  // Q50: Earth Tropical Zone 23.5°N – 23.5°S
+  tropicalGlobe: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#0f172a"/>
+    <circle cx="78" cy="75" r="52" fill="#0284c7" stroke="#7dd3fc" stroke-width="2"/>
+    <rect x="28" y="54" width="100" height="42" fill="#fbbf24" opacity="0.55"/>
+    <line x1="26" y1="75" x2="130" y2="75" stroke="#fff" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <line x1="30" y1="54" x2="126" y2="54" stroke="#ef4444" stroke-width="2"/>
+    <line x1="30" y1="96" x2="126" y2="96" stroke="#ef4444" stroke-width="2"/>
+    <text x="78" y="79" text-anchor="middle" font-size="9" font-weight="900" fill="#fff">TROPICAL</text>
+    <text x="176" y="57" text-anchor="middle" font-size="9" font-weight="900" fill="#fde047">23.5° N</text>
+    <text x="176" y="79" text-anchor="middle" font-size="8.5" font-weight="800" fill="#7dd3fc">0° Equator</text>
+    <text x="176" y="100" text-anchor="middle" font-size="9" font-weight="900" fill="#fde047">23.5° S</text>
+    <text x="112" y="142" text-anchor="middle" font-size="9" font-weight="900" fill="#86efac">Torrid Zone: 23.5°N to 23.5°S ✓</text>
+  </svg>`,
+
+  // Q51: Assam Tea & Karnataka Coffee
+  teaCoffee: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#fff"/>
+    <rect x="10" y="18" width="98" height="114" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="59" y="42" text-anchor="middle" font-size="10.5" font-weight="900" fill="#15803d">ASSAM</text>
+    <text x="59" y="74" text-anchor="middle" font-size="24">🍃</text>
+    <text x="59" y="100" text-anchor="middle" font-size="11" font-weight="900" fill="#14532d">TEA (#1)</text>
+    <text x="59" y="118" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803d">&gt;50% of India</text>
+    <rect x="117" y="18" width="98" height="114" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+    <text x="166" y="42" text-anchor="middle" font-size="10.5" font-weight="900" fill="#92400e">KARNATAKA</text>
+    <text x="166" y="74" text-anchor="middle" font-size="24">☕</text>
+    <text x="166" y="100" text-anchor="middle" font-size="11" font-weight="900" fill="#78350f">COFFEE (#1)</text>
+    <text x="166" y="118" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b45309">~70% (Coorg)</text>
+  </svg>`,
+
+  // Q52: Kudankulam Cooling Tower
+  kudankulam: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#eef2ff" stroke="#3b28cc" stroke-width="1.6"/>
+    <path d="M26,116 Q38,80 34,46 L68,46 Q64,80 76,116 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+    <circle cx="51" cy="30" r="10" fill="#fff" opacity="0.9"/><circle cx="63" cy="22" r="8" fill="#fff" opacity="0.8"/>
+    <rect x="88" y="22" width="125" height="46" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="150" y="42" text-anchor="middle" font-size="10.5" font-weight="900" fill="#15803d">TAMIL NADU ✓</text>
+    <text x="150" y="58" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">Tirunelveli District</text>
+    <rect x="88" y="76" width="125" height="46" rx="7" fill="#fff" stroke="#c7d2fe"/>
+    <text x="150" y="96" text-anchor="middle" font-size="9.5" font-weight="900" fill="#3b28cc">NPCIL + Rosatom</text>
+    <text x="150" y="112" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">Largest Plant in India</text>
+  </svg>`,
+
+  // Q53: Trans-Himalayas K-L-Z Parallel Ranges
+  transHimalaya: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#fff"/>
+    <text x="112" y="16" text-anchor="middle" font-size="9.5" font-weight="900" fill="#3b28cc">Trans-Himalayas (N → S: Ka-La-Za)</text>
+    <rect x="16" y="24" width="193" height="24" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="112" y="40" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">1. Karakoram (K2 • 8,611 m)</text>
+    <rect x="16" y="54" width="193" height="24" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="112" y="70" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">2. Ladakh Range</text>
+    <line x1="20" y1="85" x2="205" y2="85" stroke="#0284c7" stroke-width="2.5"/>
+    <text x="112" y="83" text-anchor="middle" font-size="7.5" font-weight="900" fill="#0369a1">~~~ Indus River ~~~</text>
+    <rect x="16" y="92" width="193" height="24" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="112" y="108" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">3. Zanskar Range</text>
+    <rect x="16" y="122" width="193" height="20" rx="5" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="112" y="136" text-anchor="middle" font-size="8.5" font-weight="800" fill="#475569">Great Himalayas (Himadri)</text>
+  </svg>`,
+
+  // Q55: Sub-Saharan Africa 2050 Growth Bars
+  africaGrowth: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#fff"/>
+    <text x="112" y="17" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f172a">UN WPP 2019: Growth by 2050</text>
+    <line x1="16" y1="112" x2="209" y2="112" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="26" y="34" width="48" height="78" rx="4" fill="#16a34a"/>
+    <text x="50" y="29" text-anchor="middle" font-size="9" font-weight="900" fill="#15803d">&gt;50% ✓</text>
+    <text x="50" y="128" text-anchor="middle" font-size="8.5" font-weight="900" fill="#15803d">Sub-Sah. Africa</text>
+    <rect x="92" y="74" width="44" height="38" rx="4" fill="#38bdf8"/>
+    <text x="114" y="128" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">Asia</text>
+    <rect x="154" y="96" width="44" height="16" rx="4" fill="#cbd5e1"/>
+    <text x="176" y="128" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">Eur/NA</text>
+  </svg>`,
+
+  // Q56: Pacific Ring of Fire Horseshoe
+  ringOfFire: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#0f172a"/>
+    <path d="M44,110 A68,62 0 1,1 180,110" fill="none" stroke="#ef4444" stroke-width="6" stroke-dasharray="10,5"/>
+    <polygon points="44,96 36,112 52,112" fill="#fbbf24"/>
+    <polygon points="112,24 104,40 120,40" fill="#fbbf24"/>
+    <polygon points="180,96 172,112 188,112" fill="#fbbf24"/>
+    <text x="112" y="76" text-anchor="middle" font-size="11" font-weight="900" fill="#7dd3fc">PACIFIC OCEAN</text>
+    <text x="112" y="94" text-anchor="middle" font-size="9" font-weight="800" fill="#fde047">Ring of Fire (~40,000 km)</text>
+    <text x="112" y="136" text-anchor="middle" font-size="9" font-weight="900" fill="#86efac">75% Volcanoes • 90% Quakes ✓</text>
+  </svg>`,
+
+  // Q57: Subsistence Farming Flow
+  subsistence: () => SVG.card("🌾", "SUBSISTENCE FARMING", "Small Plot + Family Labor", "Self-Consumption First (&gt;85% India) ✓", "#15803d", "#f0fdf4"),
+
+  // Q58: Mango Showers (Kerala + Karnataka)
+  mangoShower: () => SVG.card("🥭", "MANGO SHOWERS (APR–MAY)", "Karnataka &amp; Kerala ✓", "Pre-Monsoon • Early Mango Ripening", "#d97706", "#fffbeb"),
+
+  // Q59: Chilika Lake PKG Districts
+  chilika: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#e0f2fe"/>
+    <ellipse cx="112" cy="64" rx="68" ry="30" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+    <text x="112" y="62" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">CHILIKA LAKE</text>
+    <text x="112" y="76" text-anchor="middle" font-size="8.5" font-weight="700" fill="#bae6fd">Odisha • 1st Ramsar (1981)</text>
+    <rect x="12" y="106" width="62" height="28" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="43" y="124" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">Puri</text>
+    <rect x="81" y="106" width="62" height="28" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="112" y="124" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">Khurda</text>
+    <rect x="150" y="106" width="62" height="28" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="181" y="124" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">Ganjam</text>
+    <text x="112" y="20" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0369a1">Trick "PKG" → 3 Districts ✓</text>
+  </svg>`,
+
+  // Q60: Farming Variety Factors
+  farmingVariety: () => SVG.card("🌱", "FARMING VARIETY IN INDIA", "Soil ✓ | Climate ✓ | Irrigation ✓", "✗ NOT Uniform Landform (Diverse!)", "#3b28cc", "#eef2ff"),
+
+  // Q61: Avalanche Mountain Slope
+  avalanche: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#f0f9ff"/>
+    <polygon points="16,126 16,24 196,126" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+    <path d="M22,28 L120,84 L96,94 L22,52 Z" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="72" y1="42" x2="146" y2="84" stroke="#dc2626" stroke-width="3"/>
+    <polygon points="152,88 140,86 146,77" fill="#dc2626"/>
+    <text x="148" y="42" text-anchor="middle" font-size="10.5" font-weight="900" fill="#dc2626">AVALANCHE ✓</text>
+    <text x="148" y="58" text-anchor="middle" font-size="8.5" font-weight="800" fill="#334155">Snow + Ice + Rock</text>
+    <text x="112" y="142" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0369a1">Rapid Downhill Mass Movement</text>
+  </svg>`,
+
+  // Q62: El Nino Pacific -> India
+  elNino: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#fff"/>
+    <rect x="10" y="22" width="90" height="72" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="55" y="44" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">East Pacific</text>
+    <text x="55" y="64" text-anchor="middle" font-size="10.5" font-weight="900" fill="#dc2626">Warm SST ↑</text>
+    <text x="55" y="82" text-anchor="middle" font-size="8.5" font-weight="800" fill="#7f1d1d">EL NIÑO ✓</text>
+    <text x="112" y="62" text-anchor="middle" font-size="16" font-weight="900" fill="#dc2626">→</text>
+    <rect x="124" y="22" width="91" height="72" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="169" y="44" text-anchor="middle" font-size="10" font-weight="900" fill="#92400e">INDIA</text>
+    <text x="169" y="64" text-anchor="middle" font-size="9.5" font-weight="900" fill="#b45309">Weak Monsoon</text>
+    <text x="169" y="82" text-anchor="middle" font-size="8.5" font-weight="800" fill="#78350f">Deficient Rain</text>
+    <rect x="16" y="106" width="193" height="28" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="112" y="124" text-anchor="middle" font-size="9" font-weight="900" fill="#0369a1">Opposite: La Niña → Strong Monsoon</text>
+  </svg>`,
+
+  // Q63: ICAR-CIFE Mumbai
+  cifeHq: () => SVG.card("🐟", "ICAR-CIFE HEADQUARTERS", "MUMBAI (Versova, MH) ✓", "CMFRI: Kochi | CIFRI: Barrackpore", "#0284c7", "#f0f9ff"),
+
+  // Q64: Suez Canal Connector
+  suezCanal: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#fff"/>
+    <rect x="10" y="34" width="66" height="54" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="43" y="58" text-anchor="middle" font-size="9" font-weight="900" fill="#1d4ed8">Med.</text>
+    <text x="43" y="72" text-anchor="middle" font-size="9" font-weight="900" fill="#1d4ed8">Sea</text>
+    <rect x="76" y="52" width="73" height="18" fill="#16a34a"/>
+    <text x="112" y="65" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff">SUEZ CANAL</text>
+    <rect x="149" y="34" width="66" height="54" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="182" y="58" text-anchor="middle" font-size="9" font-weight="900" fill="#b91c1c">Red</text>
+    <text x="182" y="72" text-anchor="middle" font-size="9" font-weight="900" fill="#b91c1c">Sea</text>
+    <rect x="14" y="102" width="197" height="32" rx="7" fill="#dcfce7" stroke="#86efac"/>
+    <text x="112" y="122" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">Egypt • Opened 1869 • −7,000 km ✓</text>
+  </svg>`,
+
+  // Q65: Planetary Winds
+  planetaryWinds: () => SVG.card("🌬️", "PLANETARY WINDS", "Blow Year-Round (High → Low P) ✓", "Trade Winds • Westerlies • Polar East.", "#0284c7", "#f0f9ff"),
+
+  // Q66: Purvanchal -> Mizo -> Rakhine
+  mizoRakhine: () => SVG.card("⛰️", "EASTERN SYNTAXIAL BEND", "E-W Garo-Khasi → N-S Purvanchal", "Mizo Hills + Rakhine Hills ✓", "#15803d", "#f0fdf4"),
+
+  // Q67: Bengaluru Silicon Valley
+  bengaluru: () => SVG.card("💻", "SILICON VALLEY OF INDIA", "BENGALURU (Karnataka) ✓", "Also: Space City (ISRO) &amp; Garden City", "#3b28cc", "#eef2ff"),
+
+  // Q69: Transport Node Graph
+  nodeGraph: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#f8fafc"/>
+    <line x1="34" y1="34" x2="112" y2="72" stroke="#3b28cc" stroke-width="2.5"/>
+    <line x1="190" y1="34" x2="112" y2="72" stroke="#3b28cc" stroke-width="2.5"/>
+    <line x1="34" y1="112" x2="112" y2="72" stroke="#3b28cc" stroke-width="2.5"/>
+    <line x1="190" y1="112" x2="112" y2="72" stroke="#3b28cc" stroke-width="2.5"/>
+    <circle cx="34" cy="34" r="7" fill="#94a3b8"/><circle cx="190" cy="34" r="7" fill="#94a3b8"/>
+    <circle cx="34" cy="112" r="7" fill="#94a3b8"/><circle cx="190" cy="112" r="7" fill="#94a3b8"/>
+    <circle cx="112" cy="72" r="22" fill="#16a34a" stroke="#fff" stroke-width="2.5"/>
+    <text x="112" y="76" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">NODE ✓</text>
+    <text x="112" y="138" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">Meeting Point of ≥2 Routes (Links)</text>
+  </svg>`,
+
+  // Q70: Taj Mahal Silhouette
+  tajMahal: () => SVG.card("🕌", "TAJ MAHAL (UNESCO 1983)", "Agra, UTTAR PRADESH ✓", "Yamuna Bank • Architect: Ahmad Lahori", "#6d28d9", "#f5f3ff"),
+
+  // Q72: Bhabar & Terai Cross-Section
+  bhabarTerai: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#fff"/>
+    <rect x="10" y="22" width="98" height="84" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+    <text x="59" y="42" text-anchor="middle" font-size="10" font-weight="900" fill="#92400e">BHABAR</text>
+    <text x="59" y="60" text-anchor="middle" font-size="8.5" font-weight="800" fill="#b45309">Coarse Pebbles</text>
+    <text x="59" y="78" text-anchor="middle" font-size="8.5" font-weight="800" fill="#dc2626">Streams Sink ↓</text>
+    <text x="59" y="96" text-anchor="middle" font-size="8" font-weight="700" fill="#78350f">High Permeability</text>
+    <rect x="117" y="22" width="98" height="84" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="166" y="42" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">TERAI</text>
+    <text x="166" y="60" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">Fine Silt / Marsh</text>
+    <text x="166" y="78" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0284c7">Re-emerge ↑</text>
+    <text x="166" y="96" text-anchor="middle" font-size="8" font-weight="700" fill="#15803d">High Water Table</text>
+    <text x="112" y="130" text-anchor="middle" font-size="9" font-weight="900" fill="#3b28cc">Permeability &amp; Groundwater ✓</text>
+  </svg>`,
+
+  // Q73: Golden Quadrilateral Diamond
+  goldenQuad: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#f8fafc"/>
+    <polygon points="112,24 186,74 112,124 38,74" fill="#fef9c3" stroke="#eab308" stroke-width="3"/>
+    <circle cx="112" cy="24" r="6" fill="#3b28cc"/><text x="112" y="14" text-anchor="middle" font-size="9" font-weight="900" fill="#3b28cc">Delhi</text>
+    <circle cx="186" cy="74" r="6" fill="#3b28cc"/><text x="186" y="63" text-anchor="middle" font-size="9" font-weight="900" fill="#3b28cc">Kolkata</text>
+    <circle cx="112" cy="124" r="6" fill="#3b28cc"/><text x="112" y="142" text-anchor="middle" font-size="9" font-weight="900" fill="#3b28cc">Chennai</text>
+    <circle cx="38" cy="74" r="6" fill="#3b28cc"/><text x="38" y="63" text-anchor="middle" font-size="9" font-weight="900" fill="#3b28cc">Mumbai</text>
+    <text x="112" y="72" text-anchor="middle" font-size="9.5" font-weight="900" fill="#854d0e">5,846 km</text>
+    <text x="112" y="85" text-anchor="middle" font-size="8" font-weight="800" fill="#a16207">NHAI ✓</text>
+  </svg>`,
+
+  // Q74: Drip Irrigation
+  drip: () => SVG.card("💧", "DRIP IRRIGATION", "Drop-by-Drop at Root Zone ✓", "PMKSY: Per Drop More Crop (Saves 60%)", "#0284c7", "#f0f9ff"),
+
+  // Q75: Konkan Coast (Mumbai - Goa)
+  konkan: () => SVG.card("🏖️", "WEST COAST SEGMENTS", "Mumbai ↔ Goa = KONKAN COAST ✓", "N→S: Konkan • Kannad • Malabar", "#0369a1", "#e0f2fe"),
+
+  // Q76: SW Monsoon Timeline (Jun–Sep)
+  swMonsoon: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#fff"/>
+    <text x="112" y="22" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">India Monsoon Calendar</text>
+    <rect x="14" y="42" width="197" height="34" rx="7" fill="#e2e8f0"/>
+    <rect x="84" y="42" width="76" height="34" rx="6" fill="#0284c7"/>
+    <text x="122" y="63" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">JUN – SEP ✓</text>
+    <text x="48" y="63" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">Jan–May</text>
+    <text x="186" y="63" text-anchor="middle" font-size="8" font-weight="700" fill="#64748b">Oct–Dec</text>
+    <rect x="16" y="92" width="193" height="40" rx="7" fill="#dcfce7" stroke="#86efac"/>
+    <text x="112" y="110" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">SW Monsoon = ~75–80% Annual Rain</text>
+    <text x="112" y="124" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">Hits Kerala Coast ~June 1</text>
+  </svg>`,
+
+  // Q77: 10° / 9° / 8° Channel Ladder
+  channels: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#fff"/>
+    <rect x="12" y="12" width="201" height="38" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="112" y="35" text-anchor="middle" font-size="10.5" font-weight="900" fill="#15803d">10° Channel: Andaman ↔ Nicobar ✓</text>
+    <rect x="12" y="58" width="201" height="34" rx="7" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="112" y="79" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">9° Channel: Lakshadweep ↔ Minicoy</text>
+    <rect x="12" y="100" width="201" height="34" rx="7" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="112" y="121" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">8° Channel: Minicoy ↔ Maldives</text>
+  </svg>`,
+
+  // Q78: Weather vs Climate Short vs Long
+  weatherClimate: () => SVG.card("⛅", "WEATHER vs CLIMATE", "Weather = Short-Term Changes ✓", "Climate = Long-Term Patterns (30+ Yrs)", "#3b28cc", "#eef2ff"),
+
+  // Q79: Metallic vs Non-Metallic Limestone
+  limestone: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#fff"/>
+    <rect x="10" y="16" width="98" height="118" rx="8" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="59" y="38" text-anchor="middle" font-size="10" font-weight="900" fill="#334155">METALLIC</text>
+    <text x="59" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">• Copper</text>
+    <text x="59" y="84" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">• Iron Ore</text>
+    <text x="59" y="104" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">• Gold</text>
+    <rect x="117" y="16" width="98" height="118" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="166" y="38" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">NON-METALLIC ✓</text>
+    <text x="166" y="68" text-anchor="middle" font-size="11" font-weight="900" fill="#15803d">Limestone</text>
+    <text x="166" y="86" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">(CaCO₃)</text>
+    <text x="166" y="110" text-anchor="middle" font-size="8" font-weight="700" fill="#15803d">Cement Raw Mat.</text>
+  </svg>`,
+
+  // Q80: Tributary Joins IN vs Distributary Splits OUT
+  tributary: () => `<svg width="225" height="150" viewBox="0 0 225 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="225" height="150" rx="9" fill="#f0f9ff"/>
+    <line x1="20" y1="68" x2="205" y2="68" stroke="#0284c7" stroke-width="5"/>
+    <path d="M40,26 Q66,52 94,68" fill="none" stroke="#16a34a" stroke-width="3.5"/>
+    <path d="M48,112 Q74,86 104,68" fill="none" stroke="#16a34a" stroke-width="3.5"/>
+    <text x="54" y="20" text-anchor="middle" font-size="9" font-weight="900" fill="#15803d">Tributary (Joins IN ✓)</text>
+    <path d="M164,68 Q186,44 205,36" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4,2"/>
+    <text x="172" y="28" text-anchor="middle" font-size="8" font-weight="800" fill="#dc2626">Distributary</text>
+    <rect x="16" y="116" width="193" height="24" rx="6" fill="#dcfce7" stroke="#86efac"/>
+    <text x="112" y="132" text-anchor="middle" font-size="9" font-weight="900" fill="#15803d">Yamuna → Largest Tributary of Ganga</text>
+  </svg>`
+};
+
+/* ============================================================================
+   2. VERIFIED 37-QUESTION BANK — GEOGRAPHY PART 2 (Q41–Q80, EXCL. CA Q54,68,71)
+   ============================================================================ */
+const ALL_QUESTIONS = [
+  {
+    id: 41, chapter: "Physical & World Geo", source: "RRB NTPC 2025–26",
+    q_en: "Which basin is home to over 10% of known global biodiversity, including many species found nowhere else in the world?",
+    q_hi: "कौन-सा बेसिन विश्व की 10% से अधिक ज्ञात जैव विविधता का घर है, जिसमें कई ऐसी प्रजातियाँ शामिल हैं जो दुनिया में कहीं और नहीं पाई जातीं?",
+    opts_en: ["Mississippi Basin", "Amazon Basin", "Nile Basin", "Danube Basin"],
+    opts_hi: ["मिसिसिपी बेसिन", "अमेज़न बेसिन", "नील बेसिन", "डेन्यूब बेसिन"],
+    ans: 1,
+    sol_en: ["South America", "Largest Tropical Rainforest", "Amazon Basin (&gt;10% Global Species) ✓"],
+    sol_hi: ["दक्षिण अमेरिका", "सबसे बड़ा उष्णकटिबंधीय वर्षावन", "अमेज़न बेसिन (&gt;10% वैश्विक प्रजातियाँ) ✓"],
+    facts_en: ["Called 'Lungs of the Planet' (~20% O₂ turnover)", "Spans 9 countries (~60% lies in Brazil)"],
+    facts_hi: ["'पृथ्वी के फेफड़े' कहा जाता है (~20% O₂ चक्र)", "9 देशों में फैला हुआ है (~60% ब्राज़ील में)"],
+    svg: SVG.amazon()
+  },
+  {
+    id: 42, chapter: "Physical & World Geo", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following regions would you expect has the highest population density based on geographic factors?",
+    q_hi: "भौगोलिक कारकों के आधार पर निम्नलिखित में से किस क्षेत्र में सर्वाधिक जनसंख्या घनत्व होने की संभावना है?",
+    opts_en: ["Amazon rainforest in Brazil", "Ganga River basin in India", "Sahara Desert in Africa", "Canadian Arctic tundra"],
+    opts_hi: ["ब्राज़ील का अमेज़न वर्षावन", "भारत का गंगा नदी बेसिन", "अफ्रीका का सहारा मरुस्थल", "कनाडाई आर्कटिक टुंड्रा"],
+    ans: 1,
+    sol_en: ["Fertile Alluvial Soil + Flat Plain", "Perennial Water + Mild Climate", "Ganga River Basin (Highest Density) ✓"],
+    sol_hi: ["उपजाऊ जलोढ़ मिट्टी + समतल मैदान", "सदानीरा जल + अनुकूल जलवायु", "गंगा नदी बेसिन (सर्वाधिक घनत्व) ✓"],
+    facts_en: ["Extreme climates (desert, tundra, dense rainforest) = sparse population", "Bihar has highest state density in India (1,106/km², Census 2011)"],
+    facts_hi: ["चरम जलवायु (मरुस्थल, टुंड्रा, घने वर्षावन) = विरल जनसंख्या", "बिहार में भारत का सर्वाधिक राज्य घनत्व (1,106/वर्ग किमी, 2011)"],
+    svg: SVG.popDensity()
+  },
+  {
+    id: 43, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "Which national park in India has been declared a UNESCO World Heritage since 1987 for its unique mangrove ecosystem?",
+    q_hi: "भारत के किस राष्ट्रीय उद्यान को इसके अद्वितीय मैंग्रोव पारिस्थितिकी तंत्र के लिए 1987 से यूनेस्को विश्व धरोहर स्थल घोषित किया गया है?",
+    opts_en: ["Sundarbans National Park", "Kaziranga National Park", "Gir National Park", "Jim Corbett National Park"],
+    opts_hi: ["सुंदरबन राष्ट्रीय उद्यान", "काजीरंगा राष्ट्रीय उद्यान", "गिर राष्ट्रीय उद्यान", "जिम कॉर्बेट राष्ट्रीय उद्यान"],
+    ans: 0,
+    sol_en: ["West Bengal • Ganga-Brahmaputra Delta", "UNESCO Site (1987)", "Sundarbans (Largest Mangrove Forest) ✓"],
+    sol_hi: ["पश्चिम बंगाल • गंगा-ब्रह्मपुत्र डेल्टा", "यूनेस्को स्थल (1987)", "सुंदरबन (सबसे बड़ा मैंग्रोव वन) ✓"],
+    facts_en: ["Named after Sundari trees (Heritiera fomes); home to Royal Bengal Tiger", "Designated a Ramsar Wetland site in 2019"],
+    facts_hi: ["सुंदरी वृक्षों (Heritiera fomes) के नाम पर; रॉयल बंगाल टाइगर का आवास", "2019 में रामसर आर्द्रभूमि स्थल घोषित किया गया"],
+    svg: SVG.sundarbans()
+  },
+  {
+    id: 44, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "On which of the following National Waterways of India is the floating terminal Farakka situated?",
+    q_hi: "भारत के निम्नलिखित में से किस राष्ट्रीय जलमार्ग पर फरक्का फ्लोटिंग टर्मिनल स्थित है?",
+    opts_en: ["National Waterways 5", "National Waterways 1", "National Waterways 2", "National Waterways 3"],
+    opts_hi: ["राष्ट्रीय जलमार्ग 5", "राष्ट्रीय जलमार्ग 1", "राष्ट्रीय जलमार्ग 2", "राष्ट्रीय जलमार्ग 3"],
+    ans: 1,
+    sol_en: ["NW-1 = Ganga-Bhagirathi-Hooghly", "Prayagraj (UP) → Haldia (WB)", "Farakka (WB) on NW-1 ✓"],
+    sol_hi: ["NW-1 = गंगा-भागीरथी-हुगली", "प्रयागराज (UP) → हल्दिया (WB)", "फरक्का (WB) NW-1 पर स्थित ✓"],
+    facts_en: ["Longest National Waterway of India (1,620 km, declared 1986)", "NW-2 is on Brahmaputra (Sadiya–Dhubri, 891 km)"],
+    facts_hi: ["भारत का सबसे लंबा राष्ट्रीय जलमार्ग (1,620 किमी, 1986 में घोषित)", "NW-2 ब्रह्मपुत्र नदी पर (सदिया–धुबरी, 891 किमी)"],
+    svg: SVG.nw1Route()
+  },
+  {
+    id: 45, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following is NOT a feature of alluvial soils in India?",
+    q_hi: "निम्नलिखित में से कौन-सी भारत में जलोढ़ मिट्टी (Alluvial soil) की विशेषता नहीं है?",
+    opts_en: ["Rich in potash", "Very fertile", "Mainly consists of sand, silt and clay", "Primarily found in the Deccan Plateau"],
+    opts_hi: ["पोटाश से समृद्ध", "अत्यधिक उपजाऊ", "मुख्य रूप से रेत, गाद और चिकनी मिट्टी से बनी", "मुख्य रूप से दक्कन के पठार में पाई जाती है"],
+    ans: 3,
+    sol_en: ["Alluvial = Northern Plains + Deltas", "Deccan Plateau = Black (Regur) Soil", "NOT Alluvial ✓"],
+    sol_hi: ["जलोढ़ = उत्तरी मैदान + तटीय डेल्टा", "दक्कन पठार = काली (रेगुर) मिट्टी", "जलोढ़ नहीं ✓"],
+    facts_en: ["Alluvial soil covers ~40% of India's total land area", "Two types: Khadar (new, more fertile) & Bhangar (old, kankar nodules)"],
+    facts_hi: ["जलोढ़ मिट्टी भारत के ~40% भूभाग पर फैली है", "दो प्रकार: खादर (नई, अधिक उपजाऊ) व बांगर (पुरानी, कंकड़ युक्त)"],
+    svg: SVG.alluvialVsBlack()
+  },
+  {
+    id: 46, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "Identify the southernmost atomic/nuclear power station of India from the following options.",
+    q_hi: "निम्नलिखित विकल्पों में से भारत के सबसे दक्षिणी परमाणु ऊर्जा स्टेशन की पहचान करें।",
+    opts_en: ["Kakrapar Atomic Power Station", "Madras Atomic Power Station", "Narora Atomic Power Station", "Kudankulam Nuclear Power Station"],
+    opts_hi: ["काकरापार परमाणु ऊर्जा स्टेशन", "मद्रास परमाणु ऊर्जा स्टेशन", "नरोरा परमाणु ऊर्जा स्टेशन", "कुडनकुलम परमाणु ऊर्जा स्टेशन"],
+    ans: 3,
+    sol_en: ["Tirunelveli, Tamil Nadu (~8.17°N)", "Near Kanyakumari", "Kudankulam (Southernmost) ✓"],
+    sol_hi: ["तिरुनेलवेली, तमिलनाडु (~8.17°N)", "कन्याकुमारी के निकट", "कुडनकुलम (सबसे दक्षिणी) ✓"],
+    facts_en: ["Built with Russia's Rosatom (VVER-1000); Largest nuclear station in India", "Narora = UP | Kakrapar = Gujarat | Kalpakkam (Madras) = TN (north of Kudankulam)"],
+    facts_hi: ["रूस (रोसाटॉम) के सहयोग से निर्मित; भारत का सबसे बड़ा परमाणु संयंत्र", "नरोरा = UP | काकरापार = गुजरात | कलपक्कम (मद्रास) = तमिलनाडु"],
+    svg: SVG.nuclearNS()
+  },
+  {
+    id: 47, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "Which plateau belt in India is notably rich in both iron ore and coal resources?",
+    q_hi: "भारत का कौन-सा पठारी क्षेत्र लौह अयस्क और कोयला दोनों संसाधनों से विशेष रूप से समृद्ध है?",
+    opts_en: ["North-Eastern Plateau Region", "West-Eastern Plateau Region", "North-Western Plateau Region", "South-Western Plateau Region"],
+    opts_hi: ["उत्तर-पूर्वी पठारी क्षेत्र", "पश्चिम-पूर्वी पठारी क्षेत्र", "उत्तर-पश्चिमी पठारी क्षेत्र", "दक्षिण-पश्चिमी पठारी क्षेत्र"],
+    ans: 0,
+    sol_en: ["Chota Nagpur (Jharkhand) + Odisha + WB + CG", "Mineral Heartland", "North-Eastern Plateau Region ✓"],
+    sol_hi: ["छोटा नागपुर (झारखंड) + ओडिशा + WB + CG", "खनिज हृदयस्थल", "उत्तर-पूर्वी पठारी क्षेत्र ✓"],
+    facts_en: ["Major Coal: Jharia, Raniganj, Bokaro | Iron Ore: Singhbhum, Mayurbhanj", "Also rich in manganese, bauxite, and mica"],
+    facts_hi: ["प्रमुख कोयला: झरिया, रानीगंज, बोकारो | लौह अयस्क: सिंहभूम, मयूरभंज", "मैंगनीज, बॉक्साइट और अभ्रक से भी समृद्ध"],
+    svg: SVG.nePlateau()
+  },
+  {
+    id: 48, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "The total area covered by the Andaman & Nicobar Islands is approximately:",
+    q_hi: "अंडमान और निकोबार द्वीप समूह का कुल क्षेत्रफल लगभग कितना है?",
+    opts_en: ["6,249 sq. kms", "8,249 sq. kms", "7,567 sq. kms", "5,163 sq. kms"],
+    opts_hi: ["6,249 वर्ग किमी", "8,249 वर्ग किमी", "7,567 वर्ग किमी", "5,163 वर्ग किमी"],
+    ans: 1,
+    sol_en: ["Bay of Bengal Archipelago", "572 Islands", "Total Area = 8,249 sq. kms ✓"],
+    sol_hi: ["बंगाल की खाड़ी द्वीप समूह", "572 द्वीप", "कुल क्षेत्रफल = 8,249 वर्ग किमी ✓"],
+    facts_en: ["Capital: Sri Vijaya Puram (Port Blair) | Highest Peak: Saddle Peak (732 m)", "Lakshadweep area is only 32 sq. kms"],
+    facts_hi: ["राजधानी: श्री विजय पुरम (पोर्ट ब्लेयर) | सर्वोच्च शिखर: सैडल पीक (732 मी)", "लक्षद्वीप का क्षेत्रफल केवल 32 वर्ग किमी है"],
+    svg: SVG.andamanArea()
+  },
+  {
+    id: 49, chapter: "Physical & World Geo", source: "RRB NTPC 2025–26",
+    q_en: "In climatology, what most accurately explains how seasonal conditions are experienced at a particular location?",
+    q_hi: "जलवायु विज्ञान में, किसी विशेष स्थान पर मौसमी परिस्थितियों का अनुभव कैसे होता है, इसकी सबसे सटीक व्याख्या क्या है?",
+    opts_en: [
+      "Long-term average atmospheric patterns of the region",
+      "Latitudinal position of the place",
+      "Short-term fluctuations in atmospheric elements",
+      "Permanent climatic classification of the area"
+    ],
+    opts_hi: [
+      "क्षेत्र के दीर्घकालिक औसत वायुमंडलीय पैटर्न",
+      "स्थान की अक्षांशीय स्थिति",
+      "वायुमंडलीय तत्वों में अल्पकालिक उतार-चढ़ाव",
+      "क्षेत्र का स्थायी जलवायु वर्गीकरण"
+    ],
+    ans: 0,
+    sol_en: ["Climate = 30-Year Avg (WMO)", "Temp, Rain, Winds & Pressure", "Long-Term Average Atmospheric Patterns ✓"],
+    sol_hi: ["जलवायु = 30-वर्षीय औसत (WMO)", "ताप, वर्षा, पवन व दाब", "दीर्घकालिक औसत वायुमंडलीय पैटर्न ✓"],
+    facts_en: ["Short-term fluctuations = Weather", "Earth's 23.5° axial tilt + revolution drive annual seasonal cycles"],
+    facts_hi: ["अल्पकालिक उतार-चढ़ाव = मौसम (Weather)", "पृथ्वी का 23.5° अक्षीय झुकाव + परिक्रमण वार्षिक ऋतु चक्र बनाते हैं"],
+    svg: SVG.climateAvg()
+  },
+  {
+    id: 50, chapter: "Physical & World Geo", source: "RRB NTPC 2025–26",
+    q_en: "The tropical climatic region is mainly confined to which latitudinal extent of the Earth?",
+    q_hi: "उष्णकटिबंधीय जलवायु क्षेत्र मुख्य रूप से पृथ्वी के किस अक्षांशीय विस्तार तक सीमित है?",
+    opts_en: ["23.5°N and 23.5°S", "30.5°N and 30.5°S", "13.5°N and 13.5°S", "28.5°N and 28.5°S"],
+    opts_hi: ["23.5°N और 23.5°S", "30.5°N और 30.5°S", "13.5°N और 13.5°S", "28.5°N और 28.5°S"],
+    ans: 0,
+    sol_en: ["Tropic of Cancer (23.5°N) ↔ Tropic of Capricorn (23.5°S)", "Direct Overhead Sun", "Tropical / Torrid Zone ✓"],
+    sol_hi: ["कर्क रेखा (23.5°N) ↔ मकर रेखा (23.5°S)", "सीधा लंबवत सूर्य", "उष्णकटिबंधीय क्षेत्र ✓"],
+    facts_en: ["Temperate Zone: 23.5° to 66.5° | Frigid Zone: 66.5° to 90°", "Tropic of Cancer (23.5°N) passes through 8 Indian states"],
+    facts_hi: ["शीतोष्ण कटिबंध: 23.5° से 66.5° | शीत कटिबंध: 66.5° से 90°", "कर्क रेखा (23.5°N) भारत के 8 राज्यों से होकर गुजरती है"],
+    svg: SVG.tropicalGlobe()
+  },
+  {
+    id: 51, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following are Plantation crops respectively in Assam and Karnataka?",
+    q_hi: "निम्नलिखित में से कौन-सी क्रमशः असम और कर्नाटक की रोपण (बागानी) फसलें हैं?",
+    opts_en: ["Sugarcane and mustard", "Barley and ragi", "Tea and coffee", "Rice and wheat"],
+    opts_hi: ["गन्ना और सरसों", "जौ और रागी", "चाय और कॉफी", "चावल और गेहूँ"],
+    ans: 2,
+    sol_en: ["Assam = #1 Tea (&gt;50% of India)", "Karnataka = #1 Coffee (~70%, Coorg)", "Tea and Coffee ✓"],
+    sol_hi: ["असम = #1 चाय (&gt;50% भारत)", "कर्नाटक = #1 कॉफी (~70%, कूर्ग)", "चाय और कॉफी ✓"],
+    facts_en: ["Plantation crops = single commercial crop on large estates (Tea, Coffee, Rubber)", "Kerala leads India in Natural Rubber production"],
+    facts_hi: ["रोपण फसलें = बड़े बागानों में एकल वाणिज्यिक फसल (चाय, कॉफी, रबड़)", "प्राकृतिक रबड़ उत्पादन में केरल भारत में शीर्ष पर है"],
+    svg: SVG.teaCoffee()
+  },
+  {
+    id: 52, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "The 'Kudankulam Nuclear Power Plant' is located in which state?",
+    q_hi: "'कुडनकुलम परमाणु ऊर्जा संयंत्र' किस राज्य में स्थित है?",
+    opts_en: ["Kerala", "Tamil Nadu", "Andhra Pradesh", "Karnataka"],
+    opts_hi: ["केरल", "तमिलनाडु", "आंध्र प्रदेश", "कर्नाटक"],
+    ans: 1,
+    sol_en: ["Kudankulam (Tirunelveli)", "Operated by NPCIL", "Tamil Nadu ✓"],
+    sol_hi: ["कुडनकुलम (तिरुनेलवेली)", "NPCIL द्वारा संचालित", "तमिलनाडु ✓"],
+    facts_en: ["Tamil Nadu has TWO nuclear plants: Kudankulam & Kalpakkam (Madras)", "Kaiga = Karnataka | Tarapur (Maharashtra) = India's oldest (1969)"],
+    facts_hi: ["तमिलनाडु में दो परमाणु संयंत्र हैं: कुडनकुलम व कलपक्कम (मद्रास)", "कैगा = कर्नाटक | तारापुर (महाराष्ट्र) = भारत का सबसे पुराना (1969)"],
+    svg: SVG.kudankulam()
+  },
+  {
+    id: 53, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "Which mountain ranges traverse the Trans-Himalayan zone in India?",
+    q_hi: "भारत में ट्रांस-हिमालयी क्षेत्र से कौन-सी पर्वत श्रृंखलाएँ गुजरती हैं?",
+    opts_en: ["Western Ghats, Eastern Ghats, Satpura", "Zanskar, Ladakh, Karakoram", "Himalayas, Aravalli, Vindhya", "Himalayas, Satpura, Karakoram"],
+    opts_hi: ["पश्चिमी घाट, पूर्वी घाट, सतपुड़ा", "जास्कर, लद्दाख, काराकोरम", "हिमालय, अरावली, विंध्य", "हिमालय, सतपुड़ा, काराकोरम"],
+    ans: 1,
+    sol_en: ["North of Great Himalayas", "Mnemonic 'Ka-La-Za' (N→S)", "Karakoram, Ladakh, Zanskar ✓"],
+    sol_hi: ["महान हिमालय के उत्तर में", "ट्रिक 'का-ला-जा' (उत्तर→दक्षिण)", "काराकोरम, लद्दाख, जास्कर ✓"],
+    facts_en: ["K2 / Godwin-Austen (8,611 m) lies in Karakoram range", "Indus River flows between Ladakh & Zanskar ranges"],
+    facts_hi: ["K2 / गॉडविन-ऑस्टिन (8,611 मी) काराकोरम श्रेणी में स्थित है", "सिंधु नदी लद्दाख और जास्कर श्रेणियों के बीच बहती है"],
+    svg: SVG.transHimalaya()
+  },
+  {
+    id: 55, chapter: "Physical & World Geo", source: "RRB NTPC 2025–26",
+    q_en: "According to the United Nations World Population Prospects (2019), which region is projected to contribute most significantly to global population growth by 2050, thereby affecting future population density trends?",
+    q_hi: "संयुक्त राष्ट्र विश्व जनसंख्या संभावनाएँ (2019) के अनुसार, 2050 तक वैश्विक जनसंख्या वृद्धि में किस क्षेत्र का सबसे महत्वपूर्ण योगदान रहने का अनुमान है?",
+    opts_en: ["Eastern and Southeastern Asia", "Latin America and the Caribbean", "Europe and North America", "Sub Saharan Africa"],
+    opts_hi: ["पूर्वी और दक्षिण-पूर्वी एशिया", "लैटिन अमेरिका और कैरिबियन", "यूरोप और उत्तरी अमेरिका", "उप-सहारा अफ्रीका"],
+    ans: 3,
+    sol_en: ["UN WPP 2019 Projection", "High Fertility + Young Population", "Sub-Saharan Africa (&gt;50% of Global Growth) ✓"],
+    sol_hi: ["UN WPP 2019 अनुमान", "उच्च प्रजनन दर + युवा आबादी", "उप-सहारा अफ्रीका (वैश्विक वृद्धि का &gt;50%) ✓"],
+    facts_en: ["World population projected to reach ~9.7 billion by 2050", "Europe & East Asia face aging and declining populations"],
+    facts_hi: ["2050 तक विश्व जनसंख्या ~9.7 अरब पहुँचने का अनुमान", "यूरोप और पूर्वी एशिया में घटती व वृद्ध होती आबादी की प्रवृत्ति"],
+    svg: SVG.africaGrowth()
+  },
+  {
+    id: 56, chapter: "Physical & World Geo", source: "RRB NTPC 2025–26",
+    q_en: "Which region is known as the \"Ring of Fire\" due to frequent volcanic activity?",
+    q_hi: "लगातार ज्वालामुखी गतिविधि के कारण किस क्षेत्र को \"रिंग ऑफ फायर\" (अग्नि वलय) के रूप में जाना जाता है?",
+    opts_en: ["Indian Ocean Floor", "East African Rift", "Pacific Ocean Rim", "Mid Atlantic Ridge"],
+    opts_hi: ["हिंद महासागर तल", "पूर्वी अफ्रीकी रिफ्ट", "प्रशांत महासागर परिधि (Rim)", "मध्य अटलांटिक कटक"],
+    ans: 2,
+    sol_en: ["Circum-Pacific Belt (~40,000 km)", "Convergent Subduction Zones", "Pacific Ocean Rim ✓"],
+    sol_hi: ["परि-प्रशांत मेखला (~40,000 किमी)", "अभिसारी सबडक्शन क्षेत्र", "प्रशांत महासागर परिधि ✓"],
+    facts_en: ["Holds ~75% of Earth's active volcanoes & ~90% of global earthquakes", "Includes Japan, Indonesia, Philippines, and Andes"],
+    facts_hi: ["पृथ्वी के ~75% सक्रिय ज्वालामुखी और ~90% भूकंप यहीं आते हैं", "जापान, इंडोनेशिया, फिलीपींस व एंडीज क्षेत्र शामिल हैं"],
+    svg: SVG.ringOfFire()
+  },
+  {
+    id: 57, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "What type of agriculture is still widely practiced in India despite modern agricultural changes?",
+    q_hi: "आधुनिक कृषि परिवर्तनों के बावजूद भारत में किस प्रकार की कृषि अभी भी व्यापक रूप से प्रचलित है?",
+    opts_en: ["Plantation Agriculture", "Organic Agriculture", "Commercial Agriculture", "Subsistence Agriculture"],
+    opts_hi: ["रोपण कृषि", "जैविक कृषि", "वाणिज्यिक कृषि", "निर्वाह कृषि (Subsistence Agriculture)"],
+    ans: 3,
+    sol_en: ["Small Fragmented Plots", "Family Consumption First", "Subsistence Agriculture ✓"],
+    sol_hi: ["छोटे व बिखरे खेत", "परिवार के उपभोग हेतु उत्पादन", "निर्वाह कृषि ✓"],
+    facts_en: ["Over 85% of Indian farmers are small & marginal (&lt;2 hectares)", "Punjab & Haryana are notable exceptions (commercial farming)"],
+    facts_hi: ["85% से अधिक भारतीय किसान छोटे और सीमांत (&lt;2 हेक्टेयर) हैं", "पंजाब और हरियाणा अपवाद हैं (वाणिज्यिक कृषि)"],
+    svg: SVG.subsistence()
+  },
+  {
+    id: 58, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "Mango showers occur in which of the following groups of states?",
+    q_hi: "आम्र वर्षा (Mango showers) निम्नलिखित में से किस राज्य समूह में होती है?",
+    opts_en: ["Bihar and West Bengal", "Kerala and Tamilnadu", "Karnataka and Kerala", "Andhra Pradesh and Telangana"],
+    opts_hi: ["बिहार और पश्चिम बंगाल", "केरल और तमिलनाडु", "कर्नाटक और केरल", "आंध्र प्रदेश और तेलंगाना"],
+    ans: 2,
+    sol_en: ["Pre-Monsoon Rains (April–May)", "Early Ripening of Mangoes", "Karnataka and Kerala ✓"],
+    sol_hi: ["प्री-मानसून वर्षा (अप्रैल–मई)", "आमों को जल्दी पकाने में सहायक", "कर्नाटक और केरल ✓"],
+    facts_en: ["Blossom Shower (Kerala/Karnataka) helps coffee flowers bloom", "Kalbaisakhi / Nor'westers occur in West Bengal & Assam"],
+    facts_hi: ["ब्लॉसम शावर (केरल/कर्नाटक) कॉफी के फूल खिलने में मदद करता है", "कालबैसाखी / नॉर्वेस्टर पश्चिम बंगाल व असम में आते हैं"],
+    svg: SVG.mangoShower()
+  },
+  {
+    id: 59, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "Chilika Lake spans across which three districts of Odisha?",
+    q_hi: "चिल्का झील ओडिशा के किन तीन जिलों में फैली हुई है?",
+    opts_en: ["Khurda, Balasore and Ganjam", "Puri, Jagatsinghpur and Khurda", "Cuttack, Puri and Kendrapara", "Puri, Khurda and Ganjam"],
+    opts_hi: ["खुर्दा, बालासोर और गंजाम", "पुरी, जगतसिंहपुर और खुर्दा", "कटक, पुरी और केंद्रपाड़ा", "पुरी, खुर्दा और गंजाम"],
+    ans: 3,
+    sol_en: ["Asia's Largest Brackish Lagoon", "Mnemonic 'PKG'", "Puri, Khurda and Ganjam ✓"],
+    sol_hi: ["एशिया की सबसे बड़ी खारे पानी की लैगून", "ट्रिक 'PKG'", "पुरी, खुर्दा और गंजाम ✓"],
+    facts_en: ["India's 1st Ramsar Wetland (1981, along with Keoladeo)", "Famous for Irrawaddy dolphins & Nalabana Bird Sanctuary"],
+    facts_hi: ["भारत की पहली रामसर आर्द्रभूमि (1981, केवलादेव के साथ)", "इरावदी डॉल्फिन व नलबाना पक्षी अभयारण्य के लिए प्रसिद्ध"],
+    svg: SVG.chilika()
+  },
+  {
+    id: 60, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following factors does NOT contribute to farming variety in India?",
+    q_hi: "निम्नलिखित में से कौन-सा कारक भारत में कृषि विविधता में योगदान नहीं देता है?",
+    opts_en: ["Soil types", "Climate", "Uniform landform", "Irrigation availability"],
+    opts_hi: ["मिट्टी के प्रकार", "जलवायु", "एकसमान भू-आकृति (Uniform landform)", "सिंचाई की उपलब्धता"],
+    ans: 2,
+    sol_en: ["India has DIVERSE Landforms (Not Uniform!)", "Soil + Climate + Irrigation = Variety", "Uniform Landform ✕ ✓"],
+    sol_hi: ["भारत में विविध भू-आकृतियाँ हैं (एकसमान नहीं!)", "मिट्टी + जलवायु + सिंचाई = विविधता", "एकसमान भू-आकृति ✕ ✓"],
+    facts_en: ["3 cropping seasons in India: Kharif (Jun–Oct), Rabi (Oct–Mar), Zaid (Mar–Jun)", "ICAR identifies 8 major soil types across India"],
+    facts_hi: ["भारत में 3 फसल मौसम: खरीफ (जून–अक्टू), रबी (अक्टू–मार्च), जायद (मार्च–जून)", "ICAR भारत में 8 प्रमुख मिट्टी के प्रकारों की पहचान करता है"],
+    svg: SVG.farmingVariety()
+  },
+  {
+    id: 61, chapter: "Physical & World Geo", source: "RRB NTPC 2025–26",
+    q_en: "Which natural disaster involves mass movement of snow, ice, and rock down a mountain?",
+    q_hi: "किस प्राकृतिक आपदा में पर्वत से नीचे की ओर बर्फ, हिम और चट्टानों का व्यापक संचलन शामिल है?",
+    opts_en: ["Avalanche", "Tsunami", "Landslide", "Cyclone"],
+    opts_hi: ["हिमस्खलन (Avalanche)", "सुनामी", "भूस्खलन (Landslide)", "चक्रवात"],
+    ans: 0,
+    sol_en: ["Steep Mountain Slope", "Snow + Ice + Rock Debris", "Avalanche ✓"],
+    sol_hi: ["तीव्र पर्वतीय ढलान", "बर्फ + हिम + चट्टान का मलबा", "हिमस्खलन (Avalanche) ✓"],
+    facts_en: ["Landslide = rock/soil movement without snow", "Tsunami = underwater earthquake/volcano waves; Cyclone = low-pressure storm"],
+    facts_hi: ["भूस्खलन = बिना बर्फ के चट्टान/मिट्टी का खिसकना", "सुनामी = समुद्र के भीतर भूकंप/ज्वालामुखी तरंगें; चक्रवात = निम्न दाब तूफान"],
+    svg: SVG.avalanche()
+  },
+  {
+    id: 62, chapter: "Physical & World Geo", source: "RRB NTPC 2025–26",
+    q_en: "A rise in the sea surface temperature in the Pacific Ocean accompanied by deficient rainfall in India is associated with which of the following phenomena?",
+    q_hi: "प्रशांत महासागर में समुद्र की सतह के तापमान में वृद्धि और भारत में कम वर्षा निम्नलिखित में से किस घटना से संबंधित है?",
+    opts_en: ["Chi Nina", "Pro Nino", "Sa Nina", "El Nino"],
+    opts_hi: ["ची नीना", "प्रो नीनो", "सा नीना", "अल नीनो (El Nino)"],
+    ans: 3,
+    sol_en: ["Warm East Pacific (Peru Coast)", "Weak Trade Winds → Weak SW Monsoon", "El Niño (Deficient Rain in India) ✓"],
+    sol_hi: ["गर्म पूर्वी प्रशांत (पेरू तट)", "कमजोर व्यापारिक पवनें → कमजोर मानसून", "अल नीनो (भारत में कम वर्षा) ✓"],
+    facts_en: ["Opposite = La Niña (cool Pacific → strong/excess monsoon in India)", "'El Niño' means 'Little Boy / Christ Child' (peaks around December)"],
+    facts_hi: ["विपरीत = ला नीना (ठंडा प्रशांत → भारत में मजबूत/अधिक मानसून)", "'अल नीनो' का अर्थ 'लिटिल बॉय' (दिसंबर के आसपास चरम पर)"],
+    svg: SVG.elNino()
+  },
+  {
+    id: 63, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following is the headquarters of ICAR-Central Institute on Fisheries Education?",
+    q_hi: "निम्नलिखित में से कौन-सा आईसीएआर-केंद्रीय मात्स्यिकी शिक्षा संस्थान (ICAR-CIFE) का मुख्यालय है?",
+    opts_en: ["Thiruvananthapuram", "Panaji", "Mumbai", "Vishakhapatnam"],
+    opts_hi: ["तिरुवनंतपुरम", "पणजी", "मुंबई", "विशाखापत्तनम"],
+    ans: 2,
+    sol_en: ["ICAR-CIFE (Est. 1961)", "Deemed University (1989)", "HQ: Mumbai (Versova, MH) ✓"],
+    sol_hi: ["ICAR-CIFE (स्थापना 1961)", "डीम्ड यूनिवर्सिटी (1989)", "मुख्यालय: मुंबई (वर्सोवा, महाराष्ट्र) ✓"],
+    facts_en: ["CMFRI (Marine Fisheries) HQ = Kochi | CIFRI (Inland) HQ = Barrackpore (WB)", "ICAR HQ = New Delhi"],
+    facts_hi: ["CMFRI (समुद्री मात्स्यिकी) = कोच्चि | CIFRI (अंतर्देशीय) = बैरकपुर (WB)", "ICAR मुख्यालय = नई दिल्ली"],
+    svg: SVG.cifeHq()
+  },
+  {
+    id: 64, chapter: "Physical & World Geo", source: "RRB NTPC 2025–26",
+    q_en: "Which international waterway is most vital for world trade, linking the Mediterranean Sea with the Red Sea?",
+    q_hi: "विश्व व्यापार के लिए कौन-सा अंतर्राष्ट्रीय जलमार्ग सबसे महत्वपूर्ण है, जो भूमध्य सागर को लाल सागर से जोड़ता है?",
+    opts_en: ["Bosporus Strait", "Panama Canal", "Strait of Malacca", "Suez Canal"],
+    opts_hi: ["बॉस्पोरस जलडमरूमध्य", "पनामा नहर", "मलक्का जलडमरूमध्य", "स्वेज नहर (Suez Canal)"],
+    ans: 3,
+    sol_en: ["Mediterranean Sea (Port Said) ↔ Red Sea (Suez)", "Egypt • Opened 1869", "Suez Canal (−7,000 km) ✓"],
+    sol_hi: ["भूमध्य सागर (पोर्ट सईद) ↔ लाल सागर (स्वेज)", "मिस्र • 1869 में खुली", "स्वेज नहर (−7,000 किमी) ✓"],
+    facts_en: ["Panama Canal links Atlantic ↔ Pacific | Strait of Malacca links Indian Ocean ↔ South China Sea", "Bosporus Strait links Black Sea ↔ Sea of Marmara"],
+    facts_hi: ["पनामा नहर: अटलांटिक ↔ प्रशांत | मलक्का जलडमरूमध्य: हिंद ↔ दक्षिण चीन सागर", "बॉस्पोरस जलडमरूमध्य: काला सागर ↔ मरमरा सागर"],
+    svg: SVG.suezCanal()
+  },
+  {
+    id: 65, chapter: "Physical & World Geo", source: "RRB NTPC 2025–26",
+    q_en: "Which wind system blows consistently from high-pressure to low-pressure areas year-round?",
+    q_hi: "कौन-सी पवन प्रणाली वर्ष भर उच्च दाब वाले क्षेत्रों से निम्न दाब वाले क्षेत्रों की ओर लगातार बहती है?",
+    opts_en: ["Polar winds", "Periodic winds", "Local winds", "Planetary winds"],
+    opts_hi: ["ध्रुवीय पवनें", "आवधिक पवनें (Periodic)", "स्थानीय पवनें (Local)", "ग्रहीय पवनें (Planetary winds)"],
+    ans: 3,
+    sol_en: ["Permanent / Prevailing Winds", "Year-Round High P → Low P", "Planetary Winds (Trade, Westerlies, Polar) ✓"],
+    sol_hi: ["स्थायी / प्रचलित पवनें", "वर्ष भर उच्च दाब → निम्न दाब", "ग्रहीय पवनें (व्यापारिक, पछुआ, ध्रुवीय) ✓"],
+    facts_en: ["Periodic winds reverse seasonally/daily (Monsoon, Land & Sea breeze)", "Local winds: Loo (India), Foehn (Alps), Chinook (Rockies), Mistral (France)"],
+    facts_hi: ["आवधिक पवनें मौसमी/दैनिक बदलती हैं (मानसून, स्थल-समुद्र समीर)", "स्थानीय पवनें: लू (भारत), फॉन (आल्प्स), चिनूक (रॉकीज), मिस्ट्रल (फ्रांस)"],
+    svg: SVG.planetaryWinds()
+  },
+  {
+    id: 66, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "The Garo, Khasi, Jaintia, and Naga Hills, which run almost east-west, are connected to which hill chain that extends in a north-south direction?",
+    q_hi: "गारो, खासी, जयंतिया और नागा पहाड़ियाँ, जो लगभग पूर्व-पश्चिम दिशा में फैली हैं, किस पहाड़ी श्रृंखला से जुड़ी हैं जो उत्तर-दक्षिण दिशा में फैली है?",
+    opts_en: ["Nilgiri and Rakhine Hills", "Mizo and Rakhine Hills", "Mizo and Vindhya Hills", "Satpura and Mizo Hills"],
+    opts_hi: ["नीलगिरि और रखाइन पहाड़ियाँ", "मिज़ो और रखाइन पहाड़ियाँ", "मिज़ो और विंध्य पहाड़ियाँ", "सतपुड़ा और मिज़ो पहाड़ियाँ"],
+    ans: 1,
+    sol_en: ["Eastern Syntaxial Bend (Purvanchal)", "North → South Alignment", "Mizo (Lushai) & Rakhine (Arakan Yoma) Hills ✓"],
+    sol_hi: ["पूर्वी अक्षसंघीय मोड़ (पूर्वांचल)", "उत्तर → दक्षिण विस्तार", "मिज़ो (लुशाई) व रखाइन (अराकान योमा) पहाड़ियाँ ✓"],
+    facts_en: ["Mawsynram & Cherrapunji (world's wettest places) lie on Khasi Hills (Meghalaya)", "Garo-Khasi-Jaintia are geologically part of Peninsular Meghalaya Plateau"],
+    facts_hi: ["मासिनराम और चेरापूँजी (विश्व के सर्वाधिक वर्षा वाले स्थान) खासी पहाड़ियों में हैं", "गारो-खासी-जयंतिया भूवैज्ञानिक रूप से प्रायद्वीपीय मेघालय पठार का हिस्सा हैं"],
+    svg: SVG.mizoRakhine()
+  },
+  {
+    id: 67, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "Which Indian city is known as the \"Silicon Valley of India\" due to its thriving IT services sector?",
+    q_hi: "अपने समृद्ध आईटी (IT) सेवा क्षेत्र के कारण किस भारतीय शहर को \"भारत की सिलिकॉन वैली\" के रूप में जाना जाता है?",
+    opts_en: ["Bengaluru", "Mumbai", "Hyderabad", "Chennai"],
+    opts_hi: ["बेंगलुरु", "मुंबई", "हैदराबाद", "चेन्नई"],
+    ans: 0,
+    sol_en: ["Karnataka Capital", "India's #1 IT & Software Export Hub", "Bengaluru ✓"],
+    sol_hi: ["कर्नाटक की राजधानी", "भारत का #1 IT व सॉफ्टवेयर निर्यात केंद्र", "बेंगलुरु ✓"],
+    facts_en: ["Also called 'Garden City' & 'Space City' (ISRO HQ)", "Hyderabad = 'Cyberabad' | Chennai = 'Detroit of India'"],
+    facts_hi: ["'गार्डन सिटी' और 'स्पेस सिटी' (ISRO मुख्यालय) भी कहा जाता है", "हैदराबाद = 'साइबराबाद' | चेन्नई = 'भारत का डेट्रॉइट'"],
+    svg: SVG.bengaluru()
+  },
+  {
+    id: 69, chapter: "Physical & World Geo", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following terms is used for places that serve as the meeting point of two or more transport routes?",
+    q_hi: "उन स्थानों के लिए निम्नलिखित में से किस शब्द का उपयोग किया जाता है जो दो या दो से अधिक परिवहन मार्गों के मिलन बिंदु के रूप में कार्य करते हैं?",
+    opts_en: ["Node", "Grid", "Link", "Network"],
+    opts_hi: ["नोड (Node)", "ग्रिड (Grid)", "लिंक (Link)", "नेटवर्क (Network)"],
+    ans: 0,
+    sol_en: ["Transport Geography (NCERT)", "Junction of ≥2 Routes = Node", "Road between 2 Nodes = Link ✓"],
+    sol_hi: ["परिवहन भूगोल (NCERT)", "≥2 मार्गों का मिलन बिंदु = नोड", "2 नोड्स को जोड़ने वाला मार्ग = लिंक ✓"],
+    facts_en: ["Multiple Nodes + Links together form a Transport Network", "A major railway junction or port city is a classic Node"],
+    facts_hi: ["कई नोड्स + लिंक मिलकर परिवहन नेटवर्क (Network) बनाते हैं", "प्रमुख रेलवे जंक्शन या बंदरगाह शहर एक नोड का उदाहरण है"],
+    svg: SVG.nodeGraph()
+  },
+  {
+    id: 70, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "The Taj Mahal, a UNESCO World Heritage Site, is located in which Indian State/UT?",
+    q_hi: "ताजमहल, जो एक यूनेस्को विश्व धरोहर स्थल है, भारत के किस राज्य/केंद्र शासित प्रदेश में स्थित है?",
+    opts_en: ["Rajasthan", "Uttar Pradesh", "Madhya Pradesh", "Delhi"],
+    opts_hi: ["राजस्थान", "उत्तर प्रदेश", "मध्य प्रदेश", "दिल्ली"],
+    ans: 1,
+    sol_en: ["Agra • South Bank of Yamuna", "UNESCO World Heritage (1983)", "Uttar Pradesh ✓"],
+    sol_hi: ["आगरा • यमुना का दक्षिणी तट", "यूनेस्को विश्व धरोहर (1983)", "उत्तर प्रदेश ✓"],
+    facts_en: ["Built by Shah Jahan (1632–1653); Chief Architect: Ustad Ahmad Lahori", "Built using white Makrana marble from Rajasthan"],
+    facts_hi: ["शाहजहाँ द्वारा निर्मित (1632–1653); मुख्य वास्तुकार: उस्ताद अहमद लाहौरी", "राजस्थान के सफेद मकराना संगमरमर से निर्मित"],
+    svg: SVG.tajMahal()
+  },
+  {
+    id: 72, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "The Bhabar and Terai regions of the Great Indian Plains differ primarily in:",
+    q_hi: "विशाल भारतीय मैदानों के भाबर और तराई क्षेत्र मुख्य रूप से किसमें भिन्न होते हैं?",
+    opts_en: [
+      "Rainfall and wind direction",
+      "Human settlement patterns",
+      "Permeability of soil and groundwater availability",
+      "Influenced by the Himalayan Rivers"
+    ],
+    opts_hi: [
+      "वर्षा और हवा की दिशा",
+      "मानव बस्ती के पैटर्न",
+      "मिट्टी की पारगम्यता और भूजल की उपलब्धता",
+      "हिमालयी नदियों का प्रभाव"
+    ],
+    ans: 2,
+    sol_en: ["Bhabar: Coarse Pebbles (Streams Sink)", "Terai: Fine Silt / Marsh (Streams Re-emerge)", "Permeability & Groundwater ✓"],
+    sol_hi: ["भाबर: मोटे कंकड़ (नदियाँ लुप्त)", "तराई: महीन गाद / दलदल (नदियाँ पुनः प्रकट)", "मिट्टी की पारगम्यता व भूजल उपलब्धता ✓"],
+    facts_en: ["Sequence N→S: Himalayas → Bhabar → Terai → Bhangar → Khadar", "Dudhwa National Park (UP) lies in the marshy Terai belt"],
+    facts_hi: ["क्रम (उत्तर→दक्षिण): हिमालय → भाबर → तराई → बांगर → खादर", "दुधवा राष्ट्रीय उद्यान (UP) तराई क्षेत्र में स्थित है"],
+    svg: SVG.bhabarTerai()
+  },
+  {
+    id: 73, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "The Golden Quadrilateral connects which of the following cities?",
+    q_hi: "स्वर्णिम चतुर्भुज (Golden Quadrilateral) निम्नलिखित में से किन शहरों को जोड़ता है?",
+    opts_en: [
+      "Chennai, Bangalore, Hyderabad, Kolkata",
+      "Delhi, Mumbai, Chennai, Kolkata",
+      "Delhi, Bhopal, Ahmedabad, Mumbai",
+      "Mumbai, Pune, Hyderabad, Bangalore"
+    ],
+    opts_hi: [
+      "चेन्नई, बेंगलुरु, हैदराबाद, कोलकाता",
+      "दिल्ली, मुंबई, चेन्नई, कोलकाता",
+      "दिल्ली, भोपाल, अहमदाबाद, मुंबई",
+      "मुंबई, पुणे, हैदराबाद, बेंगलुरु"
+    ],
+    ans: 1,
+    sol_en: ["4 Metro Cities (5,846 km • NHAI)", "Delhi – Mumbai – Chennai – Kolkata ✓"],
+    sol_hi: ["4 महानगर (5,846 किमी • NHAI)", "दिल्ली – मुंबई – चेन्नई – कोलकाता ✓"],
+    facts_en: ["Launched 2001 (Atal Bihari Vajpayee), completed 2012", "N–S Corridor (Srinagar–Kanyakumari) & E–W Corridor (Silchar–Porbandar) meet at Jhansi (UP)"],
+    facts_hi: ["2001 में शुरू (अटल बिहारी वाजपेयी), 2012 में पूर्ण", "उत्तर–दक्षिण व पूर्व–पश्चिम कॉरिडोर झाँसी (UP) में मिलते हैं"],
+    svg: SVG.goldenQuad()
+  },
+  {
+    id: 74, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "Which type of irrigation in India involves delivering water drop by drop at the root zone of plants?",
+    q_hi: "भारत में किस प्रकार की सिंचाई में पौधों के जड़ क्षेत्र में बूंद-बूंद करके पानी पहुँचाया जाता है?",
+    opts_en: ["Drip irrigation", "Surface irrigation", "Sub-irrigation", "Sprinkler irrigation"],
+    opts_hi: ["ड्रिप सिंचाई (टपक सिंचाई)", "सतही सिंचाई", "उप-सिंचाई", "स्प्रिंकलर सिंचाई"],
+    ans: 0,
+    sol_en: ["Micro-Irrigation", "Drop-by-Drop at Root Zone", "Drip Irrigation (Saves 40–60% Water) ✓"],
+    sol_hi: ["सूक्ष्म-सिंचाई", "जड़ क्षेत्र में बूंद-बूंद जल", "ड्रिप सिंचाई (40–60% जल बचत) ✓"],
+    facts_en: ["Promoted under PMKSY ('Per Drop More Crop'); Pioneered in Israel", "Ideal for arid regions (Rajasthan, Maharashtra, Gujarat) & orchards"],
+    facts_hi: ["PMKSY ('प्रति बूंद अधिक फसल') के तहत प्रोत्साहित; इज़राइल में विकसित", "शुष्क क्षेत्रों (राजस्थान, महाराष्ट्र, गुजरात) व बागवानी हेतु आदर्श"],
+    svg: SVG.drip()
+  },
+  {
+    id: 75, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following sectors of the western coastal plain extends between Mumbai and Goa?",
+    q_hi: "पश्चिमी तटीय मैदान का निम्नलिखित में से कौन-सा भाग मुंबई और गोवा के बीच फैला हुआ है?",
+    opts_en: ["Karnataka Coast", "Malabar Coast", "Coromandel Coast", "Konkan Coast"],
+    opts_hi: ["कर्नाटक तट", "मालाबार तट", "कोरोमंडल तट", "कोंकण तट"],
+    ans: 3,
+    sol_en: ["West Coast (N → S): Konkan → Kannad → Malabar", "Mumbai ↔ Goa = Konkan Coast ✓"],
+    sol_hi: ["पश्चिमी तट (उ→द): कोंकण → कन्नड़ → मालाबार", "मुंबई ↔ गोवा = कोंकण तट ✓"],
+    facts_en: ["East Coast: Utkal (Odisha) → Northern Circars (AP) → Coromandel (TN)", "Western Coastal Plain is narrower & submerged (forms estuaries, not deltas)"],
+    facts_hi: ["पूर्वी तट: उत्कल (ओडिशा) → उत्तरी सरकार (AP) → कोरोमंडल (TN)", "पश्चिमी तटीय मैदान संकरा व निमग्न है (ज्वारनदमुख बनाता है)"],
+    svg: SVG.konkan()
+  },
+  {
+    id: 76, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "The period of southwest monsoon season in India is:",
+    q_hi: "भारत में दक्षिण-पश्चिम मानसून (Southwest Monsoon) की अवधि क्या है?",
+    opts_en: ["May to September", "June to November", "June to September", "July to December"],
+    opts_hi: ["मई से सितंबर", "जून से नवंबर", "जून से सितंबर", "जुलाई से दिसंबर"],
+    ans: 2,
+    sol_en: ["Advancing / SW Monsoon", "4 Months (June to September)", "~75–80% of India's Annual Rain ✓"],
+    sol_hi: ["आगे बढ़ता / दक्षिण-पश्चिम मानसून", "4 महीने (जून से सितंबर)", "भारत की ~75–80% वार्षिक वर्षा ✓"],
+    facts_en: ["Hits Kerala coast around June 1", "Retreating (NE) Monsoon = October–November (rains in Tamil Nadu)"],
+    facts_hi: ["लगभग 1 जून को केरल तट से टकराता है", "लौटता (उत्तर-पूर्व) मानसून = अक्टूबर–नवंबर (तमिलनाडु में वर्षा)"],
+    svg: SVG.swMonsoon()
+  },
+  {
+    id: 77, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following separates the Andaman from Nicobar Islands?",
+    q_hi: "निम्नलिखित में से कौन अंडमान को निकोबार द्वीप समूह से अलग करता है?",
+    opts_en: ["Ten Degree Channel", "Palk Strait", "Nine Degree Channel", "Six Degree Channel"],
+    opts_hi: ["दस डिग्री चैनल", "पाक जलडमरूमध्य", "नौ डिग्री चैनल", "छह डिग्री चैनल"],
+    ans: 0,
+    sol_en: ["10°N Latitude Channel (~150 km wide)", "Little Andaman ↔ Car Nicobar", "Ten Degree Channel ✓"],
+    sol_hi: ["10°N अक्षांश चैनल (~150 किमी चौड़ा)", "लिटिल अंडमान ↔ कार निकोबार", "दस डिग्री चैनल ✓"],
+    facts_en: ["8° Channel: Minicoy & Maldives | 9° Channel: Minicoy & Lakshadweep", "Duncan Passage: South Andaman & Little Andaman | Palk Strait: India & Sri Lanka"],
+    facts_hi: ["8° चैनल: मिनिकॉय व मालदीव | 9° चैनल: मिनिकॉय व लक्षद्वीप", "डंकन पास: दक्षिण व लिटिल अंडमान | पाक जलडमरूमध्य: भारत व श्रीलंका"],
+    svg: SVG.channels()
+  },
+  {
+    id: 78, chapter: "Physical & World Geo", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following best explains the difference between weather and climate?",
+    q_hi: "निम्नलिखित में से कौन मौसम (Weather) और जलवायु (Climate) के बीच के अंतर की सबसे अच्छी व्याख्या करता है?",
+    opts_en: [
+      "Weather is permanent in nature; climate is temporary in nature",
+      "Weather refers to long-term trends; climate refers to short-term changes",
+      "Weather and climate mean exactly the same phenomenon",
+      "Weather refers to short-term changes; climate refers to long-term patterns"
+    ],
+    opts_hi: [
+      "मौसम स्थायी प्रकृति का होता है; जलवायु अस्थायी होती है",
+      "मौसम दीर्घकालिक प्रवृत्तियों को दर्शाता है; जलवायु अल्पकालिक परिवर्तनों को",
+      "मौसम और जलवायु बिल्कुल एक ही घटना हैं",
+      "मौसम अल्पकालिक परिवर्तनों को दर्शाता है; जलवायु दीर्घकालिक पैटर्न को"
+    ],
+    ans: 3,
+    sol_en: ["Weather = Short-Term (Hours/Days)", "Climate = Long-Term Patterns (30+ Yrs) ✓"],
+    sol_hi: ["मौसम = अल्पकालिक परिवर्तन (घंटे/दिन)", "जलवायु = दीर्घकालिक पैटर्न (30+ वर्ष) ✓"],
+    facts_en: ["Study of weather = Meteorology | Study of climate = Climatology", "Elements of both: Temp, Pressure, Wind, Humidity, Precipitation"],
+    facts_hi: ["मौसम का अध्ययन = मौसम विज्ञान | जलवायु का अध्ययन = जलवायु विज्ञान", "दोनों के तत्व: तापमान, दाब, पवन, आर्द्रता, वर्षण"],
+    svg: SVG.weatherClimate()
+  },
+  {
+    id: 79, chapter: "Indian Geography", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following is a non-metallic natural resource?",
+    q_hi: "निम्नलिखित में से कौन-सा एक अधात्विक (Non-metallic) प्राकृतिक संसाधन है?",
+    opts_en: ["Copper", "Iron ore", "Gold", "Limestone"],
+    opts_hi: ["तांबा", "लौह अयस्क", "सोना", "चूना पत्थर (Limestone)"],
+    ans: 3,
+    sol_en: ["Copper, Iron Ore, Gold = Metallic", "Limestone (CaCO₃) = Non-Metallic Mineral ✓"],
+    sol_hi: ["तांबा, लौह अयस्क, सोना = धात्विक", "चूना पत्थर (CaCO₃) = अधात्विक खनिज ✓"],
+    facts_en: ["Primary raw material for Cement industry & iron smelting", "Rajasthan, MP & AP are top producers; Other non-metals: Mica, Gypsum, Coal"],
+    facts_hi: ["सीमेंट उद्योग और लौह प्रगलन का प्राथमिक कच्चा माल", "राजस्थान, MP व AP शीर्ष उत्पादक; अन्य अधातु: अभ्रक, जिप्सम, कोयला"],
+    svg: SVG.limestone()
+  },
+  {
+    id: 80, chapter: "Physical & World Geo", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following is a correct definition of the word 'tributary'?",
+    q_hi: "निम्नलिखित में से कौन 'सहायक नदी' (Tributary) शब्द की सही परिभाषा है?",
+    opts_en: [
+      "A body of salty water mixing with river water",
+      "A river flowing into a larger river",
+      "A river branching away from another",
+      "A lake at the rivers mouth"
+    ],
+    opts_hi: [
+      "नदी के पानी में मिलने वाला खारे पानी का निकाय",
+      "एक बड़ी नदी में मिलने वाली नदी",
+      "किसी अन्य नदी से अलग होने वाली शाखा नदी",
+      "नदी के मुहाने पर स्थित एक झील"
+    ],
+    ans: 1,
+    sol_en: ["Tributary = Joins INTO Larger River", "Distributary = Branches AWAY (Delta) ✓"],
+    sol_hi: ["सहायक नदी (Tributary) = बड़ी नदी में मिलती है", "वितरिका (Distributary) = मुख्य नदी से अलग होती है ✓"],
+    facts_en: ["Yamuna is the largest tributary of Ganga; Hooghly is a distributary of Ganga", "Estuary = salty sea water mixing with fresh river water"],
+    facts_hi: ["यमुना गंगा की सबसे बड़ी सहायक नदी है; हुगली गंगा की वितरिका है", "ज्वारनदमुख (Estuary) = नदी के मीठे जल का खारे समुद्री जल से मिलना"],
+    svg: SVG.tributary()
+  }
+];
+
+/* ============================================================================
+   3. APP STATE & DRIFT-FREE SINGLE-TICKER ENGINE (30s / QUESTION)
+   ============================================================================ */
+let activeChapter = "ALL";
+let questions = [];
+let qState = [];
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let isAdvancing = false;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+// Web Audio Chime
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2400);
+}
+
+/* ============================================================================
+   4. LOCALSTORAGE TRACKER DATA MODEL (SHARED KEY)
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1/3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function getChapterLabel(code) {
+  if (code === "ALL") return "Geography — Part 2";
+  return `Geography P2 — ${code}`;
+}
+
+/* ============================================================================
+   5. INITIALIZATION & CHAPTER FILTER TABS
+   ============================================================================ */
+function renderChapterTabs() {
+  const indCnt = ALL_QUESTIONS.filter(q => q.chapter === "Indian Geography").length;
+  const phyCnt = ALL_QUESTIONS.filter(q => q.chapter === "Physical & World Geo").length;
+  const tabs = [
+    { code: "ALL", label: `All Questions (${ALL_QUESTIONS.length})` },
+    { code: "Indian Geography", label: `Indian Geography (${indCnt})` },
+    { code: "Physical & World Geo", label: `Physical & World Geo (${phyCnt})` }
+  ];
+  document.getElementById("chapterTabs").innerHTML = tabs.map(t =>
+    `<button class="chap-pill ${activeChapter === t.code ? 'active' : ''}" onclick="requestChapterSwitch('${t.code}')">${t.label}</button>`
+  ).join("");
+}
+
+function requestChapterSwitch(code) {
+  if (code === activeChapter) return;
+  const hasProgress = qState.some(s => s.selected !== null || s.qSpent > 3);
+  if (hasProgress && !isSubmitted) {
+    openModal(
+      "Switch Sub-Topic?",
+      `<p style="line-height:1.6;color:#334155;">Switching to <strong>${getChapterLabel(code)}</strong> will restart the current attempt timer without submitting your current answers. Continue?</p>`,
+      `<button class="hdr-btn" onclick="closeModal()">Stay Here</button>
+       <button class="btn-primary" onclick="closeModal(); initTest('${code}')">Switch</button>`
+    );
+  } else {
+    initTest(code);
+  }
+}
+
+function initTest(chapCode = activeChapter) {
+  stopTicker();
+  activeChapter = chapCode;
+  questions = chapCode === "ALL"
+    ? ALL_QUESTIONS.slice()
+    : ALL_QUESTIONS.filter(q => q.chapter === chapCode);
+
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qRemaining: TEST_META.secPerQuestion,
+    qSpent: 0,
+    locked: false,
+    timedOut: false
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  isPaused = false;
+  isSubmitted = false;
+  isAdvancing = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(getChapterLabel(activeChapter)) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent = `RRB NTPC 2025–26 CBT-1 — ${getChapterLabel(activeChapter)}`;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderChapterTabs();
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+/* ============================================================================
+   6. DRIFT-FREE SINGLE MASTER TICKER (1000ms, 30s PER QUESTION)
+   ============================================================================ */
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted || isAdvancing) return;
+    const st = qState[currentIdx];
+    if (!st) return;
+
+    if (st.locked) {
+      advanceAfterTimeout();
+      return;
+    }
+
+    if (st.qRemaining > 0) {
+      st.qRemaining -= 1;
+      st.qSpent += 1;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+    }
+
+    if (st.qRemaining <= 0) {
+      isAdvancing = true;
+      st.qRemaining = 0;
+      st.locked = true;
+      st.timedOut = true;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+      renderPaletteAndCounts();
+      playChime();
+      showToast(`⏰ Time up for Q${currentIdx + 1} (30s) — Auto-advancing...`, "warn");
+
+      setTimeout(() => {
+        advanceAfterTimeout();
+        isAdvancing = false;
+      }, 450);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) {
+    clearInterval(masterTicker);
+    masterTicker = null;
+  }
+}
+
+function advanceAfterTimeout() {
+  if (isSubmitted) return;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < questions.length; i++) {
+    if (!qState[i].locked) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!qState[i].locked) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx !== -1) {
+    goToQuestion(nextIdx);
+  } else {
+    showToast("⏰ All questions completed — Auto-submitting test!", "success");
+    submitTest(true);
+  }
+}
+
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateQuestionTimerUI() {
+  const st = qState[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const txt = document.getElementById("qTimerText");
+  const bar = document.getElementById("qProgressFill");
+  txt.textContent = formatMMSS(st.qRemaining);
+
+  const pct = (st.qRemaining / TEST_META.secPerQuestion) * 100;
+  bar.style.width = pct + "%";
+
+  pill.classList.remove("warn", "danger");
+  bar.classList.remove("warn", "danger");
+  if (st.qRemaining <= 5) {
+    pill.classList.add("danger");
+    bar.classList.add("danger");
+  } else if (st.qRemaining <= 10) {
+    pill.classList.add("warn");
+    bar.classList.add("warn");
+  }
+}
+
+function updateTotalTimerDisplay() {
+  const totalRem = qState.reduce((acc, s) => acc + s.qRemaining, 0);
+  const h = String(Math.floor(totalRem / 3600)).padStart(2, "0");
+  const m = String(Math.floor((totalRem % 3600) / 60)).padStart(2, "0");
+  const s = String(totalRem % 60).padStart(2, "0");
+  document.getElementById("totHrs").textContent = h;
+  document.getElementById("totMin").textContent = m;
+  document.getElementById("totSec").textContent = s;
+}
+
+/* ============================================================================
+   7. RENDERING ACTIVE QUESTION & PALETTE
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("qLockedBadge").classList.toggle("hidden", !st.locked);
+  document.getElementById("bookmarkBtn").classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''} ${st.locked ? 'locked' : ''}"
+         onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("clearRespBtn").disabled = st.locked;
+  document.getElementById("markReviewBtn").disabled = st.locked;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  const st = qState[currentIdx];
+  if (st.locked) {
+    showToast("🔒 Time expired for this question — response is locked.", "warn");
+    return;
+  }
+  st.selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  const st = qState[currentIdx];
+  if (st.locked) return;
+  st.selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked) st.marked = true;
+  renderPaletteAndCounts();
+  moveToNextManual();
+}
+
+function saveAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked && st.selected !== null) st.marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) {
+    openSubmitModal();
+  } else {
+    moveToNextManual();
+  }
+}
+
+function moveToNextManual() {
+  if (currentIdx < questions.length - 1) goToQuestion(currentIdx + 1);
+  else goToQuestion(0);
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">
+      ${idx + 1}
+      ${st.locked ? '<span class="pal-lock">🔒</span>' : ''}
+    </button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your 30-second question timer and total timer are safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Time Left on Q: <strong>${formatMMSS(qState[currentIdx].qRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   8. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0, locked = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++;
+    else unattempted++;
+    if (st.marked) marked++;
+    if (st.locked) locked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${getChapterLabel(activeChapter)}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Timed Out 🔒</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${locked}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0, totalTime = 0;
+  const wrongQIds = [];
+  const chapMap = {};
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    totalTime += st.qSpent;
+    if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+    chapMap[q.chapter].total++;
+
+    if (st.selected === null) {
+      skipped++;
+      chapMap[q.chapter].skipped++;
+    } else if (st.selected === q.ans) {
+      right++;
+      chapMap[q.chapter].right++;
+    } else {
+      wrong++;
+      chapMap[q.chapter].wrong++;
+      wrongQIds.push("Q" + q.id);
+    }
+  });
+
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = getChapterLabel(activeChapter);
+  const prevAttemptsForChap = db.records.filter(r => r.chapter === chapLabel).length;
+  const attemptNum = prevAttemptsForChap + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+  const dayNum = uniqueDates.size;
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${dayNum} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right,
+    wrong,
+    attempted,
+    unattempted: skipped,
+    score: rawScore,
+    totalMarks,
+    accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false,
+    date: today,
+    timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.join(", ")}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal(chapMap);
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal(chapMapArg = null) {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const chapMap = chapMapArg || {};
+  if (!chapMapArg) {
+    questions.forEach((q, idx) => {
+      const st = qState[idx];
+      if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+      chapMap[q.chapter].total++;
+      if (st.selected === null) chapMap[q.chapter].skipped++;
+      else if (st.selected === q.ans) chapMap[q.chapter].right++;
+      else chapMap[q.chapter].wrong++;
+    });
+  }
+
+  const chapRows = Object.entries(chapMap).map(([ch, d]) => {
+    const att = d.right + d.wrong;
+    const sc = (d.right - d.wrong * TEST_META.negMark).toFixed(2);
+    const acc = att > 0 ? ((d.right / att) * 100).toFixed(1) + "%" : "-";
+    return `<tr><td><strong>${ch}</strong></td><td>${d.right}</td><td>${d.wrong}</td><td>${d.skipped}</td><td><strong>${sc}/${d.total}</strong></td><td>${acc}</td></tr>`;
+  }).join("");
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Sub-Topic Breakdown</h4>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table class="trk-tbl">
+        <thead><tr><th>Sub-Topic</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${chapRows}</tbody>
+      </table>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   9. SOLUTION REVIEW ENGINE (10-SECOND GRAPHIC CARD FORMAT)
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solBreadcrumbTitle").textContent = `RRB NTPC 2025–26 CBT-1 — ${getChapterLabel(activeChapter)}`;
+  document.getElementById("solHeaderTitle").textContent = `RRB NTPC 2025–26 CBT-1 — ${getChapterLabel(activeChapter)} Solutions`;
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("solPartHeading").textContent = activeChapter === "ALL" ? `Geography — Part 2 (${questions.length} Qs)` : activeChapter;
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("solAutoNextBadge").classList.toggle("hidden", !st.timedOut);
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = opts.map((opt, idx) => {
+    let cls = "";
+    let rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) {
+        cls = "correct-opt";
+        rightIcon = `<span class="sol-mark-icon ok">✓</span>`;
+      } else if (idx === activeSelection && idx !== q.ans) {
+        cls = "wrong-opt";
+        rightIcon = `<span class="sol-mark-icon bad">✕</span>`;
+      }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${opt}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the 10-second visual card.</div>`;
+  } else {
+    const kws = currentLang === "hi" ? q.sol_hi : q.sol_en;
+    const facts = currentLang === "hi" ? q.facts_hi : q.facts_en;
+    const flowHtml = kws.map((k, i) =>
+      `<span class="kw-chip ${i === kws.length - 1 ? 'ans-chip' : ''}">${k}</span>` +
+      (i < kws.length - 1 ? `<span class="kw-arrow">→</span>` : "")
+    ).join("");
+    const factsHtml = facts.map(f => `<div class="fact-pill"><span>•</span><span>${f}</span></div>`).join("");
+
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>⚡ 10-Sec Visual Card (Q${q.id} — ${q.chapter})</span>
+        <span style="color:#15803d;">Correct: (${letters[q.ans]})</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-visual-left">
+          <div class="kw-flow">${flowHtml}</div>
+          <div class="facts-box">
+            <div class="facts-hdr">⚡ ${currentLang === "hi" ? "संबंधित परीक्षा तथ्य" : "Related Exam Facts"}</div>
+            ${factsHtml}
+          </div>
+        </div>
+        <div class="sol-svg-box">${q.svg}</div>
+      </div>
+    `;
+  }
+}
+
+function retakeTest() {
+  initTest(activeChapter);
+}
+
+/* ============================================================================
+   10. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.analysed = !rec.analysed;
+    saveTrackerDB(db);
+    renderTrackerTab1();
+  }
+}
+
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.notes = val;
+    saveTrackerDB(db);
+  }
+}
+
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) {
+    db.settings[field] = num;
+    saveTrackerDB(db);
+    renderTrackerTab2();
+  }
+}
+
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i] + "T00:00:00");
+    const d2 = new Date(dates[i + 1] + "T00:00:00");
+    if (Math.round((d1 - d2) / 86400000) === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function renderTrackerTab1() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Finish and submit any mock test (Attempt 1, Attempt 2, Day 3...) and your score will automatically appear here.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td>
+      <td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td>
+      <td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;">
+        <button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button>
+      </td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr>
+              <th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th>
+              <th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th>
+              <th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th>
+              <th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td>
+              <td>${avgAcc}%</td>
+              <td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.data.forEach((v, i) => {
+        paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+    }
+  });
+
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => {
+    if (i % step === 0 || i === n - 1) {
+      xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+    }
+  });
+
+  const legend = seriesList.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`
+  ).join("");
+
+  return `<div>${legend}</div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      ${grid}${paths}${xLbls}
+    </svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH;
+    const hW = (r.wrong / total) * plotH;
+    const hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;">
+      <span><span class="dot g"></span> Right</span>
+      <span><span class="dot r"></span> Wrong</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt);
+  const R = 54, C = 2 * Math.PI * R;
+  const pR = (right / total) * C;
+  const pW = (wrong / total) * C;
+  const pU = (unatt / total) * C;
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div>
+  </div>`;
+}
+
+function renderTrackerTab2() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0);
+  const totW = recs.reduce((a, r) => a + r.wrong, 0);
+  const totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs);
+  const analysed = recs.filter(r => r.analysed).length;
+
+  const labels = recs.map((_, i) => `#${i + 1}`);
+  const scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => {
+    const slice = scores.slice(Math.max(0, i - 2), i + 1);
+    return Number((slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(1));
+  });
+  const targetArr = scores.map(() => target);
+  const accArr = recs.map(r => r.accuracy);
+
+  const byChap = {};
+  recs.forEach(r => {
+    if (!byChap[r.chapter]) byChap[r.chapter] = [];
+    byChap[r.chapter].push(r.scorePct);
+  });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+        <span>${ch} (${arr.length} att.)</span><span>${avg}%</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %:
+          <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)">
+        </label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Actual %", data: scores, color: "#3b28cc" },
+          { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true },
+          { name: "Target", data: targetArr, color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>2. Accuracy % Trend</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Accuracy %", data: accArr, color: "#0284c7" },
+          { name: "80% Goal", data: accArr.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>
+        ${buildStackedBarSVG(recs)}
+      </div>
+      <div class="chart-box">
+        <h4>4. Overall Question Mix (All Attempts)</h4>
+        ${buildDonutSVG(totR, totW, totU)}
+      </div>
+      <div class="chart-box" style="grid-column: 1 / -1;">
+        <h4>5. Chapter-Wise Average Score %</h4>
+        ${chapBarHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderTrackerTab3() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    const high = Math.max(...arr.map(r => r.scorePct));
+    const low = Math.min(...arr.map(r => r.scorePct));
+    const avgAcc = arr.reduce((a, r) => a + r.accuracy, 0) / n;
+    const avgR = arr.reduce((a, r) => a + r.right, 0) / n;
+    const avgW = arr.reduce((a, r) => a + r.wrong, 0) / n;
+    return { n, avgScore, high, low, avgAcc, avgR, avgW, gap: avgScore - target };
+  };
+
+  const stAll = calcStats(recs);
+  const st5 = calcStats(recs.slice(-5));
+  const st3 = calcStats(recs.slice(-3));
+
+  const chapTotals = {};
+  recs.forEach(r => {
+    if (!chapTotals[r.chapter]) chapTotals[r.chapter] = [];
+    chapTotals[r.chapter].push(r.scorePct);
+  });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => {
+    const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+    if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; }
+  });
+
+  const insights = [];
+  insights.push({
+    cls: stAll.gap >= 0 ? "good" : "warn",
+    text: stAll.gap >= 0
+      ? `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% cut-off target. Keep the consistency!`
+      : `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target. Cut down wrong answers and revise weak chapters.`
+  });
+
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({
+      cls: diff > 1 ? "good" : diff < -1 ? "bad" : "",
+      text: diff > 1
+        ? `<strong>Recent Momentum (Last 3):</strong> Improving! Your last ${st3.n} attempts average <strong>+${diff.toFixed(1)}% higher</strong> than your overall average.`
+        : diff < -1
+          ? `<strong>Recent Momentum (Last 3):</strong> Dip detected — your last ${st3.n} attempts average <strong>${Math.abs(diff).toFixed(1)}% lower</strong> than your overall average.`
+          : `<strong>Recent Momentum (Last 3):</strong> Steady form — recent scores closely match your overall average.`
+    });
+  }
+
+  insights.push({
+    cls: stAll.avgAcc < 80 ? "bad" : "good",
+    text: stAll.avgAcc < 80
+      ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Avoid blind guesses — every wrong answer deducts 1/3 mark.`
+      : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — now focus on speed inside the 30-second timer.`
+  });
+
+  if (weakestChap) {
+    insights.push({
+      cls: "warn",
+      text: `<strong>Focus Area:</strong> Lowest average is in <strong>${weakestChap}</strong> (${weakestAvg.toFixed(1)}%). Re-attempt this chapter daily for 7 days to lock in speed and accuracy.`
+    });
+  }
+
+  const last5Rows = recs.slice(-5).map(r => `
+    <tr>
+      <td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+            <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+            <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+            <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+            <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+            <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS — WHAT YOUR NUMBERS SAY</div>
+      <div class="insight-list">
+        ${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead>
+          <tbody>${last5Rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="RBE / Testbook"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 8"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="60"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="10"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. Coasts, Waterways, Monsoon"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong;
+  const unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({
+    id: "ext_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: chapAtt,
+    dayLabel: platform,
+    platform,
+    chapter,
+    right, wrong, attempted, unattempted,
+    score, totalMarks, accuracy, scorePct,
+    analysed: false, date, timeSec: 0, notes
+  });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    const row = [
+      i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`,
+      r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct,
+      r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`
+    ];
+    lines.push(row.join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  const db = loadTrackerDB();
+  downloadBlob(JSON.stringify(db, null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid file");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => {
+        if (!existingIds.has(r.id)) { db.records.push(r); added++; }
+      });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) {
+      showToast("Invalid tracker JSON file.", "warn");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   11. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${q.chapter} • PDF Q${q.id})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>
+  `).join("");
+  openModal("📄 Full Question Paper", list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam & 30-Second Timer Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Strict 30-Second Auto-Advance:</strong> Every Geography question has strictly <strong>30 seconds (00:30)</strong>. At <code>00:00</code>, the question locks (🔒) and automatically advances to the next unlocked question.</li>
+      <li><strong>10-Second Visual Cards:</strong> After submitting, every question displays keyword flow-chips, a custom inline SVG diagram, and 2 related exam facts in both EN &amp; HI.</li>
+      <li><strong>Automatic Daily Tracker:</strong> Every submitted test automatically logs Attempt 1, Attempt 2, Day 3... into <strong>📊 My Tracker</strong> (<code>sk_attarul_cbt_master_tracker_v1</code>) with 5 offline SVG charts and Last 3 vs Last 5 analysis.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+// Start Test 8 on load
+initTest("ALL");
+</script>
+</body>
+</html>
