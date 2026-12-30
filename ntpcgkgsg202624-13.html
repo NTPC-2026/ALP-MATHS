@@ -1,0 +1,3382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB NTPC 2025–26 — Modern History (Part 2)</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 6px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-locked-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.warn { background: #fef3c7; color: #b45309; }
+  .q-timer-pill.danger {
+    background: #fee2e2;
+    color: #dc2626;
+    animation: pulseDanger 0.8s infinite;
+  }
+  @keyframes pulseDanger {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* 30s Progress Strip */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger { background: var(--red); }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover:not(.locked) {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-item.locked { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .pal-lock {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    font-size: 10px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 0 2px;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .auto-next-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #b45309;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt {
+    background: #dcfce7;
+    border-color: #86efac;
+  }
+  .sol-opt.wrong-opt {
+    background: #fee2e2;
+    border-color: #fca5a5;
+  }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  /* 10-Second Graphic Revision Card */
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    max-width: 780px;
+  }
+  .sol-box-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .sol-visual-left {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .kw-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .kw-chip {
+    background: #eef2ff;
+    color: #1e1b4b;
+    border: 1px solid #c7d2fe;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .sol-trick {
+    padding: 9px 12px;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 9px;
+    font-size: 12.5px;
+    color: #713f12;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background: #fff;
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .f-pill {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 30px;
+  }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.trk-tbl th {
+    background: #1e293b;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  table.trk-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff;
+    font-weight: 800;
+    color: #1e1b4b;
+    border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 12px;
+    min-width: 150px;
+    background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 16px;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #475569;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 14.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB NTPC 2025–26 — Modern History (Part 2)</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle 30s chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs"></div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">Modern History — Part 2 • Q38</span>
+          <span class="q-locked-badge hidden" id="qLockedBadge">🔒 Time Up (Locked)</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill">⏱ <span id="qTimerText">00:30</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">17</span>:
+              <span class="time-seg" id="totSec">30</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">35</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">RRB NTPC 2025–26 — Modern History (Part 2)</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">RRB NTPC 2025–26 — Modern History (Part 2) Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 35</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">Modern History — Part 2 • Q38</span>
+            <span class="auto-next-tag hidden" id="solAutoNextBadge">⏱ Auto-Next (30s)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 35</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">Modern History — Part 2 (35 Qs)</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. TEST METADATA & CUSTOM INLINE SVG GRAPHIC BUILDERS (230x150 — OFFLINE)
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB NTPC 2025–26 — Modern History (Part 2)",
+  posMark: 1,
+  negMark: 1/3,
+  negDisplay: "-0.33",
+  secPerQuestion: 30,
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+const SVG = {
+  card: (icon, title, l1, l2, accent = "#3b28cc", bg = "#eef2ff") => `<svg width="230" height="150" viewBox="0 0 230 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="150" rx="9" fill="${bg}" stroke="${accent}" stroke-width="1.6"/>
+    <rect width="230" height="30" rx="9" fill="${accent}"/>
+    <text x="115" y="20" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">${icon} ${title}</text>
+    <rect x="12" y="42" width="206" height="42" rx="7" fill="#fff" stroke="#cbd5e1"/>
+    <text x="115" y="67" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">${l1}</text>
+    <rect x="12" y="94" width="206" height="42" rx="7" fill="#dcfce7" stroke="#86efac"/>
+    <text x="115" y="119" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">${l2}</text>
+  </svg>`,
+
+  flow: (title, s1, s2, s3, accent = "#3b28cc") => `<svg width="230" height="150" viewBox="0 0 230 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="150" rx="9" fill="#fff" stroke="#e2e8f0"/>
+    <text x="115" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="${accent}">${title}</text>
+    <rect x="14" y="26" width="202" height="28" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="115" y="44" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e1b4b">${s1}</text>
+    <text x="115" y="65" text-anchor="middle" font-size="11" font-weight="900" fill="${accent}">↓</text>
+    <rect x="14" y="69" width="202" height="28" rx="6" fill="#e0f2fe" stroke="#7dd3fc"/>
+    <text x="115" y="87" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">${s2}</text>
+    <text x="115" y="108" text-anchor="middle" font-size="11" font-weight="900" fill="#16a34a">↓</text>
+    <rect x="14" y="112" width="202" height="28" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="115" y="130" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">${s3}</text>
+  </svg>`,
+
+  compare: (title, lHdr, lSub, rHdr, rSub, lCol = "#16a34a", rCol = "#dc2626") => `<svg width="230" height="150" viewBox="0 0 230 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="150" rx="9" fill="#fff"/>
+    <text x="115" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f172a">${title}</text>
+    <rect x="10" y="28" width="100" height="106" rx="8" fill="#dcfce7" stroke="${lCol}" stroke-width="1.8"/>
+    <text x="60" y="58" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">${lHdr}</text>
+    <text x="60" y="88" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">${lSub}</text>
+    <rect x="120" y="28" width="100" height="106" rx="8" fill="#fee2e2" stroke="${rCol}" stroke-width="1.6"/>
+    <text x="170" y="58" text-anchor="middle" font-size="9.5" font-weight="900" fill="#b91c1c">${rHdr}</text>
+    <text x="170" y="88" text-anchor="middle" font-size="8.5" font-weight="800" fill="#7f1d1d">${rSub}</text>
+  </svg>`,
+
+  timeline: (title, pts) => {
+    const xs = [26, 115, 204];
+    let nodes = "";
+    pts.forEach((p, i) => {
+      const x = xs[i];
+      const col = p.hl ? "#16a34a" : "#64748b";
+      nodes += `<circle cx="${x}" cy="64" r="${p.hl ? 9 : 6}" fill="${col}"/>
+        <text x="${x}" y="44" text-anchor="middle" font-size="9" font-weight="900" fill="${col}">${p.yr}</text>
+        <text x="${x}" y="88" text-anchor="middle" font-size="8" font-weight="800" fill="#334155">${p.lbl}</text>`;
+    });
+    return `<svg width="230" height="150" viewBox="0 0 230 150" xmlns="http://www.w3.org/2000/svg">
+      <rect width="230" height="150" rx="9" fill="#fff"/>
+      <text x="115" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#3b28cc">${title}</text>
+      <line x1="20" y1="64" x2="210" y2="64" stroke="#cbd5e1" stroke-width="3"/>
+      ${nodes}
+      <rect x="14" y="106" width="202" height="28" rx="6" fill="#dcfce7" stroke="#86efac"/>
+      <text x="115" y="124" text-anchor="middle" font-size="9" font-weight="900" fill="#15803d">Key Chronological Milestone ✓</text>
+    </svg>`;
+  },
+
+  gridHarappa: () => `<svg width="230" height="150" viewBox="0 0 230 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="150" rx="9" fill="#f8fafc"/>
+    <text x="115" y="17" text-anchor="middle" font-size="9.5" font-weight="900" fill="#3b28cc">Harappan 90° Grid &amp; Covered Drains</text>
+    <rect x="20" y="26" width="190" height="84" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <line x1="20" y1="68" x2="210" y2="68" stroke="#475569" stroke-width="8"/>
+    <line x1="115" y1="26" x2="115" y2="110" stroke="#475569" stroke-width="8"/>
+    <line x1="20" y1="68" x2="210" y2="68" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,3"/>
+    <line x1="115" y1="26" x2="115" y2="110" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,3"/>
+    <rect x="14" y="118" width="202" height="24" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="115" y="134" text-anchor="middle" font-size="9" font-weight="900" fill="#15803d">Both I (90° Streets) &amp; II (Stone Drains) ✓</text>
+  </svg>`
+};
+
+/* ============================================================================
+   2. ALL 35 VERIFIED QUESTIONS — TEST 13: MODERN HISTORY PART 2 (Q38–Q73)
+   ============================================================================ */
+const ALL_QUESTIONS = [
+  {
+    id: 38, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following theories was propounded in Dadabhai Naoroji's 1901 book Poverty and Un-British Rule in India?",
+    q_hi: "दादाभाई नौरोजी की 1901 की पुस्तक 'पॉवर्टी एंड अन-ब्रिटिश रूल इन इंडिया' में निम्नलिखित में से कौन-सा सिद्धांत प्रतिपादित किया गया था?",
+    opts_en: ["Two Nation Theory", "Doctrine of Lapse Theory", "Subsidiary Alliance Theory", "Drain of Wealth Theory"],
+    opts_hi: ["द्वि-राष्ट्र सिद्धांत", "व्यपगत का सिद्धांत (Doctrine of Lapse)", "सहायक संधि सिद्धांत", "धन निकासी का सिद्धांत (Drain of Wealth)"],
+    ans: 3,
+    kw_en: ["Book (1901) → Poverty & Un-British Rule in India", "Concept → Unilateral flow of India's wealth to Britain (Home Charges, profits, pensions)", "Author → Dadabhai Naoroji"],
+    kw_hi: ["पुस्तक (1901) → पॉवर्टी एंड अन-ब्रिटिश रूल इन इंडिया", "सिद्धांत → भारत से ब्रिटेन की ओर धन का एकतरफा प्रवाह", "लेखक → दादाभाई नौरोजी"],
+    facts_en: "★ Fact 1: Known as \"Grand Old Man of India\"; 1st Indian MP in British House of Commons (1892). ★ Fact 2: First to estimate India's National Income (1867–68: ₹20/capita).",
+    facts_hi: "★ तथ्य 1: \"ग्रैंड ओल्ड मैन ऑफ इंडिया\"; ब्रिटिश हाउस ऑफ कॉमन्स में प्रथम भारतीय सांसद (1892)। ★ तथ्य 2: भारत की राष्ट्रीय आय का प्रथम अनुमान (1867–68: ₹20/व्यक्ति)।",
+    svg: SVG.flow("Drain of Wealth (1901)", "India (Taxes & Raw Materials)", "Unilateral Flow to Britain", "Dadabhai Naoroji ✓")
+  },
+  {
+    id: 39, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which event best signalled the decline of Portuguese power in India and the emergence of British and Dutch influence?",
+    q_hi: "किस घटना ने भारत में पुर्तगाली शक्ति के पतन और ब्रिटिश व डच प्रभाव के उदय का सबसे स्पष्ट संकेत दिया?",
+    opts_en: ["Treaty of Aix-la-Chapelle (1748)", "Establishment of Madras by the English (1639)", "Anglo-Persian capture of Hormuz (1622)", "Battle of Plassey (1757)"],
+    opts_hi: ["एक्स-ला-शैपेल की संधि (1748)", "अंग्रेजों द्वारा मद्रास की स्थापना (1639)", "आंग्ल-फारसी द्वारा होर्मुज पर कब्जा (1622)", "प्लासी का युद्ध (1757)"],
+    ans: 2,
+    kw_en: ["Event → Anglo-Persian Capture of Hormuz (1622)", "Impact → Ended Portuguese Persian Gulf monopoly", "Rise → British (EIC) & Dutch (VOC) naval dominance"],
+    kw_hi: ["घटना → होर्मुज पर आंग्ल-फारसी कब्जा (1622)", "प्रभाव → फारस की खाड़ी में पुर्तगाली एकाधिकार समाप्त", "उदय → ब्रिटिश व डच समुद्री वर्चस्व"],
+    facts_en: "★ Fact 1: Battle of Swally (1612, Surat) was the first major British naval defeat of the Portuguese. ★ Fact 2: Portuguese were first to arrive (1498) & last to leave Goa (1961).",
+    facts_hi: "★ तथ्य 1: स्वाली का युद्ध (1612, सूरत) पुर्तगालियों पर अंग्रेजों की पहली बड़ी नौसैनिक जीत थी। ★ तथ्य 2: पुर्तगाली सबसे पहले आए (1498) और सबसे अंत में गोवा से गए (1961)।",
+    svg: SVG.timeline("Portuguese Decline", [{yr:"1612",lbl:"Swally",hl:false},{yr:"1622",lbl:"Hormuz ✓",hl:true},{yr:"1639",lbl:"Madras",hl:false}])
+  },
+  {
+    id: 40, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which new weapon led to Mangal Pandey's agitation as a sepoy of the 34th Bengal Native Infantry?",
+    q_hi: "34वीं बंगाल नेटिव इन्फैंट्री के सिपाही मंगल पांडे के विद्रोह का कारण कौन-सा नया हथियार बना?",
+    opts_en: ["Brown Bess musket", "Enfield rifle", "Snider rifle", "Matchlock gun"],
+    opts_hi: ["ब्राउन बेस मस्केट", "एनफील्ड राइफल", "स्नाइडर राइफल", "मैचलॉक बंदूक"],
+    ans: 1,
+    kw_en: ["Weapon → Pattern 1853 Enfield Rifle (replaced Brown Bess)", "Trigger → Greased paper cartridges (cow & pig fat)", "Date/Place → 29 March 1857, Barrackpore"],
+    kw_hi: ["हथियार → पैटर्न 1853 एनफील्ड राइफल", "कारण → गाय व सूअर की चर्बी वाले कारतूस", "तिथि/स्थान → 29 मार्च 1857, बैरकपुर"],
+    facts_en: "★ Fact 1: Mangal Pandey was hanged on 8 April 1857. ★ Fact 2: Main 1857 Revolt erupted at Meerut on 10 May 1857.",
+    facts_hi: "★ तथ्य 1: मंगल पांडे को 8 अप्रैल 1857 को फाँसी दी गई। ★ तथ्य 2: मुख्य 1857 विद्रोह 10 मई 1857 को मेरठ से शुरू हुआ।",
+    svg: SVG.flow("1857 Revolt Spark", "Brown Bess Musket Replaced", "1853 Enfield Rifle (Greased)", "29 Mar 1857: Barrackpore ✓", "#dc2626")
+  },
+  {
+    id: 41, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Who among the following is credited with establishing the 'Servants of India Society' to promote education and social reforms during the Indian National Movement?",
+    q_hi: "भारतीय राष्ट्रीय आंदोलन के दौरान शिक्षा और सामाजिक सुधारों को बढ़ावा देने के लिए 'सर्वेंट्स ऑफ इंडिया सोसाइटी' की स्थापना का श्रेय किसे दिया जाता है?",
+    opts_en: ["Lala Lajpat Rai", "Gopal Krishna Gokhale", "Bipin Chandra Pal", "Dadabhai Naoroji"],
+    opts_hi: ["लाला लाजपत राय", "गोपाल कृष्ण गोखले", "बिपिन चंद्र पाल", "दादाभाई नौरोजी"],
+    ans: 1,
+    kw_en: ["Founder → Gopal Krishna Gokhale", "Year & Place → 12 June 1905, Pune (Maharashtra)", "Goal → Train dedicated social & political workers"],
+    kw_hi: ["संस्थापक → गोपाल कृष्ण गोखले", "वर्ष/स्थान → 12 जून 1905, पुणे", "उद्देश्य → समाज सुधार व राष्ट्रीय सेवा हेतु कार्यकर्ता तैयार करना"],
+    facts_en: "★ Fact 1: Gokhale was the political guru of Mahatma Gandhi & M.A. Jinnah. ★ Fact 2: Presided over INC Banaras Session (1905); started newspaper 'The Hitavada' (1911).",
+    facts_hi: "★ तथ्य 1: गोखले महात्मा गांधी और जिन्ना के राजनीतिक गुरु थे। ★ तथ्य 2: 1905 बनारस कांग्रेस अधिवेशन की अध्यक्षता की; 'द हितवाद' (1911) शुरू किया।",
+    svg: SVG.card("🏛️", "SERVANTS OF INDIA SOCIETY", "GOPAL KRISHNA GOKHALE ✓", "12 June 1905 • Pune (Maharashtra)", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 42, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following Act first provided for the Indian representation in the legislative process?",
+    q_hi: "निम्नलिखित में से किस अधिनियम ने पहली बार विधायी प्रक्रिया में भारतीय प्रतिनिधित्व का प्रावधान किया?",
+    opts_en: ["Charter Act, 1853", "Pitt's India Act, 1784", "Government of India Act, 1858", "Indian Councils Act, 1861"],
+    opts_hi: ["चार्टर अधिनियम, 1853", "पिट्स इंडिया एक्ट, 1784", "भारत शासन अधिनियम, 1858", "भारतीय परिषद अधिनियम, 1861"],
+    ans: 3,
+    kw_en: ["Act → Indian Councils Act, 1861 (Viceroy: Lord Canning)", "First 3 Nominated Indians (1862) → Raja of Benaras, Maharaja of Patiala, Sir Dinkar Rao", "Also → Portfolio System & Ordinance power"],
+    kw_hi: ["अधिनियम → भारतीय परिषद अधिनियम, 1861 (लॉर्ड कैनिंग)", "प्रथम 3 मनोनीत भारतीय → बनारस के राजा, पटियाला के महाराजा, सर दिनकर राव", "अन्य → पोर्टफोलियो प्रणाली"],
+    facts_en: "★ Fact 1: Restored legislative powers to Bombay & Madras Presidencies. ★ Fact 2: Indian Councils Act, 1909 introduced separate electorates (Morley-Minto).",
+    facts_hi: "★ तथ्य 1: बंबई व मद्रास प्रेसीडेंसी की विधायी शक्तियाँ बहाल कीं। ★ तथ्य 2: 1909 के अधिनियम ने पृथक निर्वाचक मंडल शुरू किया।",
+    svg: SVG.card("⚖️", "INDIAN COUNCILS ACT, 1861", "1st Indian Legislative Nominees ✓", "Portfolio System • Ordinance Power", "#15803d", "#f0fdf4")
+  },
+  {
+    id: 43, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following laws stipulated the establishment of Supreme Court in 1774 in Calcutta in India?",
+    q_hi: "निम्नलिखित में से किस कानून ने 1774 में कलकत्ता में सर्वोच्च न्यायालय की स्थापना का प्रावधान किया?",
+    opts_en: ["Government of India Act, 1858", "Regulating Act of 1773", "Pitt's India Act, 1784", "Charter Act of 1813"],
+    opts_hi: ["भारत शासन अधिनियम, 1858", "रेगुलेटिंग एक्ट, 1773", "पिट्स इंडिया एक्ट, 1784", "चार्टर अधिनियम, 1813"],
+    ans: 1,
+    kw_en: ["Act → Regulating Act of 1773", "Court → Supreme Court at Fort William, Calcutta (1774)", "Composition → 1 Chief Justice (Sir Elijah Impey) + 3 Judges"],
+    kw_hi: ["कानून → रेगुलेटिंग एक्ट, 1773", "स्थापना → 1774, फोर्ट विलियम (कलकत्ता)", "प्रथम मुख्य न्यायाधीश → सर एलिजा इम्पे (+ 3 न्यायाधीश)"],
+    facts_en: "★ Fact 1: Created post of Governor-General of Bengal (First: Lord Warren Hastings). ★ Fact 2: Federal Court of India was set up later under GoI Act 1935 (1937).",
+    facts_hi: "★ तथ्य 1: बंगाल के गवर्नर-जनरल का पद सृजित (प्रथम: वॉरेन हेस्टिंग्स)। ★ तथ्य 2: फेडरल कोर्ट की स्थापना 1937 में (1935 एक्ट) हुई।",
+    svg: SVG.flow("Supreme Court (1774)", "Regulating Act of 1773", "Fort William, Calcutta (1774)", "CJ: Sir Elijah Impey + 3 Judges ✓")
+  },
+  {
+    id: 44, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Who led the Khasi resistance against British interference in the 1830s?",
+    q_hi: "1830 के दशक में ब्रिटिश हस्तक्षेप के विरुद्ध खासी प्रतिरोध का नेतृत्व किसने किया था?",
+    opts_en: ["Alluri Sitarama Raju", "Tirot Sing", "Sidhu Murmu", "Rani Gaidinliu"],
+    opts_hi: ["अल्लूरी सीताराम राजू", "तिरोत सिंह", "सिदो मुर्मू", "रानी गाइदिनल्यू"],
+    ans: 1,
+    kw_en: ["Leader → U Tirot Sing Syiem (Nongkhlaw chief)", "Period → 1829–1833 (Anglo-Khasi War)", "Cause → British road construction through Khasi Hills (Meghalaya)"],
+    kw_hi: ["नेता → यू तिरोत सिंह सिएम", "अवधि → 1829–1833 (खासी पहाड़ियाँ, मेघालय)", "कारण → ब्रिटिश सड़क निर्माण व हस्तक्षेप का विरोध"],
+    facts_en: "★ Fact 1: Died in Dhaka prison on 17 July 1835 (observed as Tirot Sing Day in Meghalaya). ★ Fact 2: Rani Gaidinliu led Heraka movement in Manipur/Nagaland.",
+    facts_hi: "★ तथ्य 1: 17 जुलाई 1835 को ढाका जेल में निधन (मेघालय में तिरोत सिंह दिवस)। ★ तथ्य 2: रानी गाइदिनल्यू ने मणिपुर/नागालैंड में हेराका आंदोलन चलाया।",
+    svg: SVG.card("📍", "KHASI RESISTANCE (1829–33)", "Leader: U TIROT SING ✓", "Khasi Hills, Meghalaya • Road Protest", "#0284c7", "#f0f9ff")
+  },
+  {
+    id: 45, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Who was the leader of the Paika Rebellion of 1817, a significant early armed resistance against British East India Company rule in Odisha?",
+    q_hi: "ओडिशा में ब्रिटिश ईस्ट इंडिया कंपनी शासन के विरुद्ध 1817 के पाइक विद्रोह का नेतृत्व किसने किया था?",
+    opts_en: ["Chittu Singh", "Bakshi Jagabandhu", "Sidhu Murmu", "Alluri Sitarama Raju"],
+    opts_hi: ["चित्तू सिंह", "बख्शी जगबंधु", "सिदो मुर्मू", "अल्लूरी सीताराम राजू"],
+    ans: 1,
+    kw_en: ["Leader → Bakshi Jagabandhu Bidyadhar Mahapatra", "Year/Place → 1817, Khurda (Odisha)", "Paikas → Traditional landed militia of Gajapati kings"],
+    kw_hi: ["नेता → बख्शी जगबंधु विद्याधर महापात्र", "वर्ष/स्थान → 1817, खुर्दा (ओडिशा)", "पाइक → गजपति राजाओं के पारंपरिक योद्धा"],
+    facts_en: "★ Fact 1: Triggered by British salt tax, cowrie currency abolition & land confiscation. ★ Fact 2: Preceded the 1857 Revolt by 40 years.",
+    facts_hi: "★ तथ्य 1: ब्रिटिश नमक कर, कौड़ी मुद्रा समाप्ति व भूमि जब्ती के विरुद्ध। ★ तथ्य 2: 1857 के विद्रोह से 40 वर्ष पहले हुआ।",
+    svg: SVG.card("⚔️", "PAIKA REBELLION (1817)", "Leader: BAKSHI JAGABANDHU ✓", "Khurda, Odisha • Landed Militia", "#dc2626", "#fef2f2")
+  },
+  {
+    id: 46, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "The first residential university of the world, Nalanda, was established under the patronage of which of the following rulers?",
+    q_hi: "विश्व का पहला आवासीय विश्वविद्यालय, नालंदा, निम्नलिखित में से किस शासक के संरक्षण में स्थापित किया गया था?",
+    opts_en: ["Samudragupta", "Chandragupta I", "Kumaragupta I", "Skandagupta"],
+    opts_hi: ["समुद्रगुप्त", "चंद्रगुप्त प्रथम", "कुमारगुप्त प्रथम", "स्कंदगुप्त"],
+    ans: 2,
+    kw_en: ["Founder → Kumaragupta I (Gupta Dynasty, ~427 CE)", "Location → Nalanda, Bihar", "Status → UNESCO World Heritage Site (2016)"],
+    kw_hi: ["संस्थापक → कुमारगुप्त प्रथम (गुप्त वंश, 5वीं शताब्दी ई.)", "स्थान → नालंदा, बिहार", "विशेषता → विश्व का प्रथम आवासीय महाविहार"],
+    facts_en: "★ Fact 1: Chinese traveller Xuanzang (Hiuen Tsang) studied here during Harsha's reign. ★ Fact 2: Destroyed by Bakhtiyar Khilji (~1193 CE); Vikramshila founded by Pala king Dharmapala.",
+    facts_hi: "★ तथ्य 1: चीनी यात्री ह्वेनसांग ने हर्ष के समय यहाँ अध्ययन किया। ★ तथ्य 2: बख्तियार खिलजी (~1193) ने नष्ट किया; विक्रमशिला धर्मपाल ने बनवाया।",
+    svg: SVG.card("🎓", "NALANDA UNIVERSITY", "Patron: KUMARAGUPTA I (Gupta) ✓", "Bihar • UNESCO 2016 • Xuanzang", "#d97706", "#fffbeb")
+  },
+  {
+    id: 47, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "In which year did the Vellore Mutiny take place?",
+    q_hi: "वेल्लोर विद्रोह किस वर्ष हुआ था?",
+    opts_en: ["1806 CE", "1799 CE", "1857 CE", "1817 CE"],
+    opts_hi: ["1806 ई.", "1799 ई.", "1857 ई.", "1817 ई."],
+    ans: 0,
+    kw_en: ["Date → 10 July 1806 CE", "Place → Vellore Fort (Tamil Nadu)", "Cause → New dress code banning caste marks/earrings & introducing leather cockade turban"],
+    kw_hi: ["तिथि → 10 जुलाई 1806 ई.", "स्थान → वेल्लोर किला (तमिलनाडु)", "कारण → तिलक/कुंडल पर रोक व चमड़े की पगड़ी का आदेश"],
+    facts_en: "★ Fact 1: First large-scale sepoy mutiny against the EIC (51 years before 1857). ★ Fact 2: Governor-General was Sir George Barlow; Tipu Sultan's sons were housed at Vellore Fort.",
+    facts_hi: "★ तथ्य 1: EIC के विरुद्ध पहला बड़ा सिपाही विद्रोह (1857 से 51 वर्ष पहले)। ★ तथ्य 2: गवर्नर-जनरल सर जॉर्ज बार्लो थे।",
+    svg: SVG.timeline("Sepoy Mutiny Timeline", [{yr:"1806",lbl:"Vellore ✓",hl:true},{yr:"1817",lbl:"Paika",hl:false},{yr:"1857",lbl:"Great Revolt",hl:false}])
+  },
+  {
+    id: 48, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which battle in 1741 marked the defeat of the Dutch by an Indian ruler?",
+    q_hi: "1741 में हुए किस युद्ध में एक भारतीय शासक ने डचों को पराजित किया था?",
+    opts_en: ["Carnatic Wars", "Battle of Buxar", "Battle of Plassey", "Battle of Colachel"],
+    opts_hi: ["कर्नाटक युद्ध", "बक्सर का युद्ध", "प्लासी का युद्ध", "कोलाचेल का युद्ध"],
+    ans: 3,
+    kw_en: ["Battle → Battle of Colachel (10 August 1741)", "Winner → Maharaja Marthanda Varma (Travancore)", "Defeated → Dutch East India Company (VOC)"],
+    kw_hi: ["युद्ध → कोलाचेल का युद्ध (1741)", "विजेता → त्रावणकोर के राजा मार्तंड वर्मा", "पराजित → डच ईस्ट इंडिया कंपनी"],
+    facts_en: "★ Fact 1: First recorded defeat of a European colonial naval power by an Asian kingdom. ★ Fact 2: Battle of Bedara (1759) later ended Dutch power in Bengal (vs British).",
+    facts_hi: "★ तथ्य 1: किसी एशियाई राज्य द्वारा यूरोपीय नौसैनिक शक्ति की पहली दर्ज हार। ★ तथ्य 2: बेदरा का युद्ध (1759) बंगाल में डच शक्ति का अंत था।",
+    svg: SVG.compare("Battle of Colachel (1741)", "TRAVANCORE ✓", "Marthanda Varma (WON)", "DUTCH VOC ✘", "Defeated at Sea")
+  },
+  {
+    id: 49, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which leader was a close associate of Mahatma Gandhi and carried out a salt protest in the Madras Presidency during the Civil Disobedience Movement?",
+    q_hi: "सविनय अवज्ञा आंदोलन के दौरान मद्रास प्रेसीडेंसी में नमक सत्याग्रह का नेतृत्व करने वाले महात्मा गांधी के करीबी सहयोगी कौन थे?",
+    opts_en: ["Sarojini Naidu", "K. Kamaraj", "Sardar Vallabhbhai Patel", "C. Rajagopalachari"],
+    opts_hi: ["सरोजिनी नायडू", "के. कामराज", "सरदार वल्लभभाई पटेल", "सी. राजगोपालाचारी"],
+    ans: 3,
+    kw_en: ["Leader → C. Rajagopalachari (Rajaji)", "March → Vedaranyam Salt Satyagraha (April 1930)", "Route → Trichy (Tiruchirappalli) → Vedaranyam coast (Tamil Nadu)"],
+    kw_hi: ["नेता → सी. राजगोपालाचारी (राजाजी)", "अभियान → वेदारण्यम नमक सत्याग्रह (अप्रैल 1930)", "मार्ग → त्रिची से वेदारण्यम (तमिलनाडु)"],
+    facts_en: "★ Fact 1: First & last Indian Governor-General of Independent India (1948–50); Bharat Ratna (1954). ★ Fact 2: Malabar Salt March (Payyanur) was led by K. Kelappan.",
+    facts_hi: "★ तथ्य 1: स्वतंत्र भारत के प्रथम व अंतिम भारतीय गवर्नर-जनरल (1948–50); भारत रत्न (1954)। ★ तथ्य 2: मालाबार नमक मार्च के. केलप्पन ने किया।",
+    svg: SVG.flow("Vedaranyam Salt March", "April 1930 • Madras Presidency", "Trichy ──(150 mi)──▶ Vedaranyam", "Leader: C. Rajagopalachari ✓")
+  },
+  {
+    id: 50, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Who among the following was NOT sentenced to death in the Kakori Conspiracy Case (1925)?",
+    q_hi: "काकोरी षड्यंत्र केस (1925) में निम्नलिखित में से किसे मृत्युदंड की सजा नहीं दी गई थी?",
+    opts_en: ["Roshan Singh", "Ashfaqulla Khan", "Rajendra Lahiri", "Sachindra Nath Bakshi"],
+    opts_hi: ["रोशन सिंह", "अशफाकउल्ला खान", "राजेंद्र लाहिड़ी", "शचींद्र नाथ बख्शी"],
+    ans: 3,
+    kw_en: ["Event → Kakori Train Action (9 Aug 1925, HRA)", "4 Hanged → Ram Prasad Bismil, Ashfaqulla Khan, Roshan Singh, Rajendra Lahiri", "NOT Hanged → Sachindra Nath Bakshi (Kala Pani / Life imprisonment)"],
+    kw_hi: ["घटना → काकोरी ट्रेन एक्शन (9 अगस्त 1925, HRA)", "4 को फाँसी → बिस्मिल, अशफाकउल्ला, रोशन सिंह, राजेंद्र लाहिड़ी", "फाँसी नहीं → शचींद्र नाथ बख्शी (आजीवन कारावास)"],
+    facts_en: "★ Fact 1: Hanging jails — Bismil (Gorakhpur), Ashfaqulla (Faizabad), Lahiri (Gonda), Roshan Singh (Naini/Allahabad). ★ Fact 2: Chandrashekhar Azad evaded arrest.",
+    facts_hi: "★ तथ्य 1: फाँसी स्थान — बिस्मिल (गोरखपुर), अशफाकउल्ला (फैजाबाद), लाहिड़ी (गोंडा), रोशन सिंह (नैनी)। ★ तथ्य 2: चंद्रशेखर आजाद गिरफ्तारी से बच निकले।",
+    svg: SVG.compare("Kakori Case (1925)", "4 HANGED", "Bismil/Ashfaq/Roshan/Lahiri", "LIFE JAIL ✓", "S.N. Bakshi (Not Hanged)", "#dc2626", "#16a34a")
+  },
+  {
+    id: 51, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Who was popularly known as the 'Lion of Punjab' during the Extremist phase?",
+    q_hi: "गरमपंथी चरण के दौरान 'पंजाब का शेर' (Lion of Punjab) के नाम से किसे जाना जाता था?",
+    opts_en: ["Rajguru", "Lala Lajpat Rai", "Bal Gangadhar Tilak", "Bhagat Singh"],
+    opts_hi: ["राजगुरु", "लाला लाजपत राय", "बाल गंगाधर तिलक", "भगत सिंह"],
+    ans: 1,
+    kw_en: ["Title → 'Lion of Punjab' / Punjab Kesari", "Leader → Lala Lajpat Rai", "Trio → Lal-Bal-Pal (Extremist Phase)"],
+    kw_hi: ["उपाधि → पंजाब केसरी / पंजाब का शेर", "नेता → लाला लाजपत राय", "त्रिमूर्ति → लाल-बाल-पाल"],
+    facts_en: "★ Fact 1: Co-founded Punjab National Bank (1894) & wrote 'Unhappy India'. ★ Fact 2: Died in Nov 1928 following lathi-charge during Anti-Simon Commission protest in Lahore.",
+    facts_hi: "★ तथ्य 1: पंजाब नेशनल बैंक (1894) के सह-संस्थापक; पुस्तक 'अनहैप्पी इंडिया'। ★ तथ्य 2: नवंबर 1928 में साइमन कमीशन विरोध में लाठीचार्ज से निधन।",
+    svg: SVG.card("🦁", "LION OF PUNJAB", "LALA LAJPAT RAI ✓", "Lal–Bal–Pal • PNB (1894) • Unhappy India", "#d97706", "#fffbeb")
+  },
+  {
+    id: 52, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following languages is NOT included in the Eighth Schedule of the Indian Constitution?",
+    q_hi: "निम्नलिखित में से कौन-सी भाषा भारतीय संविधान की आठवीं अनुसूची में शामिल नहीं है?",
+    opts_en: ["English", "Urdu", "Sanskrit", "Nepali"],
+    opts_hi: ["अंग्रेज़ी", "उर्दू", "संस्कृत", "नेपाली"],
+    ans: 0,
+    kw_en: ["Eighth Schedule → 22 Official Languages (originally 14)", "NOT Included → English (official language of Nagaland, Meghalaya, Arunachal)", "Included → Urdu, Sanskrit (original), Nepali (71st Amend, 1992)"],
+    kw_hi: ["आठवीं अनुसूची → 22 भाषाएँ (मूलतः 14)", "शामिल नहीं → अंग्रेज़ी", "शामिल → उर्दू, संस्कृत, नेपाली (71वाँ संशोधन, 1992)"],
+    facts_en: "★ Fact 1: Additions — 21st (Sindhi), 71st (Konkani, Manipuri, Nepali), 92nd (Bodo, Dogri, Maithili, Santhali). ★ Fact 2: Articles 343–351 (Part XVII) cover Official Languages.",
+    facts_hi: "★ तथ्य 1: संशोधन — 21वाँ (सिंधी), 71वाँ (कोंकणी, मणिपुरी, नेपाली), 92वाँ (बोडो, डोगरी, मैथिली, संथाली)। ★ तथ्य 2: अनुच्छेद 343–351 राजभाषा से संबंधित हैं।",
+    svg: SVG.card("📜", "8th SCHEDULE (22 LANGS)", "Urdu ✔ • Sanskrit ✔ • Nepali ✔", "✗ ENGLISH Excluded ✓", "#dc2626", "#fef2f2")
+  },
+  {
+    id: 53, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which leader famously declared 'Swaraj is my birth right and I shall have it' during the Extremist Phase of the Indian National Movement?",
+    q_hi: "भारतीय राष्ट्रीय आंदोलन के गरमपंथी चरण में किस नेता ने प्रसिद्ध घोषणा की — \"स्वराज मेरा जन्मसिद्ध अधिकार है और मैं इसे लेकर रहूँगा\"?",
+    opts_en: ["Bal Gangadhar Tilak", "Aurobindo Ghose", "Lala Lajpat Rai", "Bipin Chandra Pal"],
+    opts_hi: ["बाल गंगाधर तिलक", "अरबिंदो घोष", "लाला लाजपत राय", "बिपिन चंद्र पाल"],
+    ans: 0,
+    kw_en: ["Slogan → \"Swaraj is my birthright and I shall have it\" (1916)", "Leader → Bal Gangadhar Tilak (Lokmanya)", "Papers → Kesari (Marathi) & Mahratta (English)"],
+    kw_hi: ["नारा → \"स्वराज मेरा जन्मसिद्ध अधिकार है...\"", "नेता → लोकमान्य बाल गंगाधर तिलक", "पत्र → केसरी (मराठी) व मराठा (अंग्रेज़ी)"],
+    facts_en: "★ Fact 1: Launched Indian Home Rule League (April 1916, Belgaum) & popularized Ganesh/Shivaji festivals. ★ Fact 2: Valentine Chirol called him \"Father of Indian Unrest\".",
+    facts_hi: "★ तथ्य 1: अप्रैल 1916 में होम रूल लीग (बेलगाम) शुरू की; गणेश/शिवाजी उत्सव। ★ तथ्य 2: वैलेंटाइन चिरोल ने उन्हें 'भारतीय अशांति का जनक' कहा।",
+    svg: SVG.card("⭐", "FAMOUS SLOGAN (1916)", "\"Swaraj is my birthright!\"", "LOKMANYA B.G. TILAK ✓", "#d97706", "#fffbeb")
+  },
+  {
+    id: 54, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following Acts was enacted by the British Parliament to regulate the administration of the British East India Company's territories in India, particularly in Bengal?",
+    q_hi: "भारत में, विशेष रूप से बंगाल में ब्रिटिश ईस्ट इंडिया कंपनी के क्षेत्रों के प्रशासन को विनियमित करने के लिए ब्रिटिश संसद द्वारा कौन-सा अधिनियम पारित किया गया था?",
+    opts_en: ["Charter Act, 1813", "Regulating Act, 1773", "Government of India Act, 1858", "Pitt's India Act, 1784"],
+    opts_hi: ["चार्टर अधिनियम, 1813", "रेगुलेटिंग एक्ट, 1773", "भारत शासन अधिनियम, 1858", "पिट्स इंडिया एक्ट, 1784"],
+    ans: 1,
+    kw_en: ["Act → Regulating Act, 1773 (PM Lord North)", "Milestone → First British parliamentary control over EIC", "Key Shift → Governor of Bengal → Governor-General of Bengal"],
+    kw_hi: ["कानून → रेगुलेटिंग एक्ट, 1773", "महत्व → EIC पर ब्रिटिश संसद का पहला सीधा नियंत्रण", "प्रमुख बदलाव → बंगाल के गवर्नर को गवर्नर-जनरल बनाया"],
+    facts_en: "★ Fact 1: Prohibited EIC servants from private trade & accepting bribes. ★ Fact 2: Pitt's India Act (1784) later separated Commercial (Court of Directors) & Political (Board of Control) functions.",
+    facts_hi: "★ तथ्य 1: EIC कर्मचारियों के निजी व्यापार व रिश्वत पर प्रतिबंध। ★ तथ्य 2: पिट्स इंडिया एक्ट (1784) ने वाणिज्यिक व राजनीतिक कार्य अलग किए।",
+    svg: SVG.flow("Regulating Act, 1773", "British Parliament Control", "EIC Administration (Bengal)", "1st GG: Warren Hastings ✓")
+  },
+  {
+    id: 55, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which action connected with the new rifle system offended the religious beliefs of Indian sepoys and became a major cause of discontent in 1857?",
+    q_hi: "नई राइफल प्रणाली से जुड़ी किस कार्यवाही ने भारतीय सिपाहियों की धार्मिक भावनाओं को आहत किया और 1857 के असंतोष का प्रमुख कारण बनी?",
+    opts_en: [
+      "Forcing sepoys to bite cartridges greased with animal fat",
+      "Prohibiting religious processions in army cantonments",
+      "Imposing a ban on temple entry",
+      "Mandating Sunday church attendance for all soldiers"
+    ],
+    opts_hi: [
+      "सिपाहियों को जानवर की चर्बी लगे कारतूस दाँत से काटने के लिए मजबूर करना",
+      "सैन्य छावनियों में धार्मिक जुलूसों पर प्रतिबंध",
+      "मंदिर प्रवेश पर प्रतिबंध लगाना",
+      "सभी सैनिकों के लिए रविवार की चर्च उपस्थिति अनिवार्य करना"
+    ],
+    ans: 0,
+    kw_en: ["Immediate Cause (1857) → Biting greased Enfield cartridges", "Rumour/Fact → Cow fat (sacred to Hindus) + Pig fat (taboo for Muslims)", "Impact → Unified Hindu-Muslim sepoy revolt"],
+    kw_hi: ["तात्कालिक कारण (1857) → चर्बी लगे कारतूस दाँत से काटना", "संवेदनशीलता → गाय (हिंदू) व सूअर (मुस्लिम) की चर्बी", "परिणाम → व्यापक सैनिक विद्रोह"],
+    facts_en: "★ Fact 1: Governor-General during 1857 Revolt was Lord Canning. ★ Fact 2: General Service Enlistment Act (1856) also angered sepoys by requiring overseas service.",
+    facts_hi: "★ तथ्य 1: 1857 के विद्रोह के समय गवर्नर-जनरल लॉर्ड कैनिंग थे। ★ तथ्य 2: जनरल सर्विस एनलिस्टमेंट एक्ट (1856) ने भी सिपाहियों को नाराज किया।",
+    svg: SVG.flow("1857 Immediate Cause", "Enfield Rifle Greased Cartridge", "Cow & Pig Fat (Religious Hurt)", "Sepoy Mutiny of 1857 ✓", "#dc2626")
+  },
+  {
+    id: 57, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following cities did Vasco da Gama first reach in India after discovering the all-sea route from Europe?",
+    q_hi: "यूरोप से भारत का पूर्ण समुद्री मार्ग खोजने के बाद वास्को डी गामा सबसे पहले भारत के किस शहर पहुँचा था?",
+    opts_en: ["Goa", "Surat", "Diu", "Calicut"],
+    opts_hi: ["गोवा", "सूरत", "दीव", "कालीकट"],
+    ans: 3,
+    kw_en: ["Arrival → 20 May 1498 at Kappad Beach, Calicut (Kozhikode, Kerala)", "Route → Around Cape of Good Hope (guided by Abdul Majid)", "Host → Zamorin (Samoothiri)"],
+    kw_hi: ["आगमन → 20 मई 1498, कालीकट (कोझिकोड, केरल)", "मार्ग → केप ऑफ गुड होप (पथप्रदर्शक: अब्दुल मजीद)", "स्वागत → राजा जमोरिन"],
+    facts_en: "★ Fact 1: Portuguese captured Goa in 1510 (Alfonso de Albuquerque from Bijapur Sultan). ★ Fact 2: Vasco da Gama died in Cochin in 1524.",
+    facts_hi: "★ तथ्य 1: पुर्तगालियों ने 1510 में गोवा जीता (अल्बुकर्क द्वारा)। ★ तथ्य 2: वास्को डी गामा की मृत्यु 1524 में कोचीन में हुई।",
+    svg: SVG.flow("All-Sea Route (1498)", "Lisbon (Portugal)", "Cape of Good Hope (Africa)", "Calicut, Kerala (Zamorin) ✓", "#0284c7")
+  },
+  {
+    id: 58, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Who was the first Portuguese Governor to implement the \"Blue Water Policy\" in India?",
+    q_hi: "भारत में \"ब्लू वॉटर पॉलिसी\" (नीले जल की नीति) लागू करने वाला पहला पुर्तगाली गवर्नर कौन था?",
+    opts_en: ["Vasco da Gama", "Alfonso de Albuquerque", "Francisco de Almeida", "Pedro Álvares Cabral"],
+    opts_hi: ["वास्को डी गामा", "अल्फोंसो डी अल्बुकर्क", "फ्रांसिस्को डी अल्मीडा", "पेड्रो अल्वारेस कैब्राल"],
+    ans: 2,
+    kw_en: ["Governor → Francisco de Almeida (1st Portuguese Viceroy, 1505–1509)", "Policy → Blue Water Policy (Cartaze System)", "Principle → Supremacy at sea > building land forts"],
+    kw_hi: ["गवर्नर → फ्रांसिस्को डी अल्मीडा (प्रथम पुर्तगाली वायसराय, 1505–09)", "नीति → ब्लू वॉटर पॉलिसी (कार्ताज प्रणाली)", "लक्ष्य → थल की बजाय समुद्र पर नियंत्रण"],
+    facts_en: "★ Fact 1: Alfonso de Albuquerque (2nd Governor) is called the \"Real Founder\" of Portuguese power in India. ★ Fact 2: Nino da Cunha shifted capital from Cochin to Goa (1530).",
+    facts_hi: "★ तथ्य 1: अल्बुकर्क को भारत में पुर्तगाली शक्ति का वास्तविक संस्थापक कहा जाता है। ★ तथ्य 2: नीनो दा कुन्हा ने 1530 में राजधानी कोचीन से गोवा बदली।",
+    svg: SVG.card("⚓", "BLUE WATER POLICY (1505)", "FRANCISCO DE ALMEIDA ✓", "Indian Ocean Naval Supremacy • Cartaz", "#0284c7", "#f0f9ff")
+  },
+  {
+    id: 59, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "In which of the following years was the School of Minerals, Metallurgical and Materials Engineering (SMMME) established at Bhubaneswar?",
+    q_hi: "भुवनेश्वर में स्कूल ऑफ मिनरल्स, मेटलर्जिकल एंड मैटेरियल्स इंजीनियरिंग (SMMME) की स्थापना किस वर्ष की गई थी?",
+    opts_en: ["1995", "1984", "2002", "2012"],
+    opts_hi: ["1995", "1984", "2002", "2012"],
+    ans: 3,
+    kw_en: ["Institute → SMMME at IIT Bhubaneswar (Odisha)", "Established → 2012", "Focus → Mineral processing, extractive metallurgy & advanced materials"],
+    kw_hi: ["संस्थान → SMMME, IIT भुवनेश्वर (ओडिशा)", "स्थापना वर्ष → 2012", "क्षेत्र → खनिज प्रसंस्करण, धातुकर्म व सामग्री विज्ञान"],
+    facts_en: "★ Fact 1: IIT Bhubaneswar itself was established in 2008 as one of the 8 new IITs. ★ Fact 2: Permanent campus is at Argul, Bhubaneswar.",
+    facts_hi: "★ तथ्य 1: IIT भुवनेश्वर की स्थापना 2008 में हुई थी। ★ तथ्य 2: स्थायी परिसर अरगुल, भुवनेश्वर में स्थित है।",
+    svg: SVG.card("🏫", "SMMME • IIT BHUBANESWAR", "Established: 2012 ✓", "Minerals, Metallurgy & Materials", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 60, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following freedom fighters led the Mahad Satyagraha in 1927?",
+    q_hi: "निम्नलिखित में से किस स्वतंत्रता सेनानी ने 1927 में महाड़ सत्याग्रह का नेतृत्व किया था?",
+    opts_en: ["K Kelappan", "Jyotirao Phule", "E V Ramaswamy Naicker", "B R Ambedkar"],
+    opts_hi: ["के. केलप्पन", "ज्योतिराव फुले", "ई. वी. रामास्वामी नायकर", "बी. आर. अंबेडकर"],
+    ans: 3,
+    kw_en: ["Leader → Dr. B.R. Ambedkar", "Date/Place → 20 March 1927, Mahad (Raigad, Maharashtra)", "Objective → Right of Dalits to drink water from public Chavdar Tank"],
+    kw_hi: ["नेता → डॉ. बी. आर. अंबेडकर", "तिथि/स्थान → 20 मार्च 1927, महाड़ (महाराष्ट्र)", "उद्देश्य → चवदार तालाब से दलितों के जल अधिकार हेतु"],
+    facts_en: "★ Fact 1: 20 March is observed as Social Empowerment Day in India. ★ Fact 2: Ambedkar also founded Bahishkrit Hitakarini Sabha (1924) & Independent Labour Party (1936).",
+    facts_hi: "★ तथ्य 1: 20 मार्च को भारत में सामाजिक अधिकारिता दिवस मनाया जाता है। ★ तथ्य 2: अंबेडकर ने बहिष्कृत हितकारिणी सभा (1924) की स्थापना की।",
+    svg: SVG.card("💧", "MAHAD SATYAGRAHA (1927)", "DR. B.R. AMBEDKAR ✓", "20 Mar 1927 • Chavdar Tank, MH", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 61, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "With reference to Harappan architecture, which of the following statements is/are correct?<br>I. Streets and roads were straight and cutting each other at right angles.<br>II. Street drains were covered by stone slabs.",
+    q_hi: "हड़प्पा वास्तुकला के संदर्भ में, निम्नलिखित में से कौन-सा/से कथन सही है/हैं?<br>I. सड़कें और गलियाँ सीधी थीं और एक-दूसरे को समकोण पर काटती थीं।<br>II. सड़क की नालियाँ पत्थर की शिलाओं (स्लैब) से ढकी होती थीं।",
+    opts_en: ["Only I", "Both I and II", "Neither I nor II", "Only II"],
+    opts_hi: ["केवल I", "I और II दोनों", "न तो I और न ही II", "केवल II"],
+    ans: 1,
+    kw_en: ["Statement I ✓ → Grid system (90° road intersections)", "Statement II ✓ → Covered underground street drains (stone slabs/bricks) with inspection holes", "Verdict → Both I & II"],
+    kw_hi: ["कथन I ✓ → ग्रिड प्रणाली (90° पर समकोण सड़कें)", "कथन II ✓ → पत्थर की शिलाओं से ढकी जल निकासी नालियाँ", "निष्कर्ष → दोनों सही"],
+    facts_en: "★ Fact 1: Standardized burnt brick ratio in IVC = 1 : 2 : 4. ★ Fact 2: Dholavira (Gujarat) had unique 3-part town division & advanced water reservoirs.",
+    facts_hi: "★ तथ्य 1: हड़प्पा में पकी ईंटों का मानक अनुपात = 1 : 2 : 4। ★ तथ्य 2: धोलावीरा (गुजरात) में अनूठा 3-स्तरीय नगर विभाजन था।",
+    svg: SVG.gridHarappa()
+  },
+  {
+    id: 62, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following best explains the Indian National Congress's stance on communal politics during the Moderate phase?",
+    q_hi: "उदारवादी (नरमपंथी) चरण के दौरान सांप्रदायिक राजनीति पर भारतीय राष्ट्रीय कांग्रेस के रुख की सबसे अच्छी व्याख्या कौन करता है?",
+    opts_en: [
+      "Maintained a secular approach in its organisational programmes and demands",
+      "Limited participation to a single religious group",
+      "Accepted political demands based on religious identities",
+      "Aligned itself with leaders of specific religious communities"
+    ],
+    opts_hi: [
+      "अपने संगठनात्मक कार्यक्रमों व माँगों में धर्मनिरपेक्ष दृष्टिकोण बनाए रखा",
+      "भागीदारी को एक ही धार्मिक समूह तक सीमित रखा",
+      "धार्मिक पहचान पर आधारित राजनीतिक माँगों को स्वीकार किया",
+      "विशिष्ट धार्मिक समुदायों के नेताओं के साथ गठबंधन किया"
+    ],
+    ans: 0,
+    kw_en: ["Moderate Phase (1885–1905) → Strictly secular & pan-Indian platform", "Diverse Presidents → W.C. Bonnerjee (Hindu), Dadabhai Naoroji (Parsi), Badruddin Tyabji (Muslim), George Yule (Christian)"],
+    kw_hi: ["उदारवादी चरण (1885–1905) → धर्मनिरपेक्ष व अखिल भारतीय दृष्टिकोण", "विविध अध्यक्ष → बनर्जी, नौरोजी (पारसी), तैयबजी (मुस्लिम), जॉर्ज यूल"],
+    facts_en: "★ Fact 1: 1888 INC rule — no resolution would be passed if overwhelmingly opposed by Hindu or Muslim delegates. ★ Fact 2: Key methods — 3Ps (Prayer, Petition, Protest).",
+    facts_hi: "★ तथ्य 1: 1888 नियम — यदि हिंदू या मुस्लिम प्रतिनिधि भारी बहुमत से विरोध करें तो प्रस्ताव पारित नहीं होगा। ★ तथ्य 2: मुख्य विधि — 3P (प्रार्थना, याचिका, विरोध)।",
+    svg: SVG.card("🤝", "INC MODERATE PHASE", "Strictly SECULAR Approach ✓", "1885–1905 • All Communities Included", "#15803d", "#f0fdf4")
+  },
+  {
+    id: 63, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Who was known as the \"Mother of Indian Feminism\" for her pioneering work in women's education and rights?",
+    q_hi: "महिलाओं की शिक्षा और अधिकारों के क्षेत्र में अपने अग्रणी कार्यों के लिए किसे \"भारतीय नारीवाद की जननी\" (Mother of Indian Feminism) के रूप में जाना जाता था?",
+    opts_en: ["Pandita Ramabai", "Rukhmabai", "Annie Besant", "Savitribai Phule"],
+    opts_hi: ["पंडिता रमाबाई", "रुखमाबाई", "एनी बेसेंट", "सावित्रीबाई फुले"],
+    ans: 3,
+    kw_en: ["Title → \"Mother of Indian Feminism\" & India's 1st Female Teacher", "Milestone → Opened India's 1st Girls' School (1848, Bhide Wada, Pune) with Jyotirao Phule", "Works → Kavya Phule, Balhatya Pratibandhak Griha"],
+    kw_hi: ["उपाधि → भारतीय नारीवाद की जननी व प्रथम महिला शिक्षिका", "कार्य → 1848 में पुणे में भारत का प्रथम बालिका विद्यालय खोला", "सहयोगी → ज्योतिराव फुले"],
+    facts_en: "★ Fact 1: Born 3 Jan 1831 (celebrated as Balika Din in Maharashtra). ★ Fact 2: Pandita Ramabai founded Arya Mahila Samaj (1882) & Sharada Sadan (1889).",
+    facts_hi: "★ तथ्य 1: जन्म 3 जनवरी 1831 (महाराष्ट्र में बालिका दिवस)। ★ तथ्य 2: पंडिता रमाबाई ने आर्य महिला समाज (1882) व शारदा सदन (1889) बनाया।",
+    svg: SVG.card("👩‍🏫", "MOTHER OF INDIAN FEMINISM", "SAVITRIBAI PHULE ✓", "1848: 1st Girls' School (Pune) • 1st Teacher", "#6d28d9", "#f5f3ff")
+  },
+  {
+    id: 64, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following officials in the Mauryan administration was primarily responsible for supervising state agriculture and cultivation on crown lands?",
+    q_hi: "मौर्य प्रशासन में निम्नलिखित में से कौन-सा अधिकारी मुख्य रूप से राजकीय भूमि (Sita) पर कृषि और खेती की देखरेख के लिए उत्तरदायी था?",
+    opts_en: ["Panyadhyaksha", "Sitadhyaksha", "Aksapataladhyaksha", "Samaharta"],
+    opts_hi: ["पण्याध्यक्ष", "सीताध्यक्ष", "अक्षपटलाध्यक्ष", "समाहर्ता"],
+    ans: 1,
+    kw_en: ["Sitadhyaksha → Superintendent of Agriculture / Crown lands ('Sita')", "Panyadhyaksha → Commerce/Trade", "Aksapataladhyaksha → Accounts/Audit | Samaharta → Chief Revenue Collector"],
+    kw_hi: ["सीताध्यक्ष → राजकीय कृषि विभाग का अध्यक्ष", "पण्याध्यक्ष → व्यापार", "अक्षपटलाध्यक्ष → लेखा | समाहर्ता → मुख्य राजस्व संग्राहक"],
+    facts_en: "★ Fact 1: Described in Kautilya's Arthashastra (27 Adhyakshas). ★ Fact 2: Sannidhata was the Chief Treasury Officer in Mauryan administration.",
+    facts_hi: "★ तथ्य 1: कौटिल्य के अर्थशास्त्र में 27 अध्यक्षों का वर्णन है। ★ तथ्य 2: सन्निधाता मौर्य प्रशासन में मुख्य कोषाध्यक्ष था।",
+    svg: SVG.card("🌾", "MAURYAN OFFICIALS", "SITADHYAKSHA = Agriculture ✓", "Panya: Trade | Samaharta: Revenue", "#15803d", "#f0fdf4")
+  },
+  {
+    id: 65, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Who authored 'The Indian War of Independence 1857'?",
+    q_hi: "'द इंडियन वॉर ऑफ इंडिपेंडेंस 1857' पुस्तक के लेखक कौन हैं?",
+    opts_en: ["Vinayak Damodar Savarkar", "Jawaharlal Nehru", "Mahatma Gandhi", "Bal Gangadhar Tilak"],
+    opts_hi: ["विनायक दामोदर सावरकर", "जवाहरलाल नेहरू", "महात्मा गांधी", "बाल गंगाधर तिलक"],
+    ans: 0,
+    kw_en: ["Book → The Indian War of Independence, 1857 (published 1909)", "Author → V.D. Savarkar", "Significance → First to call 1857 the \"First War of Indian Independence\""],
+    kw_hi: ["पुस्तक → द इंडियन वॉर ऑफ इंडिपेंडेंस 1857 (1909)", "लेखक → विनायक दामोदर सावरकर", "महत्व → 1857 को 'प्रथम स्वतंत्रता संग्राम' कहा"],
+    facts_en: "★ Fact 1: Founded Mitra Mela (1899) & Abhinav Bharat Society (1904). ★ Fact 2: S.N. Sen wrote the official government history 'Eighteen Fifty-Seven' (1957).",
+    facts_hi: "★ तथ्य 1: मित्र मेला (1899) व अभिनव भारत सोसायटी (1904) के संस्थापक। ★ तथ्य 2: एस.एन. सेन ने आधिकारिक पुस्तक '1857' लिखी।",
+    svg: SVG.card("📖", "1857 HISTORIOGRAPHY", "V.D. SAVARKAR (1909) ✓", "\"First War of Indian Independence\"", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 66, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following best describes the Mahar Movement in Maharashtra?",
+    q_hi: "महाराष्ट्र में महार आंदोलन का सबसे सटीक वर्णन निम्नलिखित में से कौन करता है?",
+    opts_en: [
+      "A peasant movement against zamindari exploitation",
+      "A tribal uprising against British forest laws",
+      "A socio-political movement for Dalit rights and social equality",
+      "A religious reform movement aimed at purifying Hindu rituals"
+    ],
+    opts_hi: [
+      "ज़मींदारी शोषण के विरुद्ध किसान आंदोलन",
+      "ब्रिटिश वन कानूनों के विरुद्ध आदिवासी विद्रोह",
+      "दलित अधिकारों और सामाजिक समानता के लिए एक सामाजिक-राजनीतिक आंदोलन",
+      "हिंदू अनुष्ठानों को शुद्ध करने का धार्मिक सुधार आंदोलन"
+    ],
+    ans: 2,
+    kw_en: ["Movement → Mahar Movement (Maharashtra)", "Core Goal → Dalit rights, anti-untouchability, civic equality & education", "Key Leader → Dr. B.R. Ambedkar (earlier: Gopal Baba Walangkar)"],
+    kw_hi: ["आंदोलन → महार आंदोलन (महाराष्ट्र)", "मुख्य लक्ष्य → दलित अधिकार, अस्पृश्यता उन्मूलन व सामाजिक समानता", "प्रमुख नेता → डॉ. बी. आर. अंबेडकर"],
+    facts_en: "★ Fact 1: Key milestones — Mahad Satyagraha (1927) & Kalaram Temple Entry Movement (1930, Nashik). ★ Fact 2: Ambedkar's slogan — \"Educate, Agitate, Organise\".",
+    facts_hi: "★ तथ्य 1: प्रमुख घटनाएँ — महाड़ सत्याग्रह (1927) व कालाराम मंदिर प्रवेश (1930)। ★ तथ्य 2: अंबेडकर का नारा — \"शिक्षित बनो, संघर्ष करो, संगठित रहो\"।",
+    svg: SVG.flow("Mahar Movement (MH)", "Educate → Agitate → Organise", "Mahad (1927) • Kalaram (1930)", "Dalit Rights & Equality ✓")
+  },
+  {
+    id: 67, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Sidhu and Kanhu are historically remembered for their leadership in which uprising?",
+    q_hi: "सिदो और कान्हू को ऐतिहासिक रूप से किस विद्रोह में उनके नेतृत्व के लिए याद किया जाता है?",
+    opts_en: ["Paralkot Rebellion", "Bastar Rebellion", "Koi Revolt", "Santhal Revolt"],
+    opts_hi: ["परलकोट विद्रोह", "बस्तर विद्रोह", "कोई विद्रोह", "संथाल विद्रोह"],
+    ans: 3,
+    kw_en: ["Leaders → Sidhu & Kanhu Murmu (+ Chand & Bhairav)", "Uprising → Santhal Hul / Revolt (30 June 1855–56)", "Region → Damin-i-Koh / Rajmahal Hills (Jharkhand)"],
+    kw_hi: ["नेता → सिदो व कान्हू मुर्मू (तथा चाँद-भैरव)", "विद्रोह → संथाल हूल/विद्रोह (1855–56)", "क्षेत्र → दामिन-ए-कोह / राजमहल की पहाड़ियाँ (झारखंड)"],
+    facts_en: "★ Fact 1: Against British revenue officers, zamindars & 'dikus' (outsider moneylenders). ★ Fact 2: Led to creation of Santhal Parganas district; 30 June is celebrated as Hul Diwas.",
+    facts_hi: "★ तथ्य 1: ब्रिटिश राजस्व अधिकारियों, जमींदारों व 'दिकुओं' (बाहरी साहूकारों) के विरुद्ध। ★ तथ्य 2: 30 जून को 'हूल दिवस' मनाया जाता है।",
+    svg: SVG.card("🏹", "SANTHAL HUL (1855–56)", "SIDHU & KANHU MURMU ✓", "Rajmahal Hills (Jharkhand) • 30 June", "#15803d", "#f0fdf4")
+  },
+  {
+    id: 68, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Who among the following leaders founded the Indian National Association in 1876?",
+    q_hi: "निम्नलिखित में से किन नेताओं ने 1876 में इंडियन नेशनल एसोसिएशन की स्थापना की थी?",
+    opts_en: [
+      "Surendranath Banerjee and Ananda Mohan Bose",
+      "Dadabhai Naoroji and Gopal Krishna Gokhale",
+      "Bal Gangadhar Tilak and Bipin Chandra Pal",
+      "Dadabhai Naoroji and Debendranath Tagore"
+    ],
+    opts_hi: [
+      "सुरेंद्रनाथ बनर्जी और आनंद मोहन बोस",
+      "दादाभाई नौरोजी और गोपाल कृष्ण गोखले",
+      "बाल गंगाधर तिलक और बिपिन चंद्र पाल",
+      "दादाभाई नौरोजी और देवेंद्रनाथ टैगोर"
+    ],
+    ans: 0,
+    kw_en: ["Founders → Surendranath Banerjee & Ananda Mohan Bose", "Year/Place → 26 July 1876, Calcutta", "Legacy → Precursor to INC (merged with INC in 1886)"],
+    kw_hi: ["संस्थापक → सुरेंद्रनाथ बनर्जी व आनंद मोहन बोस", "वर्ष/स्थान → 1876, कलकत्ता", "महत्व → 1886 में भारतीय राष्ट्रीय कांग्रेस में विलय"],
+    facts_en: "★ Fact 1: Led Indian Civil Service (ICS) agitation against lowering age limit (21 → 19). ★ Fact 2: S.N. Banerjee was called \"Rashtraguru\" & wrote 'A Nation in Making'.",
+    facts_hi: "★ तथ्य 1: ICS आयु सीमा (21 → 19) घटाने के विरुद्ध आंदोलन चलाया। ★ तथ्य 2: सुरेंद्रनाथ बनर्जी को 'राष्ट्रगुरु' कहा जाता है; पुस्तक 'ए नेशन इन मेकिंग'।",
+    svg: SVG.flow("Indian National Assoc.", "1876, Calcutta: Banerjee & Bose", "ICS Age Agitation (21 → 19)", "Merged with INC in 1886 ✓")
+  },
+  {
+    id: 69, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following statements is INCORRECT about the newspaper \"The Hitavada\"?",
+    q_hi: "समाचार पत्र \"द हितवाद\" (The Hitavada) के बारे में निम्नलिखित में से कौन-सा कथन गलत (INCORRECT) है?",
+    opts_en: [
+      "It was an English daily newspaper",
+      "It was the mouthpiece of the Ghadar movement",
+      "It was founded by Gopal Krishna Gokhale",
+      "It was established at Nagpur in 1911"
+    ],
+    opts_hi: [
+      "यह एक अंग्रेज़ी दैनिक समाचार पत्र था",
+      "यह गदर आंदोलन का मुखपत्र था",
+      "इसकी स्थापना गोपाल कृष्ण गोखले ने की थी",
+      "इसकी स्थापना 1911 में नागपुर में हुई थी"
+    ],
+    ans: 1,
+    kw_en: ["TRUE → Founded 1911, Nagpur, by G.K. Gokhale (English paper of Servants of India Society)", "FALSE (Ans) → NOT mouthpiece of Ghadar movement (Ghadar had its own weekly 'Ghadar', San Francisco, 1913)"],
+    kw_hi: ["सही → 1911, नागपुर, गोपाल कृष्ण गोखले द्वारा स्थापित अंग्रेज़ी पत्र", "गलत (उत्तर) → गदर आंदोलन का मुखपत्र नहीं था (गदर का पत्र 'गदर', 1913)"],
+    facts_en: "★ Fact 1: Ghadar Party was founded in 1913 (San Francisco) by Lala Hardayal & Sohan Singh Bhakna. ★ Fact 2: 'The Hitavada' is still published as Central India's leading English daily.",
+    facts_hi: "★ तथ्य 1: गदर पार्टी की स्थापना 1913 (सैन फ्रांसिस्को) में लाला हरदयाल ने की। ★ तथ्य 2: 'द हितवाद' आज भी मध्य भारत का प्रमुख अंग्रेज़ी दैनिक है।",
+    svg: SVG.compare("Newspaper Fact Check", "THE HITAVADA", "1911 • Gokhale (Nagpur)", "GHADAR ✘", "1913 • San Francisco (USA)")
+  },
+  {
+    id: 70, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following ministers was the Commander of the entire military under the king during the Mughal rule?",
+    q_hi: "मुगल शासन के दौरान राजा के अधीन संपूर्ण सेना का प्रमुख/कमांडर निम्नलिखित में से कौन-सा मंत्री होता था?",
+    opts_en: ["Sadr-us-Sudur", "Mir Saman", "Mir Bakshi", "Diwan-i-Insha"],
+    opts_hi: ["सद्र-उस-सुदूर", "मीर समन", "मीर बख्शी", "दीवान-ए-इंशा"],
+    ans: 2,
+    kw_en: ["Mir Bakshi → Head of Military Dept, paymaster & intelligence", "Sadr-us-Sudur → Religious affairs/charity", "Mir Saman → Royal household/Karkhanas | Diwan-i-Insha → Royal correspondence"],
+    kw_hi: ["मीर बख्शी → सैन्य विभाग व वेतन प्रमुख", "सद्र-उस-सुदूर → धार्मिक मामले", "मीर समन → शाही कारखाने | दीवान-ए-इंशा → शाही पत्राचार"],
+    facts_en: "★ Fact 1: Diwan-i-Kul / Wazir headed revenue & finance in the Mughal Empire. ★ Fact 2: Mir Bakshi signed salary certificates (Sarkhat) for Mansabdars.",
+    facts_hi: "★ तथ्य 1: दीवान-ए-कुल / वज़ीर राजस्व व वित्त विभाग का प्रमुख था। ★ तथ्य 2: मीर बख्शी मनसबदारों के वेतन प्रमाणपत्र (सरखत) पर हस्ताक्षर करता था।",
+    svg: SVG.card("⚔️", "MUGHAL MINISTERS", "MIR BAKSHI = Military Head ✓", "Wazir: Finance | Sadr: Religion", "#b45309", "#fffbeb")
+  },
+  {
+    id: 71, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following samitis was founded by Ashwini Kumar Dutt in Barisal?",
+    q_hi: "बारीसाल में अश्विनी कुमार दत्त द्वारा निम्नलिखित में से किस समिति की स्थापना की गई थी?",
+    opts_en: ["Bharat Mata Samiti", "Swadesh Bandhab Samiti", "Jugantar Samiti", "Anushilan Samiti"],
+    opts_hi: ["भारत माता समिति", "स्वदेश बांधव समिति", "युगांतर समिति", "अनुशीलन समिति"],
+    ans: 1,
+    kw_en: ["Founder → Ashwini Kumar Dutt", "Samiti → Swadesh Bandhab Samiti (1905, Barisal, East Bengal)", "Role → Mass mobilisation & boycott during Swadeshi Movement"],
+    kw_hi: ["संस्थापक → अश्विनी कुमार दत्त", "समिति → स्वदेश बांधव समिति (1905, बारीसाल)", "भूमिका → स्वदेशी आंदोलन में जन-जागरण व बहिष्कार"],
+    facts_en: "★ Fact 1: Anushilan Samiti (1902, Calcutta) was founded by Pramathanath Mitra & Satish Chandra Basu. ★ Fact 2: Swadesh Bandhab Samiti settled thousands of local disputes via arbitration committees.",
+    facts_hi: "★ तथ्य 1: अनुशीलन समिति (1902, कलकत्ता) के संस्थापक प्रमथनाथ मित्र थे। ★ तथ्य 2: स्वदेश बांधव समिति ने हजारों स्थानीय विवाद मध्यस्थता से सुलझाए।",
+    svg: SVG.card("🚩", "SWADESHI SAMITI (1905)", "SWADESH BANDHAB SAMITI ✓", "Barisal • Founder: Ashwini Kumar Dutt", "#15803d", "#f0fdf4")
+  },
+  {
+    id: 72, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following institutions was set up during the Swadeshi movement?",
+    q_hi: "स्वदेशी आंदोलन के दौरान निम्नलिखित में से किस संस्थान की स्थापना की गई थी?",
+    opts_en: ["Bethune School", "Banaras Hindu University", "Shantiniketan", "Bengal National College"],
+    opts_hi: ["बेथ्यून स्कूल", "बनारस हिंदू विश्वविद्यालय", "शांतिनिकेतन", "बंगाल नेशनल कॉलेज"],
+    ans: 3,
+    kw_en: ["Institution → Bengal National College (14 Aug 1906, Calcutta)", "Body → National Council of Education (1906)", "First Principal → Sri Aurobindo Ghose"],
+    kw_hi: ["संस्थान → बंगाल नेशनल कॉलेज (1906, कलकत्ता)", "निकाय → राष्ट्रीय शिक्षा परिषद", "प्रथम प्राचार्य → अरबिंदो घोष"],
+    facts_en: "★ Fact 1: Bethune School (1849), Shantiniketan (1901), BHU (1916, Madan Mohan Malaviya). ★ Fact 2: Bengal Technical Institute (1906) later evolved into Jadavpur University.",
+    facts_hi: "★ तथ्य 1: बेथ्यून स्कूल (1849), शांतिनिकेतन (1901), BHU (1916, मालवीय जी)। ★ तथ्य 2: बंगाल टेक्निकल इंस्टीट्यूट (1906) बाद में जादवपुर विवि बना।",
+    svg: SVG.timeline("Swadeshi Education", [{yr:"1905",lbl:"Partition",hl:false},{yr:"1906",lbl:"Bengal Nat. ✓",hl:true},{yr:"1916",lbl:"BHU",hl:false}])
+  },
+  {
+    id: 73, chapter: "Modern History — Part 2", source: "RRB NTPC 2025–26",
+    q_en: "Which administrative change was directly implemented by the British in response to the mutiny of 1857, signifying a shift in governance structure?",
+    q_hi: "1857 के विद्रोह के प्रत्यक्ष उत्तर में अंग्रेजों द्वारा कौन-सा प्रशासनिक परिवर्तन लागू किया गया, जो शासन संरचना में बदलाव का प्रतीक था?",
+    opts_en: [
+      "Transfer of authority from Company to Crown",
+      "Introduction of the Permanent Settlement in Bengal",
+      "Issue of Queen Victoria's Proclamation",
+      "Enactment of the Indian Councils Act, 1861"
+    ],
+    opts_hi: [
+      "कंपनी से क्राउन (ब्रिटिश ताज) को सत्ता का हस्तांतरण",
+      "बंगाल में स्थायी बंदोबस्त की शुरुआत",
+      "महारानी विक्टोरिया की उद्घोषणा जारी करना",
+      "भारतीय परिषद अधिनियम, 1861 का अधिनियमन"
+    ],
+    ans: 0,
+    kw_en: ["Law → Government of India Act, 1858 (\"Act for Better Government of India\")", "Shift → East India Company Rule ENDED → Direct British Crown Rule BEGAN", "New Posts → Viceroy (Lord Canning) + Secretary of State for India"],
+    kw_hi: ["कानून → भारत शासन अधिनियम, 1858", "मुख्य बदलाव → ईस्ट इंडिया कंपनी का शासन समाप्त → ब्रिटिश क्राउन का सीधा शासन", "नए पद → वायसराय (लॉर्ड कैनिंग) + भारत सचिव"],
+    facts_en: "★ Fact 1: Queen Victoria's Proclamation (1 Nov 1858, Allahabad) announced this transfer; Permanent Settlement was 1793 (Cornwallis). ★ Fact 2: Abolished Board of Control & Court of Directors (Dual Government ended).",
+    facts_hi: "★ तथ्य 1: 1 नवंबर 1858 (इलाहाबाद) को महारानी की उद्घोषणा हुई; स्थायी बंदोबस्त 1793 (कॉर्नवालिस) था। ★ तथ्य 2: बोर्ड ऑफ कंट्रोल व कोर्ट ऑफ डायरेक्टर्स समाप्त।",
+    svg: SVG.flow("GoI Act, 1858", "EIC Rule Ended (1757–1858)", "Transfer to British Crown ✓", "1st Viceroy: Lord Canning")
+  }
+];
+
+/* ============================================================================
+   3. APP STATE & DRIFT-FREE SINGLE-TICKER ENGINE (30s / QUESTION)
+   ============================================================================ */
+let questions = [];
+let qState = [];
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let isAdvancing = false;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+// Web Audio Chime
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2400);
+}
+
+/* ============================================================================
+   4. LOCALSTORAGE TRACKER DATA MODEL (SHARED KEY)
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1/3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function getChapterLabel() {
+  return "Modern History — Part 2";
+}
+
+/* ============================================================================
+   5. INITIALIZATION & CHAPTER PILL
+   ============================================================================ */
+function renderChapterTabs() {
+  document.getElementById("chapterTabs").innerHTML =
+    `<button class="chap-pill active">Modern History — Part 2 (${ALL_QUESTIONS.length})</button>`;
+}
+
+function initTest() {
+  stopTicker();
+  questions = ALL_QUESTIONS.slice();
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qRemaining: TEST_META.secPerQuestion,
+    qSpent: 0,
+    locked: false,
+    timedOut: false
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  isPaused = false;
+  isSubmitted = false;
+  isAdvancing = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(getChapterLabel()) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent = TEST_META.examTitle;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderChapterTabs();
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+/* ============================================================================
+   6. DRIFT-FREE SINGLE MASTER TICKER (1000ms, 30s PER QUESTION)
+   ============================================================================ */
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted || isAdvancing) return;
+    const st = qState[currentIdx];
+    if (!st) return;
+
+    if (st.locked) {
+      advanceAfterTimeout();
+      return;
+    }
+
+    if (st.qRemaining > 0) {
+      st.qRemaining -= 1;
+      st.qSpent += 1;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+    }
+
+    if (st.qRemaining <= 0) {
+      isAdvancing = true;
+      st.qRemaining = 0;
+      st.locked = true;
+      st.timedOut = true;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+      renderPaletteAndCounts();
+      playChime();
+      showToast(`⏰ Time up for Q${currentIdx + 1} (30s) — Auto-advancing...`, "warn");
+
+      setTimeout(() => {
+        advanceAfterTimeout();
+        isAdvancing = false;
+      }, 450);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) {
+    clearInterval(masterTicker);
+    masterTicker = null;
+  }
+}
+
+function advanceAfterTimeout() {
+  if (isSubmitted) return;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < questions.length; i++) {
+    if (!qState[i].locked) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!qState[i].locked) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx !== -1) {
+    goToQuestion(nextIdx);
+  } else {
+    showToast("⏰ All questions completed — Auto-submitting test!", "success");
+    submitTest(true);
+  }
+}
+
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateQuestionTimerUI() {
+  const st = qState[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const txt = document.getElementById("qTimerText");
+  const bar = document.getElementById("qProgressFill");
+  txt.textContent = formatMMSS(st.qRemaining);
+
+  const pct = (st.qRemaining / TEST_META.secPerQuestion) * 100;
+  bar.style.width = pct + "%";
+
+  pill.classList.remove("warn", "danger");
+  bar.classList.remove("warn", "danger");
+  if (st.qRemaining <= 5) {
+    pill.classList.add("danger");
+    bar.classList.add("danger");
+  } else if (st.qRemaining <= 10) {
+    pill.classList.add("warn");
+    bar.classList.add("warn");
+  }
+}
+
+function updateTotalTimerDisplay() {
+  const totalRem = qState.reduce((acc, s) => acc + s.qRemaining, 0);
+  const h = String(Math.floor(totalRem / 3600)).padStart(2, "0");
+  const m = String(Math.floor((totalRem % 3600) / 60)).padStart(2, "0");
+  const s = String(totalRem % 60).padStart(2, "0");
+  document.getElementById("totHrs").textContent = h;
+  document.getElementById("totMin").textContent = m;
+  document.getElementById("totSec").textContent = s;
+}
+
+/* ============================================================================
+   7. RENDERING ACTIVE QUESTION & PALETTE
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `Modern History — Part 2 • Q${q.id}`;
+  document.getElementById("qLockedBadge").classList.toggle("hidden", !st.locked);
+  document.getElementById("bookmarkBtn").classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''} ${st.locked ? 'locked' : ''}"
+         onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("clearRespBtn").disabled = st.locked;
+  document.getElementById("markReviewBtn").disabled = st.locked;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  const st = qState[currentIdx];
+  if (st.locked) {
+    showToast("🔒 Time expired for this question — response is locked.", "warn");
+    return;
+  }
+  st.selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  const st = qState[currentIdx];
+  if (st.locked) return;
+  st.selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked) st.marked = true;
+  renderPaletteAndCounts();
+  moveToNextManual();
+}
+
+function saveAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked && st.selected !== null) st.marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) {
+    openSubmitModal();
+  } else {
+    moveToNextManual();
+  }
+}
+
+function moveToNextManual() {
+  if (currentIdx < questions.length - 1) goToQuestion(currentIdx + 1);
+  else goToQuestion(0);
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">
+      ${idx + 1}
+      ${st.locked ? '<span class="pal-lock">🔒</span>' : ''}
+    </button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your 30-second question timer and total timer are safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Time Left on Q: <strong>${formatMMSS(qState[currentIdx].qRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   8. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0, locked = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++;
+    else unattempted++;
+    if (st.marked) marked++;
+    if (st.locked) locked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${getChapterLabel()}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Timed Out 🔒</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${locked}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0, totalTime = 0;
+  const wrongQIds = [];
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    totalTime += st.qSpent;
+    if (st.selected === null) skipped++;
+    else if (st.selected === q.ans) right++;
+    else { wrong++; wrongQIds.push("Q" + q.id); }
+  });
+
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = getChapterLabel();
+  const prevAttemptsForChap = db.records.filter(r => r.chapter === chapLabel).length;
+  const attemptNum = prevAttemptsForChap + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+  const dayNum = uniqueDates.size;
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${dayNum} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right,
+    wrong,
+    attempted,
+    unattempted: skipped,
+    score: rawScore,
+    totalMarks,
+    accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false,
+    date: today,
+    timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.join(", ")}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal();
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal() {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   9. SOLUTION REVIEW ENGINE (10-SECOND GRAPHIC CARD FORMAT)
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solBreadcrumbTitle").textContent = TEST_META.examTitle;
+  document.getElementById("solHeaderTitle").textContent = `${TEST_META.examTitle} — Solutions`;
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("solPartHeading").textContent = `Modern History — Part 2 (${questions.length} Qs)`;
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `Modern History — Part 2 • Q${q.id}`;
+  document.getElementById("solAutoNextBadge").classList.toggle("hidden", !st.timedOut);
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = opts.map((opt, idx) => {
+    let cls = "";
+    let rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) {
+        cls = "correct-opt";
+        rightIcon = `<span class="sol-mark-icon ok">✓</span>`;
+      } else if (idx === activeSelection && idx !== q.ans) {
+        cls = "wrong-opt";
+        rightIcon = `<span class="sol-mark-icon bad">✕</span>`;
+      }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${opt}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the 10-second graphic card.</div>`;
+  } else {
+    const kws = currentLang === "hi" ? q.kw_hi : q.kw_en;
+    const facts = currentLang === "hi" ? q.facts_hi : q.facts_en;
+    const kwHtml = kws.map(k => `<div class="kw-chip">• ${k}</div>`).join("");
+
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>⚡ 10-Sec Visual Card (Modern History Q${q.id})</span>
+        <span style="color:#15803d;">Correct: (${letters[q.ans]})</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-visual-left">
+          <div class="kw-list">${kwHtml}</div>
+          <div class="sol-trick">${facts}</div>
+        </div>
+        <div class="sol-svg-box">${q.svg}</div>
+      </div>
+    `;
+  }
+}
+
+function retakeTest() {
+  initTest();
+}
+
+/* ============================================================================
+   10. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.analysed = !rec.analysed;
+    saveTrackerDB(db);
+    renderTrackerTab1();
+  }
+}
+
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.notes = val;
+    saveTrackerDB(db);
+  }
+}
+
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) {
+    db.settings[field] = num;
+    saveTrackerDB(db);
+    renderTrackerTab2();
+  }
+}
+
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i] + "T00:00:00");
+    const d2 = new Date(dates[i + 1] + "T00:00:00");
+    if (Math.round((d1 - d2) / 86400000) === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function renderTrackerTab1() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Finish and submit any mock test (Attempt 1, Attempt 2, Day 3...) and your score will automatically appear here.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td>
+      <td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td>
+      <td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;">
+        <button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button>
+      </td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr>
+              <th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th>
+              <th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th>
+              <th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th>
+              <th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td>
+              <td>${avgAcc}%</td>
+              <td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.data.forEach((v, i) => {
+        paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+    }
+  });
+
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => {
+    if (i % step === 0 || i === n - 1) {
+      xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+    }
+  });
+
+  const legend = seriesList.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`
+  ).join("");
+
+  return `<div>${legend}</div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      ${grid}${paths}${xLbls}
+    </svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH;
+    const hW = (r.wrong / total) * plotH;
+    const hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;">
+      <span><span class="dot g"></span> Right</span>
+      <span><span class="dot r"></span> Wrong</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt);
+  const R = 54, C = 2 * Math.PI * R;
+  const pR = (right / total) * C;
+  const pW = (wrong / total) * C;
+  const pU = (unatt / total) * C;
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div>
+  </div>`;
+}
+
+function renderTrackerTab2() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0);
+  const totW = recs.reduce((a, r) => a + r.wrong, 0);
+  const totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs);
+  const analysed = recs.filter(r => r.analysed).length;
+
+  const labels = recs.map((_, i) => `#${i + 1}`);
+  const scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => {
+    const slice = scores.slice(Math.max(0, i - 2), i + 1);
+    return Number((slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(1));
+  });
+  const targetArr = scores.map(() => target);
+  const accArr = recs.map(r => r.accuracy);
+
+  const byChap = {};
+  recs.forEach(r => {
+    if (!byChap[r.chapter]) byChap[r.chapter] = [];
+    byChap[r.chapter].push(r.scorePct);
+  });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+        <span>${ch} (${arr.length} att.)</span><span>${avg}%</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %:
+          <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)">
+        </label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Actual %", data: scores, color: "#3b28cc" },
+          { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true },
+          { name: "Target", data: targetArr, color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>2. Accuracy % Trend</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Accuracy %", data: accArr, color: "#0284c7" },
+          { name: "80% Goal", data: accArr.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>
+        ${buildStackedBarSVG(recs)}
+      </div>
+      <div class="chart-box">
+        <h4>4. Overall Question Mix (All Attempts)</h4>
+        ${buildDonutSVG(totR, totW, totU)}
+      </div>
+      <div class="chart-box" style="grid-column: 1 / -1;">
+        <h4>5. Chapter-Wise Average Score %</h4>
+        ${chapBarHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderTrackerTab3() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    const high = Math.max(...arr.map(r => r.scorePct));
+    const low = Math.min(...arr.map(r => r.scorePct));
+    const avgAcc = arr.reduce((a, r) => a + r.accuracy, 0) / n;
+    const avgR = arr.reduce((a, r) => a + r.right, 0) / n;
+    const avgW = arr.reduce((a, r) => a + r.wrong, 0) / n;
+    return { n, avgScore, high, low, avgAcc, avgR, avgW, gap: avgScore - target };
+  };
+
+  const stAll = calcStats(recs);
+  const st5 = calcStats(recs.slice(-5));
+  const st3 = calcStats(recs.slice(-3));
+
+  const chapTotals = {};
+  recs.forEach(r => {
+    if (!chapTotals[r.chapter]) chapTotals[r.chapter] = [];
+    chapTotals[r.chapter].push(r.scorePct);
+  });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => {
+    const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+    if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; }
+  });
+
+  const insights = [];
+  insights.push({
+    cls: stAll.gap >= 0 ? "good" : "warn",
+    text: stAll.gap >= 0
+      ? `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% cut-off target. Keep the consistency!`
+      : `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target. Cut down wrong answers and revise weak chapters.`
+  });
+
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({
+      cls: diff > 1 ? "good" : diff < -1 ? "bad" : "",
+      text: diff > 1
+        ? `<strong>Recent Momentum (Last 3):</strong> Improving! Your last ${st3.n} attempts average <strong>+${diff.toFixed(1)}% higher</strong> than your overall average.`
+        : diff < -1
+          ? `<strong>Recent Momentum (Last 3):</strong> Dip detected — your last ${st3.n} attempts average <strong>${Math.abs(diff).toFixed(1)}% lower</strong> than your overall average.`
+          : `<strong>Recent Momentum (Last 3):</strong> Steady form — recent scores closely match your overall average.`
+    });
+  }
+
+  insights.push({
+    cls: stAll.avgAcc < 80 ? "bad" : "good",
+    text: stAll.avgAcc < 80
+      ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Avoid blind guesses — every wrong answer deducts 1/3 mark.`
+      : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — now focus on speed inside the 30-second timer.`
+  });
+
+  if (weakestChap) {
+    insights.push({
+      cls: "warn",
+      text: `<strong>Focus Area:</strong> Lowest average is in <strong>${weakestChap}</strong> (${weakestAvg.toFixed(1)}%). Re-attempt this chapter daily for 7 days to lock in speed and accuracy.`
+    });
+  }
+
+  const last5Rows = recs.slice(-5).map(r => `
+    <tr>
+      <td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+            <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+            <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+            <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+            <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+            <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS — WHAT YOUR NUMBERS SAY</div>
+      <div class="insight-list">
+        ${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead>
+          <tbody>${last5Rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="RBE / Testbook"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 13"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="60"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="10"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. 1857, Acts, Swadeshi"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong;
+  const unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({
+    id: "ext_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: chapAtt,
+    dayLabel: platform,
+    platform,
+    chapter,
+    right, wrong, attempted, unattempted,
+    score, totalMarks, accuracy, scorePct,
+    analysed: false, date, timeSec: 0, notes
+  });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    const row = [
+      i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`,
+      r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct,
+      r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`
+    ];
+    lines.push(row.join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  const db = loadTrackerDB();
+  downloadBlob(JSON.stringify(db, null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid file");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => {
+        if (!existingIds.has(r.id)) { db.records.push(r); added++; }
+      });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) {
+      showToast("Invalid tracker JSON file.", "warn");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   11. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (Modern History • PDF Q${q.id})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>
+  `).join("");
+  openModal("📄 Full Question Paper", list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam & 30-Second Timer Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Strict 30-Second Auto-Advance:</strong> Every Modern History question has strictly <strong>30 seconds (00:30)</strong>. At <code>00:00</code>, the question locks (🔒) and automatically advances to the next unlocked question.</li>
+      <li><strong>10-Second Graphic Solutions:</strong> After submitting, every question displays keyword flow-chips, a custom inline SVG diagram, and 2 related exam facts in both EN &amp; HI.</li>
+      <li><strong>Automatic Daily Tracker:</strong> Every submitted test automatically logs Attempt 1, Attempt 2, Day 3... into <strong>📊 My Tracker</strong> (<code>sk_attarul_cbt_master_tracker_v1</code>) with 5 offline SVG charts and Last 3 vs Last 5 analysis.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+// Start Test 13 on load
+initTest();
+</script>
+</body>
+</html>
