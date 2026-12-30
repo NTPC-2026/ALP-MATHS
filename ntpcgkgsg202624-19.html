@@ -1,0 +1,3461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB NTPC 2025-26 CBT-1 — Computer (Part 2: Q33–Q64)</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 6px 13px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-locked-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.warn { background: #fef3c7; color: #b45309; }
+  .q-timer-pill.danger {
+    background: #fee2e2;
+    color: #dc2626;
+    animation: pulseDanger 0.8s infinite;
+  }
+  @keyframes pulseDanger {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* 30s Progress Strip */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger { background: var(--red); }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover:not(.locked) {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-item.locked { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .pal-lock {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    font-size: 10px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 0 2px;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .auto-next-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #b45309;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt {
+    background: #dcfce7;
+    border-color: #86efac;
+  }
+  .sol-opt.wrong-opt {
+    background: #fee2e2;
+    border-color: #fca5a5;
+  }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  /* 10-Second Graphic Revision Card */
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    max-width: 780px;
+  }
+  .sol-box-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .sol-visual-left {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .kp-hdr {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .kw-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .kw-chip {
+    background: #eef2ff;
+    color: #1e1b4b;
+    border: 1px solid #c7d2fe;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .facts-box {
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 9px;
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .facts-hdr {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #854d0e;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .fact-pill {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #713f12;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.4;
+  }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background: #fff;
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .f-pill {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 30px;
+  }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.trk-tbl th {
+    background: #1e293b;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  table.trk-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff;
+    font-weight: 800;
+    color: #1e1b4b;
+    border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 12px;
+    min-width: 150px;
+    background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 16px;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #475569;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 14.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB NTPC 2025-26 — Computer (Part 2)</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle 30s chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs"></div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">Computer • Q33</span>
+          <span class="q-locked-badge hidden" id="qLockedBadge">🔒 Time Up (Locked)</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill">⏱ <span id="qTimerText">00:30</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">16</span>:
+              <span class="time-seg" id="totSec">00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">32</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">RRB NTPC 2025-26 — Computer (Part 2)</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">RRB NTPC 2025-26 — Computer (Part 2) Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 32</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">Computer • Q33</span>
+            <span class="auto-next-tag hidden" id="solAutoNextBadge">⏱ Auto-Next (30s)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 32</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">Computer — Part 2 (32 Qs)</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. TEST METADATA & CUSTOM INLINE SVG GRAPHIC BUILDERS (220x145 — OFFLINE)
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB NTPC 2025-26 — Computer (Part 2)",
+  posMark: 1,
+  negMark: 1/3,
+  negDisplay: "-0.33",
+  secPerQuestion: 30,
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+const SVG = {
+  card: (icon, title, l1, l2, accent = "#3b28cc", bg = "#eef2ff") => `<svg width="220" height="145" viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="145" rx="9" fill="${bg}" stroke="${accent}" stroke-width="1.6"/>
+    <rect width="220" height="29" rx="9" fill="${accent}"/>
+    <text x="110" y="19" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">${icon} ${title}</text>
+    <rect x="10" y="40" width="200" height="40" rx="7" fill="#fff" stroke="#cbd5e1"/>
+    <text x="110" y="64" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">${l1}</text>
+    <rect x="10" y="90" width="200" height="42" rx="7" fill="#dcfce7" stroke="#86efac"/>
+    <text x="110" y="115" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">${l2}</text>
+  </svg>`,
+
+  keys2: (title, k1, k2, desc, accent = "#3b28cc") => `<svg width="220" height="145" viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="145" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="110" y="19" text-anchor="middle" font-size="9.5" font-weight="900" fill="${accent}">⌨️ ${title}</text>
+    <rect x="24" y="34" width="66" height="42" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <text x="57" y="60" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fff">${k1}</text>
+    <text x="110" y="60" text-anchor="middle" font-size="16" font-weight="900" fill="${accent}">+</text>
+    <rect x="130" y="34" width="66" height="42" rx="8" fill="${accent}" stroke="#1e1b4b" stroke-width="2"/>
+    <text x="163" y="60" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fff">${k2}</text>
+    <rect x="12" y="90" width="196" height="40" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="110" y="114" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">${desc}</text>
+  </svg>`,
+
+  keys3: (title, k1, k2, k3, desc, accent = "#3b28cc") => `<svg width="220" height="145" viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="145" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="110" y="19" text-anchor="middle" font-size="9.5" font-weight="900" fill="${accent}">⌨️ ${title}</text>
+    <rect x="10" y="36" width="54" height="38" rx="7" fill="#1e293b"/><text x="37" y="60" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${k1}</text>
+    <text x="72" y="60" text-anchor="middle" font-size="13" font-weight="900" fill="${accent}">+</text>
+    <rect x="81" y="36" width="58" height="38" rx="7" fill="#1e293b"/><text x="110" y="60" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${k2}</text>
+    <text x="148" y="60" text-anchor="middle" font-size="13" font-weight="900" fill="${accent}">+</text>
+    <rect x="156" y="36" width="54" height="38" rx="7" fill="${accent}"/><text x="183" y="60" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${k3}</text>
+    <rect x="12" y="90" width="196" height="40" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="110" y="114" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">${desc}</text>
+  </svg>`,
+
+  key1: (title, k1, desc, accent = "#3b28cc") => `<svg width="220" height="145" viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="145" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="110" y="19" text-anchor="middle" font-size="9.5" font-weight="900" fill="${accent}">⌨️ ${title}</text>
+    <rect x="65" y="32" width="90" height="44" rx="9" fill="${accent}" stroke="#1e1b4b" stroke-width="2"/>
+    <text x="110" y="60" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">${k1}</text>
+    <rect x="12" y="90" width="196" height="40" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="110" y="114" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">${desc}</text>
+  </svg>`,
+
+  flow: (title, s1, s2, s3, accent = "#3b28cc") => `<svg width="220" height="145" viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="145" rx="9" fill="#fff" stroke="#e2e8f0"/>
+    <text x="110" y="17" text-anchor="middle" font-size="9.5" font-weight="900" fill="${accent}">${title}</text>
+    <rect x="12" y="24" width="196" height="27" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="110" y="41" text-anchor="middle" font-size="9" font-weight="800" fill="#1e1b4b">${s1}</text>
+    <text x="110" y="61" text-anchor="middle" font-size="11" font-weight="900" fill="${accent}">↓</text>
+    <rect x="12" y="65" width="196" height="27" rx="6" fill="#e0f2fe" stroke="#7dd3fc"/>
+    <text x="110" y="82" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">${s2}</text>
+    <text x="110" y="102" text-anchor="middle" font-size="11" font-weight="900" fill="#16a34a">↓</text>
+    <rect x="12" y="106" width="196" height="28" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="110" y="124" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">${s3}</text>
+  </svg>`,
+
+  compare: (title, lHdr, lSub, rHdr, rSub, lCol = "#16a34a", rCol = "#dc2626") => `<svg width="220" height="145" viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="145" rx="9" fill="#fff"/>
+    <text x="110" y="17" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f172a">${title}</text>
+    <rect x="8" y="26" width="98" height="104" rx="8" fill="#dcfce7" stroke="${lCol}" stroke-width="1.8"/>
+    <text x="57" y="56" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">${lHdr}</text>
+    <text x="57" y="84" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">${lSub}</text>
+    <rect x="114" y="26" width="98" height="104" rx="8" fill="#fee2e2" stroke="${rCol}" stroke-width="1.6"/>
+    <text x="163" y="56" text-anchor="middle" font-size="9.5" font-weight="900" fill="#b91c1c">${rHdr}</text>
+    <text x="163" y="84" text-anchor="middle" font-size="8.5" font-weight="800" fill="#7f1d1d">${rSub}</text>
+  </svg>`,
+
+  // Q36: Intel 4004 Chip
+  intel4004: () => `<svg width="220" height="145" viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="145" rx="9" fill="#0f172a"/>
+    <rect x="52" y="24" width="116" height="64" rx="7" fill="#334155" stroke="#fbbf24" stroke-width="2"/>
+    <text x="110" y="50" text-anchor="middle" font-size="13" font-weight="900" fill="#fde047">INTEL 4004</text>
+    <text x="110" y="68" text-anchor="middle" font-size="9" font-weight="800" fill="#e2e8f0">4-Bit • 2,300 Transistors</text>
+    <line x1="68" y1="88" x2="68" y2="100" stroke="#fbbf24" stroke-width="3"/><line x1="88" y1="88" x2="88" y2="100" stroke="#fbbf24" stroke-width="3"/>
+    <line x1="110" y1="88" x2="110" y2="100" stroke="#fbbf24" stroke-width="3"/><line x1="132" y1="88" x2="132" y2="100" stroke="#fbbf24" stroke-width="3"/>
+    <line x1="152" y1="88" x2="152" y2="100" stroke="#fbbf24" stroke-width="3"/>
+    <rect x="14" y="106" width="192" height="28" rx="6" fill="#16a34a"/>
+    <text x="110" y="124" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">Launched: 15 Nov 1971 ✓</text>
+  </svg>`,
+
+  // Q57: Series Highlight # + J
+  series57: () => `<svg width="220" height="145" viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="145" rx="9" fill="#fff"/>
+    <text x="110" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#3b28cc">Pattern: [Symbol] → [Symbol] → [Letter]</text>
+    <rect x="10" y="34" width="200" height="36" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="110" y="56" text-anchor="middle" font-size="10.5" font-weight="800" fill="#475569">... M R B  <tspan fill="#16a34a" font-weight="900" font-size="13"># + J</tspan>  $ &amp; ^</text>
+    <rect x="92" y="38" width="54" height="26" rx="5" fill="none" stroke="#16a34a" stroke-width="2"/>
+    <rect x="12" y="84" width="196" height="44" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="110" y="102" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">Only Match: # + J (Symbol '+' ✓)</text>
+    <text x="110" y="119" text-anchor="middle" font-size="10" font-weight="900" fill="#14532d">Total Count = ONE (1)</text>
+  </svg>`,
+
+  // Q58: Excel BODMAS Formula Tree
+  excel58: () => `<svg width="220" height="145" viewBox="0 0 220 145" xmlns="http://www.w3.org/2000/svg">
+    <rect width="220" height="145" rx="9" fill="#f8fafc"/>
+    <text x="110" y="17" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">Excel: =A1*A2 + A2/A3 (2, 3, 2)</text>
+    <rect x="14" y="28" width="88" height="34" rx="6" fill="#eef2ff" stroke="#3b28cc"/>
+    <text x="58" y="49" text-anchor="middle" font-size="10.5" font-weight="900" fill="#3b28cc">2 × 3 = 6</text>
+    <text x="110" y="50" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a">+</text>
+    <rect x="118" y="28" width="88" height="34" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="162" y="49" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0369a1">3 ÷ 2 = 1.5</text>
+    <text x="110" y="80" text-anchor="middle" font-size="13" font-weight="900" fill="#16a34a">↓</text>
+    <rect x="26" y="88" width="168" height="40" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="110" y="113" text-anchor="middle" font-size="13" font-weight="900" fill="#15803d">6 + 1.5 = 7.5 ✓</text>
+  </svg>`
+};
+
+/* ============================================================================
+   2. ALL 32 VERBATIM QUESTIONS — COMPUTER (PART 2: Q33–Q64)
+   ============================================================================ */
+const ALL_QUESTIONS = [
+  {
+    id: 33, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "A user mistakenly turns on the overwrite mode and each new letter replaces the old one in a line. Which key is responsible for toggling between the insert mode and the overwrite mode?",
+    q_hi: "एक उपयोगकर्ता गलती से ओवरराइट मोड चालू कर देता है और प्रत्येक नया अक्षर पंक्ति में पुराने अक्षर को बदल देता है। इन्सर्ट मोड और ओवरराइट मोड के बीच टॉगल करने के लिए कौन-सी कुंजी उत्तरदायी है?",
+    opts_en: ["F5", "Ins", "Del", "Tab"],
+    opts_hi: ["F5", "Ins", "Del", "Tab"],
+    ans: 1,
+    sol_en: ["Ins (Insert) Key → Toggles Insert ↔ Overwrite Mode", "Insert = pushes text right | Overwrite = replaces existing characters"],
+    sol_hi: ["Ins (इन्सर्ट) कुंजी → इन्सर्ट ↔ ओवरराइट मोड के बीच टॉगल करती है", "इन्सर्ट = टेक्स्ट को दाएँ खिसकाता है | ओवरराइट = मौजूदा अक्षर को बदलता है"],
+    facts_en: ["F5 → Refresh / Slide Show", "Del → Delete right of cursor; Backspace → Delete left"],
+    facts_hi: ["F5 → रिफ्रेश / स्लाइड शो", "Del → कर्सर के दाएँ से मिटाना; Backspace → कर्सर के बाएँ से मिटाना"],
+    svg: SVG.key1("Insert ↔ Overwrite Toggle", "Ins", "Toggles Insert / Overwrite Mode ✓")
+  },
+  {
+    id: 34, sub: "Hardware, CPU & Memory", source: "RRB NTPC 2025-26",
+    q_en: "______ is the sophisticated technology used by high-speed scanners (like those in commercial settings or advanced libraries) to capture a very accurate and detailed digital image from a physical document, often used for archival purposes.",
+    q_hi: "______ वह उन्नत तकनीक है जिसका उपयोग हाई-स्पीड स्कैनर (जैसे वाणिज्यिक या उन्नत पुस्तकालयों में) द्वारा भौतिक दस्तावेज़ से अत्यंत सटीक डिजिटल छवि/टेक्स्ट कैप्चर करने के लिए किया जाता है।",
+    opts_en: ["Thermal Printing", "Magnetic Ink Character Recognition (MICR)", "Optical Character Recognition (OCR)", "Electrostatic Plotting"],
+    opts_hi: ["थर्मल प्रिंटिंग", "मैग्नेटिक इंक कैरेक्टर रिकॉग्निशन (MICR)", "ऑप्टिकल कैरेक्टर रिकॉग्निशन (OCR)", "इलेक्ट्रोस्टैटिक प्लॉटिंग"],
+    ans: 2,
+    sol_en: ["Physical Doc → High-Speed Scanner → OCR → Editable / Archival Digital Text"],
+    sol_hi: ["भौतिक दस्तावेज़ → हाई-स्पीड स्कैनर → OCR → संपादन योग्य / संग्रहीत डिजिटल टेक्स्ट"],
+    facts_en: ["MICR → Used in bank cheques (9-digit code)", "OMR → Used for MCQ answer sheets"],
+    facts_hi: ["MICR → बैंक चेक (9-अंकीय कोड) में प्रयुक्त", "OMR → बहुविकल्पीय (MCQ) उत्तर पुस्तिकाओं हेतु"],
+    svg: SVG.flow("Document Digitization", "Physical Paper Document", "High-Speed Scanner + OCR ✓", "Archival / Editable Digital Text")
+  },
+  {
+    id: 35, sub: "Hardware, CPU & Memory", source: "RRB NTPC 2025-26",
+    q_en: "Which of the following demonstrates the use of computers in scientific research?",
+    q_hi: "निम्नलिखित में से कौन वैज्ञानिक अनुसंधान (scientific research) में कंप्यूटर के उपयोग को दर्शाता है?",
+    opts_en: ["Online shopping", "Ticket reservation", "Word processing", "Simulation of experiments"],
+    opts_hi: ["ऑनलाइन शॉपिंग", "टिकट आरक्षण", "वर्ड प्रोसेसिंग", "प्रयोगों का सिमुलेशन (Simulation of experiments)"],
+    ans: 3,
+    sol_en: ["Scientific Research → Complex Modeling + Weather Forecasting + Simulation of Experiments"],
+    sol_hi: ["वैज्ञानिक अनुसंधान → जटिल मॉडलिंग + मौसम पूर्वानुमान + प्रयोगों का सिमुलेशन"],
+    facts_en: ["Supercomputers (PARAM, Fugaku) → Used in space & climate simulation", "India's first supercomputer → PARAM 8000 (1991, C-DAC)"],
+    facts_hi: ["सुपरकंप्यूटर (PARAM, फुगाकू) → अंतरिक्ष व जलवायु सिमुलेशन में प्रयुक्त", "भारत का पहला सुपरकंप्यूटर → PARAM 8000 (1991, C-DAC)"],
+    svg: SVG.card("🔬", "SCIENTIFIC RESEARCH", "Simulation of Experiments ✓", "PARAM 8000 (1991) • Supercomputing", "#0284c7", "#f0f9ff")
+  },
+  {
+    id: 36, sub: "Hardware, CPU & Memory", source: "RRB NTPC 2025-26",
+    q_en: "In which year was the world's first commercial microprocessor, the Intel 4004, launched?",
+    q_hi: "विश्व का पहला वाणिज्यिक माइक्रोप्रोसेसर, इंटेल 4004 (Intel 4004), किस वर्ष लॉन्च किया गया था?",
+    opts_en: ["1985", "1960", "1945", "1971"],
+    opts_hi: ["1985", "1960", "1945", "1971"],
+    ans: 3,
+    sol_en: ["Intel 4004 → 15 Nov 1971", "4-bit CPU on single chip • ~2,300 transistors (Federico Faggin & Ted Hoff)"],
+    sol_hi: ["इंटेल 4004 → 15 नवंबर 1971", "एकल चिप पर 4-बिट CPU • ~2,300 ट्रांजिस्टर (फेडरिको फैगिन व टेड हॉफ)"],
+    facts_en: ["Intel founded → 1968 (Robert Noyce & Gordon Moore)", "Marked start of 4th Generation Computers"],
+    facts_hi: ["इंटेल की स्थापना → 1968 (रॉबर्ट नॉयस व गॉर्डन मूर)", "चौथी पीढ़ी के कंप्यूटरों की शुरुआत का प्रतीक"],
+    svg: SVG.intel4004()
+  },
+  {
+    id: 37, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "Which of the following is an example of System Software?",
+    q_hi: "निम्नलिखित में से कौन सिस्टम सॉफ्टवेयर (System Software) का एक उदाहरण है?",
+    opts_en: ["Windows", "Power Point", "Paint", "MS Word"],
+    opts_hi: ["विंडोज़ (Windows)", "पावरपॉइंट", "पेंट", "एमएस वर्ड"],
+    ans: 0,
+    sol_en: ["Windows = Operating System → System Software", "PowerPoint, Paint, MS Word → Application Software"],
+    sol_hi: ["विंडोज़ = ऑपरेटिंग सिस्टम → सिस्टम सॉफ्टवेयर", "पावरपॉइंट, पेंट, एमएस वर्ड → एप्लिकेशन सॉफ्टवेयर"],
+    facts_en: ["Other System Software → Linux, macOS, BIOS, Device Drivers, Compilers"],
+    facts_hi: ["अन्य सिस्टम सॉफ्टवेयर → लिनक्स, macOS, BIOS, डिवाइस ड्राइवर्स, कंपाइलर"],
+    svg: SVG.compare("Software Categories", "SYSTEM ✓", "Windows • Linux • BIOS", "APPLICATION", "Word • Paint • PPT", "#16a34a", "#3b28cc")
+  },
+  {
+    id: 38, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "Which shortcut opens the Properties of the selected item?",
+    q_hi: "कौन-सा शॉर्टकट चयनित आइटम की प्रॉपर्टीज़ (Properties) खोलता है?",
+    opts_en: ["Alt+E", "Alt+Enter", "Alt+Shift", "Alt+Ctrl"],
+    opts_hi: ["Alt+E", "Alt+Enter", "Alt+Shift", "Alt+Ctrl"],
+    ans: 1,
+    sol_en: ["Select File/Folder + Alt + Enter → Opens Properties Dialog (Size, Location, Attributes)"],
+    sol_hi: ["फ़ाइल/फ़ोल्डर चुनें + Alt + Enter → प्रॉपर्टीज़ डायलॉग खुलता है (आकार, स्थान, गुण)"],
+    facts_en: ["F2 → Rename selected item", "Shift + Del → Permanent delete (bypasses Recycle Bin)"],
+    facts_hi: ["F2 → चयनित आइटम का नाम बदलना", "Shift + Del → स्थायी डिलीट (रीसाइकल बिन के बिना)"],
+    svg: SVG.keys2("Open Item Properties", "Alt", "Enter", "Shows Size, Path & Attributes ✓")
+  },
+  {
+    id: 39, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "Which component of System Software is directly responsible for managing the flow of data between the Central Processing Unit (CPU) and a peripheral device like a printer or a mouse?",
+    q_hi: "सिस्टम सॉफ्टवेयर का कौन-सा घटक सीपीयू (CPU) और प्रिंटर या माउस जैसे पेरिफेरल डिवाइस के बीच डेटा के प्रवाह को प्रबंधित करने के लिए सीधे उत्तरदायी है?",
+    opts_en: ["Device Driver", "Utility Software", "Application Programming Interface (API)", "Operating System Kernel"],
+    opts_hi: ["डिवाइस ड्राइवर (Device Driver)", "यूटिलिटी सॉफ्टवेयर", "एप्लिकेशन प्रोग्रामिंग इंटरफ़ेस (API)", "ऑपरेटिंग सिस्टम कर्नेल"],
+    ans: 0,
+    sol_en: ["CPU / OS ↔ Device Driver (Translator) ↔ Printer / Mouse / Scanner"],
+    sol_hi: ["CPU / OS ↔ डिवाइस ड्राइवर (अनुवादक) ↔ प्रिंटर / माउस / स्कैनर"],
+    facts_en: ["Plug & Play (PnP) → Auto-detects & installs drivers", "Utility Software → Antivirus, Disk Cleanup, Defragmenter"],
+    facts_hi: ["प्लग एंड प्ले (PnP) → ड्राइवर स्वतः पहचानकर इंस्टॉल करता है", "यूटिलिटी सॉफ्टवेयर → एंटीवायरस, डिस्क क्लीनअप"],
+    svg: SVG.flow("Hardware Communication", "CPU / Operating System", "Device Driver (Translator) ✓", "Printer / Mouse / Scanner")
+  },
+  {
+    id: 40, sub: "Hardware, CPU & Memory", source: "RRB NTPC 2025-26",
+    q_en: "Data stored on a hard disk must be transferred to which memory unit before the CPU can access it?",
+    q_hi: "हार्ड डिस्क पर संग्रहीत डेटा को सीपीयू (CPU) द्वारा एक्सेस किए जाने से पहले किस मेमोरी यूनिट में स्थानांतरित किया जाना चाहिए?",
+    opts_en: ["Primary memory", "Secondary memory", "BIOS memory", "CD-ROM storage"],
+    opts_hi: ["प्राइमरी मेमोरी (Primary memory)", "सेकेंडरी मेमोरी", "बायोस मेमोरी", "सीडी-रोम स्टोरेज"],
+    ans: 0,
+    sol_en: ["Hard Disk (Secondary) → RAM (Primary Memory) → Cache → CPU"],
+    sol_hi: ["हार्ड डिस्क (सेकेंडरी) → RAM (प्राइमरी मेमोरी) → कैश → CPU"],
+    facts_en: ["CPU cannot read directly from HDD/SSD", "Fastest memory hierarchy: Registers > Cache > RAM > SSD/HDD"],
+    facts_hi: ["CPU सीधे HDD/SSD से डेटा नहीं पढ़ सकता", "गति क्रम: रजिस्टर > कैश > RAM > SSD/HDD"],
+    svg: SVG.flow("CPU Data Access Path", "Hard Disk (Secondary Storage)", "RAM (Primary Memory) ✓", "Cache → CPU Core")
+  },
+  {
+    id: 41, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "Which shortcut saves the current file?",
+    q_hi: "कौन-सा शॉर्टकट वर्तमान फ़ाइल को सेव (Save) करता है?",
+    opts_en: ["Ctrl+L", "Ctrl+S", "Ctrl+P", "Ctrl+R"],
+    opts_hi: ["Ctrl+L", "Ctrl+S", "Ctrl+P", "Ctrl+R"],
+    ans: 1,
+    sol_en: ["Ctrl + S → Save current document"],
+    sol_hi: ["Ctrl + S → वर्तमान दस्तावेज़ को सेव करना"],
+    facts_en: ["F12 → Save As (MS Office)", "Ctrl + P → Print | Ctrl + L / R → Left / Right Align"],
+    facts_hi: ["F12 → सेव ऐज़ (MS Office)", "Ctrl + P → प्रिंट | Ctrl + L / R → लेफ्ट / राइट एलाइन"],
+    svg: SVG.keys2("Save Current File", "Ctrl", "S", "Saves Active Document ✓", "#15803d")
+  },
+  {
+    id: 42, sub: "Hardware, CPU & Memory", source: "RRB NTPC 2025-26",
+    q_en: "What is the primary role of the Control Unit (CU) within the Central Processing Unit (CPU)?",
+    q_hi: "सेंट्रल प्रोसेसिंग यूनिट (CPU) के भीतर कंट्रोल यूनिट (CU) की प्राथमिक भूमिका क्या है?",
+    opts_en: [
+      "It provides the system's primary volatile storage for active programs.",
+      "It permanently stores the operating system and basic boot instructions.",
+      "It manages and coordinates the flow of instructions and data throughout the computer system.",
+      "It performs all the arithmetic and logical calculations on data."
+    ],
+    opts_hi: [
+      "यह सक्रिय प्रोग्रामों के लिए प्राथमिक अस्थिर स्टोरेज प्रदान करता है।",
+      "यह ऑपरेटिंग सिस्टम और बूट निर्देशों को स्थायी रूप से संग्रहीत करता है।",
+      "यह पूरे कंप्यूटर सिस्टम में निर्देशों और डेटा के प्रवाह का प्रबंधन और समन्वय करता है।",
+      "यह डेटा पर सभी अंकगणितीय और तार्किक गणनाएँ करता है।"
+    ],
+    ans: 2,
+    sol_en: ["CPU = ALU + CU + Registers", "CU = Traffic Police → Fetch, Decode, Coordinate Data/Control Signals"],
+    sol_hi: ["CPU = ALU + CU + रजिस्टर्स", "CU = ट्रैफिक पुलिस → निर्देश फेच, डिकोड व डेटा प्रवाह समन्वय"],
+    facts_en: ["ALU → Performs Arithmetic (+,−,×,÷) & Logic (AND, OR, NOT)", "Registers → Fastest temporary storage inside CPU"],
+    facts_hi: ["ALU → अंकगणितीय व तार्किक गणनाएँ करता है", "रजिस्टर्स → CPU के भीतर सबसे तेज़ अस्थायी स्टोरेज"],
+    svg: SVG.card("🧠", "CONTROL UNIT (CU)", "Coordinates Instructions & Data ✓", "CPU = CU + ALU + Registers", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 43, sub: "Hardware, CPU & Memory", source: "RRB NTPC 2025-26",
+    q_en: "The fourth generation of computers marked the use of integrated circuits and compact computing. This generation began with the invention of which key component?",
+    q_hi: "कंप्यूटर की चौथी पीढ़ी ने एकीकृत परिपथों और कॉम्पैक्ट कंप्यूटिंग के उपयोग को चिह्नित किया। यह पीढ़ी किस प्रमुख घटक के आविष्कार के साथ शुरू हुई?",
+    opts_en: ["Transistor Device Unit", "Microprocessor Chip", "Tabulating Machine Device", "ENIAC Computer System"],
+    opts_hi: ["ट्रांजिस्टर डिवाइस यूनिट", "माइक्रोप्रोसेसर चिप (Microprocessor Chip)", "टेबुलेटिंग मशीन डिवाइस", "ENIAC कंप्यूटर सिस्टम"],
+    ans: 1,
+    sol_en: ["Gen 1: Vacuum Tubes → Gen 2: Transistors → Gen 3: ICs → Gen 4: Microprocessor (VLSI)"],
+    sol_hi: ["पीढ़ी 1: वैक्यूम ट्यूब → पीढ़ी 2: ट्रांजिस्टर → पीढ़ी 3: IC → पीढ़ी 4: माइक्रोप्रोसेसर (VLSI)"],
+    facts_en: ["Gen 5 → ULSI & Artificial Intelligence (AI)", "VLSI = Very Large Scale Integration"],
+    facts_hi: ["पीढ़ी 5 → ULSI और आर्टिफिशियल इंटेलिजेंस (AI)", "VLSI = वेरी लार्ज स्केल इंटीग्रेशन"],
+    svg: SVG.card("💻", "4th GENERATION COMPUTERS", "Invention: MICROPROCESSOR CHIP ✓", "VLSI Technology • Compact PCs", "#15803d", "#f0fdf4")
+  },
+  {
+    id: 44, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "In most web browsers, when multiple tabs are open in a web browser, pressing Ctrl + Tab performs which action?",
+    q_hi: "अधिकांश वेब ब्राउज़र में, जब कई टैब खुले हों, तो Ctrl + Tab दबाने से कौन-सा कार्य होता है?",
+    opts_en: [
+      "Launches a new tab",
+      "Navigates to the previous tab on the left",
+      "Removes the selected tab",
+      "Navigates to the next tab on the right"
+    ],
+    opts_hi: [
+      "एक नया टैब खोलता है",
+      "बाईं ओर पिछले टैब पर जाता है",
+      "चयनित टैब को हटाता है",
+      "दाईं ओर अगले टैब पर जाता है (Next tab on the right)"
+    ],
+    ans: 3,
+    sol_en: ["Ctrl + Tab → Next Tab (Right →)", "Ctrl + Shift + Tab → Previous Tab (← Left)"],
+    sol_hi: ["Ctrl + Tab → दाईं ओर अगला टैब (Right →)", "Ctrl + Shift + Tab → बाईं ओर पिछला टैब (← Left)"],
+    facts_en: ["Ctrl + T → New Tab | Ctrl + W → Close Current Tab", "Ctrl + Shift + T → Reopen Closed Tab"],
+    facts_hi: ["Ctrl + T → नया टैब | Ctrl + W → वर्तमान टैब बंद करें", "Ctrl + Shift + T → बंद किया टैब पुनः खोलें"],
+    svg: SVG.keys2("Browser Tab Switch", "Ctrl", "Tab", "Next Tab on the Right → ✓", "#0284c7")
+  },
+  {
+    id: 45, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "Items such as the operating system and device drivers fall under which category of software?",
+    q_hi: "ऑपरेटिंग सिस्टम और डिवाइस ड्राइवर जैसी वस्तुएँ सॉफ्टवेयर की किस श्रेणी के अंतर्गत आती हैं?",
+    opts_en: ["Utility software only", "System software", "Entertainment software", "Temporary programs"],
+    opts_hi: ["केवल यूटिलिटी सॉफ्टवेयर", "सिस्टम सॉफ्टवेयर (System software)", "मनोरंजन सॉफ्टवेयर", "अस्थायी प्रोग्राम"],
+    ans: 1,
+    sol_en: ["System Software = OS + Device Drivers + Language Translators + Firmware"],
+    sol_hi: ["सिस्टम सॉफ्टवेयर = OS + डिवाइस ड्राइवर्स + भाषा अनुवादक + फ़र्मवेयर"],
+    facts_en: ["Runs directly on hardware", "Provides platform for Application Software"],
+    facts_hi: ["सीधे हार्डवेयर पर चलता है", "एप्लिकेशन सॉफ्टवेयर को प्लेटफॉर्म प्रदान करता है"],
+    svg: SVG.card("⚙️", "SYSTEM SOFTWARE", "OS + Device Drivers + Firmware ✓", "Platform for Application Software", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 46, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "Which of the following locations stores recently opened files in Windows for quick access?",
+    q_hi: "Windows में हाल ही में खोली गई फ़ाइलों को त्वरित पहुँच के लिए निम्नलिखित में से कौन-सा स्थान संग्रहीत करता है?",
+    opts_en: ["Desktop", "Control Panel", "Quick Access", "Recycle Bin"],
+    opts_hi: ["डेस्कटॉप", "कंट्रोल पैनल", "क्विक एक्सेस (Quick Access)", "रीसाइकल बिन"],
+    ans: 2,
+    sol_en: ["File Explorer → Quick Access (Home in Win 11) → Frequent Folders + Recent Files"],
+    sol_hi: ["फ़ाइल एक्सप्लोरर → क्विक एक्सेस (Win 11 में Home) → बार-बार उपयोग फ़ोल्डर + हाल की फ़ाइलें"],
+    facts_en: ["Win + E → Opens File Explorer instantly", "Recycle Bin → Temporarily holds deleted files"],
+    facts_hi: ["Win + E → फ़ाइल एक्सप्लोरर तुरंत खोलता है", "रीसाइकल बिन → हटाई गई फ़ाइलों को अस्थायी रखता है"],
+    svg: SVG.card("📂", "FILE EXPLORER", "Location: QUICK ACCESS ✓", "Frequent Folders + Recent Files", "#0284c7", "#f0f9ff")
+  },
+  {
+    id: 47, sub: "Hardware, CPU & Memory", source: "RRB NTPC 2025-26",
+    q_en: "Which of the following devices functions as both an input and an output device?",
+    q_hi: "निम्नलिखित में से कौन-सा उपकरण इनपुट और आउटपुट दोनों डिवाइस के रूप में कार्य करता है?",
+    opts_en: ["Printer", "Speaker", "Touchscreen", "Keyboard"],
+    opts_hi: ["प्रिंटर", "स्पीकर", "टचस्क्रीन (Touchscreen)", "कीबोर्ड"],
+    ans: 2,
+    sol_en: ["Touchscreen = Display (Output) + Touch Sensor (Input) → Dual I/O Device"],
+    sol_hi: ["टचस्क्रीन = डिस्प्ले (आउटपुट) + टच सेंसर (इनपुट) → दोनों (I/O) डिवाइस"],
+    facts_en: ["Other I/O devices → Modem, Fax Machine, Headset, Network Card (NIC)"],
+    facts_hi: ["अन्य I/O डिवाइस → मॉडेम, फैक्स मशीन, हेडसेट, नेटवर्क कार्ड (NIC)"],
+    svg: SVG.card("📱", "DUAL I/O DEVICE", "TOUCHSCREEN = Input + Output ✓", "Also: Modem • Fax • Headset • NIC", "#15803d", "#f0fdf4")
+  },
+  {
+    id: 48, sub: "Hardware, CPU & Memory", source: "RRB NTPC 2025-26",
+    q_en: "Which metric indicates the average number of instructions a CPU executes per clock cycle?",
+    q_hi: "कौन-सा मीट्रिक प्रति क्लॉक साइकिल सीपीयू द्वारा निष्पादित निर्देशों की औसत संख्या को दर्शाता है?",
+    opts_en: ["IPC (Instructions Per Cycle)", "Bus speed", "Core count", "Clock speed"],
+    opts_hi: ["IPC (इंस्ट्रक्शन्स पर साइकिल)", "बस स्पीड", "कोर काउंट", "क्लॉक स्पीड"],
+    ans: 0,
+    sol_en: ["IPC = Instructions Per Cycle", "CPU Throughput = Clock Speed (Hz) × IPC"],
+    sol_hi: ["IPC = प्रति चक्र निर्देश (Instructions Per Cycle)", "CPU प्रदर्शन = क्लॉक स्पीड (Hz) × IPC"],
+    facts_en: ["Clock Speed measured in MHz / GHz", "MIPS = Million Instructions Per Second"],
+    facts_hi: ["क्लॉक स्पीड MHz / GHz में मापी जाती है", "MIPS = मिलियन इंस्ट्रक्शन्स पर सेकंड"],
+    svg: SVG.card("⏱️", "CPU PERFORMANCE METRIC", "IPC = Instructions Per Cycle ✓", "Performance = Clock Speed × IPC", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 49, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "In Windows 11, which built-in tool opens immediately when a user presses the keyboard shortcut Ctrl + Shift + Esc?",
+    q_hi: "Windows 11 में, जब कोई उपयोगकर्ता Ctrl + Shift + Esc शॉर्टकट दबाता है, तो कौन-सा बिल्ट-इन टूल तुरंत खुलता है?",
+    opts_en: ["Task Manager", "File Explorer", "Control Panel", "Settings"],
+    opts_hi: ["टास्क मैनेजर (Task Manager)", "फ़ाइल एक्सप्लोरर", "कंट्रोल पैनल", "सेटिंग्स"],
+    ans: 0,
+    sol_en: ["Ctrl + Shift + Esc → Direct Launch of Task Manager (End Tasks, CPU/RAM usage)"],
+    sol_hi: ["Ctrl + Shift + Esc → सीधे टास्क मैनेजर खोलता है (प्रोसेस बंद करना, CPU/RAM उपयोग)"],
+    facts_en: ["Win + I → Settings | Win + E → File Explorer", "Ctrl + Alt + Del → Security Screen"],
+    facts_hi: ["Win + I → सेटिंग्स | Win + E → फ़ाइल एक्सप्लोरर", "Ctrl + Alt + Del → सिक्योरिटी स्क्रीन"],
+    svg: SVG.keys3("Direct Task Manager", "Ctrl", "Shift", "Esc", "Opens Task Manager Immediately ✓")
+  },
+  {
+    id: 50, sub: "Hardware, CPU & Memory", source: "RRB NTPC 2025-26",
+    q_en: "The abbreviation ASCII is a critical computer standard used worldwide. The letter C in ASCII stands for Code, indicating that ASCII is a standard system for assigning a unique numerical value to every single character, which is known as a character ______.",
+    q_hi: "संक्षिप्त नाम ASCII विश्व स्तर पर प्रयुक्त एक महत्वपूर्ण कंप्यूटर मानक है। ASCII में अक्षर C का अर्थ Code है, जो दर्शाता है कि यह प्रत्येक अक्षर को एक अद्वितीय संख्यात्मक मान देने की प्रणाली है, जिसे कैरेक्टर ______ कहा जाता है।",
+    opts_en: ["encoding scheme", "memory component", "input device", "processing chip"],
+    opts_hi: ["एन्कोडिंग स्कीम (encoding scheme)", "मेमोरी घटक", "इनपुट डिवाइस", "प्रोसेसिंग चिप"],
+    ans: 0,
+    sol_en: ["ASCII = American Standard Code for Information Interchange", "Character → Numeric Code = Encoding Scheme"],
+    sol_hi: ["ASCII = अमेरिकन स्टैंडर्ड कोड फॉर इन्फॉर्मेशन इंटरचेंज", "अक्षर → संख्यात्मक कोड = एन्कोडिंग स्कीम"],
+    facts_en: ["Standard ASCII = 7-bit (128 chars); Extended = 8-bit (256 chars)", "'A' = 65, 'a' = 97, '0' = 48"],
+    facts_hi: ["मानक ASCII = 7-बिट (128 अक्षर); विस्तारित = 8-बिट (256 अक्षर)", "'A' = 65, 'a' = 97, '0' = 48"],
+    svg: SVG.card("🔤", "ASCII CHARACTER STANDARD", "Character ENCODING SCHEME ✓", "7-Bit (128) • 'A'=65 • 'a'=97 • '0'=48", "#6d28d9", "#f5f3ff")
+  },
+  {
+    id: 51, sub: "Hardware, CPU & Memory", source: "RRB NTPC 2025-26",
+    q_en: "Who is widely regarded as the 'Father of Computers' for designing the first mechanical computing device?",
+    q_hi: "पहले मैकेनिकल कंप्यूटिंग डिवाइस को डिज़ाइन करने के लिए किसे व्यापक रूप से 'कंप्यूटर का जनक' (Father of Computers) माना जाता है?",
+    opts_en: ["Blaise Pascal", "Alan Turing", "John von Neumann", "Charles Babbage"],
+    opts_hi: ["ब्लेज़ पास्कल", "एलन ट्यूरिंग", "जॉन वॉन न्यूमैन", "चार्ल्स बैबेज (Charles Babbage)"],
+    ans: 3,
+    sol_en: ["Charles Babbage → Difference Engine (1822) & Analytical Engine (1837) → Father of Computers"],
+    sol_hi: ["चार्ल्स बैबेज → डिफरेंस इंजन (1822) व एनालिटिकल इंजन (1837) → कंप्यूटर के जनक"],
+    facts_en: ["Ada Lovelace → First Computer Programmer", "Alan Turing → Father of Modern Computer Science"],
+    facts_hi: ["एडा लवलेस → प्रथम कंप्यूटर प्रोग्रामर", "एलन ट्यूरिंग → आधुनिक कंप्यूटर विज्ञान के जनक"],
+    svg: SVG.card("🏛️", "FATHER OF COMPUTERS", "CHARLES BABBAGE ✓", "Analytical Engine (1837) • Ada Lovelace", "#d97706", "#fffbeb")
+  },
+  {
+    id: 52, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "Which is the latest version of Windows?",
+    q_hi: "विंडोज़ (Windows) का नवीनतम संस्करण कौन-सा है?",
+    opts_en: ["Windows 18", "Windows 11", "Windows 10", "Windows 7"],
+    opts_hi: ["विंडोज़ 18", "विंडोज़ 11 (Windows 11)", "विंडोज़ 10", "विंडोज़ 7"],
+    ans: 1,
+    sol_en: ["Windows Timeline: Win 7 (2009) → Win 8 (2012) → Win 10 (2015) → Win 11 (Oct 2021)"],
+    sol_hi: ["विंडोज़ क्रम: Win 7 (2009) → Win 8 (2012) → Win 10 (2015) → Win 11 (अक्टूबर 2021)"],
+    facts_en: ["Windows 1.0 launched → Nov 1985 (Microsoft)", "Win 11 key requirement → TPM 2.0 security chip"],
+    facts_hi: ["विंडोज़ 1.0 लॉन्च → नवंबर 1985 (माइक्रोसॉफ्ट)", "Win 11 प्रमुख आवश्यकता → TPM 2.0 सुरक्षा चिप"],
+    svg: SVG.card("🪟", "MICROSOFT WINDOWS", "Latest Version: WINDOWS 11 ✓", "Launched Oct 2021 • Requires TPM 2.0", "#0284c7", "#f0f9ff")
+  },
+  {
+    id: 53, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "Which shortcut opens the system menu of an active window?",
+    q_hi: "कौन-सा शॉर्टकट सक्रिय विंडो का सिस्टम मेनू (system menu) खोलता है?",
+    opts_en: ["Alt+Space", "Alt+F4", "Alt+Enter", "Alt+Tab"],
+    opts_hi: ["Alt+Space", "Alt+F4", "Alt+Enter", "Alt+Tab"],
+    ans: 0,
+    sol_en: ["Alt + Space → Active Window System Menu (Restore, Move, Size, Minimize, Maximize, Close)"],
+    sol_hi: ["Alt + Space → सक्रिय विंडो का सिस्टम मेनू (Restore, Move, Minimize, Maximize, Close)"],
+    facts_en: ["Alt + F4 → Close active window", "Alt + Tab → Switch open windows"],
+    facts_hi: ["Alt + F4 → सक्रिय विंडो बंद करना", "Alt + Tab → खुले विंडोज़ के बीच स्विच करना"],
+    svg: SVG.keys2("Active Window Menu", "Alt", "Space", "Restore • Move • Min • Max • Close ✓")
+  },
+  {
+    id: 54, sub: "Hardware, CPU & Memory", source: "RRB NTPC 2025-26",
+    q_en: "Physically, a CPU is placed on one or more microchips known as:",
+    q_hi: "भौतिक रूप से, एक सीपीयू (CPU) एक या अधिक माइक्रोचिप्स पर रखा जाता है जिन्हें क्या कहा जाता है?",
+    opts_en: ["Integrated circuits (ICs)", "Transistors", "Compact disks", "Microprocessors"],
+    opts_hi: ["एकीकृत परिपथ (Integrated circuits / ICs)", "ट्रांजिस्टर", "कॉम्पैक्ट डिस्क", "माइक्रोप्रोसेसर"],
+    ans: 0,
+    sol_en: ["NCERT Fact: CPU physically placed on 1 or more microchips = Integrated Circuits (ICs)", "Built on silicon semiconductor wafer"],
+    sol_hi: ["NCERT तथ्य: CPU भौतिक रूप से 1 या अधिक माइक्रोचिप्स पर होता है = इंटीग्रेटेड सर्किट (ICs)", "सिलिकॉन सेमीकंडक्टर वेफर पर निर्मित"],
+    facts_en: ["IC invented by Jack Kilby (1958) & Robert Noyce (1959)", "Single IC containing entire CPU = Microprocessor"],
+    facts_hi: ["IC के आविष्कारक: जैक किल्बी (1958) व रॉबर्ट नॉयस (1959)", "संपूर्ण CPU वाली एकल IC = माइक्रोप्रोसेसर"],
+    svg: SVG.card("🔲", "CPU MICROCHIP (NCERT)", "Integrated Circuits (ICs) ✓", "Silicon Wafer • Jack Kilby (1958)", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 55, sub: "Hardware, CPU & Memory", source: "RRB NTPC 2025-26",
+    q_en: "Which characteristic best differentiates Static RAM (SRAM) from Dynamic RAM (DRAM), leading to SRAM being used for CPU cache and DRAM for main system memory (RAM)?",
+    q_hi: "कौन-सी विशेषता स्टैटिक रैम (SRAM) को डायनेमिक रैम (DRAM) से सबसे बेहतर अलग करती है, जिसके कारण SRAM का उपयोग CPU कैश और DRAM का मुख्य मेमोरी (RAM) के लिए किया जाता है?",
+    opts_en: [
+      "DRAM is located directly on the CPU die, while SRAM is located on the motherboard.",
+      "SRAM requires constant refreshing to hold data, while DRAM does not.",
+      "DRAM is non-volatile, while SRAM is volatile.",
+      "SRAM is significantly faster, more expensive, and consumes less power than DRAM."
+    ],
+    opts_hi: [
+      "DRAM सीधे CPU डाई पर स्थित होता है, जबकि SRAM मदरबोर्ड पर स्थित होता है।",
+      "SRAM को डेटा रखने के लिए लगातार रिफ्रेशिंग की आवश्यकता होती है, जबकि DRAM को नहीं।",
+      "DRAM नॉन-वोलाटाइल है, जबकि SRAM वोलाटाइल है।",
+      "SRAM, DRAM की तुलना में काफी तेज़, अधिक महंगा और कम बिजली की खपत करता है।"
+    ],
+    ans: 3,
+    sol_en: ["SRAM → Flip-flops, No Refresh, Faster, Costlier, Lower idle power → CPU Cache", "DRAM → Capacitors, Needs Refresh, Cheaper → Main RAM"],
+    sol_hi: ["SRAM → फ्लिप-फ्लॉप, रिफ्रेश नहीं, तेज़, महंगा, कम बिजली → CPU कैश", "DRAM → कैपेसिटर, रिफ्रेश आवश्यक, सस्ता → मुख्य RAM"],
+    facts_en: ["Both SRAM & DRAM are Volatile", "L1 Cache is fastest & closest to CPU core"],
+    facts_hi: ["SRAM और DRAM दोनों अस्थिर (Volatile) हैं", "L1 कैश सबसे तेज़ व CPU कोर के सबसे करीब होती है"],
+    svg: SVG.compare("SRAM vs DRAM", "SRAM (Cache) ✓", "Fast • Costly • No Refresh", "DRAM (Main RAM)", "Slower • Cheaper • Refresh", "#16a34a", "#0284c7")
+  },
+  {
+    id: 56, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "A student finishes typing a paragraph and wants to make a copy of a sentence to use later in the document. She first selects the sentence. Which shortcut should she press next?",
+    q_hi: "एक छात्रा पैराग्राफ टाइप करना समाप्त करती है और दस्तावेज़ में बाद में उपयोग करने के लिए एक वाक्य की कॉपी बनाना चाहती है। वह पहले वाक्य चुनती है। उसे अगला कौन-सा शॉर्टकट दबाना चाहिए?",
+    opts_en: ["Ctrl+S", "Ctrl+V", "Ctrl+F", "Ctrl+C"],
+    opts_hi: ["Ctrl+S", "Ctrl+V", "Ctrl+F", "Ctrl+C"],
+    ans: 3,
+    sol_en: ["Select Text → Ctrl + C (Copy to Clipboard) → Ctrl + V (Paste)"],
+    sol_hi: ["टेक्स्ट चुनें → Ctrl + C (क्लिपबोर्ड पर कॉपी) → Ctrl + V (पेस्ट)"],
+    facts_en: ["Ctrl + X → Cut (Move)", "Win + V → Clipboard History in Windows 10/11"],
+    facts_hi: ["Ctrl + X → कट (स्थानांतरित करना)", "Win + V → Windows 10/11 में क्लिपबोर्ड हिस्ट्री"],
+    svg: SVG.keys2("Copy Selected Sentence", "Ctrl", "C", "Copies Text to Clipboard ✓")
+  },
+  {
+    id: 57, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "Refer to the given letter, symbol series and answer the question that follows. Counting to be done from left to right only.<br><strong>(Left) K Y C K &amp; A A C P N P Y M R B # + J $ &amp; ^ (Right)</strong><br>How many such symbols are there, each of which is immediately preceded by a symbol and also immediately followed by a letter?",
+    q_hi: "दी गई अक्षर, प्रतीक श्रृंखला को देखें और प्रश्न का उत्तर दें (केवल बाएँ से दाएँ गिनती करें):<br><strong>(बाएँ) K Y C K &amp; A A C P N P Y M R B # + J $ &amp; ^ (दाएँ)</strong><br>ऐसे कितने प्रतीक हैं, जिनमें से प्रत्येक के ठीक पहले एक प्रतीक और ठीक बाद में एक अक्षर है?",
+    opts_en: ["Three", "Four", "One", "Two"],
+    opts_hi: ["तीन (Three)", "चार (Four)", "एक (One)", "दो (Two)"],
+    ans: 2,
+    sol_en: ["Target Pattern: [Symbol] → [Symbol] → [Letter]", "Scan symbols: K&A ✘, B#+ ✘, #+J ✔ (1), J$& ✘, $&^ ✘ → Total = 1"],
+    sol_hi: ["लक्ष्य पैटर्न: [प्रतीक] → [प्रतीक] → [अक्षर]", "जाँच: K&A ✘, B#+ ✘, #+J ✔ (1), J$& ✘, $&^ ✘ → कुल = 1"],
+    facts_en: ["Always scan left-to-right", "Match exact triplet: S – S – L"],
+    facts_hi: ["हमेशा बाएँ से दाएँ जाँचें", "सटीक त्रिक मिलाएँ: S – S – L"],
+    svg: SVG.series57()
+  },
+  {
+    id: 58, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "In MS-Excel, if cells A1, A2 and A3 contain the values 2, 3 and 2 respectively, what is the result of the formula =A1*A2+A2/A3?",
+    q_hi: "MS-Excel में, यदि सेल A1, A2 और A3 में क्रमशः मान 2, 3 और 2 हैं, तो सूत्र =A1*A2+A2/A3 का परिणाम क्या होगा?",
+    opts_en: ["6", "8", "9", "7.5"],
+    opts_hi: ["6", "8", "9", "7.5"],
+    ans: 3,
+    sol_en: ["Substitute: = 2*3 + 3/2", "BODMAS/PEMDAS (* and / before +) → 6 + 1.5 = 7.5 ✓"],
+    sol_hi: ["मान रखें: = 2*3 + 3/2", "BODMAS नियम (* और / पहले, फिर +) → 6 + 1.5 = 7.5 ✓"],
+    facts_en: ["Every Excel formula starts with '='", "Operator priority: ^ → * / → + −"],
+    facts_hi: ["प्रत्येक Excel सूत्र '=' से शुरू होता है", "प्राथमिकता क्रम: ^ → * / → + −"],
+    svg: SVG.excel58()
+  },
+  {
+    id: 59, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "Which of the following is an example of Application Software?",
+    q_hi: "निम्नलिखित में से कौन एप्लिकेशन सॉफ्टवेयर (Application Software) का एक उदाहरण है?",
+    opts_en: ["BIOS", "Windows", "MS Excel", "Linux"],
+    opts_hi: ["BIOS", "विंडोज़", "एमएस एक्सेल (MS Excel)", "लिनक्स"],
+    ans: 2,
+    sol_en: ["MS Excel = Spreadsheet App → Application Software", "BIOS, Windows, Linux → System Software"],
+    sol_hi: ["MS Excel = स्प्रेडशीट ऐप → एप्लिकेशन सॉफ्टवेयर", "BIOS, Windows, Linux → सिस्टम सॉफ्टवेयर"],
+    facts_en: ["MS Excel default file extension → .xlsx", "Max rows in Excel (2007+) → 10,48,576"],
+    facts_hi: ["MS Excel डिफ़ॉल्ट एक्सटेंशन → .xlsx", "Excel (2007+) में अधिकतम पंक्तियाँ → 10,48,576"],
+    svg: SVG.compare("App vs System Software", "APPLICATION ✓", "MS Excel (.xlsx)", "SYSTEM", "BIOS • Windows • Linux", "#16a34a", "#3b28cc")
+  },
+  {
+    id: 60, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "Which of the following best describes an operating system?",
+    q_hi: "निम्नलिखित में से कौन एक ऑपरेटिंग सिस्टम (Operating System) का सबसे अच्छा वर्णन करता है?",
+    opts_en: [
+      "A program used to access the internet",
+      "A program used for data entry",
+      "A program that manages memory, processes, and devices",
+      "A program used to watch videos"
+    ],
+    opts_hi: [
+      "इंटरनेट एक्सेस करने के लिए प्रयुक्त प्रोग्राम",
+      "डेटा एंट्री के लिए प्रयुक्त प्रोग्राम",
+      "एक प्रोग्राम जो मेमोरी, प्रोसेस और डिवाइस को प्रबंधित करता है",
+      "वीडियो देखने के लिए प्रयुक्त प्रोग्राम"
+    ],
+    ans: 2,
+    sol_en: ["OS = Interface (User ↔ Hardware)", "Core Jobs: Memory + Process + File + Device Management"],
+    sol_hi: ["OS = इंटरफ़ेस (उपयोगकर्ता ↔ हार्डवेयर)", "मुख्य कार्य: मेमोरी + प्रोसेस + फ़ाइल + डिवाइस प्रबंधन"],
+    facts_en: ["Kernel = Core heart of OS", "Examples: Windows, Linux, Android, iOS, UNIX"],
+    facts_hi: ["कर्नेल = OS का मुख्य हृदय", "उदाहरण: Windows, Linux, Android, iOS, UNIX"],
+    svg: SVG.card("🖥️", "OPERATING SYSTEM (OS)", "Manages Memory • Processes • Devices ✓", "Bridge: User ↔ Hardware", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 61, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "Which of the following wildcards is used for finding the files matching a pattern?",
+    q_hi: "किसी पैटर्न से मेल खाने वाली फ़ाइलों को खोजने के लिए निम्नलिखित में से किस वाइल्डकार्ड का उपयोग किया जाता है?",
+    opts_en: ["/.[file extension]", "-.[file extension]", "+.[file extension]", "*.[file extension]"],
+    opts_hi: ["/.[file extension]", "-.[file extension]", "+.[file extension]", "*.[file extension]"],
+    ans: 3,
+    sol_en: ["* (Asterisk) → Matches 0 or more characters", "Example: *.pdf finds all PDF files"],
+    sol_hi: ["* (एस्टरिस्क) → 0 या अधिक अक्षरों से मेल खाता है", "उदाहरण: *.pdf सभी PDF फ़ाइलें खोजता है"],
+    facts_en: ["? (Question Mark) → Matches exactly 1 single character (e.g., doc?.txt)"],
+    facts_hi: ["? (प्रश्नवाचक चिह्न) → ठीक 1 अक्षर से मेल खाता है (जैसे doc?.txt)"],
+    svg: SVG.card("🔍", "WILDCARD FILE SEARCH", "*.[file extension] (e.g. *.pdf) ✓", "* = Any chars • ? = 1 single char", "#6d28d9", "#f5f3ff")
+  },
+  {
+    id: 62, sub: "Hardware, CPU & Memory", source: "RRB NTPC 2025-26",
+    q_en: "The term GIGO (Garbage In Garbage Out) is most closely related to which computer characteristic?",
+    q_hi: "शब्द GIGO (गार्बेज इन गार्बेज आउट) कंप्यूटर की किस विशेषता से सबसे अधिक निकटता से संबंधित है?",
+    opts_en: ["No Heuristics", "Diligence", "Storage Capacity", "Accuracy"],
+    opts_hi: ["नो ह्यूरिस्टिक्स", "परिश्रमशीलता (Diligence)", "स्टोरेज क्षमता", "सटीकता (Accuracy)"],
+    ans: 3,
+    sol_en: ["GIGO → Wrong Input = Wrong Output", "Computer is 100% Accurate; errors come from human input"],
+    sol_hi: ["GIGO → गलत इनपुट = गलत आउटपुट", "कंप्यूटर 100% सटीक होता है; त्रुटियाँ मानवीय इनपुट से आती हैं"],
+    facts_en: ["Diligence → No fatigue/boredom", "Versatility → Multiple different tasks"],
+    facts_hi: ["परिश्रमशीलता → कोई थकान/ऊब नहीं", "बहुमुखी प्रतिभा → अनेक विभिन्न कार्य"],
+    svg: SVG.flow("GIGO & Accuracy", "Human Enters Bad Data", "100% Accurate Processing", "Bad Output → ACCURACY ✓", "#15803d")
+  },
+  {
+    id: 63, sub: "Hardware, CPU & Memory", source: "RRB NTPC 2025-26",
+    q_en: "Which type of computer memory loses its stored data when the power supply is turned off?",
+    q_hi: "किस प्रकार की कंप्यूटर मेमोरी बिजली आपूर्ति बंद होने पर अपना संग्रहीत डेटा खो देती है?",
+    opts_en: ["Magnetic memory set", "Optical memory form", "Volatile memory type", "Non-volatile memory type"],
+    opts_hi: ["मैग्नेटिक मेमोरी सेट", "ऑप्टिकल मेमोरी फॉर्म", "वोलाटाइल मेमोरी प्रकार (Volatile memory)", "नॉन-वोलाटाइल मेमोरी प्रकार"],
+    ans: 2,
+    sol_en: ["Power OFF → Data Erased = Volatile Memory (RAM, Cache, Registers)"],
+    sol_hi: ["बिजली बंद (Power OFF) → डेटा मिटना = वोलाटाइल मेमोरी (RAM, कैश, रजिस्टर)"],
+    facts_en: ["Non-Volatile (Retains data) → ROM, SSD, HDD, Flash Drive", "RAM = Temporary workspace"],
+    facts_hi: ["नॉन-वोलाटाइल (डेटा सुरक्षित) → ROM, SSD, HDD, फ्लैश ड्राइव", "RAM = अस्थायी कार्यक्षेत्र"],
+    svg: SVG.compare("Power OFF Behavior", "VOLATILE ✓", "Power OFF → Data Lost (RAM)", "NON-VOLATILE", "Retains Data (ROM/SSD)", "#dc2626", "#16a34a")
+  },
+  {
+    id: 64, sub: "Software, Windows & Shortcuts", source: "RRB NTPC 2025-26",
+    q_en: "What is the function of the keyboard shortcut Ctrl + Tab?",
+    q_hi: "कीबोर्ड शॉर्टकट Ctrl + Tab का कार्य क्या है?",
+    opts_en: ["Switch between open tabs", "Close a tab", "Copy content", "Save content"],
+    opts_hi: ["खुले टैब्स के बीच स्विच करना (Switch between open tabs)", "टैब बंद करना", "सामग्री कॉपी करना", "सामग्री सेव करना"],
+    ans: 0,
+    sol_en: ["Ctrl + Tab → Cycle/Switch Open Tabs (Browsers, Editors, Dialog Tabs)"],
+    sol_hi: ["Ctrl + Tab → खुले टैब्स के बीच स्विच करना (ब्राउज़र, एडिटर, डायलॉग टैब्स)"],
+    facts_en: ["Alt + Tab → Switch between open apps/windows", "Ctrl + W → Close active tab"],
+    facts_hi: ["Alt + Tab → खुले ऐप्स/विंडोज़ के बीच स्विच करना", "Ctrl + W → सक्रिय टैब बंद करना"],
+    svg: SVG.keys2("Cycle Open Tabs", "Ctrl", "Tab", "Switch Between Open Tabs ✓", "#0284c7")
+  }
+];
+
+/* ============================================================================
+   3. APP STATE & DRIFT-FREE SINGLE-TICKER ENGINE (30s / QUESTION)
+   ============================================================================ */
+let activeChapter = "ALL";
+let questions = [];
+let qState = [];
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let isAdvancing = false;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+// Web Audio Chime
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2400);
+}
+
+/* ============================================================================
+   4. LOCALSTORAGE TRACKER DATA MODEL (SHARED KEY)
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1/3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function getChapterLabel(code) {
+  if (code === "ALL") return "Computer — Part 2 (Q33–Q64)";
+  return `Computer P2 — ${code}`;
+}
+
+/* ============================================================================
+   5. INITIALIZATION & SUB-FILTER TABS
+   ============================================================================ */
+function renderChapterTabs() {
+  const hwCnt = ALL_QUESTIONS.filter(q => q.sub === "Hardware, CPU & Memory").length;
+  const swCnt = ALL_QUESTIONS.filter(q => q.sub === "Software, Windows & Shortcuts").length;
+  const tabs = [
+    { code: "ALL", label: `Computer — Part 2 (${ALL_QUESTIONS.length})` },
+    { code: "Hardware, CPU & Memory", label: `Hardware, CPU & Memory (${hwCnt})` },
+    { code: "Software, Windows & Shortcuts", label: `Software, Windows & Shortcuts (${swCnt})` }
+  ];
+  document.getElementById("chapterTabs").innerHTML = tabs.map(t =>
+    `<button class="chap-pill ${activeChapter === t.code ? 'active' : ''}" onclick="requestChapterSwitch('${t.code}')">${t.label}</button>`
+  ).join("");
+}
+
+function requestChapterSwitch(code) {
+  if (code === activeChapter) return;
+  const hasProgress = qState.some(s => s.selected !== null || s.qSpent > 3);
+  if (hasProgress && !isSubmitted) {
+    openModal(
+      "Switch Sub-Topic?",
+      `<p style="line-height:1.6;color:#334155;">Switching to <strong>${getChapterLabel(code)}</strong> will restart the current attempt timer without submitting your current answers. Continue?</p>`,
+      `<button class="hdr-btn" onclick="closeModal()">Stay Here</button>
+       <button class="btn-primary" onclick="closeModal(); initTest('${code}')">Switch</button>`
+    );
+  } else {
+    initTest(code);
+  }
+}
+
+function initTest(chapCode = activeChapter) {
+  stopTicker();
+  activeChapter = chapCode;
+  questions = chapCode === "ALL"
+    ? ALL_QUESTIONS.slice()
+    : ALL_QUESTIONS.filter(q => q.sub === chapCode);
+
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qRemaining: TEST_META.secPerQuestion,
+    qSpent: 0,
+    locked: false,
+    timedOut: false
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  isPaused = false;
+  isSubmitted = false;
+  isAdvancing = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(getChapterLabel(activeChapter)) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent = activeChapter === "ALL"
+    ? TEST_META.examTitle
+    : `RRB NTPC 2025-26 — ${getChapterLabel(activeChapter)}`;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderChapterTabs();
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+/* ============================================================================
+   6. DRIFT-FREE SINGLE MASTER TICKER (1000ms, 30s PER QUESTION)
+   ============================================================================ */
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted || isAdvancing) return;
+    const st = qState[currentIdx];
+    if (!st) return;
+
+    if (st.locked) {
+      advanceAfterTimeout();
+      return;
+    }
+
+    if (st.qRemaining > 0) {
+      st.qRemaining -= 1;
+      st.qSpent += 1;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+    }
+
+    if (st.qRemaining <= 0) {
+      isAdvancing = true;
+      st.qRemaining = 0;
+      st.locked = true;
+      st.timedOut = true;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+      renderPaletteAndCounts();
+      playChime();
+      showToast(`⏰ Time up for Q${currentIdx + 1} (30s) — Auto-advancing...`, "warn");
+
+      setTimeout(() => {
+        advanceAfterTimeout();
+        isAdvancing = false;
+      }, 450);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) {
+    clearInterval(masterTicker);
+    masterTicker = null;
+  }
+}
+
+function advanceAfterTimeout() {
+  if (isSubmitted) return;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < questions.length; i++) {
+    if (!qState[i].locked) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!qState[i].locked) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx !== -1) {
+    goToQuestion(nextIdx);
+  } else {
+    showToast("⏰ All questions completed — Auto-submitting test!", "success");
+    submitTest(true);
+  }
+}
+
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateQuestionTimerUI() {
+  const st = qState[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const txt = document.getElementById("qTimerText");
+  const bar = document.getElementById("qProgressFill");
+  txt.textContent = formatMMSS(st.qRemaining);
+
+  const pct = (st.qRemaining / TEST_META.secPerQuestion) * 100;
+  bar.style.width = pct + "%";
+
+  pill.classList.remove("warn", "danger");
+  bar.classList.remove("warn", "danger");
+  if (st.qRemaining <= 5) {
+    pill.classList.add("danger");
+    bar.classList.add("danger");
+  } else if (st.qRemaining <= 10) {
+    pill.classList.add("warn");
+    bar.classList.add("warn");
+  }
+}
+
+function updateTotalTimerDisplay() {
+  const totalRem = qState.reduce((acc, s) => acc + s.qRemaining, 0);
+  const h = String(Math.floor(totalRem / 3600)).padStart(2, "0");
+  const m = String(Math.floor((totalRem % 3600) / 60)).padStart(2, "0");
+  const s = String(totalRem % 60).padStart(2, "0");
+  document.getElementById("totHrs").textContent = h;
+  document.getElementById("totMin").textContent = m;
+  document.getElementById("totSec").textContent = s;
+}
+
+/* ============================================================================
+   7. RENDERING ACTIVE QUESTION & PALETTE
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `Computer • Q${q.id}`;
+  document.getElementById("qLockedBadge").classList.toggle("hidden", !st.locked);
+  document.getElementById("bookmarkBtn").classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''} ${st.locked ? 'locked' : ''}"
+         onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("clearRespBtn").disabled = st.locked;
+  document.getElementById("markReviewBtn").disabled = st.locked;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  const st = qState[currentIdx];
+  if (st.locked) {
+    showToast("🔒 Time expired for this question — response is locked.", "warn");
+    return;
+  }
+  st.selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  const st = qState[currentIdx];
+  if (st.locked) return;
+  st.selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked) st.marked = true;
+  renderPaletteAndCounts();
+  moveToNextManual();
+}
+
+function saveAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked && st.selected !== null) st.marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) {
+    openSubmitModal();
+  } else {
+    moveToNextManual();
+  }
+}
+
+function moveToNextManual() {
+  if (currentIdx < questions.length - 1) goToQuestion(currentIdx + 1);
+  else goToQuestion(0);
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">
+      ${idx + 1}
+      ${st.locked ? '<span class="pal-lock">🔒</span>' : ''}
+    </button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your 30-second question timer and total timer are safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Time Left on Q: <strong>${formatMMSS(qState[currentIdx].qRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   8. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0, locked = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++;
+    else unattempted++;
+    if (st.marked) marked++;
+    if (st.locked) locked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${getChapterLabel(activeChapter)}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Timed Out 🔒</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${locked}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0, totalTime = 0;
+  const wrongQIds = [];
+  const chapMap = {};
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    totalTime += st.qSpent;
+    if (!chapMap[q.sub]) chapMap[q.sub] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+    chapMap[q.sub].total++;
+
+    if (st.selected === null) {
+      skipped++;
+      chapMap[q.sub].skipped++;
+    } else if (st.selected === q.ans) {
+      right++;
+      chapMap[q.sub].right++;
+    } else {
+      wrong++;
+      chapMap[q.sub].wrong++;
+      wrongQIds.push("Q" + q.id);
+    }
+  });
+
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = getChapterLabel(activeChapter);
+  const prevAttemptsForChap = db.records.filter(r => r.chapter === chapLabel).length;
+  const attemptNum = prevAttemptsForChap + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+  const dayNum = uniqueDates.size;
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${dayNum} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right,
+    wrong,
+    attempted,
+    unattempted: skipped,
+    score: rawScore,
+    totalMarks,
+    accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false,
+    date: today,
+    timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.join(", ")}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal(chapMap);
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal(chapMapArg = null) {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const chapMap = chapMapArg || {};
+  if (!chapMapArg) {
+    questions.forEach((q, idx) => {
+      const st = qState[idx];
+      if (!chapMap[q.sub]) chapMap[q.sub] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+      chapMap[q.sub].total++;
+      if (st.selected === null) chapMap[q.sub].skipped++;
+      else if (st.selected === q.ans) chapMap[q.sub].right++;
+      else chapMap[q.sub].wrong++;
+    });
+  }
+
+  const chapRows = Object.entries(chapMap).map(([ch, d]) => {
+    const att = d.right + d.wrong;
+    const sc = (d.right - d.wrong * TEST_META.negMark).toFixed(2);
+    const acc = att > 0 ? ((d.right / att) * 100).toFixed(1) + "%" : "-";
+    return `<tr><td><strong>${ch}</strong></td><td>${d.right}</td><td>${d.wrong}</td><td>${d.skipped}</td><td><strong>${sc}/${d.total}</strong></td><td>${acc}</td></tr>`;
+  }).join("");
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Sub-Topic Breakdown</h4>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table class="trk-tbl">
+        <thead><tr><th>Sub-Topic</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${chapRows}</tbody>
+      </table>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   9. SOLUTION REVIEW ENGINE (10-SECOND GRAPHIC CARD FORMAT)
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  const titleTxt = activeChapter === "ALL" ? TEST_META.examTitle : `RRB NTPC 2025-26 — ${getChapterLabel(activeChapter)}`;
+  document.getElementById("solBreadcrumbTitle").textContent = titleTxt;
+  document.getElementById("solHeaderTitle").textContent = `${titleTxt} Solutions`;
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("solPartHeading").textContent = activeChapter === "ALL" ? `Computer — Part 2 (${questions.length} Qs)` : activeChapter;
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `Computer • Q${q.id} (${q.sub})`;
+  document.getElementById("solAutoNextBadge").classList.toggle("hidden", !st.timedOut);
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = opts.map((opt, idx) => {
+    let cls = "";
+    let rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) {
+        cls = "correct-opt";
+        rightIcon = `<span class="sol-mark-icon ok">✓</span>`;
+      } else if (idx === activeSelection && idx !== q.ans) {
+        cls = "wrong-opt";
+        rightIcon = `<span class="sol-mark-icon bad">✕</span>`;
+      }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${opt}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the 10-second graphic card.</div>`;
+  } else {
+    const kws = currentLang === "hi" ? q.sol_hi : q.sol_en;
+    const facts = currentLang === "hi" ? q.facts_hi : q.facts_en;
+    const kwHtml = kws.map(k => `<div class="kw-chip">• ${k}</div>`).join("");
+    const factsHtml = facts.map(f => `<div class="fact-pill"><span>•</span><span>${f}</span></div>`).join("");
+
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>⚡ 10-Sec Visual Card (Computer Q${q.id} — ${q.sub})</span>
+        <span style="color:#15803d;">Correct: (${letters[q.ans]})</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-visual-left">
+          <div class="kp-hdr">🔑 ${currentLang === "hi" ? "मुख्य बिंदु" : "Key Points"}</div>
+          <div class="kw-list">${kwHtml}</div>
+          <div class="facts-box">
+            <div class="facts-hdr">⚡ ${currentLang === "hi" ? "संबंधित परीक्षा तथ्य" : "Related Exam Facts"}</div>
+            ${factsHtml}
+          </div>
+        </div>
+        <div class="sol-svg-box">${q.svg}</div>
+      </div>
+    `;
+  }
+}
+
+function retakeTest() {
+  initTest(activeChapter);
+}
+
+/* ============================================================================
+   10. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.analysed = !rec.analysed;
+    saveTrackerDB(db);
+    renderTrackerTab1();
+  }
+}
+
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.notes = val;
+    saveTrackerDB(db);
+  }
+}
+
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) {
+    db.settings[field] = num;
+    saveTrackerDB(db);
+    renderTrackerTab2();
+  }
+}
+
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i] + "T00:00:00");
+    const d2 = new Date(dates[i + 1] + "T00:00:00");
+    if (Math.round((d1 - d2) / 86400000) === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function renderTrackerTab1() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Finish and submit any mock test (Attempt 1, Attempt 2, Day 3...) and your score will automatically appear here.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td>
+      <td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td>
+      <td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;">
+        <button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button>
+      </td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr>
+              <th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th>
+              <th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th>
+              <th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th>
+              <th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td>
+              <td>${avgAcc}%</td>
+              <td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.data.forEach((v, i) => {
+        paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+    }
+  });
+
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => {
+    if (i % step === 0 || i === n - 1) {
+      xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+    }
+  });
+
+  const legend = seriesList.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`
+  ).join("");
+
+  return `<div>${legend}</div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      ${grid}${paths}${xLbls}
+    </svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH;
+    const hW = (r.wrong / total) * plotH;
+    const hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;">
+      <span><span class="dot g"></span> Right</span>
+      <span><span class="dot r"></span> Wrong</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt);
+  const R = 54, C = 2 * Math.PI * R;
+  const pR = (right / total) * C;
+  const pW = (wrong / total) * C;
+  const pU = (unatt / total) * C;
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div>
+  </div>`;
+}
+
+function renderTrackerTab2() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0);
+  const totW = recs.reduce((a, r) => a + r.wrong, 0);
+  const totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs);
+  const analysed = recs.filter(r => r.analysed).length;
+
+  const labels = recs.map((_, i) => `#${i + 1}`);
+  const scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => {
+    const slice = scores.slice(Math.max(0, i - 2), i + 1);
+    return Number((slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(1));
+  });
+  const targetArr = scores.map(() => target);
+  const accArr = recs.map(r => r.accuracy);
+
+  const byChap = {};
+  recs.forEach(r => {
+    if (!byChap[r.chapter]) byChap[r.chapter] = [];
+    byChap[r.chapter].push(r.scorePct);
+  });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+        <span>${ch} (${arr.length} att.)</span><span>${avg}%</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %:
+          <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)">
+        </label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Actual %", data: scores, color: "#3b28cc" },
+          { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true },
+          { name: "Target", data: targetArr, color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>2. Accuracy % Trend</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Accuracy %", data: accArr, color: "#0284c7" },
+          { name: "80% Goal", data: accArr.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>
+        ${buildStackedBarSVG(recs)}
+      </div>
+      <div class="chart-box">
+        <h4>4. Overall Question Mix (All Attempts)</h4>
+        ${buildDonutSVG(totR, totW, totU)}
+      </div>
+      <div class="chart-box" style="grid-column: 1 / -1;">
+        <h4>5. Chapter-Wise Average Score %</h4>
+        ${chapBarHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderTrackerTab3() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    const high = Math.max(...arr.map(r => r.scorePct));
+    const low = Math.min(...arr.map(r => r.scorePct));
+    const avgAcc = arr.reduce((a, r) => a + r.accuracy, 0) / n;
+    const avgR = arr.reduce((a, r) => a + r.right, 0) / n;
+    const avgW = arr.reduce((a, r) => a + r.wrong, 0) / n;
+    return { n, avgScore, high, low, avgAcc, avgR, avgW, gap: avgScore - target };
+  };
+
+  const stAll = calcStats(recs);
+  const st5 = calcStats(recs.slice(-5));
+  const st3 = calcStats(recs.slice(-3));
+
+  const chapTotals = {};
+  recs.forEach(r => {
+    if (!chapTotals[r.chapter]) chapTotals[r.chapter] = [];
+    chapTotals[r.chapter].push(r.scorePct);
+  });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => {
+    const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+    if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; }
+  });
+
+  const insights = [];
+  insights.push({
+    cls: stAll.gap >= 0 ? "good" : "warn",
+    text: stAll.gap >= 0
+      ? `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% cut-off target. Keep the consistency!`
+      : `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target. Cut down wrong answers and revise weak chapters.`
+  });
+
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({
+      cls: diff > 1 ? "good" : diff < -1 ? "bad" : "",
+      text: diff > 1
+        ? `<strong>Recent Momentum (Last 3):</strong> Improving! Your last ${st3.n} attempts average <strong>+${diff.toFixed(1)}% higher</strong> than your overall average.`
+        : diff < -1
+          ? `<strong>Recent Momentum (Last 3):</strong> Dip detected — your last ${st3.n} attempts average <strong>${Math.abs(diff).toFixed(1)}% lower</strong> than your overall average.`
+          : `<strong>Recent Momentum (Last 3):</strong> Steady form — recent scores closely match your overall average.`
+    });
+  }
+
+  insights.push({
+    cls: stAll.avgAcc < 80 ? "bad" : "good",
+    text: stAll.avgAcc < 80
+      ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Avoid blind guesses — every wrong answer deducts 1/3 mark.`
+      : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — now focus on speed inside the 30-second timer.`
+  });
+
+  if (weakestChap) {
+    insights.push({
+      cls: "warn",
+      text: `<strong>Focus Area:</strong> Lowest average is in <strong>${weakestChap}</strong> (${weakestAvg.toFixed(1)}%). Re-attempt this chapter daily for 7 days to lock in speed and accuracy.`
+    });
+  }
+
+  const last5Rows = recs.slice(-5).map(r => `
+    <tr>
+      <td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+            <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+            <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+            <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+            <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+            <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS — WHAT YOUR NUMBERS SAY</div>
+      <div class="insight-list">
+        ${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead>
+          <tbody>${last5Rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="RBE / Testbook"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 19"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="60"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="10"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. Shortcuts, SRAM/DRAM, ASCII"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong;
+  const unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({
+    id: "ext_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: chapAtt,
+    dayLabel: platform,
+    platform,
+    chapter,
+    right, wrong, attempted, unattempted,
+    score, totalMarks, accuracy, scorePct,
+    analysed: false, date, timeSec: 0, notes
+  });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    const row = [
+      i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`,
+      r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct,
+      r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`
+    ];
+    lines.push(row.join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  const db = loadTrackerDB();
+  downloadBlob(JSON.stringify(db, null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid file");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => {
+        if (!existingIds.has(r.id)) { db.records.push(r); added++; }
+      });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) {
+      showToast("Invalid tracker JSON file.", "warn");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   11. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${q.sub} • Computer Q${q.id})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>
+  `).join("");
+  openModal("📄 Full Question Paper", list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam & 30-Second Timer Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Strict 30-Second Auto-Advance:</strong> Every Computer question has strictly <strong>30 seconds (00:30)</strong> (Total Time: <code>00:16:00</code> for 32 Qs). At <code>00:00</code>, the question locks (🔒) and automatically advances to the next unlocked question.</li>
+      <li><strong>10-Second Graphic Solutions:</strong> After submitting, every question displays a custom inline SVG diagram, scannable Key Points, and Related Exam Facts in both EN &amp; HI.</li>
+      <li><strong>Automatic Daily Tracker:</strong> Every submitted test automatically logs Attempt 1, Attempt 2, Day 3... into <strong>📊 My Tracker</strong> (<code>sk_attarul_cbt_master_tracker_v1</code>) with 5 offline SVG charts and Last 3 vs Last 5 analysis.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+// Start Test 19 on load
+initTest("ALL");
+</script>
+</body>
+</html>
