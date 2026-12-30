@@ -1,0 +1,3465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB NTPC 2025–26 CBT-1 — Polity (Part 2)</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 6px 13px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-locked-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.warn { background: #fef3c7; color: #b45309; }
+  .q-timer-pill.danger {
+    background: #fee2e2;
+    color: #dc2626;
+    animation: pulseDanger 0.8s infinite;
+  }
+  @keyframes pulseDanger {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* 30s Progress Strip */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger { background: var(--red); }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover:not(.locked) {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-item.locked { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .pal-lock {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    font-size: 10px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 0 2px;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .auto-next-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #b45309;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt {
+    background: #dcfce7;
+    border-color: #86efac;
+  }
+  .sol-opt.wrong-opt {
+    background: #fee2e2;
+    border-color: #fca5a5;
+  }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  /* 10-Second Graphic Revision Card */
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    max-width: 780px;
+  }
+  .sol-box-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .sol-visual-left {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .kw-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .kw-chip {
+    background: #eef2ff;
+    color: #1e1b4b;
+    border: 1px solid #c7d2fe;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .facts-box {
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 9px;
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .facts-hdr {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #854d0e;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .fact-pill {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #713f12;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.4;
+  }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background: #fff;
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .f-pill {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 30px;
+  }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.trk-tbl th {
+    background: #1e293b;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  table.trk-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff;
+    font-weight: 800;
+    color: #1e1b4b;
+    border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 12px;
+    min-width: 150px;
+    background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 16px;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #475569;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 14.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB NTPC 2025–26 — Polity (Part 2)</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle 30s chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs"></div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">Citizenship &amp; FR/FD/DPSP • Q38</span>
+          <span class="q-locked-badge hidden" id="qLockedBadge">🔒 Time Up (Locked)</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill">⏱ <span id="qTimerText">00:30</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">17</span>:
+              <span class="time-seg" id="totSec">30</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">35</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">RRB NTPC 2025–26 — Polity (Part 2)</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">RRB NTPC 2025–26 — Polity (Part 2) Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 35</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">Citizenship &amp; FR/FD/DPSP</span>
+            <span class="auto-next-tag hidden" id="solAutoNextBadge">⏱ Auto-Next (30s)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 35</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">Polity — Part 2 (35 Qs)</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. TEST METADATA & CUSTOM INLINE SVG GRAPHIC BUILDERS (235x150 — OFFLINE)
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB NTPC 2025–26 — Polity (Part 2)",
+  posMark: 1,
+  negMark: 1/3,
+  negDisplay: "-0.33",
+  secPerQuestion: 30,
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+const SVG = {
+  card: (icon, title, l1, l2, accent = "#3b28cc", bg = "#eef2ff") => `<svg width="235" height="150" viewBox="0 0 235 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="235" height="150" rx="9" fill="${bg}" stroke="${accent}" stroke-width="1.6"/>
+    <rect width="235" height="30" rx="9" fill="${accent}"/>
+    <text x="117" y="20" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">${icon} ${title}</text>
+    <rect x="12" y="42" width="211" height="42" rx="7" fill="#fff" stroke="#cbd5e1"/>
+    <text x="117" y="67" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">${l1}</text>
+    <rect x="12" y="94" width="211" height="42" rx="7" fill="#dcfce7" stroke="#86efac"/>
+    <text x="117" y="119" text-anchor="middle" font-size="9.5" font-weight="800" fill="#15803d">${l2}</text>
+  </svg>`,
+
+  flow: (title, s1, s2, s3, accent = "#3b28cc") => `<svg width="235" height="150" viewBox="0 0 235 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="235" height="150" rx="9" fill="#fff" stroke="#e2e8f0"/>
+    <text x="117" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="${accent}">${title}</text>
+    <rect x="14" y="26" width="207" height="28" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="117" y="44" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e1b4b">${s1}</text>
+    <text x="117" y="65" text-anchor="middle" font-size="11" font-weight="900" fill="${accent}">↓</text>
+    <rect x="14" y="69" width="207" height="28" rx="6" fill="#e0f2fe" stroke="#7dd3fc"/>
+    <text x="117" y="87" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">${s2}</text>
+    <text x="117" y="108" text-anchor="middle" font-size="11" font-weight="900" fill="#16a34a">↓</text>
+    <rect x="14" y="112" width="207" height="28" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="117" y="130" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">${s3}</text>
+  </svg>`,
+
+  compare: (title, lHdr, lSub, rHdr, rSub, lCol = "#16a34a", rCol = "#dc2626") => `<svg width="235" height="150" viewBox="0 0 235 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="235" height="150" rx="9" fill="#fff"/>
+    <text x="117" y="18" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f172a">${title}</text>
+    <rect x="10" y="28" width="102" height="106" rx="8" fill="#dcfce7" stroke="${lCol}" stroke-width="1.8"/>
+    <text x="61" y="58" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">${lHdr}</text>
+    <text x="61" y="88" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">${lSub}</text>
+    <rect x="123" y="28" width="102" height="106" rx="8" fill="#fee2e2" stroke="${rCol}" stroke-width="1.6"/>
+    <text x="174" y="58" text-anchor="middle" font-size="9.5" font-weight="900" fill="#b91c1c">${rHdr}</text>
+    <text x="174" y="88" text-anchor="middle" font-size="8.5" font-weight="800" fill="#7f1d1d">${rSub}</text>
+  </svg>`,
+
+  pyramid: (title, top, mid, base) => `<svg width="235" height="150" viewBox="0 0 235 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="235" height="150" rx="9" fill="#f8fafc"/>
+    <text x="117" y="17" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f172a">${title}</text>
+    <polygon points="117,24 164,58 70,58" fill="#3b28cc"/>
+    <text x="117" y="48" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff">${top}</text>
+    <polygon points="70,62 164,62 190,98 44,98" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="117" y="84" text-anchor="middle" font-size="9" font-weight="900" fill="#15803d">${mid}</text>
+    <polygon points="44,102 190,102 216,138 18,138" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+    <text x="117" y="124" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">${base}</text>
+  </svg>`,
+
+  // Q55: Train Overtake Diagram (Same Direction)
+  trainOvertake: () => `<svg width="235" height="150" viewBox="0 0 235 150" xmlns="http://www.w3.org/2000/svg">
+    <rect width="235" height="150" rx="9" fill="#f8fafc"/>
+    <text x="117" y="17" text-anchor="middle" font-size="9.5" font-weight="900" fill="#3b28cc">Same Direction Overtake</text>
+    <line x1="12" y1="54" x2="223" y2="54" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,3"/>
+    <rect x="18" y="30" width="96" height="22" rx="4" fill="#3b28cc"/>
+    <text x="66" y="44" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff">Train A: 150m (72 km/h) →</text>
+    <line x1="12" y1="88" x2="223" y2="88" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,3"/>
+    <rect x="116" y="64" width="84" height="22" rx="4" fill="#0284c7"/>
+    <text x="158" y="78" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff">B: 120m (54) →</text>
+    <rect x="14" y="100" width="207" height="40" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="117" y="117" text-anchor="middle" font-size="9" font-weight="900" fill="#15803d">D = 270m | Rel v = 18 km/h = 5 m/s</text>
+    <text x="117" y="132" text-anchor="middle" font-size="10.5" font-weight="900" fill="#14532d">Time = 270 ÷ 5 = 54 sec ✓</text>
+  </svg>`
+};
+
+/* ============================================================================
+   2. ALL 35 VERBATIM QUESTIONS — TEST 15: POLITY PART 2 (Q38–Q73, EXCL. CA)
+   ============================================================================ */
+const ALL_QUESTIONS = [
+  {
+    id: 38, chapter: "Citizenship & FR/FD/DPSP", source: "RRB NTPC 2025–26",
+    q_en: "If the Government of India revokes the citizenship of an individual for acting against the interests of the country, which constitutional or statutory provision empowers it to do so?",
+    q_hi: "यदि भारत सरकार किसी व्यक्ति की नागरिकता देश के हितों के विरुद्ध कार्य करने के कारण रद्द करती है, तो कौन-सा संवैधानिक या वैधानिक प्रावधान उसे ऐसा करने का अधिकार देता है?",
+    opts_en: ["Section 6A of the Citizenship Act, 1955", "Section 10 of the Citizenship Act, 1955", "Article 5 of the Constitution", "Article 11 of the Constitution"],
+    opts_hi: ["नागरिकता अधिनियम, 1955 की धारा 6A", "नागरिकता अधिनियम, 1955 की धारा 10", "संविधान का अनुच्छेद 5", "संविधान का अनुच्छेद 11"],
+    ans: 1,
+    kw_en: ["Deprivation of Citizenship → Compulsory termination by Central Govt (Sec 10)", "Grounds: Fraud, Disloyalty to Constitution, Unlawful trade with enemy, 7 yrs stay abroad"],
+    kw_hi: ["नागरिकता से वंचन (Deprivation) → केंद्र सरकार द्वारा अनिवार्य समाप्ति (धारा 10)", "आधार: धोखाधड़ी, संविधान के प्रति अनिष्ठा, शत्रु से व्यापार, 7 वर्ष विदेश प्रवास"],
+    facts_en: ["3 ways to lose citizenship (Act 1955) → Renunciation (Sec 8), Termination (Sec 9), Deprivation (Sec 10)", "Sec 6A → Assam Accord special citizenship provision"],
+    facts_hi: ["नागरिकता समाप्ति के 3 तरीके → परित्याग (धारा 8), पर्यावसान (धारा 9), वंचन (धारा 10)", "धारा 6A → असम समझौता विशेष नागरिकता प्रावधान"],
+    svg: SVG.flow("Citizenship Loss (Act 1955)", "Sec 8: Renunciation | Sec 9: Termination", "Disloyalty / Fraud / Enemy Trade", "Sec 10: Deprivation by Centre ✓", "#dc2626")
+  },
+  {
+    id: 39, chapter: "Local Govt & Federalism", source: "RRB NTPC 2025–26",
+    q_en: "Consider the following statements regarding the 74th Amendment Act of 1992.<br>1. It has added a new Part IX-A to the Constitution of India.<br>2. The Act has also added a new 10th Schedule to the Constitution.<br>3. The Act provides for the constitution of three types of municipalities in every state.<br>4. It consists of provisions from Articles 243-P to 243-ZG.<br>Which of the above statements are correct?",
+    q_hi: "1992 के 74वें संविधान संशोधन अधिनियम के संबंध में निम्नलिखित कथनों पर विचार करें:<br>1. इसने भारत के संविधान में एक नया भाग IX-A जोड़ा है।<br>2. इस अधिनियम ने संविधान में एक नई 10वीं अनुसूची भी जोड़ी है।<br>3. यह अधिनियम प्रत्येक राज्य में तीन प्रकार की नगरपालिकाओं के गठन का प्रावधान करता है।<br>4. इसमें अनुच्छेद 243-P से 243-ZG तक के प्रावधान शामिल हैं।<br>उपरोक्त में से कौन-से कथन सही हैं?",
+    opts_en: ["2 and 3 only", "1, 2, and 3 only", "1, 3, and 4 only", "2 and 4 only"],
+    opts_hi: ["केवल 2 और 3", "केवल 1, 2 और 3", "केवल 1, 3 और 4", "केवल 2 और 4"],
+    ans: 2,
+    kw_en: ["1 ✔ Part IX-A (Municipalities) | 3 ✔ 3 Tiers (Art 243Q) | 4 ✔ Art 243-P to 243-ZG", "2 ✘ Added 12th Schedule (NOT 10th; 10th = Anti-Defection, 52nd CAA 1985)"],
+    kw_hi: ["1 ✔ भाग IX-A (नगरपालिकाएँ) | 3 ✔ 3 स्तर (अनुच्छेद 243Q) | 4 ✔ अनु. 243-P से 243-ZG", "2 ✘ 12वीं अनुसूची जोड़ी (10वीं नहीं; 10वीं = दल-बदल, 52वाँ संशोधन)"],
+    facts_en: ["Enforced on 1 June 1993", "12th Schedule has 18 functional items"],
+    facts_hi: ["1 जून 1993 से लागू", "12वीं अनुसूची में 18 कार्यात्मक विषय हैं"],
+    svg: SVG.card("🏙️", "74th AMENDMENT (1992)", "Part IX-A ✔ • 3 Tiers ✔ • 243P–243ZG ✔", "Added 12th Schedule (18 Items), NOT 10th", "#15803d", "#f0fdf4")
+  },
+  {
+    id: 40, chapter: "Judiciary, Parliament & Misc", source: "RRB NTPC 2025–26",
+    q_en: "The first E-Lok Adalat was held in which year in India?",
+    q_hi: "भारत में पहली ई-लोक अदालत (E-Lok Adalat) किस वर्ष आयोजित की गई थी?",
+    opts_en: ["2014", "2012", "2020", "2016"],
+    opts_hi: ["2014", "2012", "2020", "2016"],
+    ans: 2,
+    kw_en: ["First E-Lok Adalat → 11 July 2020", "State: Chhattisgarh (Bilaspur High Court) | Virtual mode during COVID-19"],
+    kw_hi: ["प्रथम ई-लोक अदालत → 11 जुलाई 2020", "राज्य: छत्तीसगढ़ (बिलासपुर उच्च न्यायालय) | कोविड-19 के दौरान ऑनलाइन"],
+    facts_en: ["Lok Adalat = 'People's Court' based on Gandhian principles", "Award is final & binding (no appeal lies in any court)"],
+    facts_hi: ["लोक अदालत = गांधीवादी सिद्धांतों पर आधारित 'जनता की अदालत'", "इसका निर्णय अंतिम व बाध्यकारी होता है (कोई अपील नहीं)"],
+    svg: SVG.card("💻", "FIRST E-LOK ADALAT", "11 JULY 2020 (Chhattisgarh) ✓", "Bilaspur HC • Final & Binding Award", "#0284c7", "#f0f9ff")
+  },
+  {
+    id: 41, chapter: "Citizenship & FR/FD/DPSP", source: "RRB NTPC 2025–26",
+    q_en: "Which provision in Part II of the Constitution defines one basis for citizenship at the commencement, specifically that the person's either parent was born in India?",
+    q_hi: "संविधान के भाग II में कौन-सा प्रावधान प्रारंभ के समय नागरिकता का एक आधार परिभाषित करता है, विशेष रूप से कि व्यक्ति के माता या पिता में से किसी एक का जन्म भारत में हुआ हो?",
+    opts_en: ["Article 5", "Article 6", "Article 8", "Article 9"],
+    opts_hi: ["अनुच्छेद 5", "अनुच्छेद 6", "अनुच्छेद 8", "अनुच्छेद 9"],
+    ans: 0,
+    kw_en: ["Article 5 (Domicile on 26 Jan 1950 + 1 of 3): (a) Born in India, (b) Either parent born in India, OR (c) Resident ≥ 5 yrs"],
+    kw_hi: ["अनुच्छेद 5 (26 जनवरी 1950 को अधिवास + 3 में से 1): (a) भारत में जन्म, (b) माता/पिता का जन्म भारत में, या (c) ≥ 5 वर्ष निवास"],
+    facts_en: ["Art 6 → Migrants from Pakistan | Art 8 → PIOs residing outside India", "Art 9 → Voluntary foreign citizenship terminates Indian citizenship"],
+    facts_hi: ["अनुच्छेद 6 → पाकिस्तान से प्रवासी | अनुच्छेद 8 → विदेश में रहने वाले भारतीय मूल के व्यक्ति", "अनुच्छेद 9 → स्वेच्छा से विदेशी नागरिकता पर भारतीय नागरिकता समाप्त"],
+    svg: SVG.card("🪪", "ARTICLE 5 — PART II", "Domicile + Either Parent Born in India ✓", "Also: Born in India OR 5+ Yrs Resident", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 43, chapter: "Citizenship & FR/FD/DPSP", source: "RRB NTPC 2025–26",
+    q_en: "The Citizenship Amendment Act, 2019, provides citizenship to individuals belonging to which communities if they entered India before 31st December 2014 from Pakistan or Afghanistan or Bangladesh?",
+    q_hi: "नागरिकता संशोधन अधिनियम, 2019 उन व्यक्तियों को नागरिकता प्रदान करता है जो 31 दिसंबर 2014 से पहले पाकिस्तान, अफगानिस्तान या बांग्लादेश से भारत आए थे और किन समुदायों से संबंधित हैं?",
+    opts_en: ["Hindu, Muslim, Jain, Parsi", "Muslim, Christian, Parsi, Sikh", "Sikh, Christian, Hindu, Jain only", "Hindu, Sikh, Buddhist, Jain, Parsi, Christian"],
+    opts_hi: ["हिंदू, मुस्लिम, जैन, पारसी", "मुस्लिम, ईसाई, पारसी, सिख", "केवल सिख, ईसाई, हिंदू, जैन", "हिंदू, सिख, बौद्ध, जैन, पारसी, ईसाई"],
+    ans: 3,
+    kw_en: ["CAA 2019 → 6 Persecuted Minority Communities: Hindu, Sikh, Buddhist, Jain, Parsi, Christian", "3 Countries: Pakistan, Afghanistan, Bangladesh | Cut-off: 31 Dec 2014"],
+    kw_hi: ["CAA 2019 → 6 अल्पसंख्यक समुदाय: हिंदू, सिख, बौद्ध, जैन, पारसी, ईसाई", "3 देश: पाकिस्तान, अफगानिस्तान, बांग्लादेश | तिथि: 31 दिसंबर 2014"],
+    facts_en: ["Reduced naturalisation residency for these 6 groups from 11 yrs → 5 yrs", "Exempted areas: 6th Schedule tribal areas & ILP states"],
+    facts_hi: ["इन 6 समुदायों के लिए देशीयकरण अवधि 11 वर्ष → 5 वर्ष की गई", "छूट क्षेत्र: छठी अनुसूची के जनजातीय क्षेत्र व ILP राज्य"],
+    svg: SVG.card("🇮🇳", "CAA 2019 (CUT-OFF: 31 DEC 2014)", "6 Communities: H • S • B • J • P • C ✓", "From Pak, Afghan, Bangla • 11→5 Yrs", "#15803d", "#f0fdf4")
+  },
+  {
+    id: 44, chapter: "Judiciary, Parliament & Misc", source: "RRB NTPC 2025–26",
+    q_en: "What is the main difference between a Cabinet Minister and a Minister of State with independent charge?",
+    q_hi: "एक कैबिनेट मंत्री और स्वतंत्र प्रभार वाले राज्य मंत्री (Minister of State with independent charge) के बीच मुख्य अंतर क्या है?",
+    opts_en: [
+      "A Minister of State with independent charge may head a ministry without being under a Cabinet Minister.",
+      "A Ministry of State is included in Cabinet meetings but does not exercise any significant powers.",
+      "A Minister of State with independent charge does not exercise any significant powers.",
+      "A Minister of State with independent charge does not hold any specific responsibilities."
+    ],
+    opts_hi: [
+      "स्वतंत्र प्रभार वाला राज्य मंत्री बिना किसी कैबिनेट मंत्री के अधीन हुए किसी मंत्रालय का नेतृत्व कर सकता है।",
+      "राज्य मंत्री कैबिनेट बैठकों में शामिल होता है लेकिन उसके पास कोई महत्वपूर्ण शक्ति नहीं होती।",
+      "स्वतंत्र प्रभार वाला राज्य मंत्री कोई महत्वपूर्ण शक्ति नहीं रखता।",
+      "स्वतंत्र प्रभार वाले राज्य मंत्री के पास कोई विशिष्ट जिम्मेदारी नहीं होती।"
+    ],
+    ans: 0,
+    kw_en: ["Cabinet Minister → Permanent Cabinet member heading major ministries", "MoS (Independent Charge) → Heads ministry independently (NOT under Cabinet Minister); attends Cabinet ONLY when invited"],
+    kw_hi: ["कैबिनेट मंत्री → प्रमुख मंत्रालयों के प्रमुख व स्थायी कैबिनेट सदस्य", "राज्य मंत्री (स्वतंत्र प्रभार) → स्वतंत्र रूप से मंत्रालय संभालते हैं; विशेष आमंत्रण पर ही कैबिनेट बैठक में शामिल"],
+    facts_en: ["3-tier Council of Ministers: Cabinet → MoS → Deputy Ministers", "Max size = 15% of Lok Sabha strength (91st CAA 2003, Art 75(1A))"],
+    facts_hi: ["त्रि-स्तरीय मंत्रिपरिषद: कैबिनेट → राज्य मंत्री → उप मंत्री", "अधिकतम आकार = लोकसभा का 15% (91वाँ संशोधन 2003, अनु. 75(1A))"],
+    svg: SVG.pyramid("Council of Ministers", "CABINET MINISTERS", "MoS (Independent Charge) ✓", "Deputy Ministers")
+  },
+  {
+    id: 45, chapter: "Judiciary, Parliament & Misc", source: "RRB NTPC 2025–26",
+    q_en: "Consider the following statements regarding the Central Administrative Tribunal (CAT) and select which is/are correct.<br>1. It exercises original jurisdiction in matters related to recruitment and service conditions of public servants.<br>2. Members of the defence forces, Supreme Court officers, and Parliamentary staff are also covered.<br>3. Members of CAT are appointed based on the recommendation of a high-powered committee chaired by the Prime Minister.",
+    q_hi: "केंद्रीय प्रशासनिक अधिकरण (CAT) के संबंध में निम्नलिखित कथनों पर विचार करें और सही विकल्प चुनें:<br>1. यह लोक सेवकों की भर्ती और सेवा शर्तों से संबंधित मामलों में मूल क्षेत्राधिकार का प्रयोग करता है।<br>2. रक्षा बलों के सदस्य, सर्वोच्च न्यायालय के अधिकारी और संसदीय कर्मचारी भी इसके अंतर्गत आते हैं।<br>3. CAT के सदस्यों की नियुक्ति प्रधानमंत्री की अध्यक्षता वाली उच्च-स्तरीय समिति की सिफारिश पर की जाती है।",
+    opts_en: ["1 only", "2 and 3 only", "1 and 2 only", "1, 2 and 3"],
+    opts_hi: ["केवल 1", "केवल 2 और 3", "केवल 1 और 2", "1, 2 और 3"],
+    ans: 0,
+    kw_en: ["Stmt 1 ✔ Original jurisdiction over public servants' recruitment/service disputes", "Stmt 2 ✘ Defence forces, SC & Parliament staff EXCLUDED | Stmt 3 ✘ Committee chaired by Sitting SC Judge (NOT PM)"],
+    kw_hi: ["कथन 1 ✔ लोक सेवकों की भर्ती व सेवा शर्तों पर मूल क्षेत्राधिकार", "कथन 2 ✘ रक्षा बल, SC व संसद स्टाफ बाहर | कथन 3 ✘ समिति अध्यक्ष SC न्यायाधीश (PM नहीं)"],
+    facts_en: ["Established 1985 under Art 323-A (42nd CAA 1976) & Administrative Tribunals Act 1985", "Follows Principles of Natural Justice (not bound by CPC 1908)"],
+    facts_hi: ["अनुच्छेद 323-A (42वाँ संशोधन 1976) व 1985 अधिनियम के तहत स्थापित", "प्राकृतिक न्याय के सिद्धांतों का पालन करता है (CPC 1908 से बाध्य नहीं)"],
+    svg: SVG.card("⚖️", "CAT (ART. 323-A • 1985)", "1 ✔ Original Jurisdiction (Public Servants)", "2 ✘ Defence/SC Excluded • 3 ✘ SC Judge Chair", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 46, chapter: "Citizenship & FR/FD/DPSP", source: "RRB NTPC 2025–26",
+    q_en: "Which among following fundamental duties is INCORRECT related towards the protection and promotion of scientific and cultural values?",
+    q_hi: "वैज्ञानिक और सांस्कृतिक मूल्यों के संरक्षण और संवर्धन के संबंध में निम्नलिखित में से कौन-सा मौलिक कर्तव्य गलत (INCORRECT) है?",
+    opts_en: [
+      "To value and preserve the rich heritage of our composite culture.",
+      "To safe guard the public property and to abjure violence",
+      "To develop the scientific temper, humanism and the spirit of inquiry and reform.",
+      "To strive towards excellence in all spheres of individual and collective activity."
+    ],
+    opts_hi: [
+      "हमारी सामासिक संस्कृति की गौरवशाली परंपरा का महत्व समझना और उसका परिरक्षण करना।",
+      "सार्वजनिक संपत्ति को सुरक्षित रखना और हिंसा से दूर रहना।",
+      "वैज्ञानिक दृष्टिकोण, मानववाद और ज्ञानार्जन तथा सुधार की भावना का विकास करना।",
+      "व्यक्तिगत और सामूहिक गतिविधियों के सभी क्षेत्रों में उत्कर्ष की ओर बढ़ने का सतत प्रयास करना।"
+    ],
+    ans: 1,
+    kw_en: ["Art 51A(i) 'Safeguard public property & abjure violence' → Civic / Law & Order duty (NOT scientific/cultural)", "Cultural: 51A(f) | Scientific: 51A(h) | Excellence: 51A(j)"],
+    kw_hi: ["अनुच्छेद 51A(i) 'सार्वजनिक संपत्ति सुरक्षा व हिंसा त्याग' → नागरिक/कानून-व्यवस्था कर्तव्य (सांस्कृतिक/वैज्ञानिक नहीं)", "सांस्कृतिक: 51A(f) | वैज्ञानिक: 51A(h) | उत्कर्ष: 51A(j)"],
+    facts_en: ["Part IV-A (Art 51A) borrowed from USSR (Swaran Singh Committee, 1976)", "10 duties initially; 11th duty added by 86th CAA 2002 (51A(k))"],
+    facts_hi: ["भाग IV-A (अनुच्छेद 51A) USSR से लिया गया (स्वर्ण सिंह समिति, 1976)", "प्रारंभ में 10 कर्तव्य; 11वाँ कर्तव्य 86वें संशोधन 2002 से जोड़ा गया"],
+    svg: SVG.compare("Fundamental Duties (51A)", "SCIENTIFIC / CULTURAL", "51A(f) • 51A(h) • 51A(j)", "CIVIC ORDER ✓", "51A(i): Public Property")
+  },
+  {
+    id: 47, chapter: "Citizenship & FR/FD/DPSP", source: "RRB NTPC 2025–26",
+    q_en: "Providing free legal aid under Article 39A indirectly promotes which Preamble objective?",
+    q_hi: "अनुच्छेद 39A के तहत निःशुल्क विधिक सहायता प्रदान करना अप्रत्यक्ष रूप से प्रस्तावना के किस उद्देश्य को बढ़ावा देता है?",
+    opts_en: ["Republic", "Secularism", "Sovereignty", "Justice"],
+    opts_hi: ["गणराज्य", "पंथनिरपेक्षता", "संप्रभुता", "न्याय (Justice)"],
+    ans: 3,
+    kw_en: ["Article 39A → Equal Justice & Free Legal Aid to the poor", "Direct link → Preamble objective of JUSTICE (Social, Economic & Political)"],
+    kw_hi: ["अनुच्छेद 39A → समान न्याय और गरीबों को निःशुल्क विधिक सहायता", "सीधा संबंध → प्रस्तावना का उद्देश्य 'न्याय' (सामाजिक, आर्थिक व राजनीतिक)"],
+    facts_en: ["Art 39A inserted by 42nd Amendment Act, 1976", "Led to NALSA under Legal Services Authorities Act, 1987"],
+    facts_hi: ["अनुच्छेद 39A 42वें संशोधन अधिनियम, 1976 द्वारा जोड़ा गया", "विधिक सेवा प्राधिकरण अधिनियम, 1987 के तहत NALSA बना"],
+    svg: SVG.flow("Art. 39A → Preamble", "Article 39A (42nd CAA 1976)", "Equal Justice & Free Legal Aid", "Preamble Goal: JUSTICE ✓")
+  },
+  {
+    id: 48, chapter: "Local Govt & Federalism", source: "RRB NTPC 2025–26",
+    q_en: "As per Article 243Y of the Indian Constitution, to whom does the Finance Commission submit its recommendations regarding Municipalities?",
+    q_hi: "भारतीय संविधान के अनुच्छेद 243Y के अनुसार, वित्त आयोग नगरपालिकाओं के संबंध में अपनी सिफारिशें किसे सौंपता है?",
+    opts_en: ["Governor of the State", "State Finance Minister", "President of India", "Chief Secretary of the State"],
+    opts_hi: ["राज्य के राज्यपाल (Governor of the State)", "राज्य के वित्त मंत्री", "भारत के राष्ट्रपति", "राज्य के मुख्य सचिव"],
+    ans: 0,
+    kw_en: ["Article 243Y → State Finance Commission (constituted under Art 243I every 5 yrs)", "Reviews Municipal finances → Submits report to Governor of the State"],
+    kw_hi: ["अनुच्छेद 243Y → राज्य वित्त आयोग (अनुच्छेद 243I के तहत हर 5 वर्ष में)", "नगरपालिका वित्त की समीक्षा → रिपोर्ट राज्य के राज्यपाल को"],
+    facts_en: ["Governor lays the report + action taken memo before State Legislature", "Union Finance Commission (Art 280) submits report to President of India"],
+    facts_hi: ["राज्यपाल रिपोर्ट को राज्य विधानमंडल के समक्ष रखवाते हैं", "केंद्रीय वित्त आयोग (अनुच्छेद 280) अपनी रिपोर्ट राष्ट्रपति को सौंपता है"],
+    svg: SVG.flow("Article 243Y (Municipalities)", "State Finance Comm. (Every 5 Yrs)", "Submits Report to GOVERNOR ✓", "Laid Before State Legislature")
+  },
+  {
+    id: 49, chapter: "Citizenship & FR/FD/DPSP", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following is not contained in Article 51?",
+    q_hi: "निम्नलिखित में से कौन-सा अनुच्छेद 51 में निहित नहीं है?",
+    opts_en: [
+      "Just and honourable relations between nations",
+      "Respect for international law and treaty obligations",
+      "Protection of forests and wildlife of India",
+      "Promotion of international peace and security"
+    ],
+    opts_hi: [
+      "राष्ट्रों के बीच न्यायसंगत और सम्मानपूर्ण संबंध",
+      "अंतर्राष्ट्रीय कानून और संधि दायित्वों का सम्मान",
+      "भारत के वनों और वन्यजीवों की रक्षा",
+      "अंतर्राष्ट्रीय शांति और सुरक्षा को बढ़ावा देना"
+    ],
+    ans: 2,
+    kw_en: ["Article 51 (International Peace): 51(a) Peace & security | 51(b) Just relations | 51(c) International law & treaties", "'Forests & wildlife' = Article 48A (NOT Art 51)"],
+    kw_hi: ["अनुच्छेद 51 (अंतर्राष्ट्रीय शांति): 51(a) शांति व सुरक्षा | 51(b) सम्मानपूर्ण संबंध | 51(c) अंतर्राष्ट्रीय विधि", "'वन व वन्यजीव सुरक्षा' = अनुच्छेद 48A (अनु. 51 नहीं)"],
+    facts_en: ["Art 48A inserted by 42nd CAA 1976", "Art 51 is the last article of Part IV (DPSP: Art 36–51)"],
+    facts_hi: ["अनुच्छेद 48A 42वें संशोधन 1976 से जोड़ा गया", "अनुच्छेद 51 भाग IV (DPSP: अनु. 36–51) का अंतिम अनुच्छेद है"],
+    svg: SVG.compare("DPSP Article Trap", "ARTICLE 51", "Int'l Peace & Treaties", "ARTICLE 48A ✓", "Forests & Wildlife")
+  },
+  {
+    id: 50, chapter: "Judiciary, Parliament & Misc", source: "RRB NTPC 2025–26",
+    q_en: "Which Article empowers the President to specify the Scheduled Castes in various states and union territories?",
+    q_hi: "कौन-सा अनुच्छेद राष्ट्रपति को विभिन्न राज्यों और केंद्र शासित प्रदेशों में अनुसूचित जातियों (SC) को निर्दिष्ट करने का अधिकार देता है?",
+    opts_en: ["Article 330", "Article 344", "Article 342", "Article 341"],
+    opts_hi: ["अनुच्छेद 330", "अनुच्छेद 344", "अनुच्छेद 342", "अनुच्छेद 341"],
+    ans: 3,
+    kw_en: ["Article 341 → President notifies Scheduled Castes (SC) (after consulting Governor for a State)", "Only Parliament by law can include/exclude later"],
+    kw_hi: ["अनुच्छेद 341 → राष्ट्रपति अनुसूचित जातियों (SC) को अधिसूचित करते हैं", "बाद में संशोधन केवल संसद कानून द्वारा कर सकती है"],
+    facts_en: ["Art 342 → Scheduled Tribes (ST) | Art 342A → SEBC", "Art 330 → SC/ST seats in Lok Sabha"],
+    facts_hi: ["अनुच्छेद 342 → अनुसूचित जनजाति (ST) | अनुच्छेद 342A → SEBC", "अनुच्छेद 330 → लोकसभा में SC/ST आरक्षण"],
+    svg: SVG.card("📋", "ARTICLE 341 — SC LIST", "President Notifies Scheduled Castes ✓", "342: ST | 342A: SEBC | 330: LS Seats", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 51, chapter: "Judiciary, Parliament & Misc", source: "RRB NTPC 2025–26",
+    q_en: "Which constitutional amendment reduced the Parliament's approval period for National Emergency from two months to one month?",
+    q_hi: "किस संविधान संशोधन ने राष्ट्रीय आपातकाल के लिए संसद की स्वीकृति अवधि को दो महीने से घटाकर एक महीना कर दिया?",
+    opts_en: ["52nd Amendment Act, 1985", "44th Amendment Act, 1978", "38th Amendment Act, 1975", "42nd Amendment Act, 1976"],
+    opts_hi: ["52वाँ संशोधन अधिनियम, 1985", "44वाँ संशोधन अधिनियम, 1978", "38वाँ संशोधन अधिनियम, 1975", "42वाँ संशोधन अधिनियम, 1976"],
+    ans: 1,
+    kw_en: ["44th CAA 1978 (Art 352 Safeguards): Approval cut 2 months → 1 month", "Special majority | 'Internal disturbance' → 'Armed rebellion' | Written Cabinet advice"],
+    kw_hi: ["44वाँ संशोधन 1978 (अनुच्छेद 352): स्वीकृति अवधि 2 माह → 1 माह", "विशेष बहुमत | 'आंतरिक अशांति' → 'सशस्त्र विद्रोह' | लिखित कैबिनेट सलाह"],
+    facts_en: ["National Emergency proclaimed 3 times: 1962 (China), 1971 (Pakistan), 1975 (Internal)", "Art 20 & 21 can NEVER be suspended (44th CAA)"],
+    facts_hi: ["राष्ट्रीय आपातकाल 3 बार लगा: 1962, 1971, 1975", "अनुच्छेद 20 व 21 कभी निलंबित नहीं हो सकते (44वाँ संशोधन)"],
+    svg: SVG.flow("44th Amendment (1978)", "Approval: 2 Months ──▶ 1 Month ✓", "Internal Disturbance ──▶ Armed Rebellion", "Art. 20 & 21 Never Suspended")
+  },
+  {
+    id: 52, chapter: "Local Govt & Federalism", source: "RRB NTPC 2025–26",
+    q_en: "The Indian Constitution empowers the Parliament to make laws on matters in the State List under which of the following circumstances?<br>1. When the Rajya Sabha passes a resolution to that effect<br>2. During a National Emergency<br>3. When states make a request<br>4. To implement international agreements<br>5. At the discretion of the Prime Minister",
+    q_hi: "भारतीय संविधान निम्नलिखित में से किन परिस्थितियों में संसद को राज्य सूची के विषयों पर कानून बनाने का अधिकार देता है?<br>1. जब राज्यसभा इस आशय का प्रस्ताव पारित करे<br>2. राष्ट्रीय आपातकाल के दौरान<br>3. जब राज्य अनुरोध करें<br>4. अंतर्राष्ट्रीय समझौतों को लागू करने के लिए<br>5. प्रधानमंत्री के विवेक पर",
+    opts_en: ["2, 3, 4, and 5 only", "1, 2, 3, and 5 only", "1, 2, 4, and 5 only", "1, 2, 3, and 4 only"],
+    opts_hi: ["केवल 2, 3, 4 और 5", "केवल 1, 2, 3 और 5", "केवल 1, 2, 4 और 5", "केवल 1, 2, 3 और 4"],
+    ans: 3,
+    kw_en: ["1 ✔ Art 249 (RS Resolution) | 2 ✔ Art 250 (Emergency) | 3 ✔ Art 252 (≥2 States Request) | 4 ✔ Art 253 (Int'l Treaty)", "5 ✘ PM discretion NOT a constitutional ground!"],
+    kw_hi: ["1 ✔ अनु. 249 (राज्यसभा) | 2 ✔ अनु. 250 (आपातकाल) | 3 ✔ अनु. 252 (≥2 राज्य) | 4 ✔ अनु. 253 (अंतर्राष्ट्रीय संधि)", "5 ✘ प्रधानमंत्री का विवेक संवैधानिक आधार नहीं!"],
+    facts_en: ["Art 249 needs 2/3rd present & voting in Rajya Sabha (valid 1 yr at a time)", "7th Schedule: Union (100), State (61), Concurrent (52)"],
+    facts_hi: ["अनुच्छेद 249 हेतु राज्यसभा में उपस्थित व मतदान करने वालों का 2/3 बहुमत", "7वीं अनुसूची: संघ (100), राज्य (61), समवर्ती (52)"],
+    svg: SVG.card("🏛️", "PARLIAMENT ON STATE LIST", "249 (RS)✔ • 250 (Emerg)✔ • 252 (States)✔", "253 (Treaty)✔ • 356 (PR)✔ | ✗ PM Discretion", "#15803d", "#f0fdf4")
+  },
+  {
+    id: 53, chapter: "Citizenship & FR/FD/DPSP", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following Articles of the Indian Constitution contains the fundamental duties?",
+    q_hi: "भारतीय संविधान के निम्नलिखित में से किस अनुच्छेद में मौलिक कर्तव्य (Fundamental Duties) शामिल हैं?",
+    opts_en: ["Article 41A", "Article 31A", "Article 51A", "Article 61A"],
+    opts_hi: ["अनुच्छेद 41A", "अनुच्छेद 31A", "अनुच्छेद 51A", "अनुच्छेद 61A"],
+    ans: 2,
+    kw_en: ["Article 51A (Part IV-A) → 11 Fundamental Duties", "Applicable to Indian citizens ONLY (not foreigners) | Non-justiciable"],
+    kw_hi: ["अनुच्छेद 51A (भाग IV-A) → 11 मौलिक कर्तव्य", "केवल भारतीय नागरिकों पर लागू | गैर-न्यायोचित"],
+    facts_en: ["Art 31A → Saving of laws providing for acquisition of estates", "Added by 42nd Amendment Act, 1976 (Mini-Constitution)"],
+    facts_hi: ["अनुच्छेद 31A → संपदा अधिग्रहण कानूनों की व्यावृत्ति", "42वें संशोधन अधिनियम, 1976 द्वारा जोड़ा गया"],
+    svg: SVG.card("📜", "FUNDAMENTAL DUTIES", "Part IV-A → ARTICLE 51A (11 Duties) ✓", "42nd CAA 1976 (10) + 86th CAA 2002 (1)", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 54, chapter: "Local Govt & Federalism", source: "RRB NTPC 2025–26",
+    q_en: "When a law passed by a State Legislature clashes with a Parliamentary law on a Concurrent List subject, what is the legal outcome?",
+    q_hi: "जब समवर्ती सूची के किसी विषय पर राज्य विधानमंडल द्वारा पारित कानून संसदीय कानून से टकराता है, तो कानूनी परिणाम क्या होता है?",
+    opts_en: [
+      "The Parliament is obligated to annul the state law",
+      "The state legislation automatically overrides the central law",
+      "The central law overrides the state law unless the state law has Presidential assent",
+      "The matter is settled through a ruling by the Supreme Court"
+    ],
+    opts_hi: [
+      "संसद राज्य के कानून को रद्द करने के लिए बाध्य है",
+      "राज्य का कानून स्वतः केंद्रीय कानून पर प्रभावी हो जाता है",
+      "केंद्रीय कानून राज्य के कानून पर प्रभावी होता है, जब तक कि राज्य के कानून को राष्ट्रपति की स्वीकृति न मिली हो",
+      "मामले का निपटारा सर्वोच्च न्यायालय के फैसले से होता है"
+    ],
+    ans: 2,
+    kw_en: ["Article 254 (Doctrine of Repugnancy) → Central law prevails OVER State law", "Exception [Art 254(2)]: Reserved for & gets President's assent → State law prevails in that State!"],
+    kw_hi: ["अनुच्छेद 254 (विरोध का सिद्धांत) → केंद्रीय कानून राज्य कानून पर प्रभावी", "अपवाद [254(2)]: राष्ट्रपति की स्वीकृति मिलने पर राज्य कानून उस राज्य में प्रभावी"],
+    facts_en: ["Even after Presidential assent, Parliament can override it later by a new law", "Concurrent List borrowed from Australia"],
+    facts_hi: ["राष्ट्रपति की स्वीकृति के बाद भी संसद नया कानून बनाकर उसे रद्द कर सकती है", "समवर्ती सूची ऑस्ट्रेलिया से ली गई"],
+    svg: SVG.flow("Article 254 (Concurrent List)", "State Law vs Central Law Clash", "General Rule: Central Law Prevails", "Exception: President's Assent → State ✓")
+  },
+  {
+    id: 55, chapter: "Judiciary, Parliament & Misc", source: "RRB NTPC 2025–26",
+    q_en: "Two trains, Train A and Train B, are running on parallel tracks in the same direction. Train A, which is 150 metres long, is moving at 72 km/hr while Train B, which is 120 metres long, is moving at 54 km/hr. How long will it take for Train A to completely overtake Train B?",
+    q_hi: "दो ट्रेनें, ट्रेन A और ट्रेन B, एक ही दिशा में समानांतर पटरियों पर चल रही हैं। ट्रेन A (150 मीटर लंबी) 72 किमी/घंटा और ट्रेन B (120 मीटर लंबी) 54 किमी/घंटा की गति से चल रही है। ट्रेन A को ट्रेन B को पूरी तरह पार करने में कितना समय लगेगा?",
+    opts_en: ["52 seconds", "58 seconds", "54 seconds", "50 seconds"],
+    opts_hi: ["52 सेकंड", "58 सेकंड", "54 सेकंड", "50 सेकंड"],
+    ans: 2,
+    kw_en: ["Total Distance = 150 + 120 = 270 m | Same Direction → Rel. Speed = 72 − 54 = 18 km/hr", "18 km/hr = 18 × (5/18) = 5 m/s → Time = 270 ÷ 5 = 54 seconds ✓"],
+    kw_hi: ["कुल दूरी = 150 + 120 = 270 मीटर | समान दिशा → सापेक्ष चाल = 72 − 54 = 18 किमी/घंटा", "18 × (5/18) = 5 मी/से → समय = 270 ÷ 5 = 54 सेकंड ✓"],
+    facts_en: ["Shortcut: 18 km/hr = 5 m/s (multiples of 18 ↔ multiples of 5)", "Opposite direction → Add speeds (v₁ + v₂)"],
+    facts_hi: ["ट्रिक: 18 किमी/घंटा = 5 मी/से", "विपरीत दिशा → चालें जुड़ती हैं (v₁ + v₂)"],
+    svg: SVG.trainOvertake()
+  },
+  {
+    id: 56, chapter: "Local Govt & Federalism", source: "RRB NTPC 2025–26",
+    q_en: "According to ________ of the Indian Constitution, the Parliament may by law, constitute a High Court for a Union territory.",
+    q_hi: "भारतीय संविधान के ________ के अनुसार, संसद कानून द्वारा किसी केंद्र शासित प्रदेश के लिए उच्च न्यायालय का गठन कर सकती है।",
+    opts_en: ["Article 239", "Article 241", "Article 238", "Article 240"],
+    opts_hi: ["अनुच्छेद 239", "अनुच्छेद 241", "अनुच्छेद 238", "अनुच्छेद 240"],
+    ans: 1,
+    kw_en: ["Article 241 → High Courts for Union Territories", "Parliament may constitute a HC for a UT or declare any court in a UT as a HC"],
+    kw_hi: ["अनुच्छेद 241 → केंद्र शासित प्रदेशों के लिए उच्च न्यायालय", "संसद कानून द्वारा किसी UT हेतु HC गठित कर सकती है"],
+    facts_en: ["Only 2 UTs have separate HCs: Delhi (1966) & J&K (common with Ladakh)", "Art 239 = UT Administration | Art 240 = President's regulation power"],
+    facts_hi: ["केवल 2 UTs के पास अपना HC है: दिल्ली (1966) व J&K (लद्दाख सहित)", "अनुच्छेद 239 = UT प्रशासन | अनुच्छेद 240 = राष्ट्रपति की विनियमन शक्ति"],
+    svg: SVG.card("⚖️", "ARTICLE 241 — UT HIGH COURT", "Parliament Creates HC for UT ✓", "Delhi (1966) & J&K (with Ladakh)", "#0284c7", "#f0f9ff")
+  },
+  {
+    id: 57, chapter: "Citizenship & FR/FD/DPSP", source: "RRB NTPC 2025–26",
+    q_en: "Through which Constitutional Amendment were the Fundamental Duties incorporated into the Constitution?",
+    q_hi: "किस संविधान संशोधन के माध्यम से मौलिक कर्तव्यों को संविधान में शामिल किया गया था?",
+    opts_en: ["42nd Amendment, 1976", "97th Amendment, 2011", "52nd Amendment, 1985", "61st Amendment, 1989"],
+    opts_hi: ["42वाँ संशोधन, 1976", "97वाँ संशोधन, 2011", "52वाँ संशोधन, 1985", "61वाँ संशोधन, 1989"],
+    ans: 0,
+    kw_en: ["42nd Amendment Act, 1976 → Inserted Part IV-A & Article 51A (10 Fundamental Duties)", "Recommended by Swaran Singh Committee"],
+    kw_hi: ["42वाँ संशोधन अधिनियम, 1976 → भाग IV-A व अनुच्छेद 51A (10 मौलिक कर्तव्य) जोड़े", "स्वर्ण सिंह समिति की सिफारिश"],
+    facts_en: ["97th CAA (2011) → Co-operative Societies | 52nd CAA (1985) → Anti-Defection", "61st CAA (1989) → Voting age 21 → 18 years"],
+    facts_hi: ["97वाँ संशोधन (2011) → सहकारी समितियाँ | 52वाँ (1985) → दल-बदल कानून", "61वाँ संशोधन (1989) → मतदान आयु 21 → 18 वर्ष"],
+    svg: SVG.card("📜", "42nd AMENDMENT (1976)", "Part IV-A • Art. 51A (10 Duties) ✓", "Swaran Singh Committee • USSR Model", "#15803d", "#f0fdf4")
+  },
+  {
+    id: 58, chapter: "Judiciary, Parliament & Misc", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following Articles of the Constitution of India relates to the tenure of the Governor, including serving at the discretion of the President and the method of stepping down from office?",
+    q_hi: "भारत के संविधान का निम्नलिखित में से कौन-सा अनुच्छेद राज्यपाल के कार्यकाल से संबंधित है, जिसमें राष्ट्रपति के प्रसादपर्यंत पद धारण करना और त्यागपत्र की विधि शामिल है?",
+    opts_en: ["Article 156", "Article 157", "Article 158", "Article 155"],
+    opts_hi: ["अनुच्छेद 156", "अनुच्छेद 157", "अनुच्छेद 158", "अनुच्छेद 155"],
+    ans: 0,
+    kw_en: ["Article 156 (Term of Governor): 156(1) Pleasure of President | 156(2) Resigns to President | 156(3) Normal term = 5 yrs"],
+    kw_hi: ["अनुच्छेद 156 (राज्यपाल कार्यकाल): 156(1) राष्ट्रपति के प्रसादपर्यंत | 156(2) राष्ट्रपति को त्यागपत्र | 156(3) सामान्य 5 वर्ष"],
+    facts_en: ["Quick Chain: 153 Governor → 155 Appointment → 156 Term → 157 Qualifications (35 yrs)", "158 Conditions → 159 Oath (by HC Chief Justice)"],
+    facts_hi: ["क्रम: 153 राज्यपाल → 155 नियुक्ति → 156 कार्यकाल → 157 योग्यता (35 वर्ष)", "158 शर्तें → 159 शपथ (उच्च न्यायालय के मुख्य न्यायाधीश द्वारा)"],
+    svg: SVG.card("🏛️", "ARTICLE 156 — GOVERNOR TERM", "Pleasure of President • 5 Yrs • Resign ✓", "155: Appoint | 157: Qual | 159: Oath", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 59, chapter: "Citizenship & FR/FD/DPSP", source: "RRB NTPC 2025–26",
+    q_en: "What does the term 'Sovereign' in the Indian Constitution's Preamble signify for India?",
+    q_hi: "भारतीय संविधान की प्रस्तावना में 'संप्रभु' (Sovereign) शब्द भारत के लिए क्या दर्शाता है?",
+    opts_en: ["Independence from external control", "Religious freedom for all citizens", "Policy of non-alignment", "Power to appoint President"],
+    opts_hi: ["बाहरी नियंत्रण से स्वतंत्रता", "सभी नागरिकों के लिए धार्मिक स्वतंत्रता", "गुटनिरपेक्षता की नीति", "राष्ट्रपति नियुक्त करने की शक्ति"],
+    ans: 0,
+    kw_en: ["Sovereign = Neither a dependency nor a dominion of any other nation", "Complete independent authority over internal & external affairs"],
+    kw_hi: ["संप्रभु = किसी अन्य देश पर निर्भर नहीं", "आंतरिक व बाहरी मामलों में पूर्ण स्वतंत्र अधिकार"],
+    facts_en: ["Preamble 5 Nature Keywords: Sovereign, Socialist, Secular, Democratic, Republic", "Preamble amended ONLY ONCE (42nd CAA 1976: Socialist, Secular, Integrity)"],
+    facts_hi: ["प्रस्तावना के 5 शब्द: संप्रभु, समाजवादी, पंथनिरपेक्ष, लोकतांत्रिक, गणराज्य", "प्रस्तावना केवल एक बार संशोधित (42वाँ संशोधन 1976)"],
+    svg: SVG.card("🇮🇳", "SOVEREIGN (PREAMBLE)", "Independence from External Control ✓", "Full Internal & External Authority", "#15803d", "#f0fdf4")
+  },
+  {
+    id: 60, chapter: "Judiciary, Parliament & Misc", source: "RRB NTPC 2025–26",
+    q_en: "When did the Legal Services Authorities Act come into force?",
+    q_hi: "विधिक सेवा प्राधिकरण अधिनियम (Legal Services Authorities Act) कब लागू हुआ?",
+    opts_en: ["15 August 1947", "26 January 1950", "1 April 1988", "9 November 1995"],
+    opts_hi: ["15 अगस्त 1947", "26 जनवरी 1950", "1 अप्रैल 1988", "9 नवंबर 1995"],
+    ans: 3,
+    kw_en: ["Legal Services Authorities Act → Enacted: 1987 | Enforced: 9 November 1995", "Gives statutory status to NALSA & Lok Adalats"],
+    kw_hi: ["विधिक सेवा प्राधिकरण अधिनियम → पारित: 1987 | लागू: 9 नवंबर 1995", "NALSA व लोक अदालतों को वैधानिक दर्जा"],
+    facts_en: ["9 November is celebrated every year as National Legal Services Day", "Patron-in-Chief of NALSA = Chief Justice of India (CJI)"],
+    facts_hi: ["9 नवंबर = राष्ट्रीय विधिक सेवा दिवस", "NALSA के मुख्य संरक्षक = भारत के मुख्य न्यायाधीश (CJI)"],
+    svg: SVG.card("📅", "LEGAL SERVICES ACT, 1987", "Enforced: 9 NOVEMBER 1995 ✓", "9 Nov = National Legal Services Day", "#6d28d9", "#f5f3ff")
+  },
+  {
+    id: 61, chapter: "Local Govt & Federalism", source: "RRB NTPC 2025–26",
+    q_en: "Which of the following statements is not correct?",
+    q_hi: "निम्नलिखित में से कौन-सा कथन सही नहीं है?",
+    opts_en: [
+      "Article 282 empowers both the Centre and the states to make any grants for any public purpose, even if it is not within their respective legislative competence.",
+      "A state legislature is prohibited from imposing a tax on the supply of goods or services or both where such supply takes place outside the state and where such supply takes place in the course of import or export.",
+      "A state legislature can impose taxes on professions, trades, callings and employments.",
+      "A state legislature can not impose tax on the consumption or sale of electricity."
+    ],
+    opts_hi: [
+      "अनुच्छेद 282 केंद्र और राज्यों दोनों को किसी भी सार्वजनिक उद्देश्य के लिए अनुदान देने का अधिकार देता है।",
+      "राज्य विधानमंडल राज्य के बाहर या आयात/निर्यात के दौरान माल/सेवाओं की आपूर्ति पर कर नहीं लगा सकता।",
+      "राज्य विधानमंडल व्यवसायों, व्यापारों और रोजगारों पर कर लगा सकता है।",
+      "राज्य विधानमंडल बिजली की खपत या बिक्री पर कर नहीं लगा सकता।"
+    ],
+    ans: 3,
+    kw_en: ["Option D is FALSE → Entry 53 (State List) allows State Legislature to tax electricity consumption/sale", "Exception (Art 287): Cannot tax electricity consumed by Union Govt / Railways"],
+    kw_hi: ["विकल्प D गलत है → राज्य सूची प्रविष्टि 53 के तहत राज्य बिजली की खपत/बिक्री पर कर लगा सकता है", "अपवाद (अनुच्छेद 287): केंद्र सरकार/रेलवे द्वारा उपयोग की गई बिजली पर कर नहीं"],
+    facts_en: ["Art 282 = Discretionary Grants ✔ | Art 286 = Restriction on interstate/import-export tax ✔", "Art 276 = Profession tax (max ₹2,500/year) ✔"],
+    facts_hi: ["अनुच्छेद 282 = विवेकाधीन अनुदान ✔ | अनुच्छेद 286 = अंतरराज्यीय कर निषेध ✔", "अनुच्छेद 276 = व्यवसाय कर (अधिकतम ₹2,500/वर्ष) ✔"],
+    svg: SVG.card("⚡", "STATE TAXING POWERS", "282✔ • 286✔ • 276 (Prof Tax)✔", "✗ State CAN Tax Electricity (Entry 53) ✓", "#dc2626", "#fef2f2")
+  },
+  {
+    id: 62, chapter: "Judiciary, Parliament & Misc", source: "RRB NTPC 2025–26",
+    q_en: "The 101st Constitutional Amendment Act of 2016 was related to which of the following?",
+    q_hi: "2016 का 101वाँ संविधान संशोधन अधिनियम निम्नलिखित में से किससे संबंधित था?",
+    opts_en: [
+      "Introducing the Goods and Services Tax (GST) in India",
+      "Exchanging enclaves and making other territorial adjustments between India and Bangladesh",
+      "Appointing a Minister in charge of tribal welfare in the states of Chhattisgarh and Jharkhand",
+      "Introducing the National Judicial Appointments Commission (NJAC)"
+    ],
+    opts_hi: [
+      "भारत में वस्तु एवं सेवा कर (GST) की शुरुआत",
+      "भारत और बांग्लादेश के बीच परिक्षेत्रों का आदान-प्रदान",
+      "छत्तीसगढ़ और झारखंड में जनजातीय कल्याण मंत्री की नियुक्ति",
+      "राष्ट्रीय न्यायिक नियुक्ति आयोग (NJAC) की शुरुआत"
+    ],
+    ans: 0,
+    kw_en: ["101st CAA 2016 → GST (Goods & Services Tax) | Rolled out: 1 July 2017", "Added Art 246A, 269A & Art 279A (GST Council)"],
+    kw_hi: ["101वाँ संशोधन 2016 → GST (वस्तु एवं सेवा कर) | लागू: 1 जुलाई 2017", "अनुच्छेद 246A, 269A व 279A (GST परिषद) जोड़े"],
+    facts_en: ["99th CAA = NJAC (struck down by SC) | 100th CAA = India-Bangladesh Land Boundary", "94th CAA = Tribal Welfare Minister in CG & JH (omitted Bihar)"],
+    facts_hi: ["99वाँ संशोधन = NJAC | 100वाँ संशोधन = भारत-बांग्लादेश भूमि सीमा समझौता", "94वाँ संशोधन = छत्तीसगढ़ व झारखंड में जनजातीय कल्याण मंत्री"],
+    svg: SVG.card("🧾", "101st AMENDMENT (2016)", "Goods & Services Tax (GST) ✓", "1 July 2017 • Art. 279A (GST Council)", "#15803d", "#f0fdf4")
+  },
+  {
+    id: 63, chapter: "Citizenship & FR/FD/DPSP", source: "RRB NTPC 2025–26",
+    q_en: "What kind of justice do the Directive Principles of State Policy of the Indian Constitution mainly aim to achieve?",
+    q_hi: "भारतीय संविधान के राज्य के नीति निदेशक तत्व मुख्य रूप से किस प्रकार के न्याय को प्राप्त करने का लक्ष्य रखते हैं?",
+    opts_en: ["All legal justice", "Religious justice", "Economic and social justice", "Political justice"],
+    opts_hi: ["सभी कानूनी न्याय", "धार्मिक न्याय", "आर्थिक और सामाजिक न्याय", "राजनीतिक न्याय"],
+    ans: 2,
+    kw_en: ["DPSP (Part IV, Art 36–51) → Welfare State & Social + Economic Democracy/Justice (Art 38)"],
+    kw_hi: ["DPSP (भाग IV, अनुच्छेद 36–51) → कल्याणकारी राज्य व सामाजिक + आर्थिक न्याय (अनुच्छेद 38)"],
+    facts_en: ["Fundamental Rights (Part III) → Aim at Political Democracy", "DPSP borrowed from Ireland (Irish Constitution), non-justiciable (Art 37)"],
+    facts_hi: ["मौलिक अधिकार (भाग III) → राजनीतिक लोकतंत्र का लक्ष्य", "DPSP आयरलैंड से लिया गया, गैर-न्यायोचित (अनुच्छेद 37)"],
+    svg: SVG.compare("FRs vs DPSP Goals", "DPSP (Part IV) ✓", "Social & Economic Justice", "FRs (Part III)", "Political Democracy", "#16a34a", "#3b28cc")
+  },
+  {
+    id: 64, chapter: "Citizenship & FR/FD/DPSP", source: "RRB NTPC 2025–26",
+    q_en: "What condition must be fulfilled by a person born outside India after December 3, 2004, to be considered an Indian citizen by descent?",
+    q_hi: "3 दिसंबर 2004 के बाद भारत के बाहर जन्मे व्यक्ति को वंश के आधार पर भारतीय नागरिक माने जाने के लिए कौन-सी शर्त पूरी करनी होगी?",
+    opts_en: ["They must reside in India for 10 years.", "They must renounce any other nationality.", "Both parents must be Indian citizens.", "They must reside in India for at least 5 years."],
+    opts_hi: ["उन्हें भारत में 10 वर्ष तक रहना होगा।", "उन्हें किसी अन्य राष्ट्रीयता का त्याग करना होगा।", "माता-पिता दोनों का भारतीय नागरिक होना आवश्यक है।", "उन्हें भारत में कम से कम 5 वर्ष रहना होगा।"],
+    ans: 1,
+    kw_en: ["Sec 4, Citizenship Act 1955 (Born outside India on/after 3 Dec 2004): Registered at Consulate within 1 yr + NO foreign passport", "Single Citizenship → Must renounce any other nationality"],
+    kw_hi: ["धारा 4, नागरिकता अधिनियम 1955 (3 दिसंबर 2004 के बाद विदेश में जन्म): 1 वर्ष में पंजीकरण + कोई विदेशी पासपोर्ट नहीं", "एकल नागरिकता → अन्य राष्ट्रीयता का त्याग आवश्यक"],
+    facts_en: ["5 Ways to Acquire Citizenship (Act 1955) → B-D-R-N-I (Birth, Descent, Registration, Naturalisation, Incorporation)", "India follows Single Citizenship (no dual citizenship)"],
+    facts_hi: ["नागरिकता प्राप्ति के 5 तरीके → जन्म, वंश, पंजीकरण, देशीयकरण, क्षेत्र समावेशन", "भारत में एकल नागरिकता है (दोहरी नागरिकता नहीं)"],
+    svg: SVG.card("🛂", "CITIZENSHIP BY DESCENT", "Renounce Any Other Nationality ✓", "Sec 4 (Post-3 Dec 2004) • Single Citizenship", "#0284c7", "#f0f9ff")
+  },
+  {
+    id: 65, chapter: "Judiciary, Parliament & Misc", source: "RRB NTPC 2025–26",
+    q_en: "Restarting a computer means:",
+    q_hi: "कंप्यूटर को रीस्टार्ट (Restart) करने का अर्थ है:",
+    opts_en: ["Turning it off permanently", "Only refreshing the desktop", "Installing a new OS", "Turning it off and on again automatically"],
+    opts_hi: ["इसे स्थायी रूप से बंद करना", "केवल डेस्कटॉप को रिफ्रेश करना", "नया OS इंस्टॉल करना", "इसे स्वतः बंद करके फिर से चालू करना"],
+    ans: 3,
+    kw_en: ["Restarting = Warm Booting (Soft Boot)", "OS automatically shuts down & powers back ON without cutting electrical power"],
+    kw_hi: ["रीस्टार्ट = वार्म बूटिंग (Warm Booting)", "बिना बिजली काटे OS स्वतः बंद होकर पुनः चालू होता है"],
+    facts_en: ["Cold Booting = Starting computer from completely powered-OFF state", "Warm Boot shortcut: Ctrl + Alt + Del / Restart"],
+    facts_hi: ["कोल्ड बूटिंग = पूरी तरह बंद कंप्यूटर को चालू करना", "वार्म बूट शॉर्टकट: Ctrl + Alt + Del / Restart"],
+    svg: SVG.compare("Booting Types", "WARM BOOT ✓", "Restart (Off & On Auto)", "COLD BOOT", "Power ON from OFF", "#16a34a", "#0284c7")
+  },
+  {
+    id: 66, chapter: "Judiciary, Parliament & Misc", source: "RRB NTPC 2025–26",
+    q_en: "Which authority is empowered under the Constitution to define the powers, privileges, and immunities of the members of each House of Parliament and their committees?",
+    q_hi: "संविधान के तहत संसद के प्रत्येक सदन के सदस्यों और उनकी समितियों की शक्तियों, विशेषाधिकारों और उन्मुक्तियों को परिभाषित करने का अधिकार किस प्राधिकारी को है?",
+    opts_en: ["President of India", "Parliament itself", "Supreme Court", "Speaker of the Lok Sabha"],
+    opts_hi: ["भारत के राष्ट्रपति", "संसद स्वयं (Parliament itself)", "सर्वोच्च न्यायालय", "लोकसभा अध्यक्ष"],
+    ans: 1,
+    kw_en: ["Article 105(3) → Parliament itself defines powers, privileges & immunities of its Houses, members & committees by law"],
+    kw_hi: ["अनुच्छेद 105(3) → संसद स्वयं कानून द्वारा अपने सदनों, सदस्यों व समितियों के विशेषाधिकार तय करती है"],
+    facts_en: ["Art 105 = Parliamentary Privileges (also covers Attorney General & Union Ministers)", "Art 194 = State Legislature Privileges"],
+    facts_hi: ["अनुच्छेद 105 = संसदीय विशेषाधिकार (महान्यायवादी व मंत्री भी शामिल)", "अनुच्छेद 194 = राज्य विधानमंडल के विशेषाधिकार"],
+    svg: SVG.card("🏛️", "ARTICLE 105(3) PRIVILEGES", "Defined by: PARLIAMENT ITSELF ✓", "Art. 105: Parliament | Art. 194: States", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 67, chapter: "Local Govt & Federalism", source: "RRB NTPC 2025–26",
+    q_en: "The Twelfth Schedule of the Indian Constitution defines how many new tasks in the functional domain of the Urban Local Bodies as of March 2025?",
+    q_hi: "मार्च 2025 तक भारतीय संविधान की बारहवीं अनुसूची शहरी स्थानीय निकायों (Urban Local Bodies) के कार्यात्मक क्षेत्र में कितने कार्य परिभाषित करती है?",
+    opts_en: ["19", "18", "21", "20"],
+    opts_hi: ["19", "18", "21", "20"],
+    ans: 1,
+    kw_en: ["12th Schedule (Article 243W) → 18 Functional Matters for Municipalities (ULBs)", "Added by 74th Amendment Act, 1992"],
+    kw_hi: ["12वीं अनुसूची (अनुच्छेद 243W) → नगरपालिकाओं के लिए 18 कार्यात्मक विषय", "74वें संशोधन अधिनियम, 1992 द्वारा जोड़ी गई"],
+    facts_en: ["11th Schedule (73rd CAA, Panchayats, Art 243G) = 29 subjects", "12th Schedule (74th CAA, Municipalities, Art 243W) = 18 subjects"],
+    facts_hi: ["11वीं अनुसूची (73वाँ संशोधन, पंचायत, अनु. 243G) = 29 विषय", "12वीं अनुसूची (74वाँ संशोधन, नगरपालिका, अनु. 243W) = 18 विषय"],
+    svg: SVG.compare("11th vs 12th Schedule", "12th SCHEDULE ✓", "Municipalities: 18 Items", "11th SCHEDULE", "Panchayats: 29 Items", "#16a34a", "#3b28cc")
+  },
+  {
+    id: 68, chapter: "Judiciary, Parliament & Misc", source: "RRB NTPC 2025–26",
+    q_en: "'Oriya' was replaced with 'Odia' in the Eighth Schedule by which Constitutional Amendment?",
+    q_hi: "किस संविधान संशोधन द्वारा आठवीं अनुसूची में 'उड़िया' (Oriya) को 'ओड़िया' (Odia) से प्रतिस्थापित किया गया था?",
+    opts_en: ["95th Amendment", "94th Amendment", "96th Amendment", "97th Amendment"],
+    opts_hi: ["95वाँ संशोधन", "94वाँ संशोधन", "96वाँ संशोधन", "97वाँ संशोधन"],
+    ans: 2,
+    kw_en: ["96th Constitutional Amendment Act, 2011 → Renamed 'Oriya' → 'Odia' in 8th Schedule", "State Orissa → Odisha (Orissa Alteration of Name Act, 2011)"],
+    kw_hi: ["96वाँ संविधान संशोधन अधिनियम, 2011 → आठवीं अनुसूची में 'Oriya' → 'Odia'", "राज्य नाम परिवर्तन: उड़ीसा → ओडिशा (2011)"],
+    facts_en: ["8th Schedule has 22 Official Languages (originally 14)", "Odia got Classical Language status in 2014"],
+    facts_hi: ["आठवीं अनुसूची में 22 आधिकारिक भाषाएँ हैं (मूलतः 14)", "ओड़िया को 2014 में शास्त्रीय भाषा का दर्जा मिला"],
+    svg: SVG.card("🔤", "96th AMENDMENT (2011)", "'Oriya' ──▶ 'Odia' (8th Schedule) ✓", "Classical Language Status: 2014", "#d97706", "#fffbeb")
+  },
+  {
+    id: 69, chapter: "Local Govt & Federalism", source: "RRB NTPC 2025–26",
+    q_en: "Which of these Union Territories has a legislative assembly and council of ministers?",
+    q_hi: "इनमें से किस केंद्र शासित प्रदेश में विधानसभा और मंत्रिपरिषद है?",
+    opts_en: ["Puducherry", "Dadra and Nagar Haveli", "Daman and Diu", "Andaman and Nicobar Islands"],
+    opts_hi: ["पुडुचेरी (Puducherry)", "दादरा और नगर हवेली", "दमन और दीव", "अंडमान और निकोबार द्वीप समूह"],
+    ans: 0,
+    kw_en: ["3 UTs with Assembly + CoM → Delhi (Art 239AA), Puducherry (Art 239A — 14th CAA 1962), J&K (2019 Act)"],
+    kw_hi: ["विधानसभा + मंत्रिपरिषद वाले 3 UT → दिल्ली (239AA), पुडुचेरी (239A — 14वाँ संशोधन 1962), जम्मू-कश्मीर (2019)"],
+    facts_en: ["India currently has 28 States & 8 Union Territories", "Dadra & Nagar Haveli and Daman & Diu were merged on 26 Jan 2020"],
+    facts_hi: ["भारत में वर्तमान में 28 राज्य व 8 केंद्र शासित प्रदेश हैं", "दादरा नगर हवेली व दमन दीव का विलय 26 जनवरी 2020 को हुआ"],
+    svg: SVG.card("🏛️", "UTs WITH LEGISLATURE (3)", "PUDUCHERRY (Art. 239A) ✓", "Also: Delhi (239AA) & J&K (2019)", "#15803d", "#f0fdf4")
+  },
+  {
+    id: 70, chapter: "Citizenship & FR/FD/DPSP", source: "RRB NTPC 2025–26",
+    q_en: "Which provisions were inserted into the Constitution by the 103rd Amendment Act, 2019, to enable reservation for Economically Weaker Sections (EWS)?",
+    q_hi: "आर्थिक रूप से कमजोर वर्गों (EWS) के लिए आरक्षण सक्षम करने हेतु 103वें संशोधन अधिनियम, 2019 द्वारा संविधान में कौन-से प्रावधान जोड़े गए थे?",
+    opts_en: ["Articles 15(5) and 16(5)", "Articles 15(4) and 16(4)", "Articles 15(2) and 16(2)", "Articles 15(6) and 16(6)"],
+    opts_hi: ["अनुच्छेद 15(5) और 16(5)", "अनुच्छेद 15(4) और 16(4)", "अनुच्छेद 15(2) और 16(2)", "अनुच्छेद 15(6) और 16(6)"],
+    ans: 3,
+    kw_en: ["103rd CAA 2019 → 10% EWS Reservation", "Art 15(6) = Educational Institutions | Art 16(6) = Public Employment (Govt Jobs)"],
+    kw_hi: ["103वाँ संशोधन 2019 → 10% EWS आरक्षण", "अनुच्छेद 15(6) = शिक्षण संस्थान | अनुच्छेद 16(6) = लोक नियोजन (सरकारी नौकरी)"],
+    facts_en: ["Upheld by Supreme Court (3:2) in Janhit Abhiyan vs Union of India (2022)", "102nd CAA = NCBC (Art 338B) | 104th CAA = Ended Anglo-Indian seats"],
+    facts_hi: ["जनहित अभियान वाद (2022) में SC (3:2) ने इसे वैध ठहराया", "102वाँ संशोधन = NCBC (338B) | 104वाँ = एंग्लो-इंडियन सीटें समाप्त"],
+    svg: SVG.card("⚖️", "103rd AMENDMENT (2019)", "Art. 15(6) & Art. 16(6) — 10% EWS ✓", "15(6): Education | 16(6): Govt Jobs", "#3b28cc", "#eef2ff")
+  },
+  {
+    id: 71, chapter: "Local Govt & Federalism", source: "RRB NTPC 2025–26",
+    q_en: "Which among the following Articles of the Indian Constitution provides Municipalities with financial powers?",
+    q_hi: "भारतीय संविधान का निम्नलिखित में से कौन-सा अनुच्छेद नगरपालिकाओं को वित्तीय शक्तियाँ (कर लगाने की शक्ति) प्रदान करता है?",
+    opts_en: ["Article 243ZB", "Article 243U", "Article 243P", "Article 243 X"],
+    opts_hi: ["अनुच्छेद 243ZB", "अनुच्छेद 243U", "अनुच्छेद 243P", "अनुच्छेद 243 X"],
+    ans: 3,
+    kw_en: ["Article 243X → Power to impose taxes by, and Funds of, the Municipalities", "State Legislature authorizes Municipalities to levy/collect taxes, duties, tolls & fees"],
+    kw_hi: ["अनुच्छेद 243X → नगरपालिकाओं द्वारा कर अधिरोपित करने की शक्ति और निधियाँ", "राज्य विधानमंडल कर, शुल्क, टोल व फीस संग्रह हेतु अधिकृत करता है"],
+    facts_en: ["Art 243P = Definitions | Art 243U = Duration (5 yrs) | Art 243ZB = UTs", "Panchayat equivalent of 243X = Article 243H"],
+    facts_hi: ["अनु. 243P = परिभाषाएँ | 243U = अवधि (5 वर्ष) | 243ZB = UT पर लागू", "पंचायत समतुल्य = अनुच्छेद 243H"],
+    svg: SVG.card("💰", "ARTICLE 243X — MUNICIPAL TAX", "Financial & Taxing Powers ✓", "Panchayat Equivalent: Art. 243H", "#15803d", "#f0fdf4")
+  },
+  {
+    id: 72, chapter: "Citizenship & FR/FD/DPSP", source: "RRB NTPC 2025–26",
+    q_en: "Which constitutional article empowers the Indian Parliament to make laws regarding the acquisition and termination of Indian citizenship after the commencement of the Constitution of India?",
+    q_hi: "कौन-सा संवैधानिक अनुच्छेद भारत के संविधान के प्रारंभ होने के बाद भारतीय नागरिकता के अर्जन और समाप्ति के संबंध में कानून बनाने के लिए संसद को सशक्त बनाता है?",
+    opts_en: ["Article 8", "Article 6", "Article 5", "Article 11"],
+    opts_hi: ["अनुच्छेद 8", "अनुच्छेद 6", "अनुच्छेद 5", "अनुच्छेद 11"],
+    ans: 3,
+    kw_en: ["Article 11 → Parliament to regulate the right of citizenship by law (acquisition, termination & all matters)", "Led to Citizenship Act, 1955"],
+    kw_hi: ["अनुच्छेद 11 → संसद द्वारा कानून बनाकर नागरिकता अधिकार का विनियमन (अर्जन व समाप्ति)", "इसी के तहत नागरिकता अधिनियम, 1955 बना"],
+    facts_en: ["Part II (Articles 5–11) deals with Citizenship", "Single Citizenship in India is borrowed from the British (UK) Constitution"],
+    facts_hi: ["भाग II (अनुच्छेद 5–11) नागरिकता से संबंधित है", "एकल नागरिकता ब्रिटेन (UK) के संविधान से ली गई है"],
+    svg: SVG.flow("Article 11 — Citizenship Law", "Article 11 (Part II)", "Parliament Exclusive Power", "Citizenship Act, 1955 ✓")
+  },
+  {
+    id: 73, chapter: "Local Govt & Federalism", source: "RRB NTPC 2025–26",
+    q_en: "Which Article of the Indian Constitution was given practical effect through the 73rd Constitutional Amendment Act, 1992, leading to the establishment of the Panchayati Raj System in India?",
+    q_hi: "भारतीय संविधान के किस अनुच्छेद को 73वें संविधान संशोधन अधिनियम, 1992 के माध्यम से व्यावहारिक रूप दिया गया, जिससे भारत में पंचायती राज व्यवस्था की स्थापना हुई?",
+    opts_en: ["Article 56", "Article 48", "Article 38", "Article 40"],
+    opts_hi: ["अनुच्छेद 56", "अनुच्छेद 48", "अनुच्छेद 38", "अनुच्छेद 40"],
+    ans: 3,
+    kw_en: ["Article 40 (Gandhian DPSP) → 'Organisation of Village Panchayats'", "Given constitutional status by 73rd CAA 1992 (Part IX, Art 243–243O, 11th Schedule)"],
+    kw_hi: ["अनुच्छेद 40 (गांधीवादी DPSP) → 'ग्राम पंचायतों का संगठन'", "73वें संशोधन 1992 द्वारा संवैधानिक दर्जा (भाग IX, 11वीं अनुसूची)"],
+    facts_en: ["73rd CAA enforced 24 April 1993 → 24 April = National Panchayati Raj Day", "Balwant Rai Mehta Committee (1957) → 3-tier Panchayati Raj (1st in Nagaur, Rajasthan, 2 Oct 1959)"],
+    facts_hi: ["73वाँ संशोधन 24 अप्रैल 1993 को लागू → 24 अप्रैल = राष्ट्रीय पंचायती राज दिवस", "बलवंत राय मेहता समिति (1957) → प्रथम नागौर, राजस्थान (2 अक्टूबर 1959)"],
+    svg: SVG.flow("Panchayati Raj (Art. 40)", "Art. 40 (Gandhian DPSP)", "73rd Amendment Act, 1992", "Part IX • 24 Apr 1993 ✓")
+  }
+];
+
+/* ============================================================================
+   3. APP STATE & DRIFT-FREE SINGLE-TICKER ENGINE (30s / QUESTION)
+   ============================================================================ */
+let activeChapter = "ALL";
+let questions = [];
+let qState = [];
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let isAdvancing = false;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+// Web Audio Chime
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2400);
+}
+
+/* ============================================================================
+   4. LOCALSTORAGE TRACKER DATA MODEL (SHARED KEY)
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1/3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function getChapterLabel(code) {
+  if (code === "ALL") return "Polity — Part 2 (35 Qs)";
+  return `Polity P2 — ${code}`;
+}
+
+/* ============================================================================
+   5. INITIALIZATION & SUB-TOPIC FILTER TABS
+   ============================================================================ */
+function renderChapterTabs() {
+  const citCnt = ALL_QUESTIONS.filter(q => q.chapter === "Citizenship & FR/FD/DPSP").length;
+  const locCnt = ALL_QUESTIONS.filter(q => q.chapter === "Local Govt & Federalism").length;
+  const judCnt = ALL_QUESTIONS.filter(q => q.chapter === "Judiciary, Parliament & Misc").length;
+  const tabs = [
+    { code: "ALL", label: `All Polity Part 2 (${ALL_QUESTIONS.length})` },
+    { code: "Citizenship & FR/FD/DPSP", label: `Citizenship & FR/FD/DPSP (${citCnt})` },
+    { code: "Local Govt & Federalism", label: `Local Govt & Federalism (${locCnt})` },
+    { code: "Judiciary, Parliament & Misc", label: `Judiciary, Parliament & Misc (${judCnt})` }
+  ];
+  document.getElementById("chapterTabs").innerHTML = tabs.map(t =>
+    `<button class="chap-pill ${activeChapter === t.code ? 'active' : ''}" onclick="requestChapterSwitch('${t.code}')">${t.label}</button>`
+  ).join("");
+}
+
+function requestChapterSwitch(code) {
+  if (code === activeChapter) return;
+  const hasProgress = qState.some(s => s.selected !== null || s.qSpent > 3);
+  if (hasProgress && !isSubmitted) {
+    openModal(
+      "Switch Sub-Topic?",
+      `<p style="line-height:1.6;color:#334155;">Switching to <strong>${getChapterLabel(code)}</strong> will restart the current attempt timer without submitting your current answers. Continue?</p>`,
+      `<button class="hdr-btn" onclick="closeModal()">Stay Here</button>
+       <button class="btn-primary" onclick="closeModal(); initTest('${code}')">Switch</button>`
+    );
+  } else {
+    initTest(code);
+  }
+}
+
+function initTest(chapCode = activeChapter) {
+  stopTicker();
+  activeChapter = chapCode;
+  questions = chapCode === "ALL"
+    ? ALL_QUESTIONS.slice()
+    : ALL_QUESTIONS.filter(q => q.chapter === chapCode);
+
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qRemaining: TEST_META.secPerQuestion,
+    qSpent: 0,
+    locked: false,
+    timedOut: false
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  isPaused = false;
+  isSubmitted = false;
+  isAdvancing = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(getChapterLabel(activeChapter)) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent = `RRB NTPC 2025–26 — ${getChapterLabel(activeChapter)}`;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderChapterTabs();
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+/* ============================================================================
+   6. DRIFT-FREE SINGLE MASTER TICKER (1000ms, 30s PER QUESTION)
+   ============================================================================ */
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted || isAdvancing) return;
+    const st = qState[currentIdx];
+    if (!st) return;
+
+    if (st.locked) {
+      advanceAfterTimeout();
+      return;
+    }
+
+    if (st.qRemaining > 0) {
+      st.qRemaining -= 1;
+      st.qSpent += 1;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+    }
+
+    if (st.qRemaining <= 0) {
+      isAdvancing = true;
+      st.qRemaining = 0;
+      st.locked = true;
+      st.timedOut = true;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+      renderPaletteAndCounts();
+      playChime();
+      showToast(`⏰ Time up for Q${currentIdx + 1} (30s) — Auto-advancing...`, "warn");
+
+      setTimeout(() => {
+        advanceAfterTimeout();
+        isAdvancing = false;
+      }, 450);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) {
+    clearInterval(masterTicker);
+    masterTicker = null;
+  }
+}
+
+function advanceAfterTimeout() {
+  if (isSubmitted) return;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < questions.length; i++) {
+    if (!qState[i].locked) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!qState[i].locked) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx !== -1) {
+    goToQuestion(nextIdx);
+  } else {
+    showToast("⏰ All questions completed — Auto-submitting test!", "success");
+    submitTest(true);
+  }
+}
+
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateQuestionTimerUI() {
+  const st = qState[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const txt = document.getElementById("qTimerText");
+  const bar = document.getElementById("qProgressFill");
+  txt.textContent = formatMMSS(st.qRemaining);
+
+  const pct = (st.qRemaining / TEST_META.secPerQuestion) * 100;
+  bar.style.width = pct + "%";
+
+  pill.classList.remove("warn", "danger");
+  bar.classList.remove("warn", "danger");
+  if (st.qRemaining <= 10) {
+    pill.classList.add("danger");
+    bar.classList.add("danger");
+  } else if (st.qRemaining <= 15) {
+    pill.classList.add("warn");
+    bar.classList.add("warn");
+  }
+}
+
+function updateTotalTimerDisplay() {
+  const totalRem = qState.reduce((acc, s) => acc + s.qRemaining, 0);
+  const h = String(Math.floor(totalRem / 3600)).padStart(2, "0");
+  const m = String(Math.floor((totalRem % 3600) / 60)).padStart(2, "0");
+  const s = String(totalRem % 60).padStart(2, "0");
+  document.getElementById("totHrs").textContent = h;
+  document.getElementById("totMin").textContent = m;
+  document.getElementById("totSec").textContent = s;
+}
+
+/* ============================================================================
+   7. RENDERING ACTIVE QUESTION & PALETTE
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `${q.chapter} • PDF Q${q.id}`;
+  document.getElementById("qLockedBadge").classList.toggle("hidden", !st.locked);
+  document.getElementById("bookmarkBtn").classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''} ${st.locked ? 'locked' : ''}"
+         onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("clearRespBtn").disabled = st.locked;
+  document.getElementById("markReviewBtn").disabled = st.locked;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  const st = qState[currentIdx];
+  if (st.locked) {
+    showToast("🔒 Time expired for this question — response is locked.", "warn");
+    return;
+  }
+  st.selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  const st = qState[currentIdx];
+  if (st.locked) return;
+  st.selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked) st.marked = true;
+  renderPaletteAndCounts();
+  moveToNextManual();
+}
+
+function saveAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked && st.selected !== null) st.marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) {
+    openSubmitModal();
+  } else {
+    moveToNextManual();
+  }
+}
+
+function moveToNextManual() {
+  if (currentIdx < questions.length - 1) goToQuestion(currentIdx + 1);
+  else goToQuestion(0);
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">
+      ${idx + 1}
+      ${st.locked ? '<span class="pal-lock">🔒</span>' : ''}
+    </button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your 30-second question timer and total timer are safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Time Left on Q: <strong>${formatMMSS(qState[currentIdx].qRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   8. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0, locked = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++;
+    else unattempted++;
+    if (st.marked) marked++;
+    if (st.locked) locked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${getChapterLabel(activeChapter)}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Timed Out 🔒</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${locked}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0, totalTime = 0;
+  const wrongQIds = [];
+  const chapMap = {};
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    totalTime += st.qSpent;
+    if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+    chapMap[q.chapter].total++;
+
+    if (st.selected === null) {
+      skipped++;
+      chapMap[q.chapter].skipped++;
+    } else if (st.selected === q.ans) {
+      right++;
+      chapMap[q.chapter].right++;
+    } else {
+      wrong++;
+      chapMap[q.chapter].wrong++;
+      wrongQIds.push("Q" + q.id);
+    }
+  });
+
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = getChapterLabel(activeChapter);
+  const prevAttemptsForChap = db.records.filter(r => r.chapter === chapLabel).length;
+  const attemptNum = prevAttemptsForChap + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+  const dayNum = uniqueDates.size;
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${dayNum} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right,
+    wrong,
+    attempted,
+    unattempted: skipped,
+    score: rawScore,
+    totalMarks,
+    accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false,
+    date: today,
+    timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.join(", ")}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal(chapMap);
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal(chapMapArg = null) {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const chapMap = chapMapArg || {};
+  if (!chapMapArg) {
+    questions.forEach((q, idx) => {
+      const st = qState[idx];
+      if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+      chapMap[q.chapter].total++;
+      if (st.selected === null) chapMap[q.chapter].skipped++;
+      else if (st.selected === q.ans) chapMap[q.chapter].right++;
+      else chapMap[q.chapter].wrong++;
+    });
+  }
+
+  const chapRows = Object.entries(chapMap).map(([ch, d]) => {
+    const att = d.right + d.wrong;
+    const sc = (d.right - d.wrong * TEST_META.negMark).toFixed(2);
+    const acc = att > 0 ? ((d.right / att) * 100).toFixed(1) + "%" : "-";
+    return `<tr><td><strong>${ch}</strong></td><td>${d.right}</td><td>${d.wrong}</td><td>${d.skipped}</td><td><strong>${sc}/${d.total}</strong></td><td>${acc}</td></tr>`;
+  }).join("");
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Sub-Topic Breakdown</h4>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table class="trk-tbl">
+        <thead><tr><th>Sub-Topic</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${chapRows}</tbody>
+      </table>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   9. SOLUTION REVIEW ENGINE (10-SECOND GRAPHIC CARD FORMAT)
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solBreadcrumbTitle").textContent = `RRB NTPC 2025–26 — ${getChapterLabel(activeChapter)}`;
+  document.getElementById("solHeaderTitle").textContent = `RRB NTPC 2025–26 — ${getChapterLabel(activeChapter)} Solutions`;
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("solPartHeading").textContent = activeChapter === "ALL" ? `Polity — Part 2 (${questions.length} Qs)` : activeChapter;
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `${q.chapter} • PDF Q${q.id}`;
+  document.getElementById("solAutoNextBadge").classList.toggle("hidden", !st.timedOut);
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = opts.map((opt, idx) => {
+    let cls = "";
+    let rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) {
+        cls = "correct-opt";
+        rightIcon = `<span class="sol-mark-icon ok">✓</span>`;
+      } else if (idx === activeSelection && idx !== q.ans) {
+        cls = "wrong-opt";
+        rightIcon = `<span class="sol-mark-icon bad">✕</span>`;
+      }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${opt}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the 10-second graphic card.</div>`;
+  } else {
+    const kws = currentLang === "hi" ? q.kw_hi : q.kw_en;
+    const facts = currentLang === "hi" ? q.facts_hi : q.facts_en;
+    const kwHtml = kws.map(k => `<div class="kw-chip">• ${k}</div>`).join("");
+    const factsHtml = facts.map(f => `<div class="fact-pill"><span>•</span><span>${f}</span></div>`).join("");
+
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>⚡ 10-Sec Visual Card (Polity PDF Q${q.id} — ${q.chapter})</span>
+        <span style="color:#15803d;">Correct: (${letters[q.ans]})</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-visual-left">
+          <div class="kw-list">${kwHtml}</div>
+          <div class="facts-box">
+            <div class="facts-hdr">⚡ ${currentLang === "hi" ? "संबंधित परीक्षा तथ्य" : "Related Exam Facts"}</div>
+            ${factsHtml}
+          </div>
+        </div>
+        <div class="sol-svg-box">${q.svg}</div>
+      </div>
+    `;
+  }
+}
+
+function retakeTest() {
+  initTest(activeChapter);
+}
+
+/* ============================================================================
+   10. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.analysed = !rec.analysed;
+    saveTrackerDB(db);
+    renderTrackerTab1();
+  }
+}
+
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.notes = val;
+    saveTrackerDB(db);
+  }
+}
+
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) {
+    db.settings[field] = num;
+    saveTrackerDB(db);
+    renderTrackerTab2();
+  }
+}
+
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i] + "T00:00:00");
+    const d2 = new Date(dates[i + 1] + "T00:00:00");
+    if (Math.round((d1 - d2) / 86400000) === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function renderTrackerTab1() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Finish and submit any mock test (Attempt 1, Attempt 2, Day 3...) and your score will automatically appear here.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td>
+      <td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td>
+      <td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;">
+        <button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button>
+      </td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr>
+              <th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th>
+              <th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th>
+              <th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th>
+              <th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td>
+              <td>${avgAcc}%</td>
+              <td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.data.forEach((v, i) => {
+        paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+    }
+  });
+
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => {
+    if (i % step === 0 || i === n - 1) {
+      xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+    }
+  });
+
+  const legend = seriesList.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`
+  ).join("");
+
+  return `<div>${legend}</div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      ${grid}${paths}${xLbls}
+    </svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH;
+    const hW = (r.wrong / total) * plotH;
+    const hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;">
+      <span><span class="dot g"></span> Right</span>
+      <span><span class="dot r"></span> Wrong</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt);
+  const R = 54, C = 2 * Math.PI * R;
+  const pR = (right / total) * C;
+  const pW = (wrong / total) * C;
+  const pU = (unatt / total) * C;
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div>
+  </div>`;
+}
+
+function renderTrackerTab2() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0);
+  const totW = recs.reduce((a, r) => a + r.wrong, 0);
+  const totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs);
+  const analysed = recs.filter(r => r.analysed).length;
+
+  const labels = recs.map((_, i) => `#${i + 1}`);
+  const scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => {
+    const slice = scores.slice(Math.max(0, i - 2), i + 1);
+    return Number((slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(1));
+  });
+  const targetArr = scores.map(() => target);
+  const accArr = recs.map(r => r.accuracy);
+
+  const byChap = {};
+  recs.forEach(r => {
+    if (!byChap[r.chapter]) byChap[r.chapter] = [];
+    byChap[r.chapter].push(r.scorePct);
+  });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+        <span>${ch} (${arr.length} att.)</span><span>${avg}%</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %:
+          <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)">
+        </label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Actual %", data: scores, color: "#3b28cc" },
+          { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true },
+          { name: "Target", data: targetArr, color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>2. Accuracy % Trend</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Accuracy %", data: accArr, color: "#0284c7" },
+          { name: "80% Goal", data: accArr.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>
+        ${buildStackedBarSVG(recs)}
+      </div>
+      <div class="chart-box">
+        <h4>4. Overall Question Mix (All Attempts)</h4>
+        ${buildDonutSVG(totR, totW, totU)}
+      </div>
+      <div class="chart-box" style="grid-column: 1 / -1;">
+        <h4>5. Chapter-Wise Average Score %</h4>
+        ${chapBarHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderTrackerTab3() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    const high = Math.max(...arr.map(r => r.scorePct));
+    const low = Math.min(...arr.map(r => r.scorePct));
+    const avgAcc = arr.reduce((a, r) => a + r.accuracy, 0) / n;
+    const avgR = arr.reduce((a, r) => a + r.right, 0) / n;
+    const avgW = arr.reduce((a, r) => a + r.wrong, 0) / n;
+    return { n, avgScore, high, low, avgAcc, avgR, avgW, gap: avgScore - target };
+  };
+
+  const stAll = calcStats(recs);
+  const st5 = calcStats(recs.slice(-5));
+  const st3 = calcStats(recs.slice(-3));
+
+  const chapTotals = {};
+  recs.forEach(r => {
+    if (!chapTotals[r.chapter]) chapTotals[r.chapter] = [];
+    chapTotals[r.chapter].push(r.scorePct);
+  });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => {
+    const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+    if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; }
+  });
+
+  const insights = [];
+  insights.push({
+    cls: stAll.gap >= 0 ? "good" : "warn",
+    text: stAll.gap >= 0
+      ? `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% cut-off target. Keep the consistency!`
+      : `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target. Cut down wrong answers and revise weak chapters.`
+  });
+
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({
+      cls: diff > 1 ? "good" : diff < -1 ? "bad" : "",
+      text: diff > 1
+        ? `<strong>Recent Momentum (Last 3):</strong> Improving! Your last ${st3.n} attempts average <strong>+${diff.toFixed(1)}% higher</strong> than your overall average.`
+        : diff < -1
+          ? `<strong>Recent Momentum (Last 3):</strong> Dip detected — your last ${st3.n} attempts average <strong>${Math.abs(diff).toFixed(1)}% lower</strong> than your overall average.`
+          : `<strong>Recent Momentum (Last 3):</strong> Steady form — recent scores closely match your overall average.`
+    });
+  }
+
+  insights.push({
+    cls: stAll.avgAcc < 80 ? "bad" : "good",
+    text: stAll.avgAcc < 80
+      ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Avoid blind guesses — every wrong answer deducts 1/3 mark.`
+      : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — now focus on speed inside the 30-second timer.`
+  });
+
+  if (weakestChap) {
+    insights.push({
+      cls: "warn",
+      text: `<strong>Focus Area:</strong> Lowest average is in <strong>${weakestChap}</strong> (${weakestAvg.toFixed(1)}%). Re-attempt this chapter daily for 7 days to lock in speed and accuracy.`
+    });
+  }
+
+  const last5Rows = recs.slice(-5).map(r => `
+    <tr>
+      <td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+            <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+            <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+            <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+            <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+            <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS — WHAT YOUR NUMBERS SAY</div>
+      <div class="insight-list">
+        ${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead>
+          <tbody>${last5Rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="RBE / Testbook"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 15"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="60"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="10"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. Citizenship, Local Govt, CAT"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong;
+  const unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({
+    id: "ext_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: chapAtt,
+    dayLabel: platform,
+    platform,
+    chapter,
+    right, wrong, attempted, unattempted,
+    score, totalMarks, accuracy, scorePct,
+    analysed: false, date, timeSec: 0, notes
+  });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    const row = [
+      i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`,
+      r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct,
+      r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`
+    ];
+    lines.push(row.join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  const db = loadTrackerDB();
+  downloadBlob(JSON.stringify(db, null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid file");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => {
+        if (!existingIds.has(r.id)) { db.records.push(r); added++; }
+      });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) {
+      showToast("Invalid tracker JSON file.", "warn");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   11. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${q.chapter} • PDF Q${q.id})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>
+  `).join("");
+  openModal("📄 Full Question Paper", list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam & 30-Second Timer Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Strict 30-Second Auto-Advance:</strong> Every Polity question has strictly <strong>30 seconds (00:30)</strong>. At <code>00:00</code>, the question locks (🔒) and automatically advances to the next unlocked question.</li>
+      <li><strong>Topics Covered:</strong> Citizenship &amp; FR/FD/DPSP (13 Qs), Local Govt &amp; Federalism (10 Qs), and Judiciary, Parliament &amp; Misc (12 Qs).</li>
+      <li><strong>Automatic Daily Tracker:</strong> Every submitted test automatically logs Attempt 1, Attempt 2, Day 3... into <strong>📊 My Tracker</strong> (<code>sk_attarul_cbt_master_tracker_v1</code>) with 5 offline SVG charts and Last 3 vs Last 5 analysis.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+// Start Test 15 on load
+initTest("ALL");
+</script>
+</body>
+</html>
