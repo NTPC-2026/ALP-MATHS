@@ -1,0 +1,3704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RRB NTPC 2025-26 — Economics (Part 2)</title>
+<style>
+  :root {
+    --primary: #3b28cc;
+    --primary-dark: #2a1b9e;
+    --primary-light: #eeecfc;
+    --sidebar-bg: #d9f1f9;
+    --sidebar-border: #b8dfec;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --coral: #ef4444;
+    --amber: #f59e0b;
+    --purple: #6d28d9;
+    --blue-skip: #1d4ed8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --bg-page: #f8fafc;
+    --white: #ffffff;
+    --q-font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Utility */
+  .hidden { display: none !important; }
+  button { cursor: pointer; font-family: inherit; transition: all 0.15s ease; }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  /* Toast Notification */
+  #toastContainer {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+  .toast {
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: slideDown 0.25s ease;
+  }
+  .toast.warn { background: #b91c1c; }
+  .toast.success { background: #15803d; }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ==================== ACTIVE TEST VIEW ==================== */
+  #testView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: var(--white);
+  }
+  .top-header {
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    flex-shrink: 0;
+    gap: 10px;
+  }
+  .top-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .test-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .hdr-btn {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 6px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hdr-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+  .hdr-btn.tracker-btn {
+    background: var(--primary-light);
+    border-color: #c7d2fe;
+    color: var(--primary);
+  }
+  .hdr-btn.tracker-btn:hover { background: #e0e7ff; }
+  .hdr-btn.sound-off { color: #94a3b8; border-color: #e2e8f0; }
+
+  .test-workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Left Question Pane */
+  .main-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--white);
+  }
+  .section-bar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .chapter-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .chap-pill {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #475569;
+    padding: 6px 13px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .chap-pill.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(59, 40, 204, 0.25);
+  }
+  .attempt-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .q-meta-bar {
+    padding: 10px 20px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .q-no-wrap { display: flex; align-items: center; gap: 10px; }
+  .q-no { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .q-chap-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-locked-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .q-meta-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-variant-numeric: tabular-nums;
+  }
+  .q-timer-pill.warn { background: #fef3c7; color: #b45309; }
+  .q-timer-pill.danger {
+    background: #fee2e2;
+    color: #dc2626;
+    animation: pulseDanger 0.8s infinite;
+  }
+  @keyframes pulseDanger {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .mark-badge {
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 6px;
+  }
+  .lang-select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    background: #fff;
+    cursor: pointer;
+  }
+  .icon-action {
+    background: transparent;
+    border: none;
+    color: #64748b;
+    font-size: 16px;
+    padding: 4px;
+    border-radius: 6px;
+  }
+  .icon-action:hover { background: #f1f5f9; color: var(--primary); }
+  .icon-action.bookmarked { color: #f59e0b; }
+
+  /* 30s Progress Strip */
+  .q-progress-track {
+    height: 4px;
+    width: 100%;
+    background: #e2e8f0;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .q-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--primary);
+    transition: width 0.35s linear, background-color 0.25s ease;
+  }
+  .q-progress-fill.warn { background: var(--amber); }
+  .q-progress-fill.danger { background: var(--red); }
+
+  /* Question Content Scroll Area */
+  .q-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+  }
+  .q-text {
+    font-size: var(--q-font-size);
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .q-source-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-left: 6px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-width: 780px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    font-size: calc(var(--q-font-size) - 0.5px);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+  .opt-item:hover:not(.locked) {
+    border-color: #a5b4fc;
+    background: #f8faff;
+  }
+  .opt-item.selected {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-item.locked { cursor: not-allowed; opacity: 0.8; }
+  .opt-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-item.selected .opt-radio {
+    border-color: var(--primary);
+    background: var(--primary);
+  }
+  .opt-item.selected .opt-radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+  }
+  .opt-letter { font-weight: 700; color: #334155; min-width: 20px; }
+  .opt-val { color: #0f172a; font-weight: 500; }
+
+  /* Bottom Action Bar */
+  .bottom-bar {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .bottom-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn-outline-indigo {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-outline-indigo:hover { background: var(--primary-light); }
+  .btn-coral {
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-coral:hover { background: #dc2626; }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  /* ==================== COLLAPSIBLE SKY-BLUE SIDEBAR ==================== */
+  .sidebar-wrap {
+    width: 300px;
+    background: var(--sidebar-bg);
+    border-left: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: width 0.22s ease;
+    flex-shrink: 0;
+  }
+  .sidebar-wrap.collapsed { width: 0; border-left: none; }
+  .sidebar-wrap.collapsed .sidebar-inner { display: none; }
+  .collapse-toggle {
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    z-index: 20;
+    box-shadow: -2px 0 8px rgba(0,0,0,0.12);
+  }
+  .sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .cand-header {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-border);
+    gap: 8px;
+  }
+  .cand-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .cand-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cand-name { font-weight: 800; font-size: 14.5px; color: #0f172a; }
+  .total-time-box { text-align: right; }
+  .total-time-lbl { font-size: 10.5px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  .total-time-digits {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .time-seg {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 3px 6px;
+    border-radius: 5px;
+    min-width: 26px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+
+  /* Legend Grid */
+  .status-legend {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 6px;
+    border-bottom: 1px solid var(--sidebar-border);
+    font-size: 11.5px;
+    color: #334155;
+    font-weight: 600;
+  }
+  .leg-item { display: flex; align-items: center; gap: 6px; }
+  .leg-item.full { grid-column: span 2; }
+  .badge-shape {
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sh-ans { background: #84cc16; color: #fff; border-radius: 6px 6px 0 0; }
+  .sh-mark { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; }
+  .sh-nv { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; border-radius: 5px; }
+  .sh-ma { background: #6d28d9; color: #fff; border-radius: 50%; width: 20px; position: relative; }
+  .sh-ma::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .sh-na { background: #ea580c; color: #fff; border-radius: 0 0 8px 8px; }
+
+  /* Question Palette */
+  .palette-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 9px;
+  }
+  .pal-btn {
+    height: 36px;
+    border: 1px solid #94a3b8;
+    background: #e2e8f0;
+    color: #1e293b;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 13px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pal-btn.current { box-shadow: 0 0 0 2.5px var(--primary); }
+  .pal-btn.st-ans { background: #84cc16; color: #fff; border-color: #65a30d; border-radius: 10px 10px 3px 3px; }
+  .pal-btn.st-na { background: #ea580c; color: #fff; border-color: #c2410c; border-radius: 3px 3px 12px 12px; }
+  .pal-btn.st-mark { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma { background: #6d28d9; color: #fff; border-color: #5b21b6; border-radius: 50%; }
+  .pal-btn.st-ma::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    background: #22c55e;
+    border-radius: 50%;
+    border: 1.5px solid #fff;
+  }
+  .pal-lock {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    font-size: 10px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 0 2px;
+    line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--sidebar-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sf-sec-btn {
+    border: 1.5px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .sf-sec-btn:hover { background: var(--primary-light); }
+  .sf-submit-btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 11px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sf-submit-btn:hover { background: var(--primary-dark); }
+
+  /* ==================== SOLUTION REVIEW VIEW ==================== */
+  #solutionView {
+    display: flex;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .icon-rail {
+    width: 52px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+  .rail-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 900;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rail-btn:hover, .rail-btn.active { background: var(--primary-light); color: var(--primary); }
+
+  .sol-main-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sol-breadcrumb-bar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .breadcrumb {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .breadcrumb span.sep { color: #94a3b8; }
+  .sol-subbar {
+    background: #fff;
+    margin: 12px 14px 0;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .sol-subbar-title { font-size: 15.5px; font-weight: 800; color: #0f172a; }
+  .sol-subbar-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .attempt-pill {
+    background: var(--primary);
+    color: #fff;
+    padding: 5px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .font-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .sol-body-wrap {
+    flex: 1;
+    margin: 0 14px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .sol-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--border);
+  }
+  .sol-q-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-status-txt { font-weight: 800; font-size: 14px; }
+  .sol-status-txt.correct { color: var(--green); }
+  .sol-status-txt.incorrect { color: var(--red); }
+  .sol-status-txt.skipped { color: var(--blue-skip); }
+  .auto-next-tag {
+    font-size: 11px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #b45309;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .time-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+  .sol-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    font-size: calc(var(--q-font-size) - 0.5px);
+  }
+  .sol-opt.correct-opt {
+    background: #dcfce7;
+    border-color: #86efac;
+  }
+  .sol-opt.wrong-opt {
+    background: #fee2e2;
+    border-color: #fca5a5;
+  }
+  .sol-opt.reattempt-click { cursor: pointer; }
+  .sol-opt.reattempt-click:hover { border-color: var(--primary); background: #f8faff; }
+  .sol-opt-left { display: flex; align-items: center; gap: 11px; }
+  .sol-mark-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .sol-mark-icon.ok { background: var(--green); }
+  .sol-mark-icon.bad { background: var(--red); }
+
+  /* 10-Second Graphic Revision Card */
+  .solution-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    max-width: 780px;
+  }
+  .sol-box-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sol-content-flex {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .sol-visual-left {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .why-hdr {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .kw-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .kw-chip {
+    background: #eef2ff;
+    color: #1e1b4b;
+    border: 1px solid #c7d2fe;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .kw-chip.ans-chip {
+    background: #dcfce7;
+    color: #14532d;
+    border-color: #86efac;
+  }
+  .kw-arrow {
+    color: var(--primary);
+    font-weight: 900;
+    font-size: 14px;
+  }
+  .facts-box {
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 9px;
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .facts-hdr {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #854d0e;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .fact-pill {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #713f12;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.4;
+  }
+  .sol-svg-box {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+
+  .sol-bottom {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .reattempt-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #334155;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #cbd5e1;
+    transition: 0.2s;
+    border-radius: 24px;
+  }
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background: #fff;
+    transition: 0.2s;
+    border-radius: 50%;
+  }
+  input:checked + .slider { background: var(--primary); }
+  input:checked + .slider:before { transform: translateX(18px); }
+
+  /* Right Solution Review Panel */
+  .sol-right {
+    width: 295px;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .sol-right-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sol-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .dot-lbl { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .dot.g { background: var(--green); }
+  .dot.r { background: var(--red); }
+  .dot.b { background: var(--blue-skip); }
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .f-pill {
+    border: none;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .f-pill.active { background: var(--primary); color: #fff; }
+  .sol-pal-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+    align-content: start;
+    padding: 2px;
+  }
+  .sol-pal-btn {
+    height: 32px;
+    border: none;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12.5px;
+  }
+  .sol-pal-btn.c { background: var(--green); }
+  .sol-pal-btn.w { background: var(--red); }
+  .sol-pal-btn.s { background: var(--blue-skip); }
+  .sol-pal-btn.active-q { box-shadow: 0 0 0 2.5px #0f172a; transform: scale(1.05); }
+
+  /* ==================== BUILT-IN 3-TAB TRACKER VIEW ==================== */
+  #trackerView {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f1f5f9;
+  }
+  .trk-header {
+    background: #1e1b4b;
+    color: #fff;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .trk-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .trk-title { font-size: 17px; font-weight: 800; }
+  .trk-subtitle { font-size: 12px; color: #c7d2fe; }
+  .trk-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .trk-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trk-btn:hover { background: rgba(255,255,255,0.24); }
+  .trk-btn.accent { background: #16a34a; border-color: #16a34a; }
+  .trk-btn.accent:hover { background: #15803d; }
+
+  .trk-tabbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .trk-tab {
+    border: none;
+    background: transparent;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #64748b;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .trk-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  .trk-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 20px 30px;
+  }
+  .trk-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .trk-card-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+  }
+  .kpi-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+  .kpi-val { font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; }
+  table.trk-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.trk-tbl th {
+    background: #1e293b;
+    color: #fff;
+    padding: 9px 10px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  table.trk-tbl td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+  table.trk-tbl tr:nth-child(even) td { background: #f8fafc; }
+  table.trk-tbl tr.sum-row td {
+    background: #eef2ff;
+    font-weight: 800;
+    color: #1e1b4b;
+    border-top: 2px solid var(--primary);
+  }
+  .note-input {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 4px 7px;
+    font-size: 12px;
+    min-width: 150px;
+    background: #fefce8;
+  }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .chart-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .chart-box h4 { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 10px; }
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-item {
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .insight-item.good { border-left-color: var(--green); background: #f0fdf4; }
+  .insight-item.warn { border-left-color: var(--amber); background: #fffbeb; }
+  .insight-item.bad { border-left-color: var(--red); background: #fef2f2; }
+
+  /* ==================== MODALS ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    padding: 16px;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 640px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .modal-hdr {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-hdr h3 { font-size: 16px; font-weight: 800; color: #0f172a; }
+  .modal-close {
+    border: none;
+    background: #f1f5f9;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #475569;
+  }
+  .modal-body { padding: 18px; overflow-y: auto; flex: 1; }
+  .modal-ftr {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field.full { grid-column: span 2; }
+  .form-field label { font-size: 12px; font-weight: 700; color: #475569; }
+  .form-field input, .form-field select {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .sidebar-wrap { position: fixed; right: 0; top: 56px; bottom: 0; z-index: 400; box-shadow: -8px 0 25px rgba(0,0,0,0.18); }
+    .icon-rail { display: none; }
+    .sol-body-wrap { flex-direction: column; overflow-y: auto; }
+    .sol-left { border-right: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .sol-right { width: 100%; }
+    .test-title { font-size: 14.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastContainer"></div>
+
+<!-- ===================== 1. ACTIVE CBT MOCK TEST VIEW ===================== -->
+<div id="testView">
+  <header class="top-header">
+    <div class="top-header-left">
+      <div class="test-title" id="topTestTitle">RRB NTPC 2025-26 — Economics (Part 2)</div>
+    </div>
+    <div class="top-header-right">
+      <button class="hdr-btn tracker-btn" onclick="openTracker('test')">📊 My Tracker</button>
+      <button class="hdr-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle 30s chime">🔔 Chime</button>
+      <button class="hdr-btn" onclick="pauseTest()">⏸ Pause</button>
+      <button class="hdr-btn" id="fsBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <div class="test-workspace">
+    <!-- Left Main Pane -->
+    <main class="main-pane">
+      <div class="section-bar">
+        <div class="chapter-tabs" id="chapterTabs"></div>
+        <div class="attempt-chip" id="liveAttemptChip">Attempt 1</div>
+      </div>
+
+      <div class="q-meta-bar">
+        <div class="q-no-wrap">
+          <span class="q-no" id="qNoLabel">No. 1</span>
+          <span class="q-chap-tag" id="qChapTag">1991 LPG &amp; Reforms • Q32</span>
+          <span class="q-locked-badge hidden" id="qLockedBadge">🔒 Time Up (Locked)</span>
+        </div>
+        <div class="q-meta-right">
+          <div class="q-timer-pill" id="qTimerPill">⏱ <span id="qTimerText">00:30</span></div>
+          <span class="mark-badge">+1 / -0.33</span>
+          <select class="lang-select" id="langSelectTest" onchange="setLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+          <button class="icon-action" id="bookmarkBtn" onclick="toggleBookmark()" title="Bookmark Question">🔖</button>
+          <button class="icon-action" onclick="openInstructionsModal()" title="Exam Rules">ⓘ</button>
+        </div>
+      </div>
+
+      <div class="q-progress-track">
+        <div class="q-progress-fill" id="qProgressFill"></div>
+      </div>
+
+      <div class="q-scroll">
+        <div class="q-text" id="qTextArea"></div>
+        <div class="options-list" id="optionsList"></div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn-outline-indigo" id="markReviewBtn" onclick="markAndNext()">Mark &amp; Save For Review</button>
+          <button class="btn-coral" id="clearRespBtn" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <button class="btn-primary" id="saveNextBtn" onclick="saveAndNext()">Save &amp; Next</button>
+      </div>
+    </main>
+
+    <!-- Right Collapsible Sky-Blue Sidebar -->
+    <aside class="sidebar-wrap" id="sidebarWrap">
+      <button class="collapse-toggle" id="sidebarToggleBtn" onclick="toggleSidebar()" title="Toggle Sidebar">&gt;</button>
+      <div class="sidebar-inner">
+        <div class="cand-header">
+          <div class="cand-info">
+            <div class="cand-avatar">S</div>
+            <div class="cand-name">Sk Attarul</div>
+          </div>
+          <div class="total-time-box">
+            <div class="total-time-lbl">Time Left</div>
+            <div class="total-time-digits">
+              <span class="time-seg" id="totHrs">00</span>:
+              <span class="time-seg" id="totMin">13</span>:
+              <span class="time-seg" id="totSec">00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-legend">
+          <div class="leg-item"><span class="badge-shape sh-ans" id="cntAns">0</span> Answered</div>
+          <div class="leg-item"><span class="badge-shape sh-mark" id="cntMark">0</span> Marked</div>
+          <div class="leg-item"><span class="badge-shape sh-nv" id="cntNV">26</span> Not Visited</div>
+          <div class="leg-item"><span class="badge-shape sh-na" id="cntNA">0</span> Not Answered</div>
+          <div class="leg-item full"><span class="badge-shape sh-ma" id="cntMA">0</span> Marked &amp; Answered</div>
+        </div>
+
+        <div class="palette-scroll">
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sf-row">
+            <button class="sf-sec-btn" onclick="openQuestionPaperModal()">Question Paper</button>
+            <button class="sf-sec-btn" onclick="openInstructionsModal()">Instructions</button>
+          </div>
+          <button class="sf-submit-btn" onclick="openSubmitModal()">Submit Test</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ===================== 2. SOLUTION REVIEW VIEW ===================== -->
+<div id="solutionView" class="hidden">
+  <nav class="icon-rail">
+    <div class="rail-logo">G</div>
+    <button class="rail-btn active" title="Solutions">📝</button>
+    <button class="rail-btn" onclick="openScorecardModal()" title="Scorecard">🏆</button>
+    <button class="rail-btn" onclick="openTracker('solution')" title="My Tracker">📊</button>
+    <button class="rail-btn" onclick="retakeTest()" title="Retake Test">🔄</button>
+  </nav>
+
+  <div class="sol-main-col">
+    <div class="sol-breadcrumb-bar">
+      <div class="breadcrumb">
+        <span>Live Test</span><span class="sep">&gt;</span>
+        <span id="solBreadcrumbTitle">RRB NTPC 2025-26 — Economics (Part 2)</span><span class="sep">&gt;</span>
+        <span style="color:var(--primary)">Solutions</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="hdr-btn tracker-btn" onclick="openTracker('solution')">📊 My Tracker</button>
+        <button class="hdr-btn" onclick="openScorecardModal()">🏆 Scorecard</button>
+      </div>
+    </div>
+
+    <div class="sol-subbar">
+      <div class="sol-subbar-title" id="solHeaderTitle">RRB NTPC 2025-26 — Economics (Part 2) Solutions</div>
+      <div class="sol-subbar-tools">
+        <span class="attempt-pill" id="solAttemptBadge">Attempt 1</span>
+        <button class="font-btn" onclick="changeFontSize(1)">A+</button>
+        <button class="font-btn" onclick="changeFontSize(-1)">A-</button>
+        <button class="hdr-btn" onclick="retakeTest()">🔄 Retake Test</button>
+      </div>
+    </div>
+
+    <div class="sol-body-wrap">
+      <div class="sol-left">
+        <div class="sol-q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong id="solQCounter" style="font-size:15px;">Q 1 of 26</strong>
+            <span class="sol-status-txt" id="solStatusLabel">Skipped</span>
+            <span class="q-chap-tag" id="solChapTag">1991 LPG &amp; Reforms</span>
+            <span class="auto-next-tag hidden" id="solAutoNextBadge">⏱ Auto-Next (30s)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="mark-badge">+1 / -0.33</span>
+            <select class="lang-select" id="langSelectSol" onchange="setLanguage(this.value)">
+              <option value="en">EN</option>
+              <option value="hi">HI</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="q-scroll">
+          <div class="time-stat-pill" id="solTimeStat">⏱ Time 0s | Avg. Time 0s</div>
+          <div class="q-text" id="solQText"></div>
+          <div class="options-list" id="solOptionsList"></div>
+          <div class="solution-box" id="solExplanationBox"></div>
+        </div>
+
+        <div class="sol-bottom">
+          <button class="hdr-btn" onclick="solPrev()">&lt; Previous</button>
+          <div class="reattempt-wrap">
+            <span>Re-attempt</span>
+            <label class="switch">
+              <input type="checkbox" id="reattemptToggle" onchange="toggleReattemptMode()">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <button class="btn-primary" onclick="solNext()">Next &gt;</button>
+        </div>
+      </div>
+
+      <aside class="sol-right">
+        <div class="sol-right-title">
+          <span>Solution Review</span>
+          <span style="font-size:12px;color:#64748b;" id="solScoreMini">0 / 26</span>
+        </div>
+        <div class="sol-counts">
+          <span class="dot-lbl"><span class="dot g"></span> Correct (<span id="solCntC">0</span>)</span>
+          <span class="dot-lbl"><span class="dot r"></span> Incorrect (<span id="solCntW">0</span>)</span>
+          <span class="dot-lbl"><span class="dot b"></span> Skipped (<span id="solCntS">0</span>)</span>
+        </div>
+        <div class="filter-pills" id="solFilterPills">
+          <button class="f-pill active" onclick="setSolFilter('all')">All</button>
+          <button class="f-pill" onclick="setSolFilter('skipped')">Not Answered</button>
+          <button class="f-pill" onclick="setSolFilter('correct')">Correct</button>
+          <button class="f-pill" onclick="setSolFilter('incorrect')">Incorrect</button>
+        </div>
+        <div style="text-align:center;font-weight:800;font-size:13.5px;margin-bottom:10px;color:#334155;" id="solPartHeading">Economics — Part 2 (26 Qs)</div>
+        <div class="sol-pal-grid" id="solPalGrid"></div>
+        <button class="sf-submit-btn" style="margin-top:12px;" onclick="retakeTest()">Retake Test (Next Attempt)</button>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 3. BUILT-IN 3-TAB PERFORMANCE TRACKER ===================== -->
+<div id="trackerView" class="hidden">
+  <div class="trk-header">
+    <div class="trk-title-wrap">
+      <button class="trk-btn" onclick="closeTracker()">← Back to Test</button>
+      <div>
+        <div class="trk-title">📊 Sk Attarul — Automatic Mock &amp; Chapter Tracker</div>
+        <div class="trk-subtitle">100% Offline Auto-Sync • Unlimited Daily Attempts &amp; Multi-Chapter History</div>
+      </div>
+    </div>
+    <div class="trk-actions">
+      <button class="trk-btn accent" onclick="openExternalMockModal()">+ Log External Mock</button>
+      <button class="trk-btn" onclick="exportTrackerCSV()">⬇ Export CSV</button>
+      <button class="trk-btn" onclick="backupTrackerJSON()">💾 Backup JSON</button>
+      <button class="trk-btn" onclick="document.getElementById('importJsonFile').click()">📂 Import JSON</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importTrackerJSON(event)">
+    </div>
+  </div>
+
+  <div class="trk-tabbar">
+    <button class="trk-tab active" id="tabBtn1" onclick="switchTrackerTab(1)">1. Daily Attempt Log</button>
+    <button class="trk-tab" id="tabBtn2" onclick="switchTrackerTab(2)">2. Overall Tracker &amp; Charts</button>
+    <button class="trk-tab" id="tabBtn3" onclick="switchTrackerTab(3)">3. Mock Analysis (Last 3 vs 5)</button>
+  </div>
+
+  <div class="trk-body">
+    <div id="trkTab1"></div>
+    <div id="trkTab2" class="hidden"></div>
+    <div id="trkTab3" class="hidden"></div>
+  </div>
+</div>
+
+<!-- ===================== CUSTOM IN-DOM MODAL CONTAINER ===================== -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card" id="modalCard">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" id="modalCloseBtn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-ftr" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. TEST METADATA & 26 UNIQUE INLINE SVG DIAGRAMS (230x140 — 100% OFFLINE)
+   ============================================================================ */
+const TEST_META = {
+  examTitle: "RRB NTPC 2025-26 — Economics (Part 2)",
+  posMark: 1,
+  negMark: 1/3,
+  negDisplay: "-0.33",
+  secPerQuestion: 30,
+  candidateName: "Sk Attarul",
+  storageKey: "sk_attarul_cbt_master_tracker_v1"
+};
+
+const SVG = {
+  // Q32: MNCs Entry Flow
+  mncFlow: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <rect x="12" y="14" width="90" height="36" rx="7" fill="#eef2ff" stroke="#3b28cc" stroke-width="1.6"/>
+    <text x="57" y="30" text-anchor="middle" font-size="9.5" font-weight="900" fill="#3b28cc">1991 Reforms</text>
+    <text x="57" y="42" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">Delicensing</text>
+    <text x="115" y="36" text-anchor="middle" font-size="14" font-weight="900" fill="#3b28cc">→</text>
+    <rect x="128" y="14" width="90" height="36" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+    <text x="173" y="30" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0369a1">FDI &amp; Market</text>
+    <text x="173" y="42" text-anchor="middle" font-size="8" font-weight="700" fill="#075985">Opened Up</text>
+    <text x="173" y="68" text-anchor="middle" font-size="14" font-weight="900" fill="#16a34a">↓</text>
+    <rect x="12" y="76" width="206" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="115" y="96" text-anchor="middle" font-size="11" font-weight="900" fill="#15803d">✓ Entry of MNCs</text>
+    <text x="115" y="113" text-anchor="middle" font-size="9" font-weight="800" fill="#14532d">Competition ↑ • Quality ↑ • Choices ↑</text>
+  </svg>`,
+
+  // Q34: Mixed Economy Balance Scale
+  mixedScale: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#f8fafc"/>
+    <polygon points="115,92 98,118 132,118" fill="#3b28cc"/>
+    <line x1="28" y1="68" x2="202" y2="68" stroke="#3b28cc" stroke-width="3.2"/>
+    <rect x="14" y="32" width="84" height="32" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="56" y="46" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0369a1">Public Sector</text>
+    <text x="56" y="58" text-anchor="middle" font-size="8" font-weight="700" fill="#075985">Social Welfare</text>
+    <rect x="132" y="32" width="84" height="32" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="174" y="46" text-anchor="middle" font-size="9.5" font-weight="900" fill="#92400e">Private Sector</text>
+    <text x="174" y="58" text-anchor="middle" font-size="8" font-weight="700" fill="#b45309">Profit &amp; Growth</text>
+    <rect x="30" y="116" width="170" height="18" rx="5" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="115" y="129" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">MIXED ECONOMY (India 1947+)</text>
+  </svg>`,
+
+  // Q35: Globalisation -> Outsourcing
+  outsourcing: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <circle cx="48" cy="56" r="28" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="48" y="53" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0369a1">Global</text>
+    <text x="48" y="65" text-anchor="middle" font-size="9" font-weight="800" fill="#0284c7">MNCs</text>
+    <line x1="78" y1="56" x2="122" y2="56" stroke="#3b28cc" stroke-width="2.6"/>
+    <polygon points="126,56 118,51 118,61" fill="#3b28cc"/>
+    <text x="101" y="46" text-anchor="middle" font-size="8.5" font-weight="900" fill="#3b28cc">IT / BPO</text>
+    <rect x="130" y="28" width="88" height="56" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="174" y="50" text-anchor="middle" font-size="11" font-weight="900" fill="#15803d">INDIA ✓</text>
+    <text x="174" y="64" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">Outsourcing</text>
+    <text x="174" y="75" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">Hub (KPO)</text>
+    <rect x="16" y="98" width="198" height="28" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="115" y="116" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3b28cc">Cheap Skilled English Workforce</text>
+  </svg>`,
+
+  // Q36: Economic Infrastructure Tree
+  econInfra: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <rect x="42" y="10" width="146" height="28" rx="7" fill="#3b28cc"/>
+    <text x="115" y="28" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">ECONOMIC INFRASTRUCTURE</text>
+    <line x1="115" y1="38" x2="40" y2="56" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="115" y1="38" x2="115" y2="56" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="115" y1="38" x2="190" y2="56" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="10" y="56" width="60" height="26" rx="5" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="40" y="73" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">Power</text>
+    <rect x="85" y="56" width="60" height="26" rx="5" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="115" y="73" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">Transport</text>
+    <rect x="160" y="56" width="60" height="26" rx="5" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="190" y="73" text-anchor="middle" font-size="9" font-weight="800" fill="#0369a1">Telecom</text>
+    <rect x="18" y="96" width="194" height="32" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="115" y="116" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">✓ Direct Final Output → GDP ↑</text>
+  </svg>`,
+
+  // Q37: July 1991 2-Step Devaluation Staircase
+  deval1991: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <text x="115" y="18" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">July 1991 Rupee Devaluation</text>
+    <polyline points="20,34 80,34 80,62 146,62 146,96 206,96" fill="none" stroke="#dc2626" stroke-width="3"/>
+    <text x="50" y="29" text-anchor="middle" font-size="8.5" font-weight="800" fill="#475569">Pre-July</text>
+    <text x="113" y="56" text-anchor="middle" font-size="8.5" font-weight="900" fill="#b45309">1 Jul (~9%)</text>
+    <text x="176" y="90" text-anchor="middle" font-size="8.5" font-weight="900" fill="#dc2626">3 Jul (~11%)</text>
+    <rect x="20" y="106" width="190" height="24" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="115" y="122" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">Total ≈ 18% Drop → Exports ↑</text>
+  </svg>`,
+
+  // Q39: HDI 3-Pillar Temple
+  hdiTemple: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#f8fafc"/>
+    <polygon points="115,10 214,40 16,40" fill="#3b28cc"/>
+    <text x="115" y="33" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">HDI (1990) — Mahbub-ul-Haq</text>
+    <rect x="18" y="46" width="58" height="60" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="47" y="72" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">Health</text>
+    <text x="47" y="86" text-anchor="middle" font-size="8" font-weight="700" fill="#14532d">Life Exp.</text>
+    <rect x="86" y="46" width="58" height="60" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+    <text x="115" y="72" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0369a1">Education</text>
+    <text x="115" y="86" text-anchor="middle" font-size="8" font-weight="700" fill="#075985">Schooling</text>
+    <rect x="154" y="46" width="58" height="60" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+    <text x="183" y="72" text-anchor="middle" font-size="9.5" font-weight="900" fill="#92400e">Income</text>
+    <text x="183" y="86" text-anchor="middle" font-size="8" font-weight="700" fill="#b45309">GNI/Capita</text>
+    <rect x="16" y="112" width="198" height="18" rx="4" fill="#1e293b"/>
+    <text x="115" y="125" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">Published by UNDP • Assisted by A. Sen</text>
+  </svg>`,
+
+  // Q40: JSS NGO vs ITI Comparison
+  jssBox: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <rect x="14" y="10" width="202" height="26" rx="6" fill="#3b28cc"/>
+    <text x="115" y="27" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">JAN SHIKSHAN SANSTHAN (MSDE)</text>
+    <rect x="14" y="46" width="96" height="64" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="62" y="66" text-anchor="middle" font-size="11" font-weight="900" fill="#15803d">✔ NGOs</text>
+    <text x="62" y="82" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">Voluntary Org</text>
+    <text x="62" y="96" text-anchor="middle" font-size="8" font-weight="700" fill="#15803d">100% Grant</text>
+    <rect x="120" y="46" width="96" height="64" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="168" y="66" text-anchor="middle" font-size="11" font-weight="900" fill="#b91c1c">✘ NOT ITIs</text>
+    <text x="168" y="82" text-anchor="middle" font-size="8.5" font-weight="800" fill="#991b1b">False Option</text>
+    <text x="168" y="96" text-anchor="middle" font-size="8" font-weight="700" fill="#7f1d1d">(Correct Ans)</text>
+    <text x="115" y="128" text-anchor="middle" font-size="8.5" font-weight="800" fill="#475569">Age 15–45 • Non/Neo-Literates</text>
+  </svg>`,
+
+  // Q41: Unemployment Reference Bars (UPS/CWS/CDS)
+  unempBars: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <text x="115" y="17" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f172a">NSO Unemployment Reference Period</text>
+    <rect x="12" y="26" width="206" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="20" y="46" font-size="10" font-weight="900" fill="#15803d">UPS: 365 Days → Chronic ✓</text>
+    <rect x="12" y="66" width="136" height="26" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="20" y="83" font-size="9.5" font-weight="800" fill="#0369a1">CWS: 7 Days (Weekly)</text>
+    <rect x="12" y="99" width="106" height="26" rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <text x="20" y="116" font-size="9.5" font-weight="800" fill="#92400e">CDS: Half-Day</text>
+  </svg>`,
+
+  // Q42: Pre vs Post 1991
+  prePost91: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <rect x="10" y="16" width="90" height="106" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="55" y="36" text-anchor="middle" font-size="9.5" font-weight="900" fill="#b91c1c">PRE-1991</text>
+    <text x="55" y="58" text-anchor="middle" font-size="9" font-weight="800" fill="#7f1d1d">License Raj</text>
+    <text x="55" y="76" text-anchor="middle" font-size="9" font-weight="800" fill="#7f1d1d">17 PSU Res.</text>
+    <text x="55" y="96" text-anchor="middle" font-size="9" font-weight="900" fill="#dc2626">Closed FDI</text>
+    <text x="115" y="72" text-anchor="middle" font-size="16" font-weight="900" fill="#3b28cc">→</text>
+    <rect x="130" y="16" width="90" height="106" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="175" y="36" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">POST-1991 ✓</text>
+    <text x="175" y="58" text-anchor="middle" font-size="9" font-weight="900" fill="#14532d">Private Firms</text>
+    <text x="175" y="76" text-anchor="middle" font-size="9" font-weight="900" fill="#14532d">FDI Allowed</text>
+    <text x="175" y="96" text-anchor="middle" font-size="9" font-weight="800" fill="#15803d">LPG Growth</text>
+  </svg>`,
+
+  // Q43: Developed Countries Sector Bars
+  devSectors: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <text x="115" y="17" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f172a">Developed Countries GDP Share</text>
+    <line x1="18" y1="112" x2="212" y2="112" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="28" y="92" width="42" height="20" rx="4" fill="#cbd5e1"/>
+    <text x="49" y="86" text-anchor="middle" font-size="8.5" font-weight="800" fill="#64748b">~2%</text>
+    <text x="49" y="126" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">Primary</text>
+    <rect x="92" y="70" width="42" height="42" rx="4" fill="#38bdf8"/>
+    <text x="113" y="64" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0369a1">~20%</text>
+    <text x="113" y="126" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0369a1">Secondary</text>
+    <rect x="156" y="30" width="44" height="82" rx="4" fill="#16a34a"/>
+    <text x="178" y="25" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">75%+ ✓</text>
+    <text x="178" y="126" text-anchor="middle" font-size="9" font-weight="900" fill="#15803d">Tertiary</text>
+  </svg>`,
+
+  // Q45: Underemployment Capacity Meter
+  underempMeter: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <text x="115" y="22" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">Worker Skill / Hour Capacity</text>
+    <rect x="18" y="36" width="194" height="30" rx="8" fill="#e2e8f0" stroke="#94a3b8"/>
+    <rect x="18" y="36" width="80" height="30" rx="8" fill="#f59e0b"/>
+    <text x="58" y="55" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">40% Used</text>
+    <text x="156" y="55" text-anchor="middle" font-size="9.5" font-weight="800" fill="#64748b">60% Unused</text>
+    <rect x="18" y="80" width="194" height="44" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="115" y="99" text-anchor="middle" font-size="11" font-weight="900" fill="#15803d">✓ UNDEREMPLOYMENT</text>
+    <text x="115" y="114" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">Below Skill / Hours / Desired Pay</text>
+  </svg>`,
+
+  // Q46: Indian MNCs Rise
+  indianMNC: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <rect x="12" y="14" width="94" height="36" rx="7" fill="#eef2ff" stroke="#3b28cc" stroke-width="1.6"/>
+    <text x="59" y="36" text-anchor="middle" font-size="9.5" font-weight="900" fill="#3b28cc">Privatisation</text>
+    <text x="115" y="36" text-anchor="middle" font-size="14" font-weight="900" fill="#16a34a">+</text>
+    <rect x="124" y="14" width="94" height="36" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+    <text x="171" y="36" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0369a1">Globalisation</text>
+    <text x="115" y="68" text-anchor="middle" font-size="15" font-weight="900" fill="#3b28cc">↓</text>
+    <rect x="16" y="76" width="198" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="115" y="96" text-anchor="middle" font-size="10.5" font-weight="900" fill="#15803d">✓ Indian Global MNCs</text>
+    <text x="115" y="113" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">Tata • Reliance • Infosys • Mahindra</text>
+  </svg>`,
+
+  // Q47: MPC 4% ± 2% Inflation Band
+  mpcBand: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <text x="115" y="20" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">MPC CPI Inflation Band</text>
+    <rect x="14" y="42" width="44" height="28" rx="5" fill="#e0f2fe"/>
+    <rect x="58" y="42" width="114" height="28" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <rect x="172" y="42" width="44" height="28" rx="5" fill="#fee2e2"/>
+    <circle cx="115" cy="56" r="10" fill="#3b28cc"/>
+    <text x="115" y="60" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">4%</text>
+    <text x="58" y="86" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0369a1">2% Min</text>
+    <text x="115" y="86" text-anchor="middle" font-size="9.5" font-weight="900" fill="#3b28cc">★ Target</text>
+    <text x="172" y="86" text-anchor="middle" font-size="9.5" font-weight="900" fill="#dc2626">6% Max</text>
+    <rect x="20" y="98" width="190" height="28" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="115" y="116" text-anchor="middle" font-size="9.5" font-weight="900" fill="#3b28cc">4% ± 2% (RBI Act Sec 45ZA)</text>
+  </svg>`,
+
+  // Q48: Lakhpati Didi Badge
+  lakhpatiDidi: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.6"/>
+    <rect width="230" height="28" rx="8" fill="#ca8a04"/>
+    <text x="115" y="18" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">🌟 LAKHPATI DIDI (DAY-NRLM)</text>
+    <rect x="14" y="40" width="84" height="44" rx="7" fill="#fff" stroke="#eab308"/>
+    <text x="56" y="59" text-anchor="middle" font-size="9.5" font-weight="900" fill="#854d0e">Rural SHG</text>
+    <text x="56" y="73" text-anchor="middle" font-size="8.5" font-weight="700" fill="#a16207">Skill + Credit</text>
+    <text x="112" y="66" text-anchor="middle" font-size="15" font-weight="900" fill="#16a34a">→</text>
+    <rect x="126" y="40" width="90" height="44" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="171" y="59" text-anchor="middle" font-size="10.5" font-weight="900" fill="#15803d">≥ ₹1 Lakh</text>
+    <text x="171" y="73" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">Annual Income</text>
+    <text x="115" y="114" text-anchor="middle" font-size="9.5" font-weight="900" fill="#854d0e">Target: 3 Crore Lakhpati Didis ✓</text>
+  </svg>`,
+
+  // Q49: 1st vs 2nd FYP Timeline
+  fyp2: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <rect x="12" y="16" width="90" height="72" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="57" y="35" text-anchor="middle" font-size="9.5" font-weight="900" fill="#334155">1st FYP (1951)</text>
+    <text x="57" y="53" text-anchor="middle" font-size="9" font-weight="800" fill="#475569">Harrod-Domar</text>
+    <text x="57" y="73" text-anchor="middle" font-size="9" font-weight="900" fill="#0284c7">Agriculture</text>
+    <text x="115" y="56" text-anchor="middle" font-size="15" font-weight="900" fill="#3b28cc">→</text>
+    <rect x="128" y="16" width="90" height="72" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="173" y="35" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">2nd FYP (1956)</text>
+    <text x="173" y="53" text-anchor="middle" font-size="9" font-weight="800" fill="#14532d">Mahalanobis</text>
+    <text x="173" y="73" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">Heavy Ind. ✓</text>
+    <rect x="14" y="100" width="202" height="28" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="115" y="118" text-anchor="middle" font-size="9" font-weight="800" fill="#3b28cc">Steel Plants: Bhilai • Durgapur • Rourkela</text>
+  </svg>`,
+
+  // Q50: Fiscal Consolidation Target
+  fiscalConsol: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <text x="115" y="18" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">Post-1991 Fiscal Consolidation</text>
+    <polyline points="26,34 115,66 198,94" fill="none" stroke="#16a34a" stroke-width="3"/>
+    <circle cx="26" cy="34" r="5" fill="#dc2626"/><text x="36" y="36" font-size="9" font-weight="900" fill="#dc2626">1990-91: 8.4% Deficit</text>
+    <circle cx="198" cy="94" r="5" fill="#16a34a"/><text x="188" y="88" text-anchor="end" font-size="9" font-weight="900" fill="#15803d">Low Deficit ✓</text>
+    <rect x="16" y="104" width="198" height="26" rx="6" fill="#dcfce7" stroke="#86efac"/>
+    <text x="115" y="121" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">Goal: Cut Deficit + Control Inflation</text>
+  </svg>`,
+
+  // Q51: 1947 First Cabinet Grid
+  cabinet1947: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <rect x="12" y="10" width="206" height="36" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="115" y="26" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">✓ FINANCE: R.K. Shanmukham Chetty</text>
+    <text x="115" y="39" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">1st Budget: 26 Nov 1947</text>
+    <rect x="12" y="54" width="206" height="22" rx="5" fill="#f1f5f9"/>
+    <text x="115" y="69" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">Health: Rajkumari Amrit Kaur</text>
+    <rect x="12" y="82" width="206" height="22" rx="5" fill="#f1f5f9"/>
+    <text x="115" y="97" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">Defence: Sardar Baldev Singh</text>
+    <rect x="12" y="110" width="206" height="22" rx="5" fill="#f1f5f9"/>
+    <text x="115" y="125" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">Commerce: Dr. C.H. Bhabha</text>
+  </svg>`,
+
+  // Q52: Food for Work Equation
+  foodWork: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <rect x="12" y="16" width="90" height="44" rx="7" fill="#fef3c7" stroke="#d97706"/>
+    <text x="57" y="36" text-anchor="middle" font-size="9.5" font-weight="900" fill="#92400e">Manual Work</text>
+    <text x="57" y="50" text-anchor="middle" font-size="8" font-weight="700" fill="#b45309">150 Districts</text>
+    <text x="115" y="42" text-anchor="middle" font-size="15" font-weight="900" fill="#3b28cc">→</text>
+    <rect x="128" y="16" width="90" height="44" rx="7" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="173" y="36" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0369a1">Cash + Grain</text>
+    <text x="173" y="50" text-anchor="middle" font-size="8" font-weight="700" fill="#075985">Nov 2004</text>
+    <rect x="14" y="76" width="202" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="115" y="96" text-anchor="middle" font-size="10.5" font-weight="900" fill="#15803d">✓ Supplementary Wage Employment</text>
+    <text x="115" y="113" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">Merged into MGNREGA (2006)</text>
+  </svg>`,
+
+  // Q53: PMGSY 2000 Road
+  pmgsy2000: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <rect x="12" y="12" width="206" height="28" rx="6" fill="#3b28cc"/>
+    <text x="115" y="30" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">🛣️ PMGSY — 25 DEC 2000 ✓</text>
+    <rect x="16" y="54" width="198" height="22" rx="4" fill="#475569"/>
+    <line x1="24" y1="65" x2="206" y2="65" stroke="#fde047" stroke-width="2.2" stroke-dasharray="8,6"/>
+    <rect x="14" y="88" width="96" height="38" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="62" y="105" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">Plains: 500+</text>
+    <text x="62" y="118" text-anchor="middle" font-size="8" font-weight="700" fill="#14532d">Population</text>
+    <rect x="120" y="88" width="96" height="38" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="168" y="105" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0369a1">Hills: 250+</text>
+    <text x="168" y="118" text-anchor="middle" font-size="8" font-weight="700" fill="#075985">Tribal / Desert</text>
+  </svg>`,
+
+  // Q54: Chelliah Tax-Cut Flow
+  taxCut91: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <rect x="16" y="12" width="198" height="28" rx="6" fill="#3b28cc"/>
+    <text x="115" y="30" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">1991 TAX REFORMS (CHELLIAH)</text>
+    <rect x="16" y="50" width="94" height="36" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="63" y="66" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">Direct Tax ↓</text>
+    <text x="63" y="79" text-anchor="middle" font-size="8" font-weight="700" fill="#14532d">Income / Corp</text>
+    <rect x="120" y="50" width="94" height="36" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="167" y="66" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">Indirect Tax ↓</text>
+    <text x="167" y="79" text-anchor="middle" font-size="8" font-weight="700" fill="#14532d">Customs / Excise</text>
+    <rect x="26" y="98" width="178" height="28" rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <text x="115" y="116" text-anchor="middle" font-size="9.5" font-weight="900" fill="#92400e">Result: Tax Compliance ↑ ✓</text>
+  </svg>`,
+
+  // Q55: Globalisation Network
+  globalNet: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#f0f9ff"/>
+    <line x1="50" y1="42" x2="180" y2="42" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="50" y1="42" x2="115" y2="96" stroke="#0284c7" stroke-width="1.8"/>
+    <line x1="180" y1="42" x2="115" y2="96" stroke="#0284c7" stroke-width="1.8"/>
+    <circle cx="50" cy="42" r="22" fill="#fff" stroke="#3b28cc" stroke-width="2"/>
+    <text x="50" y="45" text-anchor="middle" font-size="9" font-weight="900" fill="#3b28cc">Trade</text>
+    <circle cx="180" cy="42" r="22" fill="#fff" stroke="#3b28cc" stroke-width="2"/>
+    <text x="180" y="45" text-anchor="middle" font-size="9" font-weight="900" fill="#3b28cc">FDI</text>
+    <circle cx="115" cy="96" r="24" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+    <text x="115" y="94" text-anchor="middle" font-size="8.5" font-weight="900" fill="#fff">GLOBAL</text>
+    <text x="115" y="105" text-anchor="middle" font-size="8.5" font-weight="900" fill="#dcfce7">INTEGRATION</text>
+    <text x="115" y="134" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0369a1">GLOBALISATION (WTO 1995)</text>
+  </svg>`,
+
+  // Q56: LPG Triangle
+  lpgTri: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <rect x="10" y="14" width="64" height="68" rx="8" fill="#eef2ff" stroke="#3b28cc" stroke-width="1.8"/>
+    <text x="42" y="40" text-anchor="middle" font-size="18" font-weight="900" fill="#3b28cc">L</text>
+    <text x="42" y="58" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e1b4b">Liberalise</text>
+    <rect x="83" y="14" width="64" height="68" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="115" y="40" text-anchor="middle" font-size="18" font-weight="900" fill="#15803d">P</text>
+    <text x="115" y="58" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">Privatise</text>
+    <rect x="156" y="14" width="64" height="68" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="188" y="40" text-anchor="middle" font-size="18" font-weight="900" fill="#0369a1">G</text>
+    <text x="188" y="58" text-anchor="middle" font-size="8.5" font-weight="800" fill="#075985">Globalise</text>
+    <rect x="16" y="96" width="198" height="30" rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <text x="115" y="115" text-anchor="middle" font-size="9.5" font-weight="900" fill="#92400e">NEP 24 July 1991 (Rao-Manmohan)</text>
+  </svg>`,
+
+  // Q57: Govt Spending -> Inflation Chain
+  inflChain: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <rect x="18" y="12" width="194" height="28" rx="6" fill="#eef2ff" stroke="#3b28cc"/>
+    <text x="115" y="30" text-anchor="middle" font-size="10" font-weight="900" fill="#3b28cc">Govt Expenditure ↑↑</text>
+    <text x="115" y="52" text-anchor="middle" font-size="12" font-weight="900" fill="#64748b">↓</text>
+    <rect x="18" y="56" width="194" height="28" rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <text x="115" y="74" text-anchor="middle" font-size="9.5" font-weight="900" fill="#92400e">Money Supply &amp; Demand ↑</text>
+    <text x="115" y="96" text-anchor="middle" font-size="12" font-weight="900" fill="#dc2626">↓</text>
+    <rect x="18" y="100" width="194" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="115" y="119" text-anchor="middle" font-size="10" font-weight="900" fill="#b91c1c">⚠ Inflation Risk ↑ ✓</text>
+  </svg>`,
+
+  // Q58: FDI Multi-Brand vs Single-Brand
+  fdiRetail: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <text x="115" y="18" text-anchor="middle" font-size="10" font-weight="900" fill="#0f172a">FDI Limits in Retail Trade</text>
+    <text x="16" y="42" font-size="9.5" font-weight="900" fill="#15803d">Multi-Brand (MBRT) — Govt Route</text>
+    <rect x="16" y="48" width="198" height="22" rx="5" fill="#e2e8f0"/>
+    <rect x="16" y="48" width="101" height="22" rx="5" fill="#16a34a"/>
+    <text x="66" y="63" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">51% ✓</text>
+    <text x="16" y="92" font-size="9.5" font-weight="800" fill="#0369a1">Single-Brand (SBRT) — Auto Route</text>
+    <rect x="16" y="98" width="198" height="22" rx="5" fill="#0284c7"/>
+    <text x="115" y="113" text-anchor="middle" font-size="10.5" font-weight="900" fill="#fff">100%</text>
+  </svg>`,
+
+  // Q59: NSIC 1955 Timeline
+  nsicTime: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#fff"/>
+    <text x="115" y="20" text-anchor="middle" font-size="9.5" font-weight="900" fill="#0f172a">Small Industry &amp; Bank Years</text>
+    <line x1="18" y1="68" x2="212" y2="68" stroke="#94a3b8" stroke-width="2.5"/>
+    <circle cx="32" cy="68" r="6" fill="#64748b"/>
+    <text x="32" y="54" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">SIDO</text>
+    <text x="32" y="88" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">1954</text>
+    <circle cx="88" cy="68" r="10" fill="#16a34a" stroke="#dcfce7" stroke-width="3"/>
+    <text x="88" y="48" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">NSIC ✓</text>
+    <text x="88" y="90" text-anchor="middle" font-size="9.5" font-weight="900" fill="#15803d">1955</text>
+    <circle cx="144" cy="68" r="6" fill="#64748b"/>
+    <text x="144" y="54" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">RRB</text>
+    <text x="144" y="88" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">1975</text>
+    <circle cx="198" cy="68" r="6" fill="#64748b"/>
+    <text x="198" y="54" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">NABARD</text>
+    <text x="198" y="88" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748b">1982</text>
+    <rect x="20" y="104" width="190" height="24" rx="6" fill="#dcfce7" stroke="#86efac"/>
+    <text x="115" y="120" text-anchor="middle" font-size="9" font-weight="900" fill="#15803d">HQ: New Delhi • Ministry of MSME</text>
+  </svg>`,
+
+  // Q60: PMJUGA 2024 Fact Card
+  pmjugaCard: () => `<svg width="230" height="140" viewBox="0 0 230 140" xmlns="http://www.w3.org/2000/svg">
+    <rect width="230" height="140" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+    <rect width="230" height="30" rx="8" fill="#15803d"/>
+    <text x="115" y="19" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">🌿 PMJUGA • 2 OCT 2024 ✓</text>
+    <rect x="12" y="40" width="96" height="38" rx="6" fill="#fff" stroke="#86efac"/>
+    <text x="60" y="57" text-anchor="middle" font-size="10" font-weight="900" fill="#15803d">63,000</text>
+    <text x="60" y="70" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">Tribal Villages</text>
+    <rect x="122" y="40" width="96" height="38" rx="6" fill="#fff" stroke="#86efac"/>
+    <text x="170" y="57" text-anchor="middle" font-size="10" font-weight="900" fill="#3b28cc">5 Crore</text>
+    <text x="170" y="70" text-anchor="middle" font-size="8" font-weight="700" fill="#475569">ST Beneficiaries</text>
+    <rect x="12" y="88" width="206" height="38" rx="6" fill="#fefce8" stroke="#fde047"/>
+    <text x="115" y="105" text-anchor="middle" font-size="10" font-weight="900" fill="#854d0e">Outlay: ₹79,156 Crore</text>
+    <text x="115" y="119" text-anchor="middle" font-size="8" font-weight="700" fill="#713f12">Hazaribagh, Jharkhand (25 Schemes)</text>
+  </svg>`
+};
+
+/* ============================================================================
+   2. VERIFIED 26 QUESTIONS — ECONOMICS PART 2 (Q31-Q60, EXCLUDING 4 CA Qs)
+   ============================================================================ */
+const ALL_QUESTIONS = [
+  {
+    id: 32, chapter: "1991 LPG & Reforms", source: "RRB NTPC 2025-26",
+    q_en: "Which structural change increased competition in the Indian industry after liberalisation?",
+    q_hi: "उदारीकरण के बाद किस संरचनात्मक परिवर्तन ने भारतीय उद्योग में प्रतिस्पर्धा को बढ़ाया?",
+    opts_en: ["Public monopolies", "Price controls", "Industrial protection", "Entry of MNCs"],
+    opts_hi: ["सार्वजनिक एकाधिकार", "मूल्य नियंत्रण", "औद्योगिक संरक्षण", "बहुराष्ट्रीय कंपनियों (MNCs) का प्रवेश"],
+    ans: 3,
+    sol_en: ["1991 Liberalisation", "Delicensing + FDI open", "Entry of MNCs", "Higher competition & quality ✓"],
+    sol_hi: ["1991 उदारीकरण", "लाइसेंस समाप्ति + FDI खुला", "MNCs का प्रवेश", "अधिक प्रतिस्पर्धा व गुणवत्ता ✓"],
+    facts_en: ["MRTP Act 1969 relaxed → Competition Act 2002", "Industrial licensing abolished except 18 (now 5) industries"],
+    facts_hi: ["MRTP अधिनियम 1969 शिथिल → प्रतिस्पर्धा अधिनियम 2002", "18 (अब 5) उद्योगों को छोड़कर औद्योगिक लाइसेंसिंग समाप्त"],
+    svg: SVG.mncFlow()
+  },
+  {
+    id: 34, chapter: "Schemes & Institutions", source: "RRB NTPC 2025-26",
+    q_en: "What economic system was adopted by India post-1947 to balance the development of different sectors?",
+    q_hi: "विभिन्न क्षेत्रों के विकास में संतुलन बनाए रखने के लिए 1947 के बाद भारत द्वारा कौन सी आर्थिक प्रणाली अपनाई गई थी?",
+    opts_en: ["Pure capitalism", "Mixed economy", "Pure socialism", "Command economy"],
+    opts_hi: ["शुद्ध पूंजीवाद", "मिश्रित अर्थव्यवस्था", "शुद्ध समाजवाद", "नियंत्रित अर्थव्यवस्था"],
+    ans: 1,
+    sol_en: ["Mixed Economy", "Public Sector (Social Welfare) + Private Sector (Profit & Growth) ✓"],
+    sol_hi: ["मिश्रित अर्थव्यवस्था", "सार्वजनिक क्षेत्र (कल्याण) + निजी क्षेत्र (लाभ व वृद्धि) ✓"],
+    facts_en: ["Adopted via Industrial Policy Resolution (IPR) 1948 & 1956", "Championed by J.M. Keynes; Nehruvian socialism + private enterprise"],
+    facts_hi: ["औद्योगिक नीति संकल्प (IPR) 1948 व 1956 द्वारा अपनाया गया", "जे.एम. कीन्स द्वारा समर्थित; नेहरूवादी समाजवाद + निजी उद्यम"],
+    svg: SVG.mixedScale()
+  },
+  {
+    id: 35, chapter: "1991 LPG & Reforms", source: "RRB NTPC 2025-26",
+    q_en: "Which of the following is the outcome of Globalization in India's economy?",
+    q_hi: "निम्नलिखित में से कौन भारत की अर्थव्यवस्था में वैश्वीकरण (Globalization) का परिणाम है?",
+    opts_en: ["Privatisation", "Nationalisation", "Liberalisation", "Outsourcing"],
+    opts_hi: ["निजीकरण", "राष्ट्रीयकरण", "उदारीकरण", "आउटसोर्सिंग"],
+    ans: 3,
+    sol_en: ["Globalisation", "IT/Telecom boom + Cheap skilled English workforce", "India = Global Outsourcing Hub (BPO/KPO) ✓"],
+    sol_hi: ["वैश्वीकरण", "IT/टेलीकॉम बूम + सस्ता कुशल अंग्रेजी श्रमबल", "भारत = वैश्विक आउटसोर्सिंग हब (BPO/KPO) ✓"],
+    facts_en: ["NCERT Class 11 Ch.3: Outsourcing = hallmark outcome of globalisation", "Key sectors: Voice-based BPO, IT services, medical transcription, accounting"],
+    facts_hi: ["NCERT कक्षा 11 अध्याय 3: आउटसोर्सिंग = वैश्वीकरण का प्रमुख परिणाम", "प्रमुख क्षेत्र: BPO, IT सेवाएँ, मेडिकल ट्रांसक्रिप्शन, अकाउंटिंग"],
+    svg: SVG.outsourcing()
+  },
+  {
+    id: 36, chapter: "Macro & Core Concepts", source: "RRB NTPC 2025-26",
+    q_en: "What is one direct way in which economic infrastructure contributes to development?",
+    q_hi: "आर्थिक अवसंरचना (Economic Infrastructure) विकास में किस एक प्रत्यक्ष तरीके से योगदान देती है?",
+    opts_en: [
+      "It limits the expansion and growth of physical capital in various sectors",
+      "It restricts the improvements in human capital affecting labor quality",
+      "It decreases the overall productivity of all inputs across different sectors",
+      "The output or the final products of different segments of infrastructure"
+    ],
+    opts_hi: [
+      "यह विभिन्न क्षेत्रों में भौतिक पूंजी के विस्तार को सीमित करती है",
+      "यह मानव पूंजी में सुधार को प्रतिबंधित करती है",
+      "यह विभिन्न क्षेत्रों में सभी आदानों की उत्पादकता घटाती है",
+      "अवसंरचना के विभिन्न क्षेत्रों का उत्पादन या अंतिम उत्पाद"
+    ],
+    ans: 3,
+    sol_en: ["Direct Contribution", "Final output of Energy, Transport & Telecom", "Direct GDP addition (A, B, C are negative traps!) ✓"],
+    sol_hi: ["प्रत्यक्ष योगदान", "ऊर्जा, परिवहन व दूरसंचार का अंतिम उत्पाद", "सीधा GDP में जुड़ाव (A, B, C नकारात्मक विकल्प हैं!) ✓"],
+    facts_en: ["Economic Infra = Energy, Transport, Communication | Social Infra = Health, Education, Housing", "PM Gati Shakti (Oct 2021) integrates multimodal infrastructure"],
+    facts_hi: ["आर्थिक अवसंरचना = ऊर्जा, परिवहन, संचार | सामाजिक = स्वास्थ्य, शिक्षा, आवास", "पीएम गति शक्ति (अक्टूबर 2021) मल्टीमॉडल अवसंरचना को एकीकृत करता है"],
+    svg: SVG.econInfra()
+  },
+  {
+    id: 37, chapter: "1991 LPG & Reforms", source: "RRB NTPC 2025-26",
+    q_en: "By how much was the rupee devalued in July 1991?",
+    q_hi: "जुलाई 1991 में रुपये का अवमूल्यन कितने प्रतिशत किया गया था?",
+    opts_en: ["18 per cent", "10 per cent", "25 per cent", "30 per cent"],
+    opts_hi: ["18 प्रतिशत", "10 प्रतिशत", "25 प्रतिशत", "30 प्रतिशत"],
+    ans: 0,
+    sol_en: ["July 1991 BoP Crisis", "2-step Devaluation (1 Jul & 3 Jul)", "~18–19% drop → Exports cheaper, Forex ↑ ✓"],
+    sol_hi: ["जुलाई 1991 भुगतान संतुलन संकट", "2-चरणीय अवमूल्यन (1 व 3 जुलाई)", "~18–19% गिरावट → निर्यात सस्ता, विदेशी मुद्रा ↑ ✓"],
+    facts_en: ["Indian Rupee officially devalued 3 times: 1949, 1966, and 1991", "PM: P.V. Narasimha Rao | FM: Dr. Manmohan Singh | RBI Gov: S. Venkitaramanan"],
+    facts_hi: ["भारतीय रुपये का आधिकारिक अवमूल्यन 3 बार हुआ: 1949, 1966 और 1991", "PM: पी.वी. नरसिम्हा राव | FM: डॉ. मनमोहन सिंह | RBI गवर्नर: एस. वेंकिटरमणन"],
+    svg: SVG.deval1991()
+  },
+  {
+    id: 39, chapter: "Macro & Core Concepts", source: "RRB NTPC 2025-26",
+    q_en: "The conceptual framework of Human Development was pioneered by:",
+    q_hi: "मानव विकास (Human Development) की वैचारिक रूपरेखा का बीड़ा किसने उठाया था?",
+    opts_en: ["Dr. Abdus Salam", "Prof. Amartya Sen", "Ellen C. Semple", "Dr. Mahbub-ul-Haq"],
+    opts_hi: ["डॉ. अब्दुस सलाम", "प्रो. अमर्त्य सेन", "एलेन सी. सेम्पल", "डॉ. महबूब-उल-हक"],
+    ans: 3,
+    sol_en: ["Dr. Mahbub-ul-Haq (Pakistani economist)", "Created HDI in 1990 for UNDP ✓"],
+    sol_hi: ["डॉ. महबूब-उल-हक (पाकिस्तानी अर्थशास्त्री)", "UNDP के लिए 1990 में HDI बनाया ✓"],
+    facts_en: ["3 HDI Dimensions: Health (Life Expectancy), Education (Schooling), Living Standard (GNI/capita)", "Prof. Amartya Sen developed the 'Capability Approach' & assisted Haq"],
+    facts_hi: ["HDI के 3 आयाम: स्वास्थ्य (जीवन प्रत्याशा), शिक्षा (स्कूली शिक्षा), जीवन स्तर (प्रति व्यक्ति GNI)", "प्रो. अमर्त्य सेन ने 'क्षमता दृष्टिकोण' विकसित किया व हक की सहायता की"],
+    svg: SVG.hdiTemple()
+  },
+  {
+    id: 40, chapter: "Schemes & Institutions", source: "RRB NTPC 2025-26",
+    q_en: "Which of the following is NOT correct about the scheme of Jan Shikshan Sansthan of the Ministry of Skill Development and Entrepreneurship (MSDE)?",
+    q_hi: "कौशल विकास और उद्यमिता मंत्रालय (MSDE) की जन शिक्षण संस्थान (JSS) योजना के बारे में निम्नलिखित में से कौन सा सही नहीं है?",
+    opts_en: [
+      "It is implemented through Industrial Training Institutes (ITIs)",
+      "It focuses to improve the occupational skills and technical knowledge of the non/ neo literates and persons having rudimentary level education",
+      "It focuses on creation of a pool of master trainers",
+      "It focuses on identifying and promoting traditional skills in the districts through skilling/ upskilling"
+    ],
+    opts_hi: [
+      "इसे औद्योगिक प्रशिक्षण संस्थानों (ITIs) के माध्यम से लागू किया जाता है",
+      "यह निरक्षर/नव-साक्षर और प्रारंभिक शिक्षा वाले लोगों के व्यावसायिक कौशल को सुधारने पर केंद्रित है",
+      "यह मास्टर ट्रेनरों का एक पूल बनाने पर केंद्रित है",
+      "यह जिलों में पारंपरिक कौशलों की पहचान और उन्हें बढ़ावा देने पर केंद्रित है"
+    ],
+    ans: 0,
+    sol_en: ["JSS Implementation", "NGOs / Voluntary Organisations (100% Central Grant)", "NOT ITIs ❌ ✓"],
+    sol_hi: ["JSS कार्यान्वयन", "NGO / स्वैच्छिक संगठन (100% केंद्रीय अनुदान)", "ITIs नहीं ❌ ✓"],
+    facts_en: ["Transferred from MHRD to MSDE in July 2018", "Target group: Non-literates, neo-literates & school dropouts (age 15–45), especially women/SC/ST"],
+    facts_hi: ["जुलाई 2018 में MHRD से MSDE को हस्तांतरित", "लक्षित समूह: निरक्षर, नव-साक्षर व स्कूल छोड़ने वाले (आयु 15–45), विशेषकर महिला/SC/ST"],
+    svg: SVG.jssBox()
+  },
+  {
+    id: 41, chapter: "Macro & Core Concepts", source: "RRB NTPC 2025-26 (Translated)",
+    q_en: "Which method of measuring unemployment includes individuals who remained unemployed during the reference year and primarily indicates chronic or long-term unemployment?",
+    q_hi: "बेरोजगारी मापने की किस विधि में उन व्यक्तियों को शामिल किया जाता है जो संदर्भ वर्ष (Reference Year) के दौरान बेरोजगार रहे और जो मुख्य रूप से दीर्घकालिक बेरोजगारी (Chronic Unemployment) को दर्शाती है?",
+    opts_en: [
+      "Usual Subsidiary Status Unemployment",
+      "Current Weekly Status Unemployment",
+      "Current Daily Status Unemployment",
+      "Usual Principal Status Unemployment"
+    ],
+    opts_hi: [
+      "सामान्य सहायक स्थिति बेरोजगारी (USS)",
+      "वर्तमान साप्ताहिक स्थिति बेरोजगारी (CWS)",
+      "वर्तमान दैनिक स्थिति बेरोजगारी (CDS)",
+      "सामान्य प्रमुख स्थिति बेरोजगारी (UPS)"
+    ],
+    ans: 3,
+    sol_en: ["UPS (Usual Principal Status)", "Reference Period: 365 Days (1 Year)", "Measures Chronic / Open Unemployment ✓"],
+    sol_hi: ["UPS (सामान्य प्रमुख स्थिति)", "संदर्भ अवधि: 365 दिन (1 वर्ष)", "दीर्घकालिक / खुली बेरोजगारी मापता है ✓"],
+    facts_en: ["CWS = 7 days reference | CDS = Each half-day of 7 days (most comprehensive)", "Collected by NSO via Periodic Labour Force Survey (PLFS)"],
+    facts_hi: ["CWS = 7 दिन संदर्भ | CDS = 7 दिनों का प्रत्येक आधा दिन (सबसे व्यापक)", "NSO द्वारा आवधिक श्रम बल सर्वेक्षण (PLFS) से एकत्रित"],
+    svg: SVG.unempBars()
+  },
+  {
+    id: 42, chapter: "1991 LPG & Reforms", source: "RRB NTPC 2025-26",
+    q_en: "What major change happened in India's agriculture and industrial sectors after the economic reforms of 1991?",
+    q_hi: "1991 के आर्थिक सुधारों के बाद भारत के कृषि और औद्योगिक क्षेत्रों में क्या बड़ा बदलाव आया?",
+    opts_en: [
+      "The government increased control over private industries.",
+      "More private companies and foreign investments were allowed.",
+      "Farming became the only source of national income.",
+      "Only agriculture was given importance, not industry."
+    ],
+    opts_hi: [
+      "सरकार ने निजी उद्योगों पर नियंत्रण बढ़ा दिया।",
+      "अधिक निजी कंपनियों और विदेशी निवेश की अनुमति दी गई।",
+      "खेती राष्ट्रीय आय का एकमात्र स्रोत बन गई।",
+      "केवल कृषि को महत्व दिया गया, उद्योग को नहीं।"
+    ],
+    ans: 1,
+    sol_en: ["1991 LPG", "End of License Raj", "Private Sector Expansion + Foreign Investment (FDI/FPI) Allowed ✓"],
+    sol_hi: ["1991 LPG सुधार", "लाइसेंस राज की समाप्ति", "निजी क्षेत्र का विस्तार + विदेशी निवेश (FDI/FPI) की अनुमति ✓"],
+    facts_en: ["Public sector reserved industries reduced from 17 to 8 (now only 2: Atomic Energy & Railways ops)", "FDI automatic route introduced for high-priority industries"],
+    facts_hi: ["सार्वजनिक क्षेत्र के आरक्षित उद्योग 17 से घटकर 8 (अब केवल 2: परमाणु ऊर्जा व रेलवे संचालन)", "उच्च प्राथमिकता वाले उद्योगों के लिए FDI ऑटोमैटिक रूट शुरू"],
+    svg: SVG.prePost91()
+  },
+  {
+    id: 43, chapter: "Macro & Core Concepts", source: "RRB NTPC 2025-26",
+    q_en: "In developed countries, which of the following sectors has become the most important in terms of total production?",
+    q_hi: "विकसित देशों में कुल उत्पादन के संदर्भ में निम्नलिखित में से कौन सा क्षेत्र सबसे महत्वपूर्ण हो गया है?",
+    opts_en: ["Quinary Activity", "Tertiary Activity", "Secondary Activity", "Primary Activity"],
+    opts_hi: ["पंचम गतिविधि (Quinary)", "तृतीयक गतिविधि (Tertiary)", "द्वितीयक गतिविधि (Secondary)", "प्राथमिक गतिविधि (Primary)"],
+    ans: 1,
+    sol_en: ["Development Shift: Primary (Agri) → Secondary (Industry)", "Tertiary (Services = 65–80% of GDP in developed nations) ✓"],
+    sol_hi: ["विकास क्रम: प्राथमिक (कृषि) → द्वितीयक (उद्योग)", "तृतीयक (सेवाएँ = विकसित देशों की GDP का 65–80%) ✓"],
+    facts_en: ["India also leapfrogged to Services (~54% of GVA), though Agriculture still employs ~45%", "Tertiary = Banking, IT, Transport, Trade, Tourism, Healthcare"],
+    facts_hi: ["भारत भी सीधे सेवा क्षेत्र (~54% GVA) पर पहुँचा, हालांकि कृषि में ~45% रोजगार है", "तृतीयक = बैंकिंग, IT, परिवहन, व्यापार, पर्यटन, स्वास्थ्य सेवा"],
+    svg: SVG.devSectors()
+  },
+  {
+    id: 45, chapter: "Macro & Core Concepts", source: "RRB NTPC 2025-26",
+    q_en: "What term describes a situation in which a person is employed but not in the desired capacity, in terms of compensation, hours, or skill level?",
+    q_hi: "उस स्थिति का वर्णन करने के लिए किस शब्द का उपयोग किया जाता है जिसमें कोई व्यक्ति कार्यरत है लेकिन वेतन, कार्य के घंटों या कौशल स्तर के संदर्भ में वांछित क्षमता में नहीं है?",
+    opts_en: ["Involuntary employment", "Underemployment", "Low wage employment", "Part-time employment"],
+    opts_hi: ["अनैच्छिक रोजगार", "अल्परोजगार (Underemployment)", "कम वेतन वाला रोजगार", "अंशकालिक रोजगार"],
+    ans: 1,
+    sol_en: ["Underemployment", "Working below skill / fewer hours / lower pay than capacity ✓"],
+    sol_hi: ["अल्परोजगार (Underemployment)", "क्षमता से कम कौशल / कम घंटे / कम वेतन पर काम करना ✓"],
+    facts_en: ["2 Types: Visible (less hours) & Invisible/Disguised (zero marginal productivity)", "Example: An MBA graduate working as a delivery rider"],
+    facts_hi: ["2 प्रकार: दृश्य (कम घंटे) व अदृश्य/प्रच्छन्न (शून्य सीमांत उत्पादकता)", "उदाहरण: MBA स्नातक का डिलीवरी राइडर के रूप में काम करना"],
+    svg: SVG.underempMeter()
+  },
+  {
+    id: 46, chapter: "1991 LPG & Reforms", source: "RRB NTPC 2025-26",
+    q_en: "Which of the following factors most significantly contributed to the emergence of Indian multinational corporations like Reliance Industries and Tata Group in the post-reform era?",
+    q_hi: "सुधार के बाद के युग में रिलायंस इंडस्ट्रीज और टाटा समूह जैसी भारतीय बहुराष्ट्रीय कंपनियों के उदय में निम्नलिखित में से किस कारक ने सबसे अधिक योगदान दिया?",
+    opts_en: ["Expansion of nationalized sectors", "Continued government subsidies", "Globalization and privatization", "Growth in agricultural exports"],
+    opts_hi: ["राष्ट्रीयकृत क्षेत्रों का विस्तार", "निरंतर सरकारी सब्सिडी", "वैश्वीकरण और निजीकरण", "कृषि निर्यात में वृद्धि"],
+    ans: 2,
+    sol_en: ["Privatisation (domestic private scale)", "Globalisation (foreign acquisitions & export markets)", "Indian MNCs (Tata, Reliance, Infosys) ✓"],
+    sol_hi: ["निजीकरण (घरेलू निजी विस्तार)", "वैश्वीकरण (विदेशी अधिग्रहण व निर्यात बाजार)", "भारतीय MNCs (टाटा, रिलायंस, इंफोसिस) ✓"],
+    facts_en: ["FEMA 1999 replaced strict FERA 1973, easing overseas Indian investments", "Other Indian MNCs: Infosys, Wipro, Mahindra, Sun Pharma, Bharti Airtel"],
+    facts_hi: ["FEMA 1999 ने सख्त FERA 1973 का स्थान लिया, जिससे विदेशी निवेश आसान हुआ", "अन्य भारतीय MNCs: इंफोसिस, विप्रो, महिंद्रा, सन फार्मा, भारती एयरटेल"],
+    svg: SVG.indianMNC()
+  },
+  {
+    id: 47, chapter: "Macro & Core Concepts", source: "RRB NTPC 2025-26",
+    q_en: "What is the inflation target set by the Government of India under the Monetary Policy Committee framework until April 2026?",
+    q_hi: "मौद्रिक नीति समिति (MPC) की रूपरेखा के तहत अप्रैल 2026 तक भारत सरकार द्वारा निर्धारित मुद्रास्फीति लक्ष्य क्या है?",
+    opts_en: ["3% with a tolerance of ±1%", "4% with a tolerance of ±2%", "5% with a tolerance of ±2%", "6% with no specified tolerance"],
+    opts_hi: ["±1% की सहनशीलता के साथ 3%", "±2% की सहनशीलता के साथ 4%", "±2% की सहनशीलता के साथ 5%", "बिना किसी सहनशीलता के 6%"],
+    ans: 1,
+    sol_en: ["MPC Flexible Inflation Target = 4% CPI ± 2%", "Tolerance Band: 2% (Lower) to 6% (Upper) ✓"],
+    sol_hi: ["MPC लचीला मुद्रास्फीति लक्ष्य = 4% CPI ± 2%", "सहनशीलता बैंड: 2% (न्यूनतम) से 6% (अधिकतम) ✓"],
+    facts_en: ["Set under Section 45ZA of RBI Act, 1934 (Urjit Patel Committee, 2016)", "MPC has 6 members (3 RBI + 3 Govt), chaired by RBI Governor; meets bi-monthly"],
+    facts_hi: ["RBI अधिनियम 1934 की धारा 45ZA के तहत निर्धारित (उर्जित पटेल समिति, 2016)", "MPC में 6 सदस्य (3 RBI + 3 सरकार), अध्यक्ष RBI गवर्नर; द्वि-मासिक बैठक"],
+    svg: SVG.mpcBand()
+  },
+  {
+    id: 48, chapter: "Schemes & Institutions", source: "RRB NTPC 2025-26",
+    q_en: "What is the term used for rural self-help group (SHG) women earning ₹1 lakh or more annually?",
+    q_hi: "सालाना ₹1 लाख या उससे अधिक कमाने वाली ग्रामीण स्वयं सहायता समूह (SHG) की महिलाओं के लिए किस शब्द का प्रयोग किया जाता है?",
+    opts_en: ["Sahyogi Didis", "Aatmanirbhar Didis", "Lakhpati Didis", "Crorepati Didis"],
+    opts_hi: ["सहयोगी दीदी", "आत्मनिर्भर दीदी", "लखपति दीदी", "करोड़पति दीदी"],
+    ans: 2,
+    sol_en: ["Lakhpati Didi", "SHG woman with sustainable annual household income ≥ ₹1 Lakh ✓"],
+    sol_hi: ["लखपति दीदी", "स्थायी वार्षिक पारिवारिक आय ≥ ₹1 लाख वाली SHG महिला ✓"],
+    facts_en: ["Implemented under DAY-NRLM (Ministry of Rural Development)", "Target raised from 2 crore to 3 crore Lakhpati Didis; includes Namo Drone Didi training"],
+    facts_hi: ["DAY-NRLM (ग्रामीण विकास मंत्रालय) के तहत कार्यान्वित", "लक्ष्य 2 करोड़ से बढ़ाकर 3 करोड़ लखपति दीदी; नमो ड्रोन दीदी प्रशिक्षण शामिल"],
+    svg: SVG.lakhpatiDidi()
+  },
+  {
+    id: 49, chapter: "Schemes & Institutions", source: "RRB NTPC 2025-26",
+    q_en: "According to the Second Five Year Plan (1956), which sectors of the economy did the Indian government decide to develop and manage directly?",
+    q_hi: "दूसरी पंचवर्षीय योजना (1956) के अनुसार, भारत सरकार ने अर्थव्यवस्था के किन क्षेत्रों को सीधे विकसित और प्रबंधित करने का निर्णय लिया?",
+    opts_en: ["Service sector", "Agricultural sector", "Small businesses", "Heavy industries"],
+    opts_hi: ["सेवा क्षेत्र", "कृषि क्षेत्र", "लघु व्यवसाय", "भारी उद्योग"],
+    ans: 3,
+    sol_en: ["2nd FYP (1956–61) = P.C. Mahalanobis Model", "Rapid Industrialisation & Heavy/Basic Industries (Public Sector) ✓"],
+    sol_hi: ["द्वितीय पंचवर्षीय योजना (1956–61) = पी.सी. महालनोबिस मॉडल", "तीव्र औद्योगीकरण व भारी उद्योग (सार्वजनिक क्षेत्र) ✓"],
+    facts_en: ["3 Steel Plants set up: Bhilai (USSR), Durgapur (UK), Rourkela (W. Germany)", "1st FYP (1951–56) = Harrod-Domar Model → Focused on Agriculture & Irrigation"],
+    facts_hi: ["3 इस्पात संयंत्र स्थापित: भिलाई (USSR), दुर्गापुर (UK), राउरकेला (प. जर्मनी)", "प्रथम पंचवर्षीय योजना (1951–56) = हैरोड-डोमर मॉडल → कृषि व सिंचाई पर केंद्रित"],
+    svg: SVG.fyp2()
+  },
+  {
+    id: 50, chapter: "1991 LPG & Reforms", source: "RRB NTPC 2025-26",
+    q_en: "The primary goal of fiscal policy reforms post-1991 was to",
+    q_hi: "1991 के बाद राजकोषीय नीति सुधारों का प्राथमिक लक्ष्य क्या था?",
+    opts_en: ["Ban private banks", "Increase budget deficits", "Stop tax collection", "Reduce fiscal deficit and inflation"],
+    opts_hi: ["निजी बैंकों पर प्रतिबंध लगाना", "बजट घाटा बढ़ाना", "कर संग्रह रोकना", "राजकोषीय घाटे और मुद्रास्फीति को कम करना"],
+    ans: 3,
+    sol_en: ["Post-1991 Fiscal Consolidation", "Cut Fiscal Deficit (was ~8.4% of GDP in 1990–91) + Control Inflation ✓"],
+    sol_hi: ["1991-पश्चात राजकोषीय समेकन", "राजकोषीय घाटा (1990–91 में ~8.4% GDP) कम करना + मुद्रास्फीति नियंत्रण ✓"],
+    facts_en: ["Led to FRBM Act, 2003 (Fiscal Responsibility & Budget Management)", "Tools: Tax rationalisation (Chelliah Committee) + Disinvestment + Subsidy curb"],
+    facts_hi: ["इसके परिणामस्वरूप FRBM अधिनियम, 2003 लागू हुआ", "उपाय: कर युक्तिकरण (चेलैया समिति) + विनिवेश + सब्सिडी नियंत्रण"],
+    svg: SVG.fiscalConsol()
+  },
+  {
+    id: 51, chapter: "Schemes & Institutions", source: "RRB NTPC 2025-26",
+    q_en: "Who among the following was the first Union Finance Minister of Independent India?",
+    q_hi: "निम्नलिखित में से कौन स्वतंत्र भारत के पहले केंद्रीय वित्त मंत्री थे?",
+    opts_en: ["Rajkumari Amrit Kaur", "Sardar Baldev Singh", "Dr. CH Bhabha", "RK Shanmukham Chetty"],
+    opts_hi: ["राजकुमारी अमृत कौर", "सरदार बलदेव सिंह", "डॉ. सीएच भाभा", "आरके षणमुखम चेट्टी"],
+    ans: 3,
+    sol_en: ["R.K. Shanmukham Chetty", "1st Finance Minister of Independent India", "Presented 1st Budget on 26 Nov 1947 ✓"],
+    sol_hi: ["आर.के. षणमुखम चेट्टी", "स्वतंत्र भारत के पहले वित्त मंत्री", "26 नवंबर 1947 को पहला बजट पेश किया ✓"],
+    facts_en: ["John Matthai presented 1st Budget of Republic India (1950)", "Other options: Amrit Kaur (Health), Baldev Singh (Defence), C.H. Bhabha (Commerce)"],
+    facts_hi: ["जॉन मथाई ने गणतंत्र भारत का पहला बजट (1950) पेश किया", "अन्य विकल्प: अमृत कौर (स्वास्थ्य), बलदेव सिंह (रक्षा), सी.एच. भाभा (वाणिज्य)"],
+    svg: SVG.cabinet1947()
+  },
+  {
+    id: 52, chapter: "Schemes & Institutions", source: "RRB NTPC 2025-26",
+    q_en: "What does the Food for Work Programme aim to provide to the rural poor of backward districts?",
+    q_hi: "'काम के बदले अनाज कार्यक्रम' (Food for Work Programme) का उद्देश्य पिछड़े जिलों के ग्रामीण गरीबों को क्या प्रदान करना है?",
+    opts_en: ["Free electricity and water supply", "Free education and training abroad", "Access to private healthcare schemes", "Supplementary wage employment"],
+    opts_hi: ["मुफ्त बिजली और पानी की आपूर्ति", "विदेश में मुफ्त शिक्षा और प्रशिक्षण", "निजी स्वास्थ्य योजनाओं तक पहुंच", "पूरक मजदूरी रोजगार"],
+    ans: 3,
+    sol_en: ["National Food for Work Programme (Nov 2004)", "150 backward districts", "Supplementary Wage Employment (Cash + Foodgrains) ✓"],
+    sol_hi: ["राष्ट्रीय काम के बदले अनाज कार्यक्रम (नवंबर 2004)", "150 पिछड़े जिले", "पूरक मजदूरी रोजगार (नकद + खाद्यान्न) ✓"],
+    facts_en: ["100% Centrally Sponsored Scheme; later subsumed into MGNREGA (2006)", "Original Food for Work Programme was first launched in 1977"],
+    facts_hi: ["100% केंद्र प्रायोजित योजना; बाद में MGNREGA (2006) में विलय", "मूल 'काम के बदले अनाज' कार्यक्रम पहली बार 1977 में शुरू हुआ था"],
+    svg: SVG.foodWork()
+  },
+  {
+    id: 53, chapter: "Schemes & Institutions", source: "RRB NTPC 2025-26",
+    q_en: "When was the Pradhan Mantri Gram Sadak Yojna launched?",
+    q_hi: "प्रधानमंत्री ग्राम सड़क योजना (PMGSY) कब शुरू की गई थी?",
+    opts_en: ["2008", "2000", "2014", "1991"],
+    opts_hi: ["2008", "2000", "2014", "1991"],
+    ans: 1,
+    sol_en: ["PMGSY Launched: 25 December 2000 (Atal Bihari Vajpayee)", "All-weather road connectivity to unconnected habitations ✓"],
+    sol_hi: ["PMGSY शुरुआत: 25 दिसंबर 2000 (अटल बिहारी वाजपेयी)", "असंबद्ध बसावटों को बारहमासी सड़क से जोड़ना ✓"],
+    facts_en: ["Ministry: Ministry of Rural Development", "Threshold population: 500+ in plains, 250+ in hills/tribal/desert areas"],
+    facts_hi: ["मंत्रालय: ग्रामीण विकास मंत्रालय", "जनसंख्या मानदंड: मैदानी क्षेत्र में 500+, पहाड़ी/जनजातीय/रेगिस्तानी क्षेत्र में 250+"],
+    svg: SVG.pmgsy2000()
+  },
+  {
+    id: 54, chapter: "1991 LPG & Reforms", source: "RRB NTPC 2025-26",
+    q_en: "The liberalization of the Indian economy in 1991 led to which of the following fiscal outcomes?",
+    q_hi: "1991 में भारतीय अर्थव्यवस्था के उदारीकरण के कारण निम्नलिखित में से कौन सा राजकोषीय परिणाम हुआ?",
+    opts_en: ["Lowering of direct and indirect tax rates", "Elimination of all public debt", "Sharp increase in Government control over pricing", "Higher import duties"],
+    opts_hi: ["प्रत्यक्ष और अप्रत्यक्ष कर दरों में कमी", "सभी सार्वजनिक ऋण का उन्मूलन", "मूल्य निर्धारण पर सरकारी नियंत्रण में तेज वृद्धि", "उच्च आयात शुल्क"],
+    ans: 0,
+    sol_en: ["1991 Tax Reforms (Raja Chelliah Committee)", "Lower Income/Corporate Tax + Lower Customs/Excise", "Better Compliance ✓"],
+    sol_hi: ["1991 कर सुधार (राजा चेलैया समिति)", "आयकर/कॉर्पोरेट कर व सीमा/उत्पाद शुल्क में कमी", "बेहतर कर अनुपालन ✓"],
+    facts_en: ["Laffer Curve logic: Moderate tax rates reduce tax evasion & widen tax base", "Import tariffs cut sharply from ~150%+ to under 30% over the decade"],
+    facts_hi: ["लाफर वक्र तर्क: मध्यम कर दरें कर चोरी घटाती हैं व कर आधार बढ़ाती हैं", "आयात शुल्क ~150%+ से घटाकर दशक भर में 30% से कम किया गया"],
+    svg: SVG.taxCut91()
+  },
+  {
+    id: 55, chapter: "1991 LPG & Reforms", source: "RRB NTPC 2025-26",
+    q_en: "Which process in the contemporary period is responsible for economic integration of countries on a global scale?",
+    q_hi: "समकालीन दौर में वैश्विक स्तर पर देशों के आर्थिक एकीकरण के लिए कौन सी प्रक्रिया जिम्मेदार है?",
+    opts_en: ["Glocalisation", "Transnationalisation", "Industrialisation", "Globalisation"],
+    opts_hi: ["स्थानीयकरण (Glocalisation)", "अंतरराष्ट्रीयकरण (Transnationalisation)", "औद्योगीकरण", "वैश्वीकरण (Globalisation)"],
+    ans: 3,
+    sol_en: ["Globalisation", "Integration of Domestic Economy with World Economy (Free Trade + Capital + Tech + Labour flow) ✓"],
+    sol_hi: ["वैश्वीकरण (Globalisation)", "घरेलू अर्थव्यवस्था का विश्व अर्थव्यवस्था से एकीकरण (मुक्त व्यापार + पूँजी + तकनीक) ✓"],
+    facts_en: ["Accelerated globally after WTO formation (1 Jan 1995, HQ: Geneva)", "Key drivers: Internet, container shipping, MNCs, tariff reduction"],
+    facts_hi: ["WTO की स्थापना (1 जनवरी 1995, मुख्यालय: जिनेवा) के बाद वैश्विक स्तर पर तेज हुआ", "प्रमुख चालक: इंटरनेट, कंटेनर शिपिंग, MNCs, टैरिफ कटौती"],
+    svg: SVG.globalNet()
+  },
+  {
+    id: 56, chapter: "1991 LPG & Reforms", source: "RRB NTPC 2025-26",
+    q_en: "What are the three aims of economic policy listed in the 1991 document?",
+    q_hi: "1991 के दस्तावेज़ में सूचीबद्ध आर्थिक नीति के तीन उद्देश्य क्या हैं?",
+    opts_en: [
+      "Nationalisation, Deregulation, Decentralisation",
+      "Liberalisation, Globalisation, Privatisation",
+      "Market Liberalisation, Trade Restrictions, State Control",
+      "Protectionism, Regulation, Public Ownership"
+    ],
+    opts_hi: [
+      "राष्ट्रीयकरण, विनियमन, विकेंद्रीकरण",
+      "उदारीकरण, वैश्वीकरण, निजीकरण",
+      "बाजार उदारीकरण, व्यापार प्रतिबंध, राज्य नियंत्रण",
+      "संरक्षणवाद, विनियमन, सार्वजनिक स्वामित्व"
+    ],
+    ans: 1,
+    sol_en: ["New Economic Policy (24 July 1991)", "LPG Model = Liberalisation + Privatisation + Globalisation ✓"],
+    sol_hi: ["नई आर्थिक नीति (24 जुलाई 1991)", "LPG मॉडल = उदारीकरण + निजीकरण + वैश्वीकरण ✓"],
+    facts_en: ["L = End License Raj | P = Disinvestment/Private entry | G = World integration", "Known as Rao–Manmohan Model"],
+    facts_hi: ["L = लाइसेंस राज अंत | P = विनिवेश/निजी प्रवेश | G = वैश्विक एकीकरण", "इसे राव–मनमोहन मॉडल के रूप में जाना जाता है"],
+    svg: SVG.lpgTri()
+  },
+  {
+    id: 57, chapter: "Macro & Core Concepts", source: "RRB NTPC 2025-26 (Translated)",
+    q_en: "Which of the following is a limitation of increasing government expenditure to promote economic growth in the Indian economy?",
+    q_hi: "भारतीय अर्थव्यवस्था में आर्थिक विकास को बढ़ावा देने के लिए सरकारी व्यय बढ़ाने की निम्नलिखित में से कौन सी एक सीमा है?",
+    opts_en: [
+      "Massive increase in social capital development",
+      "Massive increase in foreign trade",
+      "Possibility of increased inflation",
+      "Creation of a tendency towards stagflation"
+    ],
+    opts_hi: [
+      "सामाजिक पूंजी विकास में भारी वृद्धि",
+      "विदेशी व्यापार में भारी वृद्धि",
+      "मुद्रास्फीति बढ़ने की संभावना",
+      "स्टैगफ्लेशन की प्रवृत्ति का निर्माण"
+    ],
+    ans: 2,
+    sol_en: ["Govt Spending ↑", "Money Supply & Aggregate Demand ↑", "Fiscal Deficit ↑ → Demand-Pull Inflation Risk ↑ ✓"],
+    sol_hi: ["सरकारी व्यय ↑", "मुद्रा आपूर्ति व समग्र माँग ↑", "राजकोषीय घाटा ↑ → माँग-जनित मुद्रास्फीति जोखिम ↑ ✓"],
+    facts_en: ["Crowding-Out Effect: Excess govt borrowing can also raise interest rates & reduce private investment", "Balanced by RBI's Contractionary Monetary Policy (Repo Rate ↑)"],
+    facts_hi: ["क्राउडिंग-आउट प्रभाव: अत्यधिक सरकारी उधारी से ब्याज दरें बढ़ सकती हैं और निजी निवेश घट सकता है", "RBI की संकुचनकारी मौद्रिक नीति (रेपो रेट ↑) द्वारा संतुलित"],
+    svg: SVG.inflChain()
+  },
+  {
+    id: 58, chapter: "1991 LPG & Reforms", source: "RRB NTPC 2025-26",
+    q_en: "FDI in Multi Brand Retail Trade is permitted up to what limit?",
+    q_hi: "मल्टी ब्रांड रिटेल ट्रेड (MBRT) में किस सीमा तक एफडीआई (FDI) की अनुमति है?",
+    opts_en: ["74%", "49%", "51%", "100%"],
+    opts_hi: ["74%", "49%", "51%", "100%"],
+    ans: 2,
+    sol_en: ["Multi-Brand Retail (MBRT)", "Up to 51% FDI (Government Approval Route, notified 2012) ✓"],
+    sol_hi: ["मल्टी-ब्रांड रिटेल (MBRT)", "51% तक FDI (सरकारी अनुमोदन मार्ग, 2012 में अधिसूचित) ✓"],
+    facts_en: ["Single-Brand Retail (SBRT) = 100% FDI (Automatic Route)", "MBRT Conditions: Min $100M investment + 50% in back-end infra + 30% MSME local sourcing"],
+    facts_hi: ["सिंगल-ब्रांड रिटेल (SBRT) = 100% FDI (ऑटोमैटिक रूट)", "MBRT शर्तें: न्यूनतम $100M निवेश + 50% बैक-एंड इंफ्रा + 30% MSME स्थानीय सोर्सिंग"],
+    svg: SVG.fdiRetail()
+  },
+  {
+    id: 59, chapter: "Schemes & Institutions", source: "RRB NTPC 2025-26",
+    q_en: "The National Small Industries Corporation was established in India in _____.",
+    q_hi: "भारत में राष्ट्रीय लघु उद्योग निगम (NSIC) की स्थापना _____ में हुई थी।",
+    opts_en: ["1954", "1975", "1982", "1955"],
+    opts_hi: ["1954", "1975", "1982", "1955"],
+    ans: 3,
+    sol_en: ["NSIC Established: 1955 (HQ: New Delhi)", "Ministry of MSME → Promotes & aids Small Scale Industries ✓"],
+    sol_hi: ["NSIC स्थापना: 1955 (मुख्यालय: नई दिल्ली)", "MSME मंत्रालय → लघु उद्योगों को बढ़ावा व सहायता ✓"],
+    facts_en: ["Year Traps: 1954 = SIDO | 1975 = RRBs (Prathama Bank) | 1982 = NABARD & EXIM Bank | 1990 = SIDBI", "ISO-certified PSU providing marketing, credit & tech support to MSMEs"],
+    facts_hi: ["वर्ष ट्रिक: 1954 = SIDO | 1975 = RRB (प्रथमा बैंक) | 1982 = NABARD व EXIM | 1990 = SIDBI", "MSMEs को विपणन, ऋण व तकनीकी सहायता देने वाला ISO-प्रमाणित PSU"],
+    svg: SVG.nsicTime()
+  },
+  {
+    id: 60, chapter: "Schemes & Institutions", source: "RRB NTPC 2025-26",
+    q_en: "When was the Pradhan Mantri Janjatiya Unnat Gram Abhiyaan (PMJUGA) started?",
+    q_hi: "प्रधानमंत्री जनजातीय उन्नत ग्राम अभियान (PMJUGA) कब शुरू किया गया था?",
+    opts_en: ["2024", "2022", "2023", "2025"],
+    opts_hi: ["2024", "2022", "2023", "2025"],
+    ans: 0,
+    sol_en: ["PMJUGA / DAJGUA Launched: 2 Oct 2024", "Hazaribagh, Jharkhand (Cabinet approved 18 Sep 2024) ✓"],
+    sol_hi: ["PMJUGA / DAJGUA शुरुआत: 2 अक्टूबर 2024", "हजारीबाग, झारखंड (कैबिनेट मंजूरी 18 सितंबर 2024) ✓"],
+    facts_en: ["Outlay: ₹79,156 crore | Covers ~63,000 tribal villages & ~5 crore ST beneficiaries (25 schemes, 17 ministries)", "Don't confuse with PM-JANMAN (Nov 2023, specifically for PVTGs)"],
+    facts_hi: ["परिव्यय: ₹79,156 करोड़ | ~63,000 जनजातीय गाँव व ~5 करोड़ ST लाभार्थी (25 योजनाएँ, 17 मंत्रालय)", "PM-JANMAN (नवंबर 2023, विशेष रूप से PVTGs के लिए) से भ्रमित न हों"],
+    svg: SVG.pmjugaCard()
+  }
+];
+
+/* ============================================================================
+   3. APP STATE & DRIFT-FREE SINGLE-TICKER ENGINE (30s / QUESTION)
+   ============================================================================ */
+let activeChapter = "ALL";
+let questions = [];
+let qState = [];
+let currentIdx = 0;
+let currentLang = "en";
+let soundEnabled = true;
+let isPaused = false;
+let isSubmitted = false;
+let isAdvancing = false;
+let masterTicker = null;
+
+// Solution Review state
+let solIdx = 0;
+let solFilter = "all";
+let reattemptMode = false;
+let reattemptSelections = {};
+let baseFontSize = 16;
+let lastViewBeforeTracker = "test";
+let activeTrackerTab = 1;
+let lastSubmittedRecord = null;
+
+// Web Audio Chime
+let audioCtx = null;
+function playChime() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(784, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(523.25, audioCtx.currentTime + 0.22);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.3);
+  } catch (e) {}
+}
+
+function showToast(msg, type = "") {
+  const c = document.getElementById("toastContainer");
+  const el = document.createElement("div");
+  el.className = "toast " + type;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2400);
+}
+
+/* ============================================================================
+   4. LOCALSTORAGE TRACKER DATA MODEL (SHARED KEY)
+   ============================================================================ */
+function loadTrackerDB() {
+  try {
+    const raw = localStorage.getItem(TEST_META.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.records)) return parsed;
+    }
+  } catch (e) {}
+  return {
+    settings: { targetPct: 60, negMark: 1/3 },
+    records: []
+  };
+}
+function saveTrackerDB(db) {
+  try { localStorage.setItem(TEST_META.storageKey, JSON.stringify(db)); } catch (e) {}
+}
+
+function getChapterAttemptCount(chapName) {
+  const db = loadTrackerDB();
+  return db.records.filter(r => r.chapter === chapName).length;
+}
+
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function getChapterLabel(code) {
+  if (code === "ALL") return "Economics — Part 2";
+  return `Economics P2 — ${code}`;
+}
+
+/* ============================================================================
+   5. INITIALIZATION & SUB-TOPIC FILTER TABS
+   ============================================================================ */
+function renderChapterTabs() {
+  const lpgCnt = ALL_QUESTIONS.filter(q => q.chapter === "1991 LPG & Reforms").length;
+  const schCnt = ALL_QUESTIONS.filter(q => q.chapter === "Schemes & Institutions").length;
+  const macCnt = ALL_QUESTIONS.filter(q => q.chapter === "Macro & Core Concepts").length;
+  const tabs = [
+    { code: "ALL", label: `All (${ALL_QUESTIONS.length})` },
+    { code: "1991 LPG & Reforms", label: `1991 LPG & Reforms (${lpgCnt})` },
+    { code: "Schemes & Institutions", label: `Schemes & Institutions (${schCnt})` },
+    { code: "Macro & Core Concepts", label: `Macro & Core Concepts (${macCnt})` }
+  ];
+  document.getElementById("chapterTabs").innerHTML = tabs.map(t =>
+    `<button class="chap-pill ${activeChapter === t.code ? 'active' : ''}" onclick="requestChapterSwitch('${t.code}')">${t.label}</button>`
+  ).join("");
+}
+
+function requestChapterSwitch(code) {
+  if (code === activeChapter) return;
+  const hasProgress = qState.some(s => s.selected !== null || s.qSpent > 3);
+  if (hasProgress && !isSubmitted) {
+    openModal(
+      "Switch Sub-Topic?",
+      `<p style="line-height:1.6;color:#334155;">Switching to <strong>${getChapterLabel(code)}</strong> will restart the current attempt timer without submitting your current answers. Continue?</p>`,
+      `<button class="hdr-btn" onclick="closeModal()">Stay Here</button>
+       <button class="btn-primary" onclick="closeModal(); initTest('${code}')">Switch</button>`
+    );
+  } else {
+    initTest(code);
+  }
+}
+
+function initTest(chapCode = activeChapter) {
+  stopTicker();
+  activeChapter = chapCode;
+  questions = chapCode === "ALL"
+    ? ALL_QUESTIONS.slice()
+    : ALL_QUESTIONS.filter(q => q.chapter === chapCode);
+
+  qState = questions.map(() => ({
+    selected: null,
+    marked: false,
+    visited: false,
+    bookmarked: false,
+    qRemaining: TEST_META.secPerQuestion,
+    qSpent: 0,
+    locked: false,
+    timedOut: false
+  }));
+
+  currentIdx = 0;
+  qState[0].visited = true;
+  isPaused = false;
+  isSubmitted = false;
+  isAdvancing = false;
+  reattemptMode = false;
+  reattemptSelections = {};
+
+  const nextAtt = getChapterAttemptCount(getChapterLabel(activeChapter)) + 1;
+  document.getElementById("liveAttemptChip").textContent = `Attempt ${nextAtt}`;
+  document.getElementById("topTestTitle").textContent = `RRB NTPC 2025-26 — ${getChapterLabel(activeChapter)}`;
+
+  document.getElementById("testView").classList.remove("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+
+  renderChapterTabs();
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+  updateTotalTimerDisplay();
+  startTicker();
+}
+
+/* ============================================================================
+   6. DRIFT-FREE SINGLE MASTER TICKER (1000ms, 30s PER QUESTION)
+   ============================================================================ */
+function startTicker() {
+  stopTicker();
+  masterTicker = setInterval(() => {
+    if (isPaused || isSubmitted || isAdvancing) return;
+    const st = qState[currentIdx];
+    if (!st) return;
+
+    if (st.locked) {
+      advanceAfterTimeout();
+      return;
+    }
+
+    if (st.qRemaining > 0) {
+      st.qRemaining -= 1;
+      st.qSpent += 1;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+    }
+
+    if (st.qRemaining <= 0) {
+      isAdvancing = true;
+      st.qRemaining = 0;
+      st.locked = true;
+      st.timedOut = true;
+      updateQuestionTimerUI();
+      updateTotalTimerDisplay();
+      renderPaletteAndCounts();
+      playChime();
+      showToast(`⏰ Time up for Q${currentIdx + 1} (30s) — Auto-advancing...`, "warn");
+
+      setTimeout(() => {
+        advanceAfterTimeout();
+        isAdvancing = false;
+      }, 450);
+    }
+  }, 1000);
+}
+
+function stopTicker() {
+  if (masterTicker) {
+    clearInterval(masterTicker);
+    masterTicker = null;
+  }
+}
+
+function advanceAfterTimeout() {
+  if (isSubmitted) return;
+  let nextIdx = -1;
+  for (let i = currentIdx + 1; i < questions.length; i++) {
+    if (!qState[i].locked) { nextIdx = i; break; }
+  }
+  if (nextIdx === -1) {
+    for (let i = 0; i < currentIdx; i++) {
+      if (!qState[i].locked) { nextIdx = i; break; }
+    }
+  }
+  if (nextIdx !== -1) {
+    goToQuestion(nextIdx);
+  } else {
+    showToast("⏰ All questions completed — Auto-submitting test!", "success");
+    submitTest(true);
+  }
+}
+
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function updateQuestionTimerUI() {
+  const st = qState[currentIdx];
+  const pill = document.getElementById("qTimerPill");
+  const txt = document.getElementById("qTimerText");
+  const bar = document.getElementById("qProgressFill");
+  txt.textContent = formatMMSS(st.qRemaining);
+
+  const pct = (st.qRemaining / TEST_META.secPerQuestion) * 100;
+  bar.style.width = pct + "%";
+
+  pill.classList.remove("warn", "danger");
+  bar.classList.remove("warn", "danger");
+  if (st.qRemaining <= 10) {
+    pill.classList.add("danger");
+    bar.classList.add("danger");
+  } else if (st.qRemaining <= 15) {
+    pill.classList.add("warn");
+    bar.classList.add("warn");
+  }
+}
+
+function updateTotalTimerDisplay() {
+  const totalRem = qState.reduce((acc, s) => acc + s.qRemaining, 0);
+  const h = String(Math.floor(totalRem / 3600)).padStart(2, "0");
+  const m = String(Math.floor((totalRem % 3600) / 60)).padStart(2, "0");
+  const s = String(totalRem % 60).padStart(2, "0");
+  document.getElementById("totHrs").textContent = h;
+  document.getElementById("totMin").textContent = m;
+  document.getElementById("totSec").textContent = s;
+}
+
+/* ============================================================================
+   7. RENDERING ACTIVE QUESTION & PALETTE
+   ============================================================================ */
+function renderCurrentQuestion() {
+  const q = questions[currentIdx];
+  const st = qState[currentIdx];
+  st.visited = true;
+
+  document.getElementById("qNoLabel").textContent = `No. ${currentIdx + 1}`;
+  document.getElementById("qChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("qLockedBadge").classList.toggle("hidden", !st.locked);
+  document.getElementById("bookmarkBtn").classList.toggle("bookmarked", st.bookmarked);
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("qTextArea").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  document.getElementById("optionsList").innerHTML = opts.map((opt, idx) => `
+    <div class="opt-item ${st.selected === idx ? 'selected' : ''} ${st.locked ? 'locked' : ''}"
+         onclick="selectOption(${idx})">
+      <span class="opt-radio"></span>
+      <span class="opt-letter">${letters[idx]}.</span>
+      <span class="opt-val">${opt}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("clearRespBtn").disabled = st.locked;
+  document.getElementById("markReviewBtn").disabled = st.locked;
+  document.getElementById("saveNextBtn").textContent = currentIdx === questions.length - 1 ? "Save & Finish" : "Save & Next";
+
+  updateQuestionTimerUI();
+}
+
+function selectOption(idx) {
+  const st = qState[currentIdx];
+  if (st.locked) {
+    showToast("🔒 Time expired for this question — response is locked.", "warn");
+    return;
+  }
+  st.selected = idx;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function clearResponse() {
+  const st = qState[currentIdx];
+  if (st.locked) return;
+  st.selected = null;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function markAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked) st.marked = true;
+  renderPaletteAndCounts();
+  moveToNextManual();
+}
+
+function saveAndNext() {
+  const st = qState[currentIdx];
+  if (!st.locked && st.selected !== null) st.marked = false;
+  renderPaletteAndCounts();
+  if (currentIdx === questions.length - 1) {
+    openSubmitModal();
+  } else {
+    moveToNextManual();
+  }
+}
+
+function moveToNextManual() {
+  if (currentIdx < questions.length - 1) goToQuestion(currentIdx + 1);
+  else goToQuestion(0);
+}
+
+function goToQuestion(idx) {
+  if (idx < 0 || idx >= questions.length) return;
+  currentIdx = idx;
+  qState[idx].visited = true;
+  renderCurrentQuestion();
+  renderPaletteAndCounts();
+}
+
+function getStatusClass(st) {
+  if (!st.visited) return "st-nv";
+  if (st.marked && st.selected !== null) return "st-ma";
+  if (st.marked && st.selected === null) return "st-mark";
+  if (st.selected !== null) return "st-ans";
+  return "st-na";
+}
+
+function renderPaletteAndCounts() {
+  let ans = 0, mark = 0, nv = 0, ma = 0, na = 0;
+  const html = qState.map((st, idx) => {
+    const cls = getStatusClass(st);
+    if (cls === "st-ans") ans++;
+    else if (cls === "st-mark") mark++;
+    else if (cls === "st-nv") nv++;
+    else if (cls === "st-ma") ma++;
+    else na++;
+
+    return `<button class="pal-btn ${cls} ${idx === currentIdx ? 'current' : ''}" onclick="goToQuestion(${idx})">
+      ${idx + 1}
+      ${st.locked ? '<span class="pal-lock">🔒</span>' : ''}
+    </button>`;
+  }).join("");
+
+  document.getElementById("paletteGrid").innerHTML = html;
+  document.getElementById("cntAns").textContent = ans;
+  document.getElementById("cntMark").textContent = mark;
+  document.getElementById("cntNV").textContent = nv;
+  document.getElementById("cntMA").textContent = ma;
+  document.getElementById("cntNA").textContent = na;
+}
+
+function toggleBookmark() {
+  qState[currentIdx].bookmarked = !qState[currentIdx].bookmarked;
+  renderCurrentQuestion();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById("soundToggleBtn");
+  btn.textContent = soundEnabled ? "🔔 Chime" : "🔕 Muted";
+  btn.classList.toggle("sound-off", !soundEnabled);
+}
+
+function toggleSidebar() {
+  const wrap = document.getElementById("sidebarWrap");
+  wrap.classList.toggle("collapsed");
+  document.getElementById("sidebarToggleBtn").innerHTML = wrap.classList.contains("collapsed") ? "&lt;" : "&gt;";
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.getElementById("langSelectTest").value = lang;
+  document.getElementById("langSelectSol").value = lang;
+  if (!isSubmitted) renderCurrentQuestion();
+  else renderSolutionQuestion();
+}
+
+function toggleFullScreen() {
+  const btn = document.getElementById("fsBtn");
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Exit Full Screen";
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    btn.textContent = "⛶ Full Screen";
+  }
+}
+
+function pauseTest() {
+  if (isSubmitted) return;
+  isPaused = true;
+  openModal(
+    "⏸ Test Paused",
+    `<div style="text-align:center;padding:12px 0;">
+      <p style="font-size:15px;color:#334155;margin-bottom:8px;">Your 30-second question timer and total timer are safely paused.</p>
+      <p style="font-size:13px;color:#64748b;">Current Question: <strong>No. ${currentIdx + 1}</strong> • Time Left on Q: <strong>${formatMMSS(qState[currentIdx].qRemaining)}</strong></p>
+    </div>`,
+    `<button class="btn-primary" onclick="resumeTest()">▶ Resume Test</button>`,
+    false
+  );
+}
+
+function resumeTest() {
+  isPaused = false;
+  closeModal();
+}
+
+/* ============================================================================
+   8. SUBMISSION, SCORECARD & AUTOMATIC TRACKER RECORDING
+   ============================================================================ */
+function openSubmitModal() {
+  isPaused = true;
+  let answered = 0, marked = 0, unattempted = 0, locked = 0;
+  qState.forEach(st => {
+    if (st.selected !== null) answered++;
+    else unattempted++;
+    if (st.marked) marked++;
+    if (st.locked) locked++;
+  });
+  openModal(
+    "Submit Test Confirmation",
+    `<p style="margin-bottom:14px;color:#334155;">Ready to submit <strong>${getChapterLabel(activeChapter)}</strong>? Your result will be saved automatically to <strong>📊 My Tracker</strong>.</p>
+     <table class="trk-tbl">
+       <thead><tr><th>Total Qs</th><th>Answered</th><th>Unattempted</th><th>Marked</th><th>Timed Out 🔒</th></tr></thead>
+       <tbody><tr><td>${questions.length}</td><td style="color:#15803d;font-weight:800;">${answered}</td><td style="color:#b45309;font-weight:800;">${unattempted}</td><td>${marked}</td><td>${locked}</td></tr></tbody>
+     </table>`,
+    `<button class="hdr-btn" onclick="resumeTest()">Cancel &amp; Resume</button>
+     <button class="btn-primary" onclick="closeModal(); submitTest(false)">✔ Confirm Submit</button>`,
+    false
+  );
+}
+
+function submitTest(auto = false) {
+  if (isSubmitted) return;
+  isSubmitted = true;
+  isPaused = false;
+  stopTicker();
+
+  let right = 0, wrong = 0, skipped = 0, totalTime = 0;
+  const wrongQIds = [];
+  const chapMap = {};
+
+  questions.forEach((q, idx) => {
+    const st = qState[idx];
+    totalTime += st.qSpent;
+    if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+    chapMap[q.chapter].total++;
+
+    if (st.selected === null) {
+      skipped++;
+      chapMap[q.chapter].skipped++;
+    } else if (st.selected === q.ans) {
+      right++;
+      chapMap[q.chapter].right++;
+    } else {
+      wrong++;
+      chapMap[q.chapter].wrong++;
+      wrongQIds.push("Q" + q.id);
+    }
+  });
+
+  const attempted = right + wrong;
+  const totalMarks = questions.length * TEST_META.posMark;
+  const rawScore = Number((right * TEST_META.posMark - wrong * TEST_META.negMark).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = totalMarks > 0 ? Number(((rawScore / totalMarks) * 100).toFixed(1)) : 0;
+
+  const db = loadTrackerDB();
+  const chapLabel = getChapterLabel(activeChapter);
+  const prevAttemptsForChap = db.records.filter(r => r.chapter === chapLabel).length;
+  const attemptNum = prevAttemptsForChap + 1;
+  const uniqueDates = new Set(db.records.map(r => r.date));
+  const today = getTodayStr();
+  uniqueDates.add(today);
+  const dayNum = uniqueDates.size;
+
+  const newRecord = {
+    id: "rec_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: attemptNum,
+    dayLabel: `Day ${dayNum} • Self CBT`,
+    platform: "Self CBT",
+    chapter: chapLabel,
+    right,
+    wrong,
+    attempted,
+    unattempted: skipped,
+    score: rawScore,
+    totalMarks,
+    accuracy,
+    scorePct: Math.max(0, scorePct),
+    analysed: false,
+    date: today,
+    timeSec: totalTime,
+    notes: wrongQIds.length ? `Wrong: ${wrongQIds.join(", ")}` : "All attempted correct!"
+  };
+
+  db.records.push(newRecord);
+  saveTrackerDB(db);
+  lastSubmittedRecord = newRecord;
+
+  enterSolutionView(attemptNum, rawScore, totalMarks);
+  openScorecardModal(chapMap);
+  showToast(`✔ Attempt ${attemptNum} auto-saved to My Tracker!`, "success");
+}
+
+function openScorecardModal(chapMapArg = null) {
+  if (!lastSubmittedRecord) return;
+  const r = lastSubmittedRecord;
+  const db = loadTrackerDB();
+  const chapHistory = db.records.filter(rec => rec.chapter === r.chapter).slice(-7);
+
+  const chapMap = chapMapArg || {};
+  if (!chapMapArg) {
+    questions.forEach((q, idx) => {
+      const st = qState[idx];
+      if (!chapMap[q.chapter]) chapMap[q.chapter] = { total: 0, right: 0, wrong: 0, skipped: 0 };
+      chapMap[q.chapter].total++;
+      if (st.selected === null) chapMap[q.chapter].skipped++;
+      else if (st.selected === q.ans) chapMap[q.chapter].right++;
+      else chapMap[q.chapter].wrong++;
+    });
+  }
+
+  const chapRows = Object.entries(chapMap).map(([ch, d]) => {
+    const att = d.right + d.wrong;
+    const sc = (d.right - d.wrong * TEST_META.negMark).toFixed(2);
+    const acc = att > 0 ? ((d.right / att) * 100).toFixed(1) + "%" : "-";
+    return `<tr><td><strong>${ch}</strong></td><td>${d.right}</td><td>${d.wrong}</td><td>${d.skipped}</td><td><strong>${sc}/${d.total}</strong></td><td>${acc}</td></tr>`;
+  }).join("");
+
+  const histRows = chapHistory.map(h => `
+    <tr>
+      <td>${h.date}</td>
+      <td><strong>Attempt ${h.chapterAttempt}</strong></td>
+      <td style="color:#15803d;font-weight:700;">${h.right}</td>
+      <td style="color:#dc2626;font-weight:700;">${h.wrong}</td>
+      <td><strong>${h.score}/${h.totalMarks}</strong> (${h.scorePct}%)</td>
+      <td>${h.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  openModal(
+    `🏆 Scorecard — ${r.chapter} (Attempt ${r.chapterAttempt})`,
+    `
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="kpi-box"><div class="kpi-lbl">Score</div><div class="kpi-val" style="color:var(--primary)">${r.score}</div><div class="kpi-sub">out of ${r.totalMarks} (${r.scorePct}%)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Accuracy</div><div class="kpi-val" style="color:var(--green)">${r.accuracy}%</div><div class="kpi-sub">${r.right} Right • ${r.wrong} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Skipped</div><div class="kpi-val" style="color:var(--blue-skip)">${r.unattempted}</div><div class="kpi-sub">Attempted ${r.attempted}/${r.totalMarks}</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Time Used</div><div class="kpi-val">${formatMMSS(r.timeSec)}</div><div class="kpi-sub">Avg ${Math.round(r.timeSec / questions.length)}s/Q</div></div>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Sub-Topic Breakdown</h4>
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table class="trk-tbl">
+        <thead><tr><th>Sub-Topic</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${chapRows}</tbody>
+      </table>
+    </div>
+
+    <h4 style="font-size:13px;font-weight:800;margin:10px 0 6px;color:#334155;">Daily Repeat History (Last ${chapHistory.length} Attempts)</h4>
+    <div class="table-wrap">
+      <table class="trk-tbl">
+        <thead><tr><th>Date</th><th>Attempt</th><th>Right</th><th>Wrong</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>${histRows}</tbody>
+      </table>
+    </div>
+    `,
+    `<button class="hdr-btn tracker-btn" onclick="closeModal(); openTracker('solution')">📊 Open Full 3-Tab Tracker</button>
+     <button class="hdr-btn" onclick="closeModal(); retakeTest()">🔄 Retake Test</button>
+     <button class="btn-primary" onclick="closeModal()">View Solutions</button>`
+  );
+}
+
+/* ============================================================================
+   9. SOLUTION REVIEW ENGINE (10-SECOND GRAPHIC CARD FORMAT)
+   ============================================================================ */
+function enterSolutionView(attemptNum, score, totalMarks) {
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("trackerView").classList.add("hidden");
+  document.getElementById("solutionView").classList.remove("hidden");
+
+  document.getElementById("solBreadcrumbTitle").textContent = `RRB NTPC 2025-26 — ${getChapterLabel(activeChapter)}`;
+  document.getElementById("solHeaderTitle").textContent = `RRB NTPC 2025-26 — ${getChapterLabel(activeChapter)} Solutions`;
+  document.getElementById("solAttemptBadge").textContent = `Attempt ${attemptNum}`;
+  document.getElementById("solScoreMini").textContent = `Score: ${score} / ${totalMarks}`;
+  document.getElementById("solPartHeading").textContent = activeChapter === "ALL" ? `Economics — Part 2 (${questions.length} Qs)` : activeChapter;
+  document.getElementById("reattemptToggle").checked = false;
+  reattemptMode = false;
+  solFilter = "all";
+  solIdx = 0;
+
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function getSolStatus(idx) {
+  const st = qState[idx];
+  if (st.selected === null) return "skipped";
+  return st.selected === questions[idx].ans ? "correct" : "incorrect";
+}
+
+function updateSolCountsAndPalette() {
+  let c = 0, w = 0, s = 0;
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (status === "correct") c++;
+    else if (status === "incorrect") w++;
+    else s++;
+  });
+  document.getElementById("solCntC").textContent = c;
+  document.getElementById("solCntW").textContent = w;
+  document.getElementById("solCntS").textContent = s;
+
+  const btns = [];
+  questions.forEach((_, idx) => {
+    const status = getSolStatus(idx);
+    if (solFilter !== "all" && status !== solFilter) return;
+    const cls = status === "correct" ? "c" : status === "incorrect" ? "w" : "s";
+    btns.push(`<button class="sol-pal-btn ${cls} ${idx === solIdx ? 'active-q' : ''}" onclick="jumpSol(${idx})">${String(idx + 1).padStart(2, "0")}</button>`);
+  });
+  document.getElementById("solPalGrid").innerHTML = btns.length ? btns.join("") : `<div style="grid-column:span 5;text-align:center;color:#64748b;font-size:12.5px;padding:12px;">No questions in this filter.</div>`;
+}
+
+function setSolFilter(filter) {
+  solFilter = filter;
+  const pills = document.querySelectorAll("#solFilterPills .f-pill");
+  const map = ["all", "skipped", "correct", "incorrect"];
+  pills.forEach((p, i) => p.classList.toggle("active", map[i] === filter));
+  const firstMatch = questions.findIndex((_, i) => filter === "all" || getSolStatus(i) === filter);
+  if (firstMatch !== -1) solIdx = firstMatch;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function jumpSol(idx) {
+  solIdx = idx;
+  updateSolCountsAndPalette();
+  renderSolutionQuestion();
+}
+
+function solPrev() { if (solIdx > 0) jumpSol(solIdx - 1); }
+function solNext() { if (solIdx < questions.length - 1) jumpSol(solIdx + 1); }
+
+function toggleReattemptMode() {
+  reattemptMode = document.getElementById("reattemptToggle").checked;
+  reattemptSelections = {};
+  renderSolutionQuestion();
+}
+
+function handleReattemptPick(optIdx) {
+  if (!reattemptMode || reattemptSelections[solIdx] !== undefined) return;
+  reattemptSelections[solIdx] = optIdx;
+  renderSolutionQuestion();
+}
+
+function changeFontSize(delta) {
+  baseFontSize = Math.min(22, Math.max(13, baseFontSize + delta));
+  document.documentElement.style.setProperty("--q-font-size", baseFontSize + "px");
+}
+
+function renderSolutionQuestion() {
+  const q = questions[solIdx];
+  const st = qState[solIdx];
+  const status = getSolStatus(solIdx);
+  const avgSec = Math.round(qState.reduce((a, b) => a + b.qSpent, 0) / questions.length);
+
+  document.getElementById("solQCounter").textContent = `Q ${solIdx + 1} of ${questions.length}`;
+  const lbl = document.getElementById("solStatusLabel");
+  lbl.textContent = status === "correct" ? "Correct" : status === "incorrect" ? "Incorrect" : "Skipped";
+  lbl.className = "sol-status-txt " + status;
+  document.getElementById("solChapTag").textContent = `${q.chapter} • Q${q.id}`;
+  document.getElementById("solAutoNextBadge").classList.toggle("hidden", !st.timedOut);
+  document.getElementById("solTimeStat").textContent = `⏱ Time ${st.qSpent}s  |  Avg. Time ${avgSec}s`;
+
+  const qText = currentLang === "hi" ? q.q_hi : q.q_en;
+  document.getElementById("solQText").innerHTML = `${qText} <span class="q-source-tag">(${q.source})</span>`;
+
+  const opts = currentLang === "hi" ? q.opts_hi : q.opts_en;
+  const letters = ["A", "B", "C", "D"];
+  const pickedInReattempt = reattemptSelections[solIdx];
+  const reveal = !reattemptMode || pickedInReattempt !== undefined;
+  const activeSelection = reattemptMode ? pickedInReattempt : st.selected;
+
+  document.getElementById("solOptionsList").innerHTML = opts.map((opt, idx) => {
+    let cls = "";
+    let rightIcon = "";
+    if (reveal) {
+      if (idx === q.ans) {
+        cls = "correct-opt";
+        rightIcon = `<span class="sol-mark-icon ok">✓</span>`;
+      } else if (idx === activeSelection && idx !== q.ans) {
+        cls = "wrong-opt";
+        rightIcon = `<span class="sol-mark-icon bad">✕</span>`;
+      }
+    } else {
+      cls = "reattempt-click";
+    }
+    return `
+      <div class="sol-opt ${cls}" onclick="handleReattemptPick(${idx})">
+        <div class="sol-opt-left">
+          <span class="opt-radio" style="${reveal && idx === activeSelection ? 'border-color:var(--primary);background:var(--primary);' : ''}"></span>
+          <span class="opt-letter">${letters[idx]}.</span>
+          <span class="opt-val">${opt}</span>
+        </div>
+        ${rightIcon}
+      </div>
+    `;
+  }).join("");
+
+  const solBox = document.getElementById("solExplanationBox");
+  if (!reveal) {
+    solBox.innerHTML = `<div style="color:#64748b;font-size:13.5px;font-weight:600;">🎯 Re-attempt Mode Active — Select an option above to check your answer and reveal the 10-second graphic card.</div>`;
+  } else {
+    const kws = currentLang === "hi" ? q.sol_hi : q.sol_en;
+    const facts = currentLang === "hi" ? q.facts_hi : q.facts_en;
+    const flowHtml = kws.map((k, i) =>
+      `<span class="kw-chip ${i === kws.length - 1 ? 'ans-chip' : ''}">${k}</span>` +
+      (i < kws.length - 1 ? `<span class="kw-arrow">➔</span>` : "")
+    ).join("");
+    const factsHtml = facts.map(f => `<div class="fact-pill"><span>•</span><span>${f}</span></div>`).join("");
+
+    solBox.innerHTML = `
+      <div class="sol-box-title">
+        <span>⚡ 10-Sec Graphic Revision Card (Q${q.id} — ${q.chapter})</span>
+        <span style="color:#15803d;">Correct: (${letters[q.ans]})</span>
+      </div>
+      <div class="sol-content-flex">
+        <div class="sol-visual-left">
+          <div class="why-hdr">✅ ${currentLang === "hi" ? "मुख्य ट्रिगर" : "Key Trigger"}</div>
+          <div class="kw-flow">${flowHtml}</div>
+          <div class="facts-box">
+            <div class="facts-hdr">📌 ${currentLang === "hi" ? "संबंधित परीक्षा तथ्य" : "Related Exam Facts"}</div>
+            ${factsHtml}
+          </div>
+        </div>
+        <div class="sol-svg-box">${q.svg}</div>
+      </div>
+    `;
+  }
+}
+
+function retakeTest() {
+  initTest(activeChapter);
+}
+
+/* ============================================================================
+   10. BUILT-IN 3-TAB AUTOMATIC PERFORMANCE TRACKER + OFFLINE SVG CHARTS
+   ============================================================================ */
+function openTracker(from) {
+  lastViewBeforeTracker = from;
+  if (from === "test" && !isSubmitted) isPaused = true;
+  document.getElementById("testView").classList.add("hidden");
+  document.getElementById("solutionView").classList.add("hidden");
+  document.getElementById("trackerView").classList.remove("hidden");
+  switchTrackerTab(activeTrackerTab);
+}
+
+function closeTracker() {
+  document.getElementById("trackerView").classList.add("hidden");
+  if (lastViewBeforeTracker === "solution" || isSubmitted) {
+    document.getElementById("solutionView").classList.remove("hidden");
+  } else {
+    document.getElementById("testView").classList.remove("hidden");
+    isPaused = false;
+  }
+}
+
+function switchTrackerTab(tabNo) {
+  activeTrackerTab = tabNo;
+  [1, 2, 3].forEach(n => {
+    document.getElementById("tabBtn" + n).classList.toggle("active", n === tabNo);
+    document.getElementById("trkTab" + n).classList.toggle("hidden", n !== tabNo);
+  });
+  if (tabNo === 1) renderTrackerTab1();
+  if (tabNo === 2) renderTrackerTab2();
+  if (tabNo === 3) renderTrackerTab3();
+}
+
+function toggleRecordAnalysed(id) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.analysed = !rec.analysed;
+    saveTrackerDB(db);
+    renderTrackerTab1();
+  }
+}
+
+function updateRecordNote(id, val) {
+  const db = loadTrackerDB();
+  const rec = db.records.find(r => r.id === id);
+  if (rec) {
+    rec.notes = val;
+    saveTrackerDB(db);
+  }
+}
+
+function deleteRecordConfirm(id) {
+  openModal(
+    "Delete Attempt Record?",
+    `<p style="color:#334155;">Remove this attempt from your tracker history? Charts and averages will recalculate automatically.</p>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-coral" onclick="deleteRecord('${id}')">Delete</button>`
+  );
+}
+
+function deleteRecord(id) {
+  const db = loadTrackerDB();
+  db.records = db.records.filter(r => r.id !== id);
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("Attempt deleted from tracker.", "warn");
+}
+
+function updateTrackerSetting(field, val) {
+  const db = loadTrackerDB();
+  const num = parseFloat(val);
+  if (!isNaN(num)) {
+    db.settings[field] = num;
+    saveTrackerDB(db);
+    renderTrackerTab2();
+  }
+}
+
+function calcDailyStreak(records) {
+  if (!records.length) return 0;
+  const dates = Array.from(new Set(records.map(r => r.date))).sort().reverse();
+  let streak = 1;
+  for (let i = 0; i < dates.length - 1; i++) {
+    const d1 = new Date(dates[i] + "T00:00:00");
+    const d2 = new Date(dates[i + 1] + "T00:00:00");
+    if (Math.round((d1 - d2) / 86400000) === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function renderTrackerTab1() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+
+  if (!recs.length) {
+    document.getElementById("trkTab1").innerHTML = `
+      <div class="trk-card" style="text-align:center;padding:40px 20px;">
+        <h3 style="margin-bottom:8px;">No Attempts Logged Yet</h3>
+        <p style="color:#64748b;margin-bottom:16px;">Finish and submit any mock test (Attempt 1, Attempt 2, Day 3...) and your score will automatically appear here.</p>
+        <button class="btn-primary" onclick="closeTracker()">▶ Start Attempt 1 Now</button>
+      </div>`;
+    return;
+  }
+
+  const avgPct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const avgAcc = (recs.reduce((a, r) => a + r.accuracy, 0) / recs.length).toFixed(1);
+  const analysedCnt = recs.filter(r => r.analysed).length;
+
+  const rows = recs.map((r, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.dayLabel || r.platform || "Self CBT"}</td>
+      <td><strong>${r.chapter}</strong></td>
+      <td style="color:#15803d;font-weight:800;">${r.right}</td>
+      <td style="color:#dc2626;font-weight:800;">${r.wrong}</td>
+      <td>${r.attempted}</td>
+      <td>${r.unattempted}</td>
+      <td><strong>${r.score}</strong></td>
+      <td>${r.totalMarks}</td>
+      <td>${r.accuracy}%</td>
+      <td><strong>${r.scorePct}%</strong></td>
+      <td style="text-align:center;">
+        <button class="hdr-btn" style="padding:3px 9px;" onclick="toggleRecordAnalysed('${r.id}')">${r.analysed ? "✔" : "❌"}</button>
+      </td>
+      <td>${r.date}</td>
+      <td><input class="note-input" value="${String(r.notes || "").replace(/"/g, "&quot;")}" onchange="updateRecordNote('${r.id}', this.value)" placeholder="Add weak areas..."></td>
+      <td><button class="icon-action" onclick="deleteRecordConfirm('${r.id}')" title="Delete">🗑</button></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab1").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">
+        <span>📋 Chapter-Wise &amp; Daily Attempt Log (Auto-Updated on Every Submit)</span>
+        <span style="font-size:12px;color:#64748b;">Yellow Notes cells save instantly • Click ❌ to mark Analysis ✔</span>
+      </div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead>
+            <tr>
+              <th>Mock / Attempt</th><th>Day / Platform</th><th>Chapter / Test Name</th>
+              <th>Right</th><th>Wrong</th><th>Attempted</th><th>Unatt.</th>
+              <th>Score</th><th>Total</th><th>Accuracy</th><th>Score %</th>
+              <th>Analysis</th><th>Date</th><th>Important Notes / Weak Areas</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr class="sum-row">
+              <td colspan="3">★ SUMMARY — Total Logged: ${recs.length}</td>
+              <td>${recs.reduce((a,r)=>a+r.right,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.wrong,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.attempted,0)}</td>
+              <td>${recs.reduce((a,r)=>a+r.unattempted,0)}</td>
+              <td colspan="2">Avg Score %:</td>
+              <td>${avgAcc}%</td>
+              <td>${avgPct}%</td>
+              <td style="text-align:center;">${analysedCnt} ✔</td>
+              <td colspan="3">Streak: 🔥 ${calcDailyStreak(recs)} day(s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function buildLineChartSVG(labels, seriesList, yMax = 100, unit = "%") {
+  const W = 460, H = 200, padL = 38, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = labels.length;
+  const xAt = i => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+  let grid = "";
+  for (let t = 0; t <= 4; t++) {
+    const val = Math.round((yMax / 4) * t);
+    const y = yAt(val);
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${val}${unit}</text>`;
+  }
+
+  let paths = "";
+  seriesList.forEach(s => {
+    const pts = s.data.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+    paths += `<polyline fill="none" stroke="${s.color}" stroke-width="${s.width || 2.3}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} points="${pts}"/>`;
+    if (!s.noDots) {
+      s.data.forEach((v, i) => {
+        paths += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.5" fill="${s.color}" stroke="#fff" stroke-width="1.2"/>`;
+      });
+    }
+  });
+
+  const step = Math.max(1, Math.ceil(n / 8));
+  let xLbls = "";
+  labels.forEach((lbl, i) => {
+    if (i % step === 0 || i === n - 1) {
+      xLbls += `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#64748b">${lbl}</text>`;
+    }
+  });
+
+  const legend = seriesList.map(s =>
+    `<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#334155;margin-right:12px;"><span style="width:12px;height:3px;background:${s.color};display:inline-block;"></span>${s.name}</span>`
+  ).join("");
+
+  return `<div>${legend}</div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      ${grid}${paths}${xLbls}
+    </svg>`;
+}
+
+function buildStackedBarSVG(recs) {
+  const recent = recs.slice(-10);
+  const W = 460, H = 200, padL = 34, padR = 12, padT = 16, padB = 32;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = Math.min(28, (plotW / Math.max(1, recent.length)) * 0.62);
+
+  let bars = "";
+  recent.forEach((r, i) => {
+    const total = Math.max(1, r.right + r.wrong + r.unattempted);
+    const x = padL + (i + 0.5) * (plotW / recent.length) - barW / 2;
+    const hR = (r.right / total) * plotH;
+    const hW = (r.wrong / total) * plotH;
+    const hU = (r.unattempted / total) * plotH;
+    let y = padT + plotH;
+
+    y -= hR; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hR}" fill="#16a34a"/>`;
+    y -= hW; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hW}" fill="#dc2626"/>`;
+    y -= hU; bars += `<rect x="${x}" y="${y}" width="${barW}" height="${hU}" fill="#cbd5e1"/>`;
+    bars += `<text x="${x + barW/2}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#64748b">#${recs.length - recent.length + i + 1}</text>`;
+  });
+
+  return `<div style="font-size:11.5px;font-weight:700;display:flex;gap:12px;color:#334155;">
+      <span><span class="dot g"></span> Right</span>
+      <span><span class="dot r"></span> Wrong</span>
+      <span><span class="dot" style="background:#cbd5e1;"></span> Unattempted</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;margin-top:6px;">
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#94a3b8" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+}
+
+function buildDonutSVG(right, wrong, unatt) {
+  const total = Math.max(1, right + wrong + unatt);
+  const R = 54, C = 2 * Math.PI * R;
+  const pR = (right / total) * C;
+  const pW = (wrong / total) * C;
+  const pU = (unatt / total) * C;
+  return `
+  <div style="display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:6px 0;">
+    <svg width="144" height="144" viewBox="0 0 144 144">
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#16a34a" stroke-width="20" stroke-dasharray="${pR} ${C}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#dc2626" stroke-width="20" stroke-dasharray="${pW} ${C}" stroke-dashoffset="${-pR}" transform="rotate(-90 72 72)"/>
+      <circle cx="72" cy="72" r="${R}" fill="none" stroke="#94a3b8" stroke-width="20" stroke-dasharray="${pU} ${C}" stroke-dashoffset="${-(pR+pW)}" transform="rotate(-90 72 72)"/>
+      <text x="72" y="69" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${Math.round((right/total)*100)}%</text>
+      <text x="72" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Right Share</text>
+    </svg>
+    <div style="font-size:13px;line-height:1.9;font-weight:700;">
+      <div style="color:#15803d;">● Right: ${right} (${Math.round((right/total)*100)}%)</div>
+      <div style="color:#dc2626;">● Wrong: ${wrong} (${Math.round((wrong/total)*100)}%)</div>
+      <div style="color:#64748b;">● Unattempted: ${unatt} (${Math.round((unatt/total)*100)}%)</div>
+    </div>
+  </div>`;
+}
+
+function renderTrackerTab2() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab2").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit at least 1 test to unlock all 5 interactive trend charts.</div>`;
+    return;
+  }
+
+  const avgScorePct = (recs.reduce((a, r) => a + r.scorePct, 0) / recs.length).toFixed(1);
+  const bestScorePct = Math.max(...recs.map(r => r.scorePct)).toFixed(1);
+  const lowScorePct = Math.min(...recs.map(r => r.scorePct)).toFixed(1);
+  const totR = recs.reduce((a, r) => a + r.right, 0);
+  const totW = recs.reduce((a, r) => a + r.wrong, 0);
+  const totU = recs.reduce((a, r) => a + r.unattempted, 0);
+  const overallAcc = (totR + totW) > 0 ? ((totR / (totR + totW)) * 100).toFixed(1) : "0.0";
+  const streak = calcDailyStreak(recs);
+  const analysed = recs.filter(r => r.analysed).length;
+
+  const labels = recs.map((_, i) => `#${i + 1}`);
+  const scores = recs.map(r => r.scorePct);
+  const ma3 = scores.map((_, i) => {
+    const slice = scores.slice(Math.max(0, i - 2), i + 1);
+    return Number((slice.reduce((a, b) => a + b, 0) / slice.length).toFixed(1));
+  });
+  const targetArr = scores.map(() => target);
+  const accArr = recs.map(r => r.accuracy);
+
+  const byChap = {};
+  recs.forEach(r => {
+    if (!byChap[r.chapter]) byChap[r.chapter] = [];
+    byChap[r.chapter].push(r.scorePct);
+  });
+  const chapBarHtml = Object.entries(byChap).map(([ch, arr]) => {
+    const avg = (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+    const col = avg >= target ? "#16a34a" : avg >= target - 15 ? "#f59e0b" : "#dc2626";
+    return `<div style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;">
+        <span>${ch} (${arr.length} att.)</span><span>${avg}%</span>
+      </div>
+      <div style="height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+        <div style="height:100%;width:${Math.min(100, Math.max(0, avg))}%;background:${col};"></div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("trkTab2").innerHTML = `
+    <div class="trk-card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div><strong>⚙ Tracker Settings</strong> <span style="font-size:12px;color:#64748b;">(Changes refresh charts immediately)</span></div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:12.5px;font-weight:700;">Target Score %:
+          <input type="number" min="10" max="100" value="${target}" style="width:65px;padding:4px 7px;border:1.5px solid #cbd5e1;border-radius:6px;margin-left:4px;" onchange="updateTrackerSetting('targetPct', this.value)">
+        </label>
+        <span style="font-size:12.5px;color:#475569;font-weight:700;">Negative Marking: <strong>−1/3 (RRB NTPC)</strong></span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-box"><div class="kpi-lbl">Total Attempts</div><div class="kpi-val">${recs.length}</div><div class="kpi-sub">🔥 Streak: ${streak} day(s)</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Avg Score %</div><div class="kpi-val" style="color:var(--primary)">${avgScorePct}%</div><div class="kpi-sub">Target: ${target}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Best / Lowest</div><div class="kpi-val" style="color:var(--green)">${bestScorePct}%</div><div class="kpi-sub">Lowest: ${lowScorePct}%</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Overall Accuracy</div><div class="kpi-val">${overallAcc}%</div><div class="kpi-sub">${totR} Right / ${totW} Wrong</div></div>
+      <div class="kpi-box"><div class="kpi-lbl">Analysed (✔)</div><div class="kpi-val">${analysed}/${recs.length}</div><div class="kpi-sub">${Math.round((analysed/recs.length)*100)}% reviewed</div></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-box">
+        <h4>1. Score % Trend: Actual vs 3-Attempt Moving Avg vs Target</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Actual %", data: scores, color: "#3b28cc" },
+          { name: "3-Att Avg", data: ma3, color: "#16a34a", noDots: true },
+          { name: "Target", data: targetArr, color: "#dc2626", dash: "5,4", noDots: true, width: 1.7 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>2. Accuracy % Trend</h4>
+        ${buildLineChartSVG(labels, [
+          { name: "Accuracy %", data: accArr, color: "#0284c7" },
+          { name: "80% Goal", data: accArr.map(()=>80), color: "#f59e0b", dash: "5,4", noDots: true, width: 1.6 }
+        ])}
+      </div>
+      <div class="chart-box">
+        <h4>3. Right vs Wrong vs Unattempted (Last 10 Attempts)</h4>
+        ${buildStackedBarSVG(recs)}
+      </div>
+      <div class="chart-box">
+        <h4>4. Overall Question Mix (All Attempts)</h4>
+        ${buildDonutSVG(totR, totW, totU)}
+      </div>
+      <div class="chart-box" style="grid-column: 1 / -1;">
+        <h4>5. Chapter-Wise Average Score %</h4>
+        ${chapBarHtml}
+      </div>
+    </div>
+  `;
+}
+
+function renderTrackerTab3() {
+  const db = loadTrackerDB();
+  const recs = db.records;
+  const target = db.settings.targetPct || 60;
+
+  if (!recs.length) {
+    document.getElementById("trkTab3").innerHTML = `<div class="trk-card" style="text-align:center;padding:36px;">Submit tests to generate your automatic Overall vs Last 5 vs Last 3 performance report.</div>`;
+    return;
+  }
+
+  const calcStats = arr => {
+    const n = arr.length;
+    const avgScore = arr.reduce((a, r) => a + r.scorePct, 0) / n;
+    const high = Math.max(...arr.map(r => r.scorePct));
+    const low = Math.min(...arr.map(r => r.scorePct));
+    const avgAcc = arr.reduce((a, r) => a + r.accuracy, 0) / n;
+    const avgR = arr.reduce((a, r) => a + r.right, 0) / n;
+    const avgW = arr.reduce((a, r) => a + r.wrong, 0) / n;
+    return { n, avgScore, high, low, avgAcc, avgR, avgW, gap: avgScore - target };
+  };
+
+  const stAll = calcStats(recs);
+  const st5 = calcStats(recs.slice(-5));
+  const st3 = calcStats(recs.slice(-3));
+
+  const chapTotals = {};
+  recs.forEach(r => {
+    if (!chapTotals[r.chapter]) chapTotals[r.chapter] = [];
+    chapTotals[r.chapter].push(r.scorePct);
+  });
+  let weakestChap = "", weakestAvg = 101;
+  Object.entries(chapTotals).forEach(([ch, arr]) => {
+    const avg = arr.reduce((a,b)=>a+b,0)/arr.length;
+    if (avg < weakestAvg) { weakestAvg = avg; weakestChap = ch; }
+  });
+
+  const insights = [];
+  insights.push({
+    cls: stAll.gap >= 0 ? "good" : "warn",
+    text: stAll.gap >= 0
+      ? `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>+${stAll.gap.toFixed(1)}% ABOVE</strong> your ${target}% cut-off target. Keep the consistency!`
+      : `<strong>Target Status:</strong> Your overall average (${stAll.avgScore.toFixed(1)}%) is <strong>${Math.abs(stAll.gap).toFixed(1)}% BELOW</strong> your ${target}% target. Cut down wrong answers and revise weak chapters.`
+  });
+
+  if (recs.length >= 2) {
+    const diff = st3.avgScore - stAll.avgScore;
+    insights.push({
+      cls: diff > 1 ? "good" : diff < -1 ? "bad" : "",
+      text: diff > 1
+        ? `<strong>Recent Momentum (Last 3):</strong> Improving! Your last ${st3.n} attempts average <strong>+${diff.toFixed(1)}% higher</strong> than your overall average.`
+        : diff < -1
+          ? `<strong>Recent Momentum (Last 3):</strong> Dip detected — your last ${st3.n} attempts average <strong>${Math.abs(diff).toFixed(1)}% lower</strong> than your overall average.`
+          : `<strong>Recent Momentum (Last 3):</strong> Steady form — recent scores closely match your overall average.`
+    });
+  }
+
+  insights.push({
+    cls: stAll.avgAcc < 80 ? "bad" : "good",
+    text: stAll.avgAcc < 80
+      ? `<strong>Accuracy Alert:</strong> Average accuracy is <strong>${stAll.avgAcc.toFixed(1)}%</strong> (below 80%). Avoid blind guesses — every wrong answer deducts 1/3 mark.`
+      : `<strong>Accuracy Strength:</strong> Strong accuracy at <strong>${stAll.avgAcc.toFixed(1)}%</strong> — now focus on speed inside the 30-second timer.`
+  });
+
+  if (weakestChap) {
+    insights.push({
+      cls: "warn",
+      text: `<strong>Focus Area:</strong> Lowest average is in <strong>${weakestChap}</strong> (${weakestAvg.toFixed(1)}%). Re-attempt this chapter daily for 7 days to lock in speed and accuracy.`
+    });
+  }
+
+  const last5Rows = recs.slice(-5).map(r => `
+    <tr>
+      <td>${r.date}</td><td><strong>${r.chapter}</strong> (Att ${r.chapterAttempt || 1})</td>
+      <td>${r.right}</td><td>${r.wrong}</td><td>${r.unattempted}</td>
+      <td><strong>${r.score}/${r.totalMarks}</strong></td><td><strong>${r.scorePct}%</strong></td><td>${r.accuracy}%</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("trkTab3").innerHTML = `
+    <div class="trk-card">
+      <div class="trk-card-title">🏆 1 · OVERALL vs LAST 5 vs LAST 3 ATTEMPTS</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Metric</th><th>Overall (${stAll.n})</th><th>Last 5 (${st5.n})</th><th>Last 3 (${st3.n})</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Average Score %</strong></td><td>${stAll.avgScore.toFixed(1)}%</td><td>${st5.avgScore.toFixed(1)}%</td><td>${st3.avgScore.toFixed(1)}%</td></tr>
+            <tr><td>Highest Score %</td><td>${stAll.high.toFixed(1)}%</td><td>${st5.high.toFixed(1)}%</td><td>${st3.high.toFixed(1)}%</td></tr>
+            <tr><td>Lowest Score %</td><td>${stAll.low.toFixed(1)}%</td><td>${st5.low.toFixed(1)}%</td><td>${st3.low.toFixed(1)}%</td></tr>
+            <tr><td>Gap to Target (${target}%)</td><td>${stAll.gap >= 0 ? "+" : ""}${stAll.gap.toFixed(1)}%</td><td>${st5.gap >= 0 ? "+" : ""}${st5.gap.toFixed(1)}%</td><td>${st3.gap >= 0 ? "+" : ""}${st3.gap.toFixed(1)}%</td></tr>
+            <tr><td>Average Accuracy %</td><td>${stAll.avgAcc.toFixed(1)}%</td><td>${st5.avgAcc.toFixed(1)}%</td><td>${st3.avgAcc.toFixed(1)}%</td></tr>
+            <tr><td>Avg Right / Wrong</td><td>${stAll.avgR.toFixed(1)} / ${stAll.avgW.toFixed(1)}</td><td>${st5.avgR.toFixed(1)} / ${st5.avgW.toFixed(1)}</td><td>${st3.avgR.toFixed(1)} / ${st3.avgW.toFixed(1)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">💡 2 · AUTO-WRITTEN ANALYSIS — WHAT YOUR NUMBERS SAY</div>
+      <div class="insight-list">
+        ${insights.map(i => `<div class="insight-item ${i.cls}">${i.text}</div>`).join("")}
+      </div>
+    </div>
+
+    <div class="trk-card">
+      <div class="trk-card-title">🕒 3 · LAST 5 ATTEMPTS BREAKDOWN</div>
+      <div class="table-wrap">
+        <table class="trk-tbl">
+          <thead><tr><th>Date</th><th>Chapter / Mock</th><th>Right</th><th>Wrong</th><th>Skipped</th><th>Score</th><th>Score %</th><th>Accuracy</th></tr></thead>
+          <tbody>${last5Rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openExternalMockModal() {
+  openModal(
+    "+ Log External Mock (Testbook / RBE / SelectionWay)",
+    `<div class="form-grid">
+      <div class="form-field"><label>Platform</label><input id="extPlatform" value="RBE / Testbook"></div>
+      <div class="form-field"><label>Date</label><input id="extDate" type="date" value="${getTodayStr()}"></div>
+      <div class="form-field full"><label>Mock / Chapter Name</label><input id="extName" placeholder="e.g. RRB NTPC Full Mock 5"></div>
+      <div class="form-field"><label>Right</label><input id="extRight" type="number" min="0" value="60"></div>
+      <div class="form-field"><label>Wrong</label><input id="extWrong" type="number" min="0" value="10"></div>
+      <div class="form-field"><label>Total Marks</label><input id="extTotal" type="number" min="1" value="100"></div>
+      <div class="form-field"><label>Weak Areas / Notes</label><input id="extNotes" placeholder="e.g. LPG Reforms, Schemes"></div>
+    </div>`,
+    `<button class="hdr-btn" onclick="closeModal()">Cancel</button>
+     <button class="btn-primary" onclick="saveExternalMock()">Save to Tracker</button>`
+  );
+}
+
+function saveExternalMock() {
+  const platform = document.getElementById("extPlatform").value.trim() || "External";
+  const date = document.getElementById("extDate").value || getTodayStr();
+  const chapter = document.getElementById("extName").value.trim() || "Full Length Mock";
+  const right = Math.max(0, parseInt(document.getElementById("extRight").value) || 0);
+  const wrong = Math.max(0, parseInt(document.getElementById("extWrong").value) || 0);
+  const totalMarks = Math.max(1, parseInt(document.getElementById("extTotal").value) || 100);
+  const notes = document.getElementById("extNotes").value.trim();
+
+  const db = loadTrackerDB();
+  const attempted = right + wrong;
+  const unattempted = Math.max(0, totalMarks - attempted);
+  const score = Number((right - wrong * (db.settings.negMark || 1/3)).toFixed(2));
+  const accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
+  const scorePct = Number(Math.max(0, (score / totalMarks) * 100).toFixed(1));
+  const chapAtt = db.records.filter(r => r.chapter === chapter).length + 1;
+
+  db.records.push({
+    id: "ext_" + Date.now(),
+    attemptNo: db.records.length + 1,
+    chapterAttempt: chapAtt,
+    dayLabel: platform,
+    platform,
+    chapter,
+    right, wrong, attempted, unattempted,
+    score, totalMarks, accuracy, scorePct,
+    analysed: false, date, timeSec: 0, notes
+  });
+  saveTrackerDB(db);
+  closeModal();
+  switchTrackerTab(activeTrackerTab);
+  showToast("✔ External mock added to tracker!", "success");
+}
+
+function exportTrackerCSV() {
+  const db = loadTrackerDB();
+  if (!db.records.length) { showToast("No records to export yet.", "warn"); return; }
+  const headers = ["Sl","Attempt","Day/Platform","Chapter/Mock","Right","Wrong","Attempted","Unattempted","Score","TotalMarks","Accuracy%","Score%","Analysed","Date","Notes"];
+  const lines = [headers.join(",")];
+  db.records.forEach((r, i) => {
+    const row = [
+      i+1, r.chapterAttempt||1, `"${(r.dayLabel||"").replace(/"/g,'""')}"`, `"${(r.chapter||"").replace(/"/g,'""')}"`,
+      r.right, r.wrong, r.attempted, r.unattempted, r.score, r.totalMarks, r.accuracy, r.scorePct,
+      r.analysed ? "YES" : "NO", r.date, `"${(r.notes||"").replace(/"/g,'""')}"`
+    ];
+    lines.push(row.join(","));
+  });
+  downloadBlob(lines.join("\n"), `Sk_Attarul_Mock_Tracker_${getTodayStr()}.csv`, "text/csv;charset=utf-8;");
+  showToast("⬇ Tracker exported as CSV!", "success");
+}
+
+function backupTrackerJSON() {
+  const db = loadTrackerDB();
+  downloadBlob(JSON.stringify(db, null, 2), `Sk_Attarul_Tracker_Backup_${getTodayStr()}.json`, "application/json");
+  showToast("💾 JSON backup downloaded!", "success");
+}
+
+function importTrackerJSON(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const incoming = JSON.parse(e.target.result);
+      if (!incoming || !Array.isArray(incoming.records)) throw new Error("Invalid file");
+      const db = loadTrackerDB();
+      const existingIds = new Set(db.records.map(r => r.id));
+      let added = 0;
+      incoming.records.forEach(r => {
+        if (!existingIds.has(r.id)) { db.records.push(r); added++; }
+      });
+      db.records.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveTrackerDB(db);
+      switchTrackerTab(activeTrackerTab);
+      showToast(`📂 Merged ${added} record(s) from backup!`, "success");
+    } catch (err) {
+      showToast("Invalid tracker JSON file.", "warn");
+    }
+    ev.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 100);
+}
+
+/* ============================================================================
+   11. QUESTION PAPER, INSTRUCTIONS & MODAL UTILITIES
+   ============================================================================ */
+function openQuestionPaperModal() {
+  const list = questions.map((q, i) => `
+    <div style="padding:10px 0;border-bottom:1px solid #e2e8f0;">
+      <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:3px;">Q${i+1} (${q.chapter} • PDF Q${q.id})</div>
+      <div style="font-size:14px;line-height:1.5;">${currentLang === "hi" ? q.q_hi : q.q_en}</div>
+    </div>
+  `).join("");
+  openModal("📄 Full Question Paper", list, `<button class="btn-primary" onclick="closeModal()">Close</button>`);
+}
+
+function openInstructionsModal() {
+  openModal(
+    "ℹ CBT Exam & 30-Second Timer Instructions",
+    `<ul style="padding-left:18px;line-height:1.8;font-size:14px;color:#334155;">
+      <li><strong>Marking Scheme:</strong> +1 mark for every correct answer, −0.33 (1/3) mark deducted for every wrong answer, 0 for unattempted.</li>
+      <li><strong>Strict 30-Second Auto-Advance:</strong> Every Economics question has strictly <strong>30 seconds (00:30)</strong>. At <code>00:00</code>, the question locks (🔒) and automatically advances to the next unlocked question.</li>
+      <li><strong>10-Second Graphic Revision Cards:</strong> After submitting, every question displays keyword flow-chips, a custom inline SVG diagram, and 2 related exam facts in both EN &amp; HI.</li>
+      <li><strong>Automatic Daily Tracker:</strong> Every submitted test automatically logs Attempt 1, Attempt 2, Day 3... into <strong>📊 My Tracker</strong> (<code>sk_attarul_cbt_master_tracker_v1</code>) with 5 offline SVG charts and Last 3 vs Last 5 analysis.</li>
+    </ul>`,
+    `<button class="btn-primary" onclick="closeModal()">Got It</button>`
+  );
+}
+
+function openModal(title, bodyHtml, footerHtml, allowClose = true) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = bodyHtml;
+  document.getElementById("modalFooter").innerHTML = footerHtml;
+  document.getElementById("modalCloseBtn").classList.toggle("hidden", !allowClose);
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+}
+
+// Start Test 5 on load
+initTest("ALL");
+</script>
+</body>
+</html>
