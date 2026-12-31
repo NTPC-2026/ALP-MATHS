@@ -1062,19 +1062,19 @@
     var s = String(raw === undefined || raw === null ? '' : raw);
     if (!s) return '';
     // Decode double-escaped math/diagram tags if stored escaped in sheet
-    if (/&lt;\s*\/?(?:span|sup|sub|br|b|strong|i|em|u|div|p|svg|img|table|tr|td|th)/i.test(s)) {
+    if (/&lt;\s*\/?(?:span|sup|sub|br|b|strong|i|em|u|div|p|svg|img|table|tr|td|th)\b/i.test(s)) {
       var ta = document.createElement('textarea');
       ta.innerHTML = s;
       s = ta.value;
     }
     // Check if content actually contains safe formatting/math/SVG HTML tags
-    var hasHtmlTags = /<\s*\/?(?:span|sup|sub|br|b|strong|i|em|u|div|p|svg|g|path|rect|circle|line|text|tspan|polygon|polyline|defs|marker|lineargradient|stop|img|table|thead|tbody|tr|td|th|ul|ol|li|code|mark|small|hr)/i.test(s);
+    var hasHtmlTags = /<\s*\/?(?:span|sup|sub|br|b|strong|i|em|u|div|p|svg|g|path|rect|circle|line|text|tspan|polygon|polyline|defs|marker|lineargradient|stop|img|table|thead|tbody|tr|td|th|ul|ol|li|code|mark|small|hr)\b/i.test(s);
     if (!hasHtmlTags) return esc(s);
     // Strip any unsafe scripts, iframes, or inline event handlers while keeping math & SVG intact
-    s = s.replace(/<\s*(script|iframe|object|embed|form|meta|link)[\s\S]*?<\s*\/\s*\s*>/gi, '');
-    s = s.replace(/<\s*(script|iframe|object|embed|meta|link)[^>]*\/?>/gi, '');
+    s = s.replace(/<\s*(script|iframe|object|embed|form|meta|link)\b[\s\S]*?<\s*\/\s*\1\s*>/gi, '');
+    s = s.replace(/<\s*(script|iframe|object|embed|meta|link)\b[^>]*\/?>/gi, '');
     s = s.replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
-    s = s.replace(/(href|src|xlink:href)\s*=\s*(?:"\s*javascript:[^"]*"|'\s*javascript:[^']*')/gi, '');
+    s = s.replace(/\b(href|src|xlink:href)\s*=\s*(?:"\s*javascript:[^"]*"|'\s*javascript:[^']*')/gi, '');
     return s;
   }
   function fmtMMSS(sec) {
