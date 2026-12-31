@@ -935,8 +935,47 @@
       solHi = solHi + '<br/><b>Trick:</b> ' + trickHi;
     }
 
-    var diagram = raw.svg || raw.diagram || raw.diagram_svg || raw.figure || raw.fig || raw.visual || raw.svg_en || '';
-    if(raw.img && !diagram) diagram = '<img src="' + escHtml(raw.img) + '" style="max-width:100%;border-radius:8px"/>';
+    function looksLikeSolutionGraphic(htmlStr, correctOptText){
+      var s = String(htmlStr || '');
+      if(!s) return false;
+      if(/[✓✔✅☑]|&#10003;|&#10004;|&#x2713;|&#x2714;/i.test(s)) return true;
+      var plain = s.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      if(/\b(?:decoded|final|answer|ans|solution|sol|trick|shortcut|correct|hence|therefore|result|step\s*1|key\s*fact)\s*[:=]/i.test(plain)) return true;
+      if(/\b(?:correct\s+answer|final\s+answer)\b/i.test(plain)) return true;
+      var cNorm = normKey(correctOptText);
+      var pNorm = normKey(plain);
+      if(cNorm && cNorm.length >= 2){
+        var escC = cNorm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        if(new RegExp('(?:=|→|->|=>|⇒)\\s*' + escC + '(?:\\b|$)', 'i').test(plain.toLowerCase().replace(/[^a-z0-9\u0900-\u097f=→>⇒\-\s]+/g, ' '))) return true;
+        if(/(?:#10b981|#059669|#16a34a|#22c55e|#15803d|#dcfce7|#ecfdf5|#d1fae5)/i.test(s) && pNorm.indexOf(cNorm) !== -1) return true;
+      }
+      return false;
+    }
+
+    var rawQDiag = String(raw.q_svg || raw.qSvg || raw.q_diagram || raw.qDiagram || raw.questionSvg || raw.question_svg || raw.q_img || raw.qImg || '').trim();
+    if(raw.img && !rawQDiag) rawQDiag = '<img src="' + escHtml(raw.img) + '" style="max-width:100%;border-radius:8px"/>';
+
+    // Master HTML Template stores post-submit explanation cards in svg / visual / diagram -> keep for Review/Solution ONLY!
+    var rawSolDiag = String(raw.sol_svg || raw.solSvg || raw.sol_diagram || raw.solDiagram || raw.svg || raw.visual || raw.diagram || raw.diagram_svg || raw.svg_en || raw.figure || raw.fig || '').trim();
+    var qDiagram = '';
+    var solDiagram = rawSolDiag;
+
+    if(rawQDiag){
+      if(looksLikeSolutionGraphic(rawQDiag, optsEn[ans])){
+        if(!solDiagram) solDiagram = rawQDiag;
+      } else {
+        qDiagram = rawQDiag;
+      }
+    } else if(rawSolDiag && !raw.sol_svg && !raw.solSvg && !raw.sol_diagram && !raw.solDiagram && !raw.visual){
+      // Only promote figure/svg/diagram to live question if Q explicitly asks about a figure AND graphic has zero answer spoilers
+      var qPlain = en + ' ' + hi;
+      var asksAboutFigure = /\b(?:given\s+figure|following\s+figure|above\s+figure|below\s+figure|in\s+the\s+figure|shown\s+(?:in|below|above)|mirror\s+image|water\s+image|embedded\s+figure|paper\s+fold|venn\s+diagram|pie\s+chart|bar\s+graph|histogram|line\s+graph|following\s+table|given\s+table|dice\s+positions?|figure\s+below)\b|आकृति|दिए\s+गए\s+चित्र|निम्नलिखित\s+चित्र|दर्पण\s+प्रतिबिंब|जल\s+प्रतिबिंब/i.test(qPlain);
+      var alreadyHasInlineVisual = /<(?:svg|img)\b/i.test(qPlain);
+      if(asksAboutFigure && !alreadyHasInlineVisual && !looksLikeSolutionGraphic(rawSolDiag, optsEn[ans])){
+        qDiagram = rawSolDiag;
+        solDiagram = '';
+      }
+    }
 
     var fp = normKey(en).slice(0, 140) + '|' + normKey(optsEn[ans]).slice(0, 40);
     return {
@@ -952,7 +991,8 @@
       ans: ans,
       solEn: String(solEn || '').trim(),
       solHi: String(solHi || solEn || '').trim(),
-      diagram: String(diagram || '').trim()
+      qDiagram: qDiagram,
+      solDiagram: solDiagram
     };
   }
 
@@ -1365,8 +1405,8 @@
     $('qText').innerHTML = qTxt;
 
     var diag = $('qDiagram');
-    if(q.diagram){
-      diag.innerHTML = q.diagram;
+    if(q.qDiagram){
+      diag.innerHTML = q.qDiagram;
       diag.classList.remove('hidden');
     } else {
       diag.innerHTML = '';
@@ -1482,7 +1522,8 @@
           userAns: ans,
           solEn: q.solEn,
           solHi: q.solHi,
-          diagram: q.diagram
+          qDiagram: q.qDiagram,
+          solDiagram: q.solDiagram
         });
       }
     });
@@ -1561,9 +1602,9 @@
             + '<div class="rev-head"><span>Q' + (idx+1) + ' &#8226; ' + badge + ' &#8226; &#9201; ' + (state.qTimes[idx]||0) + 's</span>'
             + '<span class="rev-tag">' + escHtml(q.sourceLabel) + ' &#8226; ' + escHtml(q.sourceTest.slice(0,48)) + '</span></div>'
             + '<div style="font-weight:700;margin-bottom:6px">' + qTxt + '</div>'
-            + (q.diagram ? '<div class="q-diagram">' + q.diagram + '</div>' : '')
+            + (q.qDiagram ? '<div class="q-diagram">' + q.qDiagram + '</div>' : '')
             + '<div class="rev-opts">' + optHtml + '</div>'
-            + (sol ? '<div class="rev-sol"><b>Solution:</b> ' + sol + '</div>' : '')
+            + ((sol || q.solDiagram) ? '<div class="rev-sol">' + (sol ? ('<b>Solution:</b> ' + sol) : '<b>Visual Solution:</b>') + (q.solDiagram ? ('<div class="q-diagram" style="margin-top:8px">' + q.solDiagram + '</div>') : '') + '</div>' : '')
             + '</div>';
     });
     $('reviewList').innerHTML = shown ? html : '<div style="padding:20px;text-align:center;color:#64748b;font-weight:700">No questions in this filter.</div>';
@@ -1636,8 +1677,8 @@
           qKey: qKey,
           subject: m.subject || sName,
           sourceTest: m.sourceTest || chapterName,
-          q_en: m.en + (m.diagram ? ('<div class="q-diagram">' + m.diagram + '</div>') : ''),
-          q_hi: (m.hi || m.en) + (m.diagram ? ('<div class="q-diagram">' + m.diagram + '</div>') : ''),
+          q_en: m.en + (m.qDiagram ? ('<div class="q-diagram">' + m.qDiagram + '</div>') : ''),
+          q_hi: (m.hi || m.en) + (m.qDiagram ? ('<div class="q-diagram">' + m.qDiagram + '</div>') : ''),
           optA_en: oe[0] || '',
           optB_en: oe[1] || '',
           optC_en: oe[2] || '',
@@ -1647,7 +1688,7 @@
           optC_hi: oh[2] || oe[2] || '',
           optD_hi: oh[3] || oe[3] || '',
           correctOpt: letters[m.ans] || 'A',
-          solution: solStr
+          solution: solStr + (m.solDiagram ? ('<div class="q-diagram">' + m.solDiagram + '</div>') : '')
         });
       });
     });
