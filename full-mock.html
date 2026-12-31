@@ -688,15 +688,26 @@
     return null;
   }
 
-  // ==================== SANDBOXED QUESTION EXTRACTOR ====================
-  function defaultF(n, d){ return '<span class="frac"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; }
-  function defaultR(x){ return '<span class="sqrt">&#8730;<span class="sqrt-rad">' + x + '</span></span>'; }
-  function defaultP(b, e){ return b + '<sup>' + e + '</sup>'; }
-  function defaultSup(x){ return '<sup>' + x + '</sup>'; }
-  function defaultSub(x){ return '<sub>' + x + '</sub>'; }
+  // ==================== SANDBOXED QUESTION EXTRACTOR (ALL UPLOADED FORMATS) ====================
+  var DEFAULT_HELPERS = {
+    F: function(n, d){ return '<span class="frac"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; },
+    R: function(x){ return '<span class="sqrt">&#8730;<span class="sqrt-rad">' + x + '</span></span>'; },
+    P: function(b, e){ return b + '<sup>' + e + '</sup>'; },
+    M: function(w, n, d){ return w + '<span class="frac"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>'; },
+    sup: function(x){ return '<sup>' + x + '</sup>'; },
+    sub: function(x){ return '<sub>' + x + '</sub>'; }
+  };
 
-  function extractBracketedArray(code, openBracketPos){
-    var i = openBracketPos, n = code.length, depth = 0;
+  function resolveTestFetchUrl(fileStr){
+    var s = String(fileStr || '').trim();
+    if(/^https?:\/\//i.test(s)) return s;
+    s = s.replace(/^\.?\//, '');
+    var safePath = /%[0-9A-Fa-f]{2}/.test(s) ? s : encodeURI(s);
+    return (location.hostname.indexOf('github.io') !== -1) ? ('./' + safePath) : (REPO_ORIGIN + safePath);
+  }
+
+  function extractBracketedBlock(code, openPos, openCh, closeCh){
+    var i = openPos, n = code.length, depth = 0;
     while(i < n){
       var c = code[i];
       if(c === '/' && code[i+1] === '/'){
@@ -713,15 +724,26 @@
         var q = c; i++;
         while(i < n && code[i] !== q){
           if(code[i] === '\\'){ i += 2; continue; }
+          if(q === '`' && code[i] === '$' && code[i+1] === '{'){
+            // Skip nested template expression safely
+            var td = 1; i += 2;
+            while(i < n && td > 0){
+              if(code[i] === '\\'){ i += 2; continue; }
+              if(code[i] === '{') td++;
+              else if(code[i] === '}') td--;
+              i++;
+            }
+            continue;
+          }
           i++;
         }
         i++;
         continue;
       }
-      if(c === '[') depth++;
-      else if(c === ']'){
+      if(c === openCh) depth++;
+      else if(c === closeCh){
         depth--;
-        if(depth === 0) return code.slice(openBracketPos, i + 1);
+        if(depth === 0) return code.slice(openPos, i + 1);
       }
       i++;
     }
@@ -730,51 +752,79 @@
 
   function extractHelperDecls(scriptPrefix){
     var decls = [];
-    // Capture tiny pure math/SVG helper functions defined before ALL_QUESTIONS (e.g. F, R, frac, sqrt, svg...)
+    var unsafeRe = /\b(?:document|window|localStorage|sessionStorage|fetch|XMLHttpRequest|addEventListener|setInterval|setTimeout|location|navigator|history|alert|confirm|prompt)\b/;
+
+    // 1. Safe pure helper function declarations (function F(...), function R(...), function svg... etc.)
     var fnRe = /function\s+([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*\{/g;
     var m;
     while((m = fnRe.exec(scriptPrefix)) !== null){
       var fnName = m[1];
-      if(/^(?:init|render|start|show|submit|save|load|tick|update|sync|fetch|build|open|close|toggle)/i.test(fnName)) continue;
+      if(/^(?:init|render|start|show|submit|save|load|tick|update|sync|fetch|build|open|close|toggle|go|next|prev|select|clear|mark|finish|reset|export|import|play|stop)/i.test(fnName)) continue;
       var pos = m.index + m[0].length - 1;
-      var depth = 0, i = pos, n = scriptPrefix.length;
-      while(i < n){
-        var c = scriptPrefix[i];
-        if(c === "'" || c === '"' || c === '`'){
-          var q = c; i++;
-          while(i < n && scriptPrefix[i] !== q){ i += (scriptPrefix[i]==='\\'?2:1); }
-          i++; continue;
-        }
-        if(c === '{') depth++;
-        else if(c === '}'){
-          depth--;
-          if(depth === 0){
-            var body = scriptPrefix.slice(m.index, i + 1);
-            if(body.length < 3000 && !/document\.|window\.|localStorage|fetch\(|XMLHttpRequest/i.test(body)){
-              decls.push(body);
-            }
-            break;
-          }
-        }
-        i++;
+      var body = extractBracketedBlock(scriptPrefix, pos, '{', '}');
+      if(body && body.length < 4000 && !unsafeRe.test(body)){
+        decls.push(scriptPrefix.slice(m.index, pos) + body);
       }
     }
-    var arrowRe = /(?:const|let|var)\s+([A-Z]|frac|sqrt|sup|sub|pow|mix|M|P|S|D|B)\s*=\s*(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>[^;\n]+;?/g;
-    while((m = arrowRe.exec(scriptPrefix)) !== null){
-      if(!/document\.|window\.|localStorage|fetch\(/i.test(m[0])) decls.push(m[0]);
+
+    // 2. Safe arrow / string / SVG helper constants (converted const/let -> var so re-declaration NEVER throws SyntaxError!)
+    var varRe = /(?:^|[;\n])\s*(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*/g;
+    while((m = varRe.exec(scriptPrefix)) !== null){
+      var vName = m[1];
+      if(/^(?:ALL_QUESTIONS|QUESTIONS|RAW_QUESTIONS|QUIZ_DATA|quizData|questions|state|qState|TEST_META|timer|curIdx|idx)$/i.test(vName)) continue;
+      var valStart = m.index + m[0].length;
+      var ch = scriptPrefix[valStart];
+      var expr = '';
+      if(ch === '`' || ch === "'" || ch === '"'){
+        var qi = valStart + 1, nn = scriptPrefix.length;
+        while(qi < nn && scriptPrefix[qi] !== ch){
+          if(scriptPrefix[qi] === '\\'){ qi += 2; continue; }
+          qi++;
+        }
+        expr = scriptPrefix.slice(valStart, qi + 1);
+      } else {
+        // Single-line arrow function or short expression up to semicolon or newline
+        var lineEnd = scriptPrefix.indexOf('\n', valStart);
+        if(lineEnd === -1) lineEnd = scriptPrefix.length;
+        var snippet = scriptPrefix.slice(valStart, lineEnd).trim();
+        if(snippet.indexOf('=>') !== -1 && snippet.indexOf('{') === -1){
+          expr = snippet.replace(/;+$/, '');
+        } else if(snippet.indexOf('=>') !== -1 && snippet.indexOf('{') !== -1){
+          var bPos = scriptPrefix.indexOf('{', valStart);
+          var blk = extractBracketedBlock(scriptPrefix, bPos, '{', '}');
+          if(blk) expr = scriptPrefix.slice(valStart, bPos) + blk;
+        }
+      }
+      if(expr && expr.length < 4000 && !unsafeRe.test(expr)){
+        decls.push('var ' + vName + ' = ' + expr + ';');
+      }
     }
     return decls.join('\n');
   }
 
-  function parseAnswerIndex(raw, optsCount){
+  function parseAnswerIndex(raw, optsEn, optsHi){
     if(typeof raw === 'number' && !isNaN(raw)){
-      if(raw >= 0 && raw < optsCount) return Math.floor(raw);
-      if(raw >= 1 && raw <= optsCount) return Math.floor(raw) - 1;
+      if(raw >= 0 && raw < 4) return Math.floor(raw);
+      if(raw >= 1 && raw <= 4) return Math.floor(raw) - 1;
     }
-    var s = String(raw == null ? '' : raw).trim().toUpperCase();
-    if(/^[0-3]$/.test(s)) return parseInt(s, 10);
-    if(/^[A-D]$/.test(s)) return s.charCodeAt(0) - 65;
-    if(s === '4') return 3;
+    var s = String(raw == null ? '' : raw).trim();
+    if(!s) return -1;
+    var up = s.toUpperCase().replace(/^[\(\[]\s*|\s*[\)\]]$/g, '').replace(/^OPTION\s+/i, '').trim();
+    if(/^[0-3]$/.test(up)) return parseInt(up, 10);
+    if(/^[A-D]$/.test(up)) return up.charCodeAt(0) - 65;
+    if(up === '4') return 3;
+    // Match answer text directly against options if ans holds option text
+    var normS = normKey(s);
+    if(normS && Array.isArray(optsEn)){
+      for(var i=0;i<optsEn.length;i++){
+        if(normKey(optsEn[i]) === normS) return i;
+      }
+    }
+    if(normS && Array.isArray(optsHi)){
+      for(var j=0;j<optsHi.length;j++){
+        if(normKey(optsHi[j]) === normS) return j;
+      }
+    }
     return -1;
   }
 
@@ -782,11 +832,20 @@
     if(!raw || typeof raw !== 'object') return null;
 
     var en = '', hi = '';
-    if(raw.q && typeof raw.q === 'object'){ en = raw.q.en || raw.q.EN || ''; hi = raw.q.hi || raw.q.HI || ''; }
-    else if(raw.question && typeof raw.question === 'object'){ en = raw.question.en || ''; hi = raw.question.hi || ''; }
-    else {
-      en = raw.qEn || raw.en || raw.questionEn || (typeof raw.q === 'string' ? raw.q : '') || (typeof raw.question === 'string' ? raw.question : '') || raw.text || '';
-      hi = raw.qHi || raw.hi || raw.questionHi || '';
+    if(raw.q && typeof raw.q === 'object'){
+      en = raw.q.en || raw.q.EN || raw.q.text || '';
+      hi = raw.q.hi || raw.q.HI || '';
+    } else if(raw.question && typeof raw.question === 'object'){
+      en = raw.question.en || raw.question.EN || '';
+      hi = raw.question.hi || raw.question.HI || '';
+    } else {
+      en = raw.q_en || raw.qEn || raw.qEN || raw.en || raw.EN
+        || raw.question_en || raw.questionEn || raw.questionEN
+        || (typeof raw.q === 'string' ? raw.q : '')
+        || (typeof raw.question === 'string' ? raw.question : '')
+        || raw.text || raw.stem || '';
+      hi = raw.q_hi || raw.qHi || raw.qHI || raw.hi || raw.HI
+        || raw.question_hi || raw.questionHi || raw.questionHI || '';
     }
     en = String(en || '').trim();
     hi = String(hi || '').trim();
@@ -801,18 +860,35 @@
       optsEn = raw.options.en || raw.options.EN || null;
       optsHi = raw.options.hi || raw.options.HI || null;
     } else {
-      var cand = raw.optsEn || raw.optionsEn || (Array.isArray(raw.opts) ? raw.opts : null) || (Array.isArray(raw.options) ? raw.options : null) || (Array.isArray(raw.o) ? raw.o : null);
-      if(Array.isArray(cand)){
-        if(cand.length && typeof cand[0] === 'object' && cand[0] !== null){
-          optsEn = cand.map(function(x){ return String(x.en || x.text || x.label || ''); });
-          optsHi = cand.map(function(x){ return String(x.hi || x.en || x.text || ''); });
+      var candEn = raw.opts_en || raw.optsEn || raw.optsEN
+        || raw.options_en || raw.optionsEn || raw.optionsEN
+        || raw.opt_en || raw.optEn || raw.optEN
+        || (Array.isArray(raw.opts) ? raw.opts : null)
+        || (Array.isArray(raw.options) ? raw.options : null)
+        || (Array.isArray(raw.o) ? raw.o : null);
+
+      if(Array.isArray(candEn)){
+        if(candEn.length && typeof candEn[0] === 'object' && candEn[0] !== null){
+          optsEn = candEn.map(function(x){ return String(x.en || x.EN || x.text || x.label || ''); });
+          optsHi = candEn.map(function(x){ return String(x.hi || x.HI || x.en || x.text || ''); });
         } else {
-          optsEn = cand.map(function(x){ return String(x == null ? '' : x); });
+          optsEn = candEn.map(function(x){ return String(x == null ? '' : x); });
         }
+      } else if(raw.optA_en !== undefined && raw.optD_en !== undefined){
+        optsEn = [raw.optA_en, raw.optB_en, raw.optC_en, raw.optD_en].map(function(x){ return String(x == null ? '' : x); });
+      } else if(raw.optA !== undefined && raw.optD !== undefined){
+        optsEn = [raw.optA, raw.optB, raw.optC, raw.optD].map(function(x){ return String(x == null ? '' : x); });
       }
+
       if(!optsHi){
-        var candHi = raw.optsHi || raw.optionsHi || null;
-        if(Array.isArray(candHi)) optsHi = candHi.map(function(x){ return String(x == null ? '' : x); });
+        var candHi = raw.opts_hi || raw.optsHi || raw.optsHI
+          || raw.options_hi || raw.optionsHi || raw.optionsHI
+          || raw.opt_hi || raw.optHi || raw.optHI || null;
+        if(Array.isArray(candHi)){
+          optsHi = candHi.map(function(x){ return String(x == null ? '' : x); });
+        } else if(raw.optA_hi !== undefined && raw.optD_hi !== undefined){
+          optsHi = [raw.optA_hi, raw.optB_hi, raw.optC_hi, raw.optD_hi].map(function(x){ return String(x == null ? '' : x); });
+        }
       }
     }
 
@@ -823,19 +899,43 @@
     var ansRaw = (raw.ans !== undefined) ? raw.ans
                : (raw.answer !== undefined) ? raw.answer
                : (raw.correct !== undefined) ? raw.correct
+               : (raw.correctOpt !== undefined) ? raw.correctOpt
+               : (raw.correct_opt !== undefined) ? raw.correct_opt
                : (raw.correctIndex !== undefined) ? raw.correctIndex
-               : (raw.a !== undefined) ? raw.a : raw.right;
-    var ans = parseAnswerIndex(ansRaw, 4);
+               : (raw.correct_index !== undefined) ? raw.correct_index
+               : (raw.ans_idx !== undefined) ? raw.ans_idx
+               : (raw.right !== undefined) ? raw.right
+               : ((typeof raw.a === 'number' || /^[A-D0-4]$/i.test(String(raw.a||''))) ? raw.a : undefined);
+    var ans = parseAnswerIndex(ansRaw, optsEn, optsHi);
     if(ans < 0 || ans > 3) return null;
 
     var solEn = '', solHi = '';
-    if(raw.sol && typeof raw.sol === 'object'){ solEn = raw.sol.en || ''; solHi = raw.sol.hi || ''; }
-    else if(raw.explanation && typeof raw.explanation === 'object'){ solEn = raw.explanation.en || ''; solHi = raw.explanation.hi || ''; }
-    else {
-      solEn = raw.solEn || raw.explanationEn || (typeof raw.sol === 'string' ? raw.sol : '') || (typeof raw.explanation === 'string' ? raw.explanation : '') || raw.exp || raw.solution || '';
-      solHi = raw.solHi || raw.explanationHi || '';
+    if(raw.sol && typeof raw.sol === 'object'){
+      solEn = raw.sol.en || raw.sol.EN || '';
+      solHi = raw.sol.hi || raw.sol.HI || '';
+    } else if(raw.explanation && typeof raw.explanation === 'object'){
+      solEn = raw.explanation.en || raw.explanation.EN || '';
+      solHi = raw.explanation.hi || raw.explanation.HI || '';
+    } else {
+      solEn = raw.sol_en || raw.solEn || raw.solEN
+        || raw.solution_en || raw.solutionEn || raw.explanation_en || raw.explanationEn || raw.exp_en
+        || (typeof raw.sol === 'string' ? raw.sol : '')
+        || (typeof raw.solution === 'string' ? raw.solution : '')
+        || (typeof raw.explanation === 'string' ? raw.explanation : '')
+        || raw.exp || raw.facts || '';
+      solHi = raw.sol_hi || raw.solHi || raw.solHI
+        || raw.solution_hi || raw.solutionHi || raw.explanation_hi || raw.explanationHi || raw.exp_hi || '';
     }
-    var diagram = raw.svg || raw.diagram || raw.figure || raw.visual || '';
+    var trick = raw.trick || raw.trick_en || '';
+    if(trick && String(solEn).indexOf(String(trick)) === -1){
+      solEn = solEn ? (solEn + '<br/><b>Trick:</b> ' + trick) : ('<b>Trick:</b> ' + trick);
+    }
+    var trickHi = raw.trick_hi || trick || '';
+    if(trickHi && solHi && String(solHi).indexOf(String(trickHi)) === -1){
+      solHi = solHi + '<br/><b>Trick:</b> ' + trickHi;
+    }
+
+    var diagram = raw.svg || raw.diagram || raw.diagram_svg || raw.figure || raw.fig || raw.visual || raw.svg_en || '';
     if(raw.img && !diagram) diagram = '<img src="' + escHtml(raw.img) + '" style="max-width:100%;border-radius:8px"/>';
 
     var fp = normKey(en).slice(0, 140) + '|' + normKey(optsEn[ans]).slice(0, 40);
@@ -856,24 +956,66 @@
     };
   }
 
+  function evalArrayLiteralSafe(arrLiteral, helpers){
+    var prelude = 'var F=_D.F, R=_D.R, P=_D.P, M=_D.M, sup=_D.sup, sub=_D.sub, frac=_D.F, sqrt=_D.R, pow=_D.P, mix=_D.M;\n';
+    // Tier 1: With test's own helper functions/SVG constants (var-safe, zero re-declaration error!)
+    try{
+      var r1 = new Function('_D', prelude + helpers + '\nreturn (' + arrLiteral + ');');
+      var res1 = r1(DEFAULT_HELPERS);
+      if(Array.isArray(res1) && res1.length) return res1;
+    }catch(e1){}
+    // Tier 2: With default helpers only
+    try{
+      var r2 = new Function('_D', prelude + '\nreturn (' + arrLiteral + ');');
+      var res2 = r2(DEFAULT_HELPERS);
+      if(Array.isArray(res2) && res2.length) return res2;
+    }catch(e2){}
+    // Tier 3: Per-object fallback so 1 bad expression never breaks the whole test file
+    var objs = [], idx = 1, n = arrLiteral.length;
+    while(idx < n){
+      var ch = arrLiteral[idx];
+      if(ch === '{'){
+        var objLit = extractBracketedBlock(arrLiteral, idx, '{', '}');
+        if(objLit){
+          try{
+            var ro = new Function('_D', prelude + helpers + '\nreturn (' + objLit + ');');
+            var item = ro(DEFAULT_HELPERS);
+            if(item && typeof item === 'object') objs.push(item);
+          }catch(e3){
+            try{
+              var ro2 = new Function('_D', prelude + '\nreturn (' + objLit + ');');
+              var item2 = ro2(DEFAULT_HELPERS);
+              if(item2 && typeof item2 === 'object') objs.push(item2);
+            }catch(e4){}
+          }
+          idx += objLit.length;
+          continue;
+        }
+      }
+      idx++;
+    }
+    return objs;
+  }
+
   function extractQuestionsFromHtml(htmlText, meta){
     var scriptRe = /<script\b[^>]*>([\s\S]*?)<\/script>/ig;
     var m, found = [];
-    var varRe = /(?:const|let|var|window\.)\s*(?:ALL_QUESTIONS|QUESTIONS|RAW_QUESTIONS|QUIZ_DATA|quizData|questionsData|QUESTIONS_DATA|questions|MCQS)\s*=\s*\[/i;
+    var namedRe = /(?:(?:const|let|var)\s+|window\.)?(?:ALL_QUESTIONS|RAW_QUESTIONS|QUESTIONS_DATA|TEST_QUESTIONS|MOCK_QUESTIONS|QUIZ_DATA|quizData|questionsData|QUESTIONS|questions|Q_BANK|Q_LIST|MCQS|BANK)\s*=\s*\[/ig;
+    var anyArrRe = /=\s*\[/g;
 
     while((m = scriptRe.exec(htmlText)) !== null){
       var js = m[1] || '';
       if(js.length < 60) continue;
-      var vm = varRe.exec(js);
-      if(!vm) continue;
-      var arrStart = vm.index + vm[0].length - 1;
-      var arrLiteral = extractBracketedArray(js, arrStart);
-      if(!arrLiteral) continue;
 
-      var helpers = extractHelperDecls(js.slice(0, vm.index));
-      try{
-        var runner = new Function('F','R','P','sup','sub','frac','sqrt', helpers + '\nreturn (' + arrLiteral + ');');
-        var rawArr = runner(defaultF, defaultR, defaultP, defaultSup, defaultSub, defaultF, defaultR);
+      // Try named question arrays first
+      namedRe.lastIndex = 0;
+      var vm;
+      while((vm = namedRe.exec(js)) !== null){
+        var arrStart = vm.index + vm[0].length - 1;
+        var arrLit = extractBracketedBlock(js, arrStart, '[', ']');
+        if(!arrLit || arrLit.length < 40) continue;
+        var helpers = extractHelperDecls(js.slice(0, vm.index));
+        var rawArr = evalArrayLiteralSafe(arrLit, helpers);
         if(Array.isArray(rawArr) && rawArr.length){
           rawArr.forEach(function(item){
             var q = normalizeQuestion(item, meta);
@@ -881,15 +1023,33 @@
           });
           if(found.length) return found;
         }
-      }catch(err){}
+      }
+
+      // Fallback: scan any array literal in this script whose head looks like question objects
+      anyArrRe.lastIndex = 0;
+      var am;
+      while((am = anyArrRe.exec(js)) !== null){
+        var aStart = am.index + am[0].length - 1;
+        var head = js.slice(aStart, aStart + 1200);
+        if(!/(?:q_en|qEn|opts_en|optsEn|optsEN|options_en|opts|options|correctOpt|ans\s*:)/i.test(head)) continue;
+        var aLit = extractBracketedBlock(js, aStart, '[', ']');
+        if(!aLit || aLit.length < 60) continue;
+        var h2 = extractHelperDecls(js.slice(0, am.index));
+        var rArr2 = evalArrayLiteralSafe(aLit, h2);
+        if(Array.isArray(rArr2) && rArr2.length){
+          rArr2.forEach(function(item){
+            var q = normalizeQuestion(item, meta);
+            if(q) found.push(q);
+          });
+          if(found.length) return found;
+        }
+      }
     }
     return found;
   }
 
   function fetchTestFileQuestions(fileInfo, sectionName, sourceLabel){
-    var relUrl = './' + encodeURI(fileInfo.file);
-    var absUrl = REPO_ORIGIN + encodeURI(fileInfo.file);
-    var url = (location.hostname.indexOf('github.io') !== -1) ? relUrl : absUrl;
+    var url = resolveTestFetchUrl(fileInfo.file);
     return fetch(url).then(function(r){
       if(!r.ok) throw new Error('HTTP ' + r.status);
       return r.text();
@@ -1435,6 +1595,10 @@
     });
   }
 
+  function stripHtmlPlain(s){
+    return String(s || '').replace(/<br\s*\/?>/ig, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
   async function syncResultToGoogleSheet(summary, mistakesBySubj){
     var cfg = getSyncConfig();
     var statusEl = $('syncResultTxt');
@@ -1460,38 +1624,42 @@
       notes: 'Auto-assembled 100-Q CBT-1 Full Mock (Maths 30 + Reasoning 30 + GA/CA 40)'
     };
 
-    try{
-      await postJsonSafe(cfg.url, { pin: cfg.pin, record: rec });
-      var totalMistakes = 0;
-      var subjs = Object.keys(mistakesBySubj);
-      for(var i=0;i<subjs.length;i++){
-        var sName = subjs[i];
-        var mList = mistakesBySubj[sName];
-        if(!mList.length) continue;
-        totalMistakes += mList.length;
-        await postJsonSafe(cfg.url, {
-          pin: cfg.pin,
-          action: 'saveMistakes',
-          subject: sName,
-          sourceTest: chapterName,
-          mistakes: mList.map(function(m){
-            return {
-              q: m.en,
-              qHi: m.hi,
-              opts: m.optsEn,
-              optsHi: m.optsHi,
-              ans: m.ans,
-              sol: m.solEn,
-              solHi: m.solHi,
-              svg: m.diagram,
-              subject: m.subject,
-              sourceTest: m.sourceTest,
-              status: m.status
-            };
-          })
+    var letters = ['A','B','C','D'];
+    var allMistakes = [];
+    Object.keys(mistakesBySubj).forEach(function(sName){
+      (mistakesBySubj[sName] || []).forEach(function(m){
+        var oe = m.optsEn || ['','','',''];
+        var oh = m.optsHi || oe;
+        var solStr = m.solEn || m.solHi || '';
+        var qKey = (m.subject || sName) + '|' + normKey(m.en).slice(0, 120);
+        allMistakes.push({
+          qKey: qKey,
+          subject: m.subject || sName,
+          sourceTest: m.sourceTest || chapterName,
+          q_en: m.en + (m.diagram ? ('<div class="q-diagram">' + m.diagram + '</div>') : ''),
+          q_hi: (m.hi || m.en) + (m.diagram ? ('<div class="q-diagram">' + m.diagram + '</div>') : ''),
+          optA_en: oe[0] || '',
+          optB_en: oe[1] || '',
+          optC_en: oe[2] || '',
+          optD_en: oe[3] || '',
+          optA_hi: oh[0] || oe[0] || '',
+          optB_hi: oh[1] || oe[1] || '',
+          optC_hi: oh[2] || oe[2] || '',
+          optD_hi: oh[3] || oe[3] || '',
+          correctOpt: letters[m.ans] || 'A',
+          solution: solStr
         });
-      }
-      statusEl.textContent = '✅ Synced to Mock_Tracker (FULL LENGTH) & pushed ' + totalMistakes + ' wrong/skipped Qs to 3× Mistake Bank!';
+      });
+    });
+
+    try{
+      await postJsonSafe(cfg.url, {
+        pin: cfg.pin,
+        action: 'syncTestWithMistakes',
+        record: rec,
+        mistakes: allMistakes
+      });
+      statusEl.textContent = '✅ Synced to Mock_Tracker (FULL LENGTH) & pushed ' + allMistakes.length + ' wrong/skipped Qs to 3× Mistake Bank!';
       try{ window.parent.postMessage({ type: 'cbt_test_submitted', scorePct: summary.scorePct }, '*'); }catch(e){}
     }catch(err){
       statusEl.textContent = '⚠️ Offline: Scorecard ready above (could not reach Google Sheet right now).';
