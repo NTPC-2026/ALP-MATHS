@@ -228,6 +228,42 @@
     .pal-pane.open{transform:translateX(0)}
     .mob-pal-btn{display:inline-flex}
   }
+
+  /* ================= SAVED PAST MOCKS ARCHIVE ================= */
+  .arch-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+  .arch-head h2{margin-bottom:0}
+  .arch-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .arch-btn{border:1.5px solid var(--border);background:#fff;color:#1e293b;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:800}
+  .arch-btn:hover{border-color:var(--blue);color:var(--blue)}
+  .arch-empty{padding:16px 18px;border-radius:12px;background:#f8fafc;border:1.5px dashed #cbd5e1;color:#475569;font-size:13px;line-height:1.55}
+  .arch-list{display:flex;flex-direction:column;gap:10px}
+  .arch-item{background:#f8fafc;border:1.5px solid #cbd5e1;border-left:5px solid var(--blue);border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;transition:border-color .15s,box-shadow .15s}
+  .arch-item:hover{border-color:var(--blue);box-shadow:0 4px 14px rgba(37,99,235,.1)}
+  .arch-main{flex:1;min-width:240px}
+  .arch-title{font-size:14.5px;font-weight:800;color:var(--nav);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .arch-date{font-size:11.5px;font-weight:700;color:#64748b}
+  .arch-stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;font-weight:700}
+  .arch-pill{padding:2px 8px;border-radius:999px;background:#e2e8f0;color:#1e293b}
+  .arch-pill.sc{background:#dbeafe;color:#1d4ed8}
+  .arch-pill.ok{background:#d1fae5;color:#065f46}
+  .arch-pill.bad{background:#fee2e2;color:#991b1b}
+  .arch-pill.sk{background:#fef3c7;color:#92400e}
+  .arch-secs{font-size:11.5px;color:#475569;margin-top:5px}
+  .arch-acts{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .arch-open-btn{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;border-radius:9px;padding:9px 14px;font-size:12.5px;font-weight:800}
+  .arch-open-btn:hover{filter:brightness(1.08)}
+  .arch-del-btn{background:#fff;color:#dc2626;border:1.5px solid #fecaca;border-radius:9px;padding:8px 11px;font-size:12.5px;font-weight:800}
+  .arch-del-btn:hover{background:#fef2f2;border-color:#dc2626}
+  .arch-toast{margin-top:10px;padding:8px 12px;border-radius:9px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;font-size:12.5px;font-weight:700}
+
+  @media print{
+    body{background:#fff !important}
+    .lobby-wrap,.exam-shell,.modal-bg,.rev-filters,#syncResultBar,.no-print{display:none !important}
+    .res-wrap{display:block !important;max-width:100% !important;margin:0 !important;padding:0 !important}
+    .res-hero,.rev-card,.ro,.arch-pill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .rev-card{break-inside:avoid;page-break-inside:avoid}
+  }
+
 </style>
 </head>
 <body>
@@ -337,7 +373,24 @@
       <button class="btn-sec" id="lobbyFsBtn" title="Enter Full Screen on Tablet" type="button">&#x26F6; Full Screen</button>
       <button class="btn-sec" id="rebuildPaperBtn" type="button">&#8635; Fresh Random Paper</button>
       <button class="btn-sec" id="resetSeenBtn" title="Clear anti-repeat history so older questions can reappear" type="button">&#128260; Reset Seen (<span id="seenCountLbl">0</span>)</button>
+      <button class="btn-sec" id="jumpArchiveBtn" title="View saved past scorecards and full 100-question papers" type="button">&#128218; Saved Mocks (<span id="archCountBtnLbl">0</span>)</button>
     </div>
+  </div>
+
+  <!-- SAVED PAST MOCKS ARCHIVE (PERMANENT OFFLINE SCORECARDS + 100-Q PAPERS) -->
+  <div class="lobby-card" id="archiveCard">
+    <div class="arch-head">
+      <h2>&#128218; Saved Past Scorecards &amp; Full 100-Q Papers (<span id="archCountLbl">0</span>)</h2>
+      <div class="arch-tools">
+        <button class="arch-btn" id="exportArchBtn" title="Download all saved scorecards and 100-Q papers as a JSON backup file" type="button">&#128190; Backup JSON</button>
+        <button class="arch-btn" id="importArchBtn" title="Restore or merge a previously exported JSON backup" type="button">&#128194; Restore JSON</button>
+        <input type="file" id="importArchFile" accept=".json,application/json" class="hidden"/>
+      </div>
+    </div>
+    <div id="archiveListContainer">
+      <div class="arch-empty">Loading saved full mocks...</div>
+    </div>
+    <div class="arch-toast hidden" id="archToast"></div>
   </div>
 </div>
 
@@ -448,8 +501,11 @@
     <div class="sync-bar" id="syncResultBar">
       <span id="syncResultTxt">&#9729; Syncing score to Mock_Tracker &amp; wrong/skipped Qs to 3&#215; Mistake Bank...</span>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="eh-btn" href="https://ntpc-2026.github.io/ALP-MATHS/mistake-bank.html" style="text-decoration:none">&#129504; Open Mistake Bank</a>
-        <button class="eh-btn" id="newMockFromResBtn" type="button">&#8635; Take New 100-Q Mock</button>
+        <button class="eh-btn" id="resLangBtn" type="button">EN / &#2361;&#2367;&#2306;&#2342;&#2368;</button>
+        <button class="eh-btn" id="printResBtn" type="button">&#128424; Save PDF / Print</button>
+        <a class="eh-btn" href="https://ntpc-2026.github.io/ALP-MATHS/mistake-bank.html" style="text-decoration:none">&#129504; Mistake Bank</a>
+        <button class="eh-btn" id="backToLobbyBtn" type="button">&#8592; Lobby &amp; Past Mocks</button>
+        <button class="eh-btn" id="newMockFromResBtn" type="button">&#8635; New 100-Q Mock</button>
       </div>
     </div>
   </div>
@@ -503,6 +559,18 @@
   </div>
 </div>
 
+<!-- ==================== DELETE ARCHIVED MOCK MODAL ==================== -->
+<div class="modal-bg" id="delArchModal">
+  <div class="modal-box">
+    <div class="modal-head"><span>Delete Saved Mock</span><button class="eh-btn" id="closeDelArchModal" type="button">&#10005;</button></div>
+    <div class="modal-body" id="delArchBody">Are you sure you want to delete this saved scorecard &amp; 100-question paper from this device? (Your Google Sheet record is not affected.)</div>
+    <div class="modal-foot">
+      <button class="btn-act" id="cancelDelArchBtn" type="button">Cancel</button>
+      <button class="btn-act" id="confirmDelArchBtn" style="background:#dc2626;color:#fff;border-color:#dc2626" type="button">Delete From Device</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   'use strict';
@@ -541,7 +609,11 @@
     hallSimEndMs: 0,
     hallSimTotalSec: 0,
     hallBellFiredKey: '',
-    pendingAutoStart: false
+    pendingAutoStart: false,
+    archiveCache: [],
+    viewSnapshot: null,
+    viewingArchive: false,
+    pendingDeleteId: null
   };
 
   function $(id){ return document.getElementById(id); }
@@ -1474,14 +1546,234 @@
     return m + 'm ' + s + 's';
   }
 
+  // ==================== PERMANENT OFFLINE ARCHIVE (INDEXEDDB + LOCALSTORAGE FALLBACK) ====================
+  var ARCH_DB_NAME = 'cbt_fullmock_archive_db_v1';
+  var ARCH_STORE   = 'mocks';
+  var ARCH_LS_KEY  = 'cbt_fullmock_archive_ls_v1';
+
+  function openArchiveDb(){
+    return new Promise(function(resolve, reject){
+      if(!window.indexedDB){ reject(new Error('No IndexedDB')); return; }
+      try{
+        var req = indexedDB.open(ARCH_DB_NAME, 1);
+        req.onupgradeneeded = function(ev){
+          var db = ev.target.result;
+          if(!db.objectStoreNames.contains(ARCH_STORE)){
+            db.createObjectStore(ARCH_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = function(ev){ resolve(ev.target.result); };
+        req.onerror   = function(ev){ reject(ev.target.error || new Error('IDB open error')); };
+      }catch(e){ reject(e); }
+    });
+  }
+
+  function lsReadArchive(){
+    try{
+      var arr = JSON.parse(localStorage.getItem(ARCH_LS_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    }catch(e){ return []; }
+  }
+  function lsWriteArchive(arr){
+    try{
+      var trimmed = arr.slice(0, 6);
+      localStorage.setItem(ARCH_LS_KEY, JSON.stringify(trimmed));
+      return true;
+    }catch(e){ return false; }
+  }
+
+  async function archiveSaveSnapshot(snap){
+    try{
+      var db = await openArchiveDb();
+      await new Promise(function(resolve, reject){
+        var tx = db.transaction(ARCH_STORE, 'readwrite');
+        tx.objectStore(ARCH_STORE).put(snap);
+        tx.oncomplete = function(){ resolve(); };
+        tx.onerror = function(e){ reject(e.target.error || new Error('IDB write error')); };
+      });
+      return 'indexeddb';
+    }catch(e){
+      var list = lsReadArchive().filter(function(x){ return x && x.id !== snap.id; });
+      list.unshift(snap);
+      return lsWriteArchive(list) ? 'localstorage' : 'failed';
+    }
+  }
+
+  async function archiveLoadAll(){
+    var out = [];
+    try{
+      var db = await openArchiveDb();
+      out = await new Promise(function(resolve, reject){
+        var tx = db.transaction(ARCH_STORE, 'readonly');
+        var req = tx.objectStore(ARCH_STORE).getAll();
+        req.onsuccess = function(){ resolve(req.result || []); };
+        req.onerror   = function(e){ reject(e.target.error || new Error('IDB read error')); };
+      });
+    }catch(e){
+      out = lsReadArchive();
+    }
+    if(!Array.isArray(out)) out = [];
+    out.sort(function(a, b){ return (b.submittedAt || 0) - (a.submittedAt || 0); });
+    state.archiveCache = out;
+    return out;
+  }
+
+  async function archiveDeleteById(id){
+    try{
+      var db = await openArchiveDb();
+      await new Promise(function(resolve, reject){
+        var tx = db.transaction(ARCH_STORE, 'readwrite');
+        tx.objectStore(ARCH_STORE).delete(id);
+        tx.oncomplete = function(){ resolve(); };
+        tx.onerror = function(e){ reject(e.target.error || new Error('IDB delete error')); };
+      });
+    }catch(e){
+      var list = lsReadArchive().filter(function(x){ return x && x.id !== id; });
+      lsWriteArchive(list);
+    }
+  }
+
+  function showArchToast(msg){
+    var el = $('archToast');
+    if(!el) return;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(el._tid);
+    el._tid = setTimeout(function(){ el.classList.add('hidden'); }, 4500);
+  }
+
+  function fmtDateIST(ms){
+    try{
+      return new Intl.DateTimeFormat('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', hour12: true
+      }).format(new Date(ms));
+    }catch(e){ return todayIST(); }
+  }
+
+  function secScoreStr(s){
+    if(!s || !s.total) return '0/0';
+    var sc = Math.round((s.right - s.wrong / 3) * 100) / 100;
+    return sc.toFixed(2) + '/' + s.total;
+  }
+
+  async function refreshArchiveUI(){
+    var list = await archiveLoadAll();
+    var c1 = $('archCountLbl'), c2 = $('archCountBtnLbl');
+    if(c1) c1.textContent = String(list.length);
+    if(c2) c2.textContent = String(list.length);
+
+    var box = $('archiveListContainer');
+    if(!box) return;
+    if(!list.length){
+      box.innerHTML = '<div class="arch-empty"><b>No saved full mock papers on this device yet.</b><br/>Starting with your next submission, every completed <b>Scorecard, Section-Wise Table, and complete 100-Question Paper + Visual Solutions</b> will be permanently saved right here so you can reopen or export as PDF anytime—even after closing Chrome.</div>';
+      return;
+    }
+
+    var html = '<div class="arch-list">';
+    list.forEach(function(m){
+      var sum = m.summary || {};
+      var ss  = m.secStats || {};
+      var when = m.submittedAt ? fmtDateIST(m.submittedAt) : (m.date || '');
+      var scStr = (typeof sum.score === 'number' ? sum.score.toFixed(2) : '0.00') + ' / ' + (sum.totalMarks || (m.paper ? m.paper.length : 100));
+      html += '<div class="arch-item">'
+            + '<div class="arch-main">'
+            + '<div class="arch-title"><span>&#127942; Full Mock #' + escHtml(m.examNum) + '</span><span class="arch-date">' + escHtml(when) + ' IST</span></div>'
+            + '<div class="arch-stats">'
+            + '<span class="arch-pill sc">Score: ' + escHtml(scStr) + ' (' + escHtml(sum.scorePct || 0) + '%)</span>'
+            + '<span class="arch-pill ok">&#10003; ' + escHtml(sum.right || 0) + '</span>'
+            + '<span class="arch-pill bad">&#10005; ' + escHtml(sum.wrong || 0) + '</span>'
+            + '<span class="arch-pill sk">Skip: ' + escHtml(sum.unattempted || 0) + '</span>'
+            + '<span class="arch-pill">Acc: ' + escHtml(sum.accuracy || 0) + '%</span>'
+            + '<span class="arch-pill">&#9201; ' + escHtml(fmtDur(sum.timeSec || 0)) + '</span>'
+            + '</div>'
+            + '<div class="arch-secs">Maths: <b>' + escHtml(secScoreStr(ss['Mathematics'])) + '</b> &#8226; Reasoning: <b>' + escHtml(secScoreStr(ss['General Intelligence & Reasoning'])) + '</b> &#8226; GA+CA: <b>' + escHtml(secScoreStr(ss['General Awareness'])) + '</b></div>'
+            + '</div>'
+            + '<div class="arch-acts">'
+            + '<button class="arch-open-btn" data-open-arch="' + escHtml(m.id) + '" type="button">&#128202; Scorecard + 100-Q Paper</button>'
+            + '<button class="arch-del-btn" data-del-arch="' + escHtml(m.id) + '" title="Delete from device" type="button">&#128465;</button>'
+            + '</div>'
+            + '</div>';
+    });
+    html += '</div>';
+    box.innerHTML = html;
+  }
+
+  function renderResultSnapshot(snap, opts){
+    opts = opts || {};
+    state.viewSnapshot = snap;
+    state.viewingArchive = !!opts.fromArchive;
+    state.activeRevFilter = 'all';
+
+    var sum = snap.summary || {};
+    var totalQs = sum.totalMarks || (snap.paper ? snap.paper.length : 100);
+    var scoreNum = (typeof sum.score === 'number') ? sum.score : 0;
+    var scorePct = (typeof sum.scorePct === 'number') ? sum.scorePct : 0;
+
+    $('lobbyScreen').classList.add('hidden');
+    $('examScreen').classList.add('hidden');
+    $('resultScreen').classList.remove('hidden');
+
+    $('resTitle').textContent = 'RRB NTPC UG CBT-1 Full Mock #' + snap.examNum + ' Scorecard';
+    var whenStr = snap.submittedAt ? fmtDateIST(snap.submittedAt) + ' IST' : (snap.date || '');
+    $('resSub').textContent = 'Candidate: Sk Attarul • ' + whenStr + ' • Exact +1 / −1/3 Evaluation';
+    $('resScoreBig').textContent = scoreNum.toFixed(2) + ' / ' + totalQs;
+    $('resVerdict').textContent = scorePct >= 85 ? '🔥 Selection Warrior Zone (' + scorePct + '%)'
+      : (scorePct >= 70 ? '💪 Strong Contender (' + scorePct + '% — push accuracy!)'
+      : '⚔️ Clear every wrong Q in Mistake Bank (' + scorePct + '%)');
+    $('rkRight').textContent = sum.right || 0;
+    $('rkWrong').textContent = sum.wrong || 0;
+    $('rkSkip').textContent  = sum.unattempted || 0;
+    $('rkAcc').textContent   = (sum.accuracy || 0) + '%';
+    $('rkTime').textContent  = fmtDur(sum.timeSec || 0);
+
+    var tbHtml = '';
+    var ss = snap.secStats || {};
+    ['Mathematics','General Intelligence & Reasoning','General Awareness','Current Affairs (inside GA)'].forEach(function(nm){
+      var s = ss[nm];
+      if(!s || !s.total) return;
+      var sc = Math.round((s.right - s.wrong/3)*100)/100;
+      var ac = s.att ? Math.round((s.right/s.att)*100) : 0;
+      var style = nm.indexOf('Current Affairs') !== -1 ? 'style="background:#f8fafc;color:#475569;font-style:italic"' : '';
+      tbHtml += '<tr '+style+'><td>'+escHtml(nm)+'</td><td>'+s.total+'</td><td>'+s.att+'</td><td style="color:#059669;font-weight:800">'+s.right+'</td><td style="color:#dc2626;font-weight:800">'+s.wrong+'</td><td>'+s.skip+'</td><td style="font-weight:800">'+sc.toFixed(2)+'</td><td>'+ac+'%</td><td>'+fmtDur(s.time)+'</td></tr>';
+    });
+    $('secSummaryBody').innerHTML = tbHtml;
+
+    // Update filter counts dynamically
+    var mCnt = (ss['Mathematics'] && ss['Mathematics'].total) || 0;
+    var rCnt = (ss['General Intelligence & Reasoning'] && ss['General Intelligence & Reasoning'].total) || 0;
+    var gCnt = (ss['General Awareness'] && ss['General Awareness'].total) || 0;
+    var cCnt = (ss['Current Affairs (inside GA)'] && ss['Current Affairs (inside GA)'].total) || 0;
+    var lblMap = {
+      all: 'All (' + totalQs + ')',
+      wrong: 'Wrong (' + (sum.wrong || 0) + ')',
+      skip: 'Skipped (' + (sum.unattempted || 0) + ')',
+      right: 'Correct (' + (sum.right || 0) + ')',
+      MATHS: 'Maths (' + mCnt + ')',
+      REASONING: 'Reasoning (' + rCnt + ')',
+      GA_ALL: 'GA + CA (' + gCnt + ')',
+      'CURRENT AFFAIRS': 'Current Affairs (' + cCnt + ')'
+    };
+    document.querySelectorAll('.rf-btn').forEach(function(b){
+      var k = b.getAttribute('data-rf');
+      if(lblMap[k]) b.textContent = lblMap[k];
+      b.classList.toggle('active', k === 'all');
+    });
+
+    if(opts.fromArchive){
+      $('syncResultTxt').textContent = '📚 Viewing Saved Offline Archive — Full Mock #' + snap.examNum + ' (' + whenStr + ')';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderReviewList();
+  }
+
   function finalizeExam(){
     if(state.submitted) return;
     state.submitted = true;
     clearInterval(state.timerId);
     try{ localStorage.setItem(COUNT_KEY, String(state.examNum)); }catch(e){}
     $('submitModal').classList.remove('open');
-    $('examScreen').classList.add('hidden');
-    $('resultScreen').classList.remove('hidden');
 
     // Save seen fingerprints so next full mock prefers fresh questions
     addSeenKeys(state.paper.map(function(q){ return q.fp; }));
@@ -1543,45 +1835,44 @@
     var attempted = right + wrong;
     var accuracy = attempted ? Math.round((right / attempted) * 1000) / 10 : 0;
     var elapsedSec = Math.min(90 * 60, Math.max(1, Math.round((Date.now() - state.startedAt) / 1000)));
-
-    $('resTitle').textContent = 'RRB NTPC UG CBT-1 Full Mock #' + state.examNum + ' Scorecard';
-    $('resScoreBig').textContent = scoreRounded.toFixed(2) + ' / ' + totalQs;
-    $('resVerdict').textContent = scorePct >= 85 ? '🔥 Selection Warrior Zone (' + scorePct + '%)'
-      : (scorePct >= 70 ? '💪 Strong Contender (' + scorePct + '% — push accuracy!)'
-      : '⚔️ Clear every wrong Q in Mistake Bank (' + scorePct + '%)');
-    $('rkRight').textContent = right;
-    $('rkWrong').textContent = wrong;
-    $('rkSkip').textContent  = skip;
-    $('rkAcc').textContent   = accuracy + '%';
-    $('rkTime').textContent  = fmtDur(elapsedSec);
-
-    // Section table
-    var tbHtml = '';
-    ['Mathematics','General Intelligence & Reasoning','General Awareness','Current Affairs (inside GA)'].forEach(function(nm){
-      var s = secStats[nm];
-      if(!s.total) return;
-      var sc = Math.round((s.right - s.wrong/3)*100)/100;
-      var ac = s.att ? Math.round((s.right/s.att)*100) : 0;
-      var style = nm.indexOf('Current Affairs') !== -1 ? 'style="background:#f8fafc;color:#475569;font-style:italic"' : '';
-      tbHtml += '<tr '+style+'><td>'+escHtml(nm)+'</td><td>'+s.total+'</td><td>'+s.att+'</td><td style="color:#059669;font-weight:800">'+s.right+'</td><td style="color:#dc2626;font-weight:800">'+s.wrong+'</td><td>'+s.skip+'</td><td style="font-weight:800">'+sc.toFixed(2)+'</td><td>'+ac+'%</td><td>'+fmtDur(s.time)+'</td></tr>';
-    });
-    $('secSummaryBody').innerHTML = tbHtml;
-
-    renderReviewList();
-    syncResultToGoogleSheet({
+    var summaryObj = {
       right: right, wrong: wrong, attempted: attempted, unattempted: skip,
       score: scoreRounded, totalMarks: totalQs, accuracy: accuracy, scorePct: scorePct,
       timeSec: elapsedSec
-    }, mistakesBySubj);
+    };
+
+    var snap = {
+      id: 'fullmock_' + state.examNum + '_' + Date.now(),
+      examNum: state.examNum,
+      date: todayIST(),
+      submittedAt: Date.now(),
+      caQuota: state.caQuota,
+      summary: summaryObj,
+      secStats: secStats,
+      paper: state.paper.slice(),
+      answers: state.answers.slice(),
+      qTimes: state.qTimes.slice()
+    };
+
+    renderResultSnapshot(snap, { fromArchive: false });
+
+    // Permanently save full scorecard + 100-Q paper locally so closing the tab never loses it
+    archiveSaveSnapshot(snap).then(function(){ refreshArchiveUI(); });
+
+    syncResultToGoogleSheet(summaryObj, mistakesBySubj);
   }
 
   function renderReviewList(){
+    var snap = state.viewSnapshot || { paper: state.paper, answers: state.answers, qTimes: state.qTimes };
+    var paper = snap.paper || [];
+    var answers = snap.answers || [];
+    var qTimes = snap.qTimes || [];
     var f = state.activeRevFilter;
     var letters = ['A','B','C','D'];
     var html = '', shown = 0;
 
-    state.paper.forEach(function(q, idx){
-      var u = state.answers[idx];
+    paper.forEach(function(q, idx){
+      var u = (answers[idx] !== undefined) ? answers[idx] : null;
       var st = (u === null) ? 'skip' : (u === q.ans ? 'right' : 'wrong');
       if(f === 'wrong' && st !== 'wrong') return;
       if(f === 'skip'  && st !== 'skip')  return;
@@ -1607,8 +1898,8 @@
       }
 
       html += '<div class="rev-card ' + cls + '">'
-            + '<div class="rev-head"><span>Q' + (idx+1) + ' &#8226; ' + badge + ' &#8226; &#9201; ' + (state.qTimes[idx]||0) + 's</span>'
-            + '<span class="rev-tag">' + escHtml(q.sourceLabel) + ' &#8226; ' + escHtml(q.sourceTest.slice(0,48)) + '</span></div>'
+            + '<div class="rev-head"><span>Q' + (idx+1) + ' &#8226; ' + badge + ' &#8226; &#9201; ' + (qTimes[idx]||0) + 's</span>'
+            + '<span class="rev-tag">' + escHtml(q.sourceLabel) + ' &#8226; ' + escHtml((q.sourceTest||'').slice(0,48)) + '</span></div>'
             + '<div style="font-weight:700;margin-bottom:6px">' + qTxt + '</div>'
             + (q.qDiagram ? '<div class="q-diagram">' + q.qDiagram + '</div>' : '')
             + '<div class="rev-opts">' + optHtml + '</div>'
@@ -1708,10 +1999,10 @@
         record: rec,
         mistakes: allMistakes
       });
-      statusEl.textContent = '✅ Synced to Mock_Tracker (FULL LENGTH) & pushed ' + allMistakes.length + ' wrong/skipped Qs to 3× Mistake Bank!';
+      statusEl.textContent = '✅ Saved locally (Scorecard + 100-Q Paper), synced to Mock_Tracker & pushed ' + allMistakes.length + ' missed Qs to 3× Mistake Bank!';
       try{ window.parent.postMessage({ type: 'cbt_test_submitted', scorePct: summary.scorePct }, '*'); }catch(e){}
     }catch(err){
-      statusEl.textContent = '⚠️ Offline: Scorecard ready above (could not reach Google Sheet right now).';
+      statusEl.textContent = '💾 Saved permanently on this device (Offline: Google Sheet sync skipped).';
     }
   }
 
@@ -1761,6 +2052,24 @@
       state.activeRevFilter = rf.getAttribute('data-rf') || 'all';
       document.querySelectorAll('.rf-btn').forEach(function(b){ b.classList.toggle('active', b === rf); });
       renderReviewList();
+      return;
+    }
+    var openArch = e.target.closest('[data-open-arch]');
+    if(openArch){
+      var aid = openArch.getAttribute('data-open-arch');
+      var found = (state.archiveCache || []).find(function(x){ return x && x.id === aid; });
+      if(found) renderResultSnapshot(found, { fromArchive: true });
+      return;
+    }
+    var delArch = e.target.closest('[data-del-arch]');
+    if(delArch){
+      var did = delArch.getAttribute('data-del-arch');
+      var item = (state.archiveCache || []).find(function(x){ return x && x.id === did; });
+      state.pendingDeleteId = did;
+      if($('delArchBody')){
+        $('delArchBody').innerHTML = 'Delete saved <b>Full Mock #' + escHtml(item ? item.examNum : '') + '</b> scorecard &amp; 100-question paper from this device? <br/><span style="font-size:12px;color:#64748b">Your Google Sheet Mock_Tracker &amp; Mistake_Bank records will not be affected.</span>';
+      }
+      $('delArchModal').classList.add('open');
       return;
     }
   });
@@ -1864,7 +2173,93 @@
   $('newMockFromResBtn').addEventListener('click', function(){
     $('resultScreen').classList.add('hidden');
     $('lobbyScreen').classList.remove('hidden');
-    assemblePaperFromLoadedPools();
+    state.viewingArchive = false;
+    state.viewSnapshot = null;
+    if(state.pools.MATHS.length || state.pools.REASONING.length) assemblePaperFromLoadedPools();
+    else discoverAndBuild();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  $('backToLobbyBtn').addEventListener('click', function(){
+    $('resultScreen').classList.add('hidden');
+    $('lobbyScreen').classList.remove('hidden');
+    var wasLive = !state.viewingArchive;
+    state.viewingArchive = false;
+    state.viewSnapshot = null;
+    if(wasLive && (state.pools.MATHS.length || state.pools.REASONING.length)) assemblePaperFromLoadedPools();
+    refreshArchiveUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  $('resLangBtn').addEventListener('click', function(){
+    state.lang = (state.lang === 'en') ? 'hi' : 'en';
+    renderReviewList();
+  });
+  $('printResBtn').addEventListener('click', function(){
+    window.print();
+  });
+  $('jumpArchiveBtn').addEventListener('click', function(){
+    var card = $('archiveCard');
+    if(card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('closeDelArchModal').addEventListener('click', function(){ $('delArchModal').classList.remove('open'); state.pendingDeleteId = null; });
+  $('cancelDelArchBtn').addEventListener('click', function(){ $('delArchModal').classList.remove('open'); state.pendingDeleteId = null; });
+  $('confirmDelArchBtn').addEventListener('click', async function(){
+    var id = state.pendingDeleteId;
+    state.pendingDeleteId = null;
+    $('delArchModal').classList.remove('open');
+    if(id){
+      await archiveDeleteById(id);
+      await refreshArchiveUI();
+      showArchToast('🗑️ Deleted saved mock from this device.');
+    }
+  });
+  $('exportArchBtn').addEventListener('click', async function(){
+    var list = await archiveLoadAll();
+    if(!list.length){ showArchToast('No saved full mocks to back up yet.'); return; }
+    var payload = {
+      app: 'RRB_NTPC_FULLMOCK_ARCHIVE',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      completedCount: parseInt(localStorage.getItem(COUNT_KEY) || '0', 10) || 0,
+      mocks: list
+    };
+    var blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'RRB_NTPC_FullMocks_Backup_' + todayIST() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+    showArchToast('💾 Exported ' + list.length + ' full mock(s) with complete 100-Q papers!');
+  });
+  $('importArchBtn').addEventListener('click', function(){
+    $('importArchFile').value = '';
+    $('importArchFile').click();
+  });
+  $('importArchFile').addEventListener('change', function(ev){
+    var file = ev.target.files && ev.target.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = async function(){
+      try{
+        var data = JSON.parse(String(reader.result || '{}'));
+        var arr = Array.isArray(data) ? data : (Array.isArray(data.mocks) ? data.mocks : []);
+        if(!arr.length){ showArchToast('⚠️ No valid mock records found in that JSON file.'); return; }
+        var added = 0;
+        for(var i=0;i<arr.length;i++){
+          var item = arr[i];
+          if(item && item.id && Array.isArray(item.paper) && item.paper.length){
+            await archiveSaveSnapshot(item);
+            added++;
+          }
+        }
+        await refreshArchiveUI();
+        showArchToast('✅ Restored ' + added + ' full mock scorecard(s) & 100-Q paper(s)!');
+      }catch(err){
+        showArchToast('⚠️ Could not read JSON backup file.');
+      }
+    };
+    reader.readAsText(file);
   });
 
 
@@ -2119,7 +2514,8 @@
   tickExamHallCountdown();
   setInterval(tickExamHallCountdown, 1000);
 
-  // Boot automatically
+  // Boot automatically (load offline saved scorecards immediately + scan Blogger in parallel)
+  refreshArchiveUI();
   discoverAndBuild();
 })();
 </script>
