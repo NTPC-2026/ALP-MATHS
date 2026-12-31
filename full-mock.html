@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#0b1938"/>
 <title>RRB NTPC (UG) CBT-1 Full Mock — Shift-3 Warrior Arena</title>
 <style>
   :root{
@@ -101,7 +104,7 @@
   .hall-auto-lbl input{accent-color:#f59e0b;width:15px;height:15px;cursor:pointer}
 
   /* ================= OFFICIAL CBT EXAM SHELL ================= */
-  .exam-shell{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+  .exam-shell{display:flex;flex-direction:column;height:100vh;height:var(--app-h,100dvh);height:100dvh;overflow:hidden}
   .exam-header{background:linear-gradient(90deg,var(--nav) 0%,var(--nav2) 100%);color:#fff;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2.5px solid #f59e0b;flex-shrink:0}
   .eh-left{display:flex;align-items:center;gap:10px;min-width:0}
   .eh-logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#f59e0b,#ea580c);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex-shrink:0}
@@ -331,6 +334,7 @@
 
     <div class="lobby-actions">
       <button class="btn-start" id="startExamBtn" disabled type="button">&#9876; Start 100-Question Full Mock (90 Min)</button>
+      <button class="btn-sec" id="lobbyFsBtn" title="Enter Full Screen on Tablet" type="button">&#x26F6; Full Screen</button>
       <button class="btn-sec" id="rebuildPaperBtn" type="button">&#8635; Fresh Random Paper</button>
       <button class="btn-sec" id="resetSeenBtn" title="Clear anti-repeat history so older questions can reappear" type="button">&#128260; Reset Seen (<span id="seenCountLbl">0</span>)</button>
     </div>
@@ -352,6 +356,7 @@
       <button class="eh-btn" id="examLangBtn" type="button">EN / &#2361;&#2367;&#2306;&#2342;&#2368;</button>
       <button class="eh-btn" id="fontDownBtn" title="Decrease font" type="button">A&#8722;</button>
       <button class="eh-btn" id="fontUpBtn" title="Increase font" type="button">A+</button>
+      <button class="eh-btn" id="fsToggleBtn" title="Toggle Full Screen" type="button">&#x26F6; Full Screen</button>
       <button class="eh-btn" id="qpModalBtn" type="button">&#128196; Question Paper</button>
       <button class="eh-btn mob-pal-btn" id="mobPalBtn" type="button">&#9776; Palette</button>
     </div>
@@ -507,7 +512,8 @@
   var DEFAULT_EXEC = 'https://script.google.com/macros/s/AKfycbySLe6f8SOc4Zt5wbbSr9H_6dqx9xgF5e2D3wDfSE6ANHJHt8xC7bxnoHpuGEqzJMXy/exec';
   var DEFAULT_PIN  = '2026';
   var SEEN_KEY     = 'cbt_fullmock_seen_v1';
-  var COUNT_KEY    = 'cbt_fullmock_num_v1';
+  var COUNT_KEY    = 'cbt_fullmock_submitted_v2';
+  try{ localStorage.removeItem('cbt_fullmock_num_v1'); }catch(e){}
   var CFG_KEY      = 'cbt_sheet_cfg_v1';
   var EXAM_ISO     = '2027-01-09T16:30:00+05:30';
 
@@ -1297,8 +1303,9 @@
 
   function startExam(){
     if(!state.paper.length) return;
-    var n = parseInt(localStorage.getItem(COUNT_KEY)||'0', 10) + 1;
-    localStorage.setItem(COUNT_KEY, String(n));
+    var completed = 0;
+    try{ completed = parseInt(localStorage.getItem(COUNT_KEY)||'0', 10) || 0; }catch(e){}
+    var n = completed + 1;
     state.examNum = n;
     $('examNumLbl').textContent = String(n);
 
@@ -1471,6 +1478,7 @@
     if(state.submitted) return;
     state.submitted = true;
     clearInterval(state.timerId);
+    try{ localStorage.setItem(COUNT_KEY, String(state.examNum)); }catch(e){}
     $('submitModal').classList.remove('open');
     $('examScreen').classList.add('hidden');
     $('resultScreen').classList.remove('hidden');
@@ -1757,7 +1765,53 @@
     }
   });
 
-  $('startExamBtn').addEventListener('click', startExam);
+    function syncViewportHeight(){
+    var h = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : window.innerHeight;
+    document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
+  }
+  syncViewportHeight();
+  window.addEventListener('resize', syncViewportHeight);
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', syncViewportHeight);
+
+  function isFullscreenNow(){
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+  function updateFsBtns(){
+    var on = isFullscreenNow();
+    var b1 = $('fsToggleBtn');
+    if(b1) b1.innerHTML = on ? '&#x2715; Exit Full' : '&#x26F6; Full Screen';
+    var b2 = $('lobbyFsBtn');
+    if(b2) b2.innerHTML = on ? '&#x2715; Exit Full' : '&#x26F6; Full Screen';
+    setTimeout(syncViewportHeight, 120);
+  }
+  function enterFullscreenSafe(){
+    if(isFullscreenNow()) return;
+    var el = document.documentElement;
+    var fn = el.requestFullscreen || el.webkitRequestFullscreen;
+    if(fn){
+      try{
+        var p = fn.call(el);
+        if(p && typeof p.catch === 'function') p.catch(function(){});
+      }catch(e){}
+    }
+  }
+  function toggleFullscreen(){
+    if(isFullscreenNow()){
+      var ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if(ex){ try{ ex.call(document); }catch(e){} }
+    } else {
+      enterFullscreenSafe();
+    }
+  }
+  document.addEventListener('fullscreenchange', updateFsBtns);
+  document.addEventListener('webkitfullscreenchange', updateFsBtns);
+  if($('fsToggleBtn')) $('fsToggleBtn').addEventListener('click', toggleFullscreen);
+  if($('lobbyFsBtn')) $('lobbyFsBtn').addEventListener('click', toggleFullscreen);
+
+  $('startExamBtn').addEventListener('click', function(){
+    enterFullscreenSafe();
+    startExam();
+  });
   $('rebuildPaperBtn').addEventListener('click', function(){
     if(state.pools.MATHS.length || state.pools.REASONING.length) assemblePaperFromLoadedPools();
     else discoverAndBuild();
