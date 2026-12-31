@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f172a">
 <title>Mistake Bank Re-Test (3× Mastery Engine) | NTPC 2026 — Sk Attarul</title>
 <style>
   :root {
@@ -39,6 +42,22 @@
   button:disabled { opacity: 0.48; cursor: not-allowed; }
   input, select { font-family: inherit; }
   .hidden { display: none !important; }
+
+  /* Math & Diagram Formatting Compatibility */
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; font-size: .9em; line-height: 1.15; white-space: nowrap; }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
+  .frac .den { padding: 0 3px; }
+  .sqrt { display: inline-flex; align-items: center; vertical-align: middle; white-space: nowrap; }
+  .sqrt-rad { border-top: 1.5px solid currentColor; padding: 0 2px; margin-left: 1px; }
+  .q-diagram { margin: 10px 0 14px; padding: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; text-align: center; white-space: normal; overflow-x: auto; }
+  .q-diagram svg, .q-text svg, .sol-exp svg { max-width: 100%; height: auto; }
+  .q-text img, .sol-exp img, .opt-card img { max-width: 100%; height: auto; border-radius: 8px; }
+  .q-text table, .sol-exp table { border-collapse: collapse; margin: 8px 0; max-width: 100%; white-space: normal; }
+  .q-text th, .q-text td, .sol-exp th, .sol-exp td { border: 1px solid #cbd5e1; padding: 5px 8px; font-size: 13.5px; }
+
+  /* Tablet / Mobile Dynamic Viewport Lock During Active CBT Drill */
+  body.cbt-mode { height: 100vh; height: var(--app-h, 100dvh); height: 100dvh; overflow: hidden; }
+  body.cbt-mode .top-header { flex-shrink: 0; }
 
   /* Toast */
   #toastContainer {
@@ -276,7 +295,8 @@
   .cbt-shell {
     flex: 1;
     display: flex;
-    min-height: calc(100vh - 54px);
+    min-height: 0;
+    overflow: hidden;
     position: relative;
   }
   .main-area {
@@ -284,6 +304,8 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
+    min-height: 0;
+    overflow: hidden;
     background: var(--bg-page);
   }
   .q-topbar {
@@ -352,7 +374,7 @@
   .progress-fill.amber { background: #f59e0b; }
   .progress-fill.red { background: #ef4444; }
 
-  .q-body-scroll { flex: 1; padding: 18px; overflow-y: auto; }
+  .q-body-scroll { flex: 1; min-height: 0; padding: 18px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .q-card {
     background: #fff;
     border-radius: 14px;
@@ -433,6 +455,7 @@
     justify-content: space-between;
     gap: 8px;
     flex-wrap: wrap;
+    flex-shrink: 0;
   }
   .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
   .cbt-btn {
@@ -485,7 +508,8 @@
     width: 300px;
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 54px);
+    height: 100%;
+    min-height: 0;
     overflow: hidden;
   }
   .sb-cand {
@@ -749,6 +773,7 @@
   <div class="header-actions">
     <button class="hdr-btn" id="btnLang" onclick="toggleLang()">🌐 EN ▾</button>
     <button class="hdr-btn" id="btnSound" onclick="toggleSound()">🔊 Chime</button>
+    <button class="hdr-btn" id="btnFs" onclick="toggleFullscreen()" title="Toggle Full Screen">⛶ Full Screen</button>
     <button class="hdr-btn" id="btnLobbyBack" onclick="returnToLobby()" style="display:none;">🏠 Subjects</button>
     <button class="hdr-btn" onclick="openCloudSettings()">⚙ Sync</button>
     <button class="hdr-btn submit-top" id="btnTopSubmit" onclick="openSubmitModal()" style="display:none;">Submit Drill</button>
@@ -1033,6 +1058,25 @@
     return String(s === undefined || s === null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+  function safeRichHtml(raw) {
+    var s = String(raw === undefined || raw === null ? '' : raw);
+    if (!s) return '';
+    // Decode double-escaped math/diagram tags if stored escaped in sheet
+    if (/&lt;\s*\/?(?:span|sup|sub|br|b|strong|i|em|u|div|p|svg|img|table|tr|td|th)/i.test(s)) {
+      var ta = document.createElement('textarea');
+      ta.innerHTML = s;
+      s = ta.value;
+    }
+    // Check if content actually contains safe formatting/math/SVG HTML tags
+    var hasHtmlTags = /<\s*\/?(?:span|sup|sub|br|b|strong|i|em|u|div|p|svg|g|path|rect|circle|line|text|tspan|polygon|polyline|defs|marker|lineargradient|stop|img|table|thead|tbody|tr|td|th|ul|ol|li|code|mark|small|hr)/i.test(s);
+    if (!hasHtmlTags) return esc(s);
+    // Strip any unsafe scripts, iframes, or inline event handlers while keeping math & SVG intact
+    s = s.replace(/<\s*(script|iframe|object|embed|form|meta|link)[\s\S]*?<\s*\/\s*\s*>/gi, '');
+    s = s.replace(/<\s*(script|iframe|object|embed|meta|link)[^>]*\/?>/gi, '');
+    s = s.replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+    s = s.replace(/(href|src|xlink:href)\s*=\s*(?:"\s*javascript:[^"]*"|'\s*javascript:[^']*')/gi, '');
+    return s;
+  }
   function fmtMMSS(sec) {
     var m = Math.floor(sec / 60), s = sec % 60;
     return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
@@ -1281,6 +1325,9 @@
     $('sbSubLbl').textContent = subjTitle + ' • ' + n + ' Mistakes';
     $('sbTimeLbl').textContent = secPerQ > 0 ? 'Total Time Left' : 'Elapsed Time';
 
+    document.body.classList.add('cbt-mode');
+    enterFullscreenSafe();
+    syncViewportHeight();
     $('lobbyView').classList.add('hidden');
     $('reviewView').classList.add('hidden');
     $('cbtShell').classList.remove('hidden');
@@ -1403,7 +1450,7 @@
     $('qMarkTxt').textContent = marking.label;
 
     $('lockedBanner').classList.toggle('hidden', !isLocked);
-    $('qText').textContent = getQText(q);
+    $('qText').innerHTML = safeRichHtml(getQText(q));
 
     var opts = getQOpts(q);
     var list = $('optsList');
@@ -1411,7 +1458,7 @@
     opts.forEach(function (txt, i) {
       var card = document.createElement('div');
       card.className = 'opt-card' + (answers[currentIdx] === i ? ' selected' : '') + (isLocked ? ' disabled' : '');
-      card.innerHTML = '<span class="opt-radio">' + LETTERS[i] + '</span><span>' + esc(txt) + '</span>';
+      card.innerHTML = '<span class="opt-radio">' + LETTERS[i] + '</span><span style="flex:1">' + safeRichHtml(txt) + '</span>';
       if (!isLocked) card.onclick = function () { selectOption(i); };
       list.appendChild(card);
     });
@@ -1597,6 +1644,7 @@
     var maxScore = Number((drillQs.length * marking.pos).toFixed(2));
     var accuracy = attempted > 0 ? Number(((right / attempted) * 100).toFixed(1)) : 0;
 
+    document.body.classList.remove('cbt-mode');
     $('cbtShell').classList.add('hidden');
     $('btnTopSubmit').style.display = 'none';
     $('reviewView').classList.remove('hidden');
@@ -1694,7 +1742,7 @@
         var cls = 'sol-opt', lbl = '';
         if (oi === rec.correctIdx) { cls += ' correct'; lbl = '✔ Correct Answer'; }
         else if (oi === rec.userPick) { cls += ' wrong-pick'; lbl = '✘ Your Pick'; }
-        return '<div class="' + cls + '"><span><strong>' + LETTERS[oi] + '.</strong> ' + esc(o) + '</span><span style="font-size:11px;white-space:nowrap;">' + lbl + '</span></div>';
+        return '<div class="' + cls + '"><span><strong>' + LETTERS[oi] + '.</strong> ' + safeRichHtml(o) + '</span><span style="font-size:11px;white-space:nowrap;">' + lbl + '</span></div>';
       }).join('');
 
       html +=
@@ -1707,9 +1755,9 @@
             '</div>' +
             streakBadge +
           '</div>' +
-          '<div style="font-size:15.5px;font-weight:600;margin-bottom:10px;white-space:pre-line;">' + esc(getQText(q)) + '</div>' +
+          '<div style="font-size:15.5px;font-weight:600;margin-bottom:10px;white-space:pre-line;">' + safeRichHtml(getQText(q)) + '</div>' +
           optsHtml +
-          (q.solution ? '<div class="sol-exp"><strong>💡 Solution:</strong> ' + esc(q.solution) + '</div>' : '') +
+          (q.solution ? '<div class="sol-exp"><strong>💡 Solution:</strong> ' + safeRichHtml(q.solution) + '</div>' : '') +
         '</div>';
     });
 
@@ -1720,6 +1768,7 @@
   window.returnToLobby = function () {
     stopMasterTicker();
     testActive = false;
+    document.body.classList.remove('cbt-mode');
     $('cbtShell').classList.add('hidden');
     $('reviewView').classList.add('hidden');
     $('lobbyView').classList.remove('hidden');
@@ -1763,14 +1812,53 @@
         var ansTxt = (q.optsEN && q.optsEN[cIdx]) ? q.optsEN[cIdx] : '';
         return '<div class="arch-item">' +
           '<div class="arch-meta"><span>#' + (i + 1) + ' • ' + esc(q.subject) + ' • 🏆 3/3 MASTERED</span><span>Last: ' + esc(q.lastUpdated) + '</span></div>' +
-          '<div class="arch-q">' + esc(getQText(q)) + '</div>' +
-          '<div class="arch-ans">✔ Answer (' + esc(q.correctOpt) + '): ' + esc(ansTxt) + '</div>' +
+          '<div class="arch-q">' + safeRichHtml(getQText(q)) + '</div>' +
+          '<div class="arch-ans">✔ Answer (' + esc(q.correctOpt) + '): ' + safeRichHtml(ansTxt) + '</div>' +
         '</div>';
       }).join('');
     }).catch(function () {
       $('archiveList').innerHTML = '<div style="padding:16px;color:#dc2626;">Could not load archive. Check connection and try again.</div>';
     });
   };
+
+  /* ---------- Fullscreen & Dynamic Tablet Viewport ---------- */
+  function syncViewportHeight() {
+    var h = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : window.innerHeight;
+    document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
+  }
+  syncViewportHeight();
+  window.addEventListener('resize', syncViewportHeight);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', syncViewportHeight);
+
+  function isFullscreenNow() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+  }
+  function updateFsBtn() {
+    var b = $('btnFs');
+    if (b) b.textContent = isFullscreenNow() ? '✕ Exit Full' : '⛶ Full Screen';
+    setTimeout(syncViewportHeight, 120);
+  }
+  function enterFullscreenSafe() {
+    if (isFullscreenNow()) return;
+    var el = document.documentElement;
+    var fn = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (fn) {
+      try {
+        var p = fn.call(el);
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      } catch (e) {}
+    }
+  }
+  window.toggleFullscreen = function () {
+    if (isFullscreenNow()) {
+      var ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (ex) { try { ex.call(document); } catch (e) {} }
+    } else {
+      enterFullscreenSafe();
+    }
+  };
+  document.addEventListener('fullscreenchange', updateFsBtn);
+  document.addEventListener('webkitfullscreenchange', updateFsBtn);
 
   // Init: support ?subject=MATHS or ?subject=COMPUTER direct links!
   var urlParams = new URLSearchParams(window.location.search);
